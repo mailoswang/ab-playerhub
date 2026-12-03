@@ -387,10 +387,10 @@ window.SITE_DATA = {
     ]
   },
   "c2s1": {
-    "chip": "C2S1 · 體驗服",
-    "title": "C2S1 體驗服專區",
+    "chip": "C2S1：剛格尼爾 · 體驗服",
+    "title": "C2S1：剛格尼爾 體驗服專區",
     "tag": "體驗服",
-    "intro": "C2S1 體驗服的測試時程與最新情報整理。\n內容會隨官方公告持續更新。",
+    "intro": "C2S1：剛格尼爾 體驗服的測試時程與最新情報整理。\n內容會隨官方公告持續更新。",
     "timeline": [
       {
         "date": "2026.11.24",
@@ -420,7 +420,8 @@ window.SITE_DATA = {
         "url": "",
         "zoom": ""
       }
-    ]
+    ],
+    "heroImg": "images/20261203-180729-TW.webp"
   },
   "contact": {
     "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSczbpmJ03l9WbpqO6GHf3Fbnf4A5d8nh0b5OY9k8K2cQj__DA/viewform",
