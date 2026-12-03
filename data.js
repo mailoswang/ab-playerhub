@@ -67,6 +67,18 @@ window.SITE_DATA = {
       "span": "1"
     },
     {
+      "span": "1",
+      "wideImg": "",
+      "wideMode": "bg",
+      "icon": "server",
+      "title": "暗區資料庫",
+      "short": "資料庫",
+      "sub": "槍械、裝備、地圖資料",
+      "url": "#db",
+      "hot": false,
+      "img": ""
+    },
+    {
       "icon": "headset",
       "title": "成為創作者",
       "short": "成為創作者",
@@ -111,30 +123,6 @@ window.SITE_DATA = {
       "url": "#tools",
       "hot": false,
       "img": ""
-    },
-    {
-      "span": "1",
-      "wideImg": "",
-      "wideMode": "bg",
-      "icon": "server",
-      "title": "暗區資料庫",
-      "short": "資料庫",
-      "sub": "槍械、裝備、地圖資料",
-      "url": "#db",
-      "hot": false,
-      "img": ""
-    },
-    {
-      "span": "1",
-      "wideImg": "",
-      "wideMode": "bg",
-      "icon": "trophy",
-      "title": "社群賽",
-      "short": "社群賽",
-      "sub": "",
-      "url": "",
-      "img": "",
-      "hot": false
     }
   ],
   "tools": [
