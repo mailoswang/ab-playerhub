@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>暗區指南針</title>
-<meta name="description" content="暗區突圍玩家社群入口：暗區資料庫、社群工具、體驗服情報、新賽季導覽、夥伴招募，一站直達。">
+<meta name="description" content="暗區突圍玩家社群入口：社群工具、體驗服情報、新賽季導覽、夥伴招募，一站直達。">
 <meta name="theme-color" content="#0b0c0e">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="暗區指南針">
 <meta property="og:title" content="暗區指南針｜暗區突圍玩家社群入口">
-<meta property="og:description" content="暗區資料庫、社群工具、體驗服情報、新賽季導覽、夥伴招募，一站直達。撤離之前，先找方向。">
+<meta property="og:description" content="社群工具、體驗服情報、新賽季導覽、夥伴招募，一站直達。撤離之前，先找方向。">
 <meta property="og:url" content="https://ab-playerhub.online/">
 <meta property="og:image" content="https://ab-playerhub.online/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -670,7 +670,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       <a class="brk" href="#home">首頁</a>
       <a class="brk" href="#c2s1">C2S1 體驗服</a>
       <a class="brk" href="#c2s0">C2S0 新賽季</a>
-      <a class="brk" href="#db">資料庫</a>
+      <!-- 資料庫先隱藏 <a class="brk" href="#db">資料庫</a> -->
       <a class="brk" href="#tools">工具</a>
       <!-- 暗區指揮官先隱藏 <a class="brk" href="#commander">暗區指揮官</a> -->
       <a class="brk" href="#join">加入我們</a>
@@ -687,7 +687,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   <a href="#home">首頁 <span>›</span></a>
   <a href="#c2s1">C2S1 體驗服專區 <span>›</span></a>
   <a href="#c2s0">C2S0 新賽季 <span>›</span></a>
-  <a href="#db">資料庫 <span>›</span></a>
+  <!-- 資料庫先隱藏 <a href="#db">資料庫 <span>›</span></a> -->
   <a href="#tools">工具 <span>›</span></a>
   <!-- 暗區指揮官先隱藏 <a href="#commander">暗區指揮官 <span>›</span></a> -->
   <a href="#join">加入我們 <span>›</span></a>
@@ -975,7 +975,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
         <a class="logo" href="#home"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>暗區指南針</b><small>ARENA BREAKOUT HUB</small></span></a>
         <p style="color:var(--txt3);font-size:15px;margin:14px 0 0;max-width:24em">由玩家維護的暗區突圍社群入口網站，收錄攻略、工具與社群內容。</p>
       </div>
-      <div><h2>SITE</h2><ul><li><a href="#home">首頁</a></li><li><a href="#c2s1">C2S1 體驗服專區</a></li><li><a href="#c2s0">C2S0 新賽季</a></li><li><a href="#db">暗區資料庫</a></li><li><a href="#tools">工具</a></li><!-- 暗區指揮官先隱藏 <li><a href="#commander">暗區指揮官</a></li> --><li><a href="#join">加入我們</a></li><li><a href="#contact">聯絡我們</a></li></ul></div>
+      <div><h2>SITE</h2><ul><li><a href="#home">首頁</a></li><li><a href="#c2s1">C2S1 體驗服專區</a></li><li><a href="#c2s0">C2S0 新賽季</a></li><!-- 資料庫先隱藏 <li><a href="#db">暗區資料庫</a></li> --><li><a href="#tools">工具</a></li><!-- 暗區指揮官先隱藏 <li><a href="#commander">暗區指揮官</a></li> --><li><a href="#join">加入我們</a></li><li><a href="#contact">聯絡我們</a></li></ul></div>
       <div><h2>CONTENT</h2><ul id="footCats"></ul></div>
       <div><h2>COMMUNITY</h2><ul id="footChans"></ul></div>
     </div>
@@ -987,7 +987,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 </footer>
 
 <script src="data.js"></script>
-<script src="db.js"></script>
+<!-- 資料庫先隱藏 <script src="db.js"></script> -->
 <script>
 {
   // ===== 內容來自 data.js（用後台 admin.html 編輯）=====
@@ -996,7 +996,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   if (new URLSearchParams(location.search).has('preview')) {
     try { const d = JSON.parse(localStorage.getItem('compass-preview')); if (d) D = d; } catch {}
   }
-  const QUICK = D.quick || [], TOOLS = D.tools || [], CHANNELS = D.channels || [];
+  const QUICK = (D.quick || []).filter(q=>!/^#db(\/|$)/.test(q.url||'')) /* 資料庫先隱藏 */, TOOLS = D.tools || [], CHANNELS = D.channels || [];
   const CATS = (D.categories || []).map(c=>c.name);
   const POSTS = Object.fromEntries((D.categories || []).map(c=>[c.name, c.posts || []]));
   const SEASON = D.season || {};
@@ -1070,7 +1070,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   pageBg('c2s0', SEASON.heroImg);
   pageBg('c2s1', (D.c2s1||{}).heroImg);
   pageBg('tools', (D.toolsPage||{}).heroImg);
-  pageBg('db', 'images/db-hero.webp');
+  // 資料庫先隱藏 pageBg('db', 'images/db-hero.webp');
 
   // C2S1 體驗服專區
   const C2S1 = D.c2s1 || {};
@@ -1316,8 +1316,9 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   });
 
   // 路由
+  // 資料庫先隱藏：要恢復就在 PAGES 加回 'db'，並還原標示「資料庫先隱藏」的各處和網站描述
   // 暗區指揮官先隱藏：要恢復就在 PAGES 加回 'commander'，並還原導覽列、手機選單、頁尾的連結和網站描述
-  const PAGES=['home','c2s1','c2s0','db','tools','join','contact'];
+  const PAGES=['home','c2s1','c2s0','tools','join','contact'];
   let routed=false;
   function route(top=true){
     const h=location.hash.slice(1).split('/')[0], p=PAGES.includes(h)?h:'home';
