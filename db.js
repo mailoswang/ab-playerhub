@@ -116,7 +116,7 @@
   }
 
   const title=(zh,en)=>`<div class="db-h"><h3>${zh}</h3><small>${en}</small></div>`;
-  const dl=list=>list.length?`<dl class="db-dl">${list.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:'';
+  const dl=(list,cls)=>list.length?`<dl class="db-dl${cls?' '+cls:''}">${list.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:'';
 
   // ---- 健康系統 ----
   const st=(x)=>`<span class="db-st"><img src="${IMG}healthy/${esc(String(x.img).replace('.jpg',''))}.webp" alt="" loading="lazy"></span><div><b>${esc(x.name)}</b><p>${esc(x.txt)}</p></div>`;
@@ -129,10 +129,10 @@
   const face=n=>{ const b=D.npc.boss.find(x=>x.chnName===n); return b&&!NOFACE.includes(String(b.id))?`<img class="face" src="${IMG}boss/${b.id}.webp" alt="" loading="lazy">`:''; };
   function mapHTML(m){
     return `<div class="db-mapintro">${m.off?'<p class="db-off">原資料站已停用這張地圖，內容可能過時。</p>':''}<h3>${esc(m.name)}<small>${esc(m.en)}</small></h3><p>${esc(m.desc)}</p></div>
-      ${zoom(m.img,m.name+'地圖')}${dl(m.notes)}
+      ${zoom(m.img,m.name+'地圖')}${dl(m.notes,'wide')}
       ${m.entry?title('進入條件','CONDITION')+`<div class="db-scroll" tabindex="0" role="region" aria-label="進入條件"><table><thead><tr>${m.entry.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${m.entry.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
-      ${m.boss.length?title('首領介紹','CHIEF')+m.boss.map(b=>`<div class="db-boss">${face(b.name)}<h4>${esc(b.name)} <small>${esc(b.num)}</small></h4><p>${esc(b.desc)}</p>${dl(b.other)}</div>`).join(''):''}
-      ${title('價值分布','DISTRIBUTION')}${zoom(m.valueImg,m.name+'價值分布','wide')}${dl(m.value)}
+      ${m.boss.length?title('首領介紹','CHIEF')+m.boss.map(b=>`<div class="db-boss">${face(b.name)}<div><h4>${esc(b.name)} <small>${esc(b.num)}</small></h4><p>${esc(b.desc)}</p>${dl(b.other,'wide')}</div></div>`).join(''):''}
+      ${title('價值分布','DISTRIBUTION')}${zoom(m.valueImg,m.name+'價值分布','wide')}${dl(m.value,'wide')}
       ${title('撤離點','EXTRACTION')}<div class="db-exits">${m.exits.map((e,i)=>`<article>${zoom(e.img,e.name,'wide')}<div><b><i>${i+1}</i>${esc(e.name)}</b><em>${esc(e.type)}</em><p>${esc(e.desc)}</p></div></article>`).join('')}</div>${(m.extra||[]).map(x=>title(esc(x.name),esc(x.en))+`<div class="db-states one">${x.rows.map(r=>`<div class="db-veh">${pic('map/'+r[0].replace(/\.\w+$/,''))}<div><b>${esc(r[1])}</b><p>${esc(r[2])}</p></div></div>`).join('')}</div>`).join('')}`;
   }
 
