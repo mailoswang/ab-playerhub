@@ -72,7 +72,7 @@
     const gunSort=[[80101],[80102],[80103],[80104],[80105],[80106],[80111],[80108],[80201],[80107]].map(([id])=>[id,(D.gun.sort.find(s=>String(s.id)===String(id))||{}).name]);
     const guns=gunSort.map(([id,n])=>T(id,n,D.gun.gun.filter(g=>String(g.itemSortId)===String(id)),
       [['射速（RPM）',x=>x.itemFireRate],['供彈方式',x=>String(x.itemMagazinesCapacity).replace(/\//g,'/\u200b')],['尺寸',sz],['重量（公斤）',x=>x.itemWeight],['槍口速度',x=>x.itemMuzzleVelocity]],
-      [['開火模式',x=>String(x.itemTypesOfFire||'').replace(/[;；|]/g,'、')],['槍機',x=>x.itemKeyword],['有效射程',x=>x.itemEffectiveDistance]],
+      [['開火模式',x=>String(x.itemTypesOfFire||'').replace(/[;；|]/g,'、')],['有效射程',x=>x.itemEffectiveDistance]],
       {sub:x=>(x.itemCaliber||'')+(x.itemCaliberDesc||''),extra:gunExtra,cls:'gun'}));
     const cal={}; D.bullet.bullet.forEach(b=>{ const k=String(b.itemID).slice(0,7); (cal[k]=cal[k]||[]).push(b); });
     const calName=k=>{ const g=D.gun.gun.find(g=>String(g.itemBullets)===k); return g?(g.itemCaliber||'')+(g.itemCaliberDesc||''):cal[k][0].itemName; };
@@ -95,7 +95,11 @@
     const perks=D.perk.perk.slice().sort((a,b)=>a.perkCost-b.perkCost), ptype=p=>(D.perk.type.find(t=>t.ID===p.perkType)||{}).Name||'';
     const pT=(id,n,l)=>T(id,n,l,[['類型',ptype],['費用',x=>x.perkCost]],[],{img:x=>'perk/'+x.perkId,title:x=>x.perkName,desc:x=>x.perkDesc,aside:x=>x.perkAside_desc,key:x=>x.perkId});
     const perk=[pT('all','全部',perks),...D.perk.type.map(t=>pT(t.ID,t.Name,perks.filter(p=>p.perkType===t.ID)))];
-    const HIDE_MAPS=['礦區'];   // 先隱藏的地圖（地圖介紹、封鎖區、鑰匙），要恢復就從這裡拿掉
+    // 原資料站沒有公開的內容先隱藏，要恢復就從這裡拿掉
+    const HIDE_MAPS=['礦區','軍港'];          // 地圖介紹、封鎖區、鑰匙
+    const HIDE_CATS=['part','misc'];          // 槍械配件、雜物
+    const HIDE_NPC=[7,101];                   // 塔莉婭、羅德里格斯
+    const HIDE_BOSS=['前線要塞','電視台'];    // 一般地圖的首領介紹（封鎖區照常顯示）
     const key=['map2010101','map2020101','map2030101','map2040101','map2050101','map2090101','map2060101','map2080101'].map(m=>T(m,D.key.classify.find(c=>c.classifyNameEN===m).classifyName.replace('北山','北部山區'),D.key[m],[['重量（公斤）',x=>x.itemWeight],['耐久度',x=>x.itemDurability],S],[],{img:x=>'keys/'+x.itemIconID})).filter(t=>!HIDE_MAPS.includes(t.name));
     const dr=(id,n)=>T(id,n,D.drug.drug.filter(x=>String(x.itemID).startsWith(id)),drugCols,drugDetail);
     const drugs=[dr('40101','藥物'),dr('40103','傷害救治'),dr('40104','醫療包'),dr('40105','增強劑'),T('40402','食品',D.food.food,drugCols,drugDetail),T('40401','飲料',D.drink.drink,drugCols,drugDetail)];
@@ -110,10 +114,10 @@
       {id:'health',name:'健康系統',icon:'heartbeat',tabs:[['part','健康',healthPart],['add','增益',healthAdd],['bad','異常',healthBad]].map(([id,name,render])=>({id,name,render}))},
       {id:'equip',name:'裝備',icon:'vest',tabs:eq},{id:'bomb',name:'戰術道具',icon:'grenade',tabs:bomb},
       {id:'perk',name:'能力',icon:'bolt',tabs:perk},{id:'key',name:'鑰匙',icon:'key',tabs:key},{id:'drug',name:'藥品食物',icon:'medkit',tabs:drugs},{id:'misc',name:'雜物',icon:'box',tabs:misc},
-      {id:'map',name:'地圖介紹',icon:'map',tabs:D.maps.map.map((m,i)=>({id:'m'+i,name:m.name,render:()=>mapHTML(m)})).filter(t=>!HIDE_MAPS.includes(t.name))},
+      {id:'map',name:'地圖介紹',icon:'map',tabs:D.maps.map.map((m,i)=>({id:'m'+i,name:m.name,render:()=>mapHTML(HIDE_BOSS.includes(m.name)?{...m,boss:[]}:m)})).filter(t=>!HIDE_MAPS.includes(t.name))},
       {id:'zone',name:'封鎖區',icon:'lock',tabs:D.maps.zone.map((m,i)=>({id:'z'+i,name:m.name.replace('-封鎖區',''),render:()=>mapHTML(m)})).filter(t=>!HIDE_MAPS.includes(t.name))},
-      {id:'npc',name:'聯絡人介紹',icon:'user',tabs:D.npc.businessman.map(b=>({id:String(b.id),name:b.name,render:()=>npcHTML(b)}))}
-    ];
+      {id:'npc',name:'聯絡人介紹',icon:'user',tabs:D.npc.businessman.filter(b=>!HIDE_NPC.includes(+b.id)).map(b=>({id:String(b.id),name:b.name,render:()=>npcHTML(b)}))}
+    ].filter(c=>!HIDE_CATS.includes(c.id));
   }
 
   const title=(zh,note)=>`<div class="db-h"><h3>${zh}</h3>${note?`<small>${note}</small>`:''}</div>`;
