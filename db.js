@@ -99,7 +99,7 @@
     const HIDE_MAPS=['礦區','軍港'];          // 地圖介紹、封鎖區、鑰匙
     const HIDE_CATS=['part','misc'];          // 槍械配件、雜物
     const HIDE_NPC=[7,101];                   // 塔莉婭、羅德里格斯
-    const HIDE_BOSS=['前線要塞','電視台'];    // 一般地圖的首領介紹（封鎖區照常顯示）
+    const HIDE_BOSS=['前線要塞','電視台','電視台-封鎖區'];    // 首領介紹（用地圖的完整名稱）
     const key=['map2010101','map2020101','map2030101','map2040101','map2050101','map2090101','map2060101','map2080101'].map(m=>T(m,D.key.classify.find(c=>c.classifyNameEN===m).classifyName.replace('北山','北部山區'),D.key[m],[['重量（公斤）',x=>x.itemWeight],['耐久度',x=>x.itemDurability],S],[],{img:x=>'keys/'+x.itemIconID})).filter(t=>!HIDE_MAPS.includes(t.name));
     const dr=(id,n)=>T(id,n,D.drug.drug.filter(x=>String(x.itemID).startsWith(id)),drugCols,drugDetail);
     const drugs=[dr('40101','藥物'),dr('40103','傷害救治'),dr('40104','醫療包'),dr('40105','增強劑'),T('40402','食品',D.food.food,drugCols,drugDetail),T('40401','飲料',D.drink.drink,drugCols,drugDetail)];
@@ -115,7 +115,7 @@
       {id:'equip',name:'裝備',icon:'vest',tabs:eq},{id:'bomb',name:'戰術道具',icon:'grenade',tabs:bomb},
       {id:'perk',name:'能力',icon:'bolt',tabs:perk},{id:'key',name:'鑰匙',icon:'key',tabs:key},{id:'drug',name:'藥品食物',icon:'medkit',tabs:drugs},{id:'misc',name:'雜物',icon:'box',tabs:misc},
       {id:'map',name:'地圖介紹',icon:'map',tabs:D.maps.map.map((m,i)=>({id:'m'+i,name:m.name,render:()=>mapHTML(HIDE_BOSS.includes(m.name)?{...m,boss:[]}:m)})).filter(t=>!HIDE_MAPS.includes(t.name))},
-      {id:'zone',name:'封鎖區',icon:'lock',tabs:D.maps.zone.map((m,i)=>({id:'z'+i,name:m.name.replace('-封鎖區',''),render:()=>mapHTML(m)})).filter(t=>!HIDE_MAPS.includes(t.name))},
+      {id:'zone',name:'封鎖區',icon:'lock',tabs:D.maps.zone.map((m,i)=>({id:'z'+i,name:m.name.replace('-封鎖區',''),render:()=>mapHTML(HIDE_BOSS.includes(m.name)?{...m,boss:[]}:m)})).filter(t=>!HIDE_MAPS.includes(t.name))},
       {id:'npc',name:'聯絡人介紹',icon:'user',tabs:D.npc.businessman.filter(b=>!HIDE_NPC.includes(+b.id)).map(b=>({id:String(b.id),name:b.name,render:()=>npcHTML(b)}))}
     ].filter(c=>!HIDE_CATS.includes(c.id));
   }
