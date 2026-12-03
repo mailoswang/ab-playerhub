@@ -1,0 +1,812 @@
+{
+    "map2010101": [
+        {
+            "itemID": "405010001",
+            "itemName": "主臥室鑰匙",
+            "itemDesc": "主臥室鑰匙，用於打開農場別墅二樓的臥室房間，可能會有珍貴物品。",
+            "itemSizeX": "1",
+            "itemSizeY": "1",
+            "itemDurability": "15",
+            "itemWeight": "0.01",
+            "itemIconID": "405010008",
+            "itemGetWay": "1|2",
+            "npcID": "3",
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": "405010003",
+            "itemName": "馬廄倉庫鑰匙",
+            "itemDesc": "馬廄倉庫鑰匙，用於打開農場馬廄旁邊的上鎖倉庫。",
+            "itemSizeX": "1",
+            "itemSizeY": "1",
+            "itemDurability": "25",
+            "itemWeight": "0.01",
+            "itemIconID": "405010025",
+            "itemGetWay": "2",
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": "405010004",
+            "itemName": "汽車旅館201鑰匙",
+            "itemDesc": "一把普通的鑰匙，用於打開農場汽車旅館二樓外側走廊的201房間。",
+            "itemSizeX": "1",
+            "itemSizeY": "1",
+            "itemDurability": "15",
+            "itemWeight": "0.01",
+            "itemIconID": "405020016",
+            "itemGetWay": "1|2",
+            "npcID": "3",
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": "405010006",
+            "itemName": "汽車旅館主客房鑰匙",
+            "itemDesc": "汽車旅館主客房鑰匙，用於打開農場汽車旅館二樓室內的房間，對客房環境有要求的旅客會選擇居住，有大量價格不菲的遺留物。",
+            "itemSizeX": "1",
+            "itemSizeY": "1",
+            "itemDurability": "10",
+            "itemWeight": "0.01",
+            "itemIconID": "405020016",
+            "itemGetWay": "1|2",
+            "npcID": "3",
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": "405010013",
+            "itemName": "穀物辦公室鑰匙",
+            "itemDesc": "穀物辦公室鑰匙，用於打開農場穀物交易站二樓的上鎖房間，可能會有珍貴物品。",
+            "itemSizeX": "1",
+            "itemSizeY": "1",
+            "itemDurability": "15",
+            "itemWeight": "0.01",
+            "itemIconID": "405020002",
+            "itemGetWay": "1|2",
+            "npcID": "3",
+            "itemGetCondition": "限時物品"
+        }
+    ],
+    "map2020101": [
+        {
+            "itemID": 405030003,
+            "itemName": "海濱別墅主臥鑰匙",
+            "itemDesc": "海濱別墅主臥鑰匙，用於打開山谷海濱別墅二樓的主臥室房間，戶主遺留了大量價格不菲的貴重物品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405020025,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405030006,
+            "itemName": "海濱別墅儲藏間鑰匙",
+            "itemDesc": "海濱別墅儲藏間鑰匙，用於打開山谷海濱別墅一樓的儲藏室房間，裡面遺留了價格不菲的奢侈品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010023,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405030001,
+            "itemName": "碼頭客房鑰匙",
+            "itemDesc": "遊船碼頭的客房，其中存有一些客人來不及帶走的物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405020024,
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 405030005,
+            "itemName": "藏品陳列室鑰匙",
+            "itemDesc": "諾昂斯庭院藏品陳列室，存放著庭院主人多年來的收藏。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405010023,
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 405030009,
+            "itemName": "工廠資料室鑰匙",
+            "itemDesc": "小型工廠的資料室，儲藏者一些工廠生產運營所需的物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405010030,
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 405030011,
+            "itemName": "磨坊倉庫鑰匙",
+            "itemDesc": "磨坊的小倉庫，必要時也可兼作辦公室。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010030,
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        }
+    ],
+    "map2030101": [
+        {
+            "itemID": 405020002,
+            "itemName": "B棟經理室鑰匙",
+            "itemDesc": "酒店B棟經理室鑰匙，用於打開北部山區酒店B棟1層辦公室內的經理室，可能會有珍貴物品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405010004,
+            "itemGetWay": "1|2"
+        },
+        {
+            "itemID": 405020004,
+            "itemName": "B棟接待室鑰匙",
+            "itemDesc": "酒店B棟接待室鑰匙，用於打開北部山區酒店B棟2層的接待室，裡面有大量珍貴物品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010004,
+            "itemGetWay": "1|2"
+        },
+        {
+            "itemID": 405020007,
+            "itemName": "C棟2號休閒室鑰匙",
+            "itemDesc": "酒店C棟2號休閒室鑰匙，用於打開北部山區酒店C棟3層的2號VIP休閒室，目前作為臨時機房使用，裡面有大量珍貴電子器件。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010001,
+            "itemGetWay": "1|2"
+        },
+        {
+            "itemID": 405020009,
+            "itemName": "C棟休閒室包間鑰匙",
+            "itemDesc": "酒店C棟休閒室包間鑰匙，用於打開北部山區酒店C棟3層4號VIP休閒室內的休閒室包間，裡面遺留了大量貴重的私人物品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405030004,
+            "itemGetWay": "1|2"
+        },
+        {
+            "itemID": 405020012,
+            "itemName": "D棟放映室鑰匙",
+            "itemDesc": "酒店D棟放映室鑰匙，用於打開北部山區酒店D棟2層的放映室，可能會找到一些好東西。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405010003,
+            "itemGetWay": "1|2"
+        },
+        {
+            "itemID": 405020013,
+            "itemName": "纜車售票處鑰匙",
+            "itemDesc": "纜車售票處鑰匙，用於打開北山觀景台的纜車售票處，售票處內存放著大量貴重物品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405010028,
+            "itemGetWay": "1|2"
+        },
+        {
+            "itemID": 405020016,
+            "itemName": "汙水處理廠倉庫鑰匙",
+            "itemDesc": "汙水處理廠倉庫鑰匙，用於打開北部山區位於汙水處理廠工作區1層的倉庫，裡面有一些建工材料和工具。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405010030,
+            "itemGetWay": "1|2"
+        },
+        {
+            "itemID": 405020018,
+            "itemName": "服務區經理室鑰匙",
+            "itemDesc": "服務區二樓經理室鑰匙，用於打開北山服務區的二樓經理室，屋內遺留了一些貴重物品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405030025,
+            "itemGetWay": "1|2"
+        }
+    ],
+    "map2040101": [
+        {
+            "itemID": 405040002,
+            "itemName": "私人休息室鑰匙",
+            "itemDesc": "私人休息室鑰匙，用於打開前線要塞一層區域休息室內的房間，裡面堆放了一些雜物。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405010091,
+            "itemGetWay": 2
+        },
+        {
+            "itemID": 405040003,
+            "itemName": "槍械儲藏室門禁卡",
+            "itemDesc": "槍械儲藏室門禁卡，用於獲取前線要塞二層控制區內槍械存放房間的訪問權限，裡面有大量稀有高價值武器。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405050103,
+            "itemGetWay": "1|2"
+        },
+        {
+            "itemID": 405040004,
+            "itemName": "二層休息室鑰匙",
+            "itemDesc": "普通的控制區休息室鑰匙，用於打開前線要塞二層控制區內的休息室房間。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405020024,
+            "itemGetWay": "1|2"
+        },
+        {
+            "itemID": 405040005,
+            "itemName": "作戰指揮室入口門禁卡",
+            "itemDesc": "作戰指揮室入口門禁卡，用於獲取前線要塞地下區域作戰指揮室入口的訪問權限，裡面有大量珍貴電子器件。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405050102,
+            "itemGetWay": "1|2"
+        },
+        {
+            "itemID": 405040006,
+            "itemName": "作戰指揮室出口門禁卡",
+            "itemDesc": "作戰指揮室出口門禁卡，用於獲取前線要塞地下區域作戰指揮室出口的訪問權限，裡面有大量珍貴電子器件。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405050102,
+            "itemGetWay": "1|2"
+        },
+        {
+            "itemID": 405040007,
+            "itemName": "二號水閘房鑰匙",
+            "itemDesc": "遊蕩者貼身保管的鑰匙，用於打開二號水閘房的上鎖房間，裡面有遊蕩者收集的珍貴物品。",
+            "itemSizeX": "1",
+            "itemSizeY": "1",
+            "itemDurability": 1,
+            "itemWeight": 0.01,
+            "itemIconID": 405020024,
+            "itemGetWay": "1|2"
+        }
+    ],
+    "map2050101": [
+        {
+            "itemID": 405050001,
+            "itemName": "企劃室鑰匙",
+            "itemDesc": "企劃一部鑰匙，用於打開電視台一樓企劃一部，這裡曾是電視台企劃節目的地方，但是在戰時被當作了臨時指揮部。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010005,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405050002,
+            "itemName": "醫務室鑰匙",
+            "itemDesc": "醫務室鑰匙，用於打開電視台一樓醫務室，房間裡有放置不少醫療物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405010006,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405050004,
+            "itemName": "底片室鑰匙",
+            "itemDesc": "底片室鑰匙，用於打開電視台一樓底片室，這裡曾是電視台舉辦影視活動的區域。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405010006,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405050008,
+            "itemName": "剪輯室鑰匙",
+            "itemDesc": "剪輯室鑰匙，用於打開電視台佈景區二樓的剪輯室，裡面儲存了不少珍貴物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010005,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405050010,
+            "itemName": "後期製作室鑰匙",
+            "itemDesc": "後期製作室鑰匙 ，用於打開電視台訪談間的後期製作室，裡面有大量珍貴電子器件。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010005,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405050011,
+            "itemName": "二層綜合辦公室鑰匙",
+            "itemDesc": "綜合辦公室的鑰匙 ，用於打開電視台二樓的綜合大辦公室。",
+            "itemSizeX": "1",
+            "itemSizeY": "1",
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010006,
+            "itemGetWay": "1|2",
+            "npcID": "3",
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405050012,
+            "itemName": "二層台長辦公室門禁卡",
+            "itemDesc": "台長辦公室的出入門禁卡 ，用來打開電視台二層的台長辦公室，南北戰事發生後，工作人員匆忙離開瓜雅泊，沒有來得及收拾房間裡的物品。",
+            "itemSizeX": "1",
+            "itemSizeY": "1",
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405050105,
+            "itemGetWay": "1|2",
+            "npcID": "3",
+            "itemGetCondition": "限時物品"
+        }
+    ],
+    "map2060101": [
+        {
+            "itemID": 405060001,
+            "itemName": "秘密儲藏室鑰匙",
+            "itemDesc": "秘密儲藏室鑰匙，用於打開行政樓三樓的秘密儲藏室，原主在其中藏匿了大量珍貴物品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010012,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405060002,
+            "itemName": "紫暮公寓B302鑰匙",
+            "itemDesc": "紫暮公寓B302鑰匙，用於打開軍港東北部紫暮公寓的B302室，屋內存放有價格不菲的奢侈品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010010,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405060003,
+            "itemName": "紫暮公寓C202鑰匙",
+            "itemDesc": "在軍港文森百貨二樓兒童區發現的鑰匙，用於打開紫暮公寓C202房間的門。鑰匙兩面光可鑑人，可見原主時常使用，且對其愛護有加。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405010011,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405060004,
+            "itemName": "軍港旅館鑰匙",
+            "itemDesc": "軍港旅館鑰匙，用於打開軍港旅館內的某個房間，屋內遺留了很多貴重物品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010030,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405060005,
+            "itemName": "郵局鑰匙",
+            "itemDesc": "郵局儲藏室鑰匙，用於打開軍港北部郵局內的信件儲藏室，房間內遺留了一些尚未寄出的信件。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405020025,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405060007,
+            "itemName": "保衛營鑰匙",
+            "itemDesc": "保衛營鑰匙，用於打開行政樓北側的保衛營大門。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405010013,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405060008,
+            "itemName": "行政樓休息室鑰匙",
+            "itemDesc": "行政樓休息室鑰匙，用於打開位於行政樓二層的休息室，裡面有大量物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010013,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405060009,
+            "itemName": "警衛室鑰匙",
+            "itemDesc": "警衛室鑰匙，用於打開停車場西側警衛室的大門，穿過此處能以最快速度抵達停車場。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 5,
+            "itemWeight": 0.01,
+            "itemIconID": 405010013,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405060010,
+            "itemName": "行政區西大門鑰匙",
+            "itemDesc": "行政區西側大門的鑰匙，用於打開行政區西側圍牆處的大門。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 5,
+            "itemWeight": 0.01,
+            "itemIconID": 405010013,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405060011,
+            "itemName": "汽修廠小屋鑰匙",
+            "itemDesc": "汽修廠小屋鑰匙，用於打開汽修廠中的上鎖房間，這裡曾作為武器儲藏室使用，可能會有大量軍備物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 20,
+            "itemWeight": 0.01,
+            "itemIconID": 405010025,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        }
+    ],
+    "map2080101": [
+        {
+            "itemID": 405080001,
+            "itemName": "檔案室鑰匙",
+            "itemDesc": "檔案室鑰匙，可以打開採石場一號坑辦事處的檔案室，裡面存有一些物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405020027,
+            "itemGetWay": 2
+        },
+        {
+            "itemID": 405080002,
+            "itemName": "值班室鑰匙",
+            "itemDesc": "值班室鑰匙，可以打開抽水站的值班室，裡面遺留了一些有價值的物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405020027,
+            "itemGetWay": 2
+        },
+        {
+            "itemID": 405080003,
+            "itemName": "臨時休息室鑰匙",
+            "itemDesc": "臨時休息室鑰匙，可以打開礦區貨運站點的臨時休息室，裡面遺留了一些物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010025,
+            "itemGetWay": 2
+        },
+        {
+            "itemID": 405080004,
+            "itemName": "調度室鑰匙",
+            "itemDesc": "調度室鑰匙，可以打開礦區火車站的調度室，裡面存放有一些工作人員的物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010025,
+            "itemGetWay": 2
+        },
+        {
+            "itemID": 405080005,
+            "itemName": "辦公室鑰匙",
+            "itemDesc": "辦公室鑰匙，可以打開礦區變電站的辦公室，裡面存有一些物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010025,
+            "itemGetWay": 2
+        },
+        {
+            "itemID": 405080006,
+            "itemName": "纜車管理室鑰匙",
+            "itemDesc": "纜車管理室鑰匙，可以打開礦區的纜車管理室，其中存放有很多物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010025,
+            "itemGetWay": 2
+        },
+        {
+            "itemID": 405080007,
+            "itemName": "工人辦事處鑰匙",
+            "itemDesc": "工人辦事處鑰匙，可以打開礦區工人社區的辦事處，裡面存放有一些物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405020027,
+            "itemGetWay": 2
+        },
+        {
+            "itemID": 405080008,
+            "itemName": "三號宿舍樓302室鑰匙",
+            "itemDesc": "三號宿舍樓302室鑰匙，可以打開礦區工人社區的3號宿舍樓302室，裡面存有一些物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405020027,
+            "itemGetWay": 2
+        },
+        {
+            "itemID": 405080009,
+            "itemName": "信件暫存室鑰匙",
+            "itemDesc": "信件暫存室鑰匙，可以打開普瑞森礦洞的信件暫存室，裡面遺留有一些物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010008,
+            "itemGetWay": 2
+        },
+        {
+            "itemID": 405080010,
+            "itemName": "所長辦公室鑰匙",
+            "itemDesc": "所長辦公室鑰匙，可以打開普瑞森礦洞的所長辦公室，裡面存有很多物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405010008,
+            "itemGetWay": 2
+        }
+    ],
+    "map2090101": [
+        {
+            "itemID": 405100001,
+            "itemName": "主管休息室鑰匙",
+            "itemDesc": "主管休息室鑰匙，可以打開控制塔內的主管休息室，內部存放有一些物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405100001,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405100002,
+            "itemName": "高級會客區門禁卡",
+            "itemDesc": "高級會客區門禁卡，可以開啟控制塔內高級會客區的上鎖房間，內部遺留了一些物品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405100002,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405100003,
+            "itemName": "AOC機密檔案室門禁卡",
+            "itemDesc": "機密檔案室門禁卡，可以開啟控制塔內運行指揮中心的機密檔案室，裡面遺留了一些物品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 10,
+            "itemWeight": 0.01,
+            "itemIconID": 405100003,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405100004,
+            "itemName": "員工休息室鑰匙",
+            "itemDesc": "員工休息室鑰匙，可以打開控制塔內的員工休息室，屋內遺留了一些物品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 4,
+            "itemWeight": 0.01,
+            "itemIconID": 405100004,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405100005,
+            "itemName": "油庫材料堆放間鑰匙",
+            "itemDesc": "材料堆放間鑰匙，可以打開油庫區域內的材料堆放間，裡面存放了一些物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405100005,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405100006,
+            "itemName": "貨物質檢區鑰匙",
+            "itemDesc": "貨物質檢區鑰匙，可以打開貨運中心貨物質檢區的上鎖房間，內部放置了一些物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405100006,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405100007,
+            "itemName": "戶外展會雜物間鑰匙",
+            "itemDesc": "展會雜物間鑰匙，可以打開位於戶外展會的雜物間，裡面存放了一些物品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405100007,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405100008,
+            "itemName": "控制區權限卡",
+            "itemDesc": "控制區權限卡，可以開啟控制塔外側控制區的上鎖區域，內部遺留了一些物資。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 4,
+            "itemWeight": 0.01,
+            "itemIconID": 405100008,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 405100009,
+            "itemName": "售票大廳會議室鑰匙",
+            "itemDesc": "會議室鑰匙，可以打開售票大廳二樓的會議室，裡面放置了一些物品。",
+            "itemSizeX": 1,
+            "itemSizeY": 1,
+            "itemDurability": 15,
+            "itemWeight": 0.01,
+            "itemIconID": 405100009,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        }
+    ],
+    "info": [
+        {
+            "itemID": "物品ID",
+            "itemName": "物品名稱",
+            "itemDesc": "物品描述",
+            "itemSizeX": "所佔格子X",
+            "itemSizeY": "所佔格子Y",
+            "itemDurability": "耐久度",
+            "itemWeight": "物品重量",
+            "itemIconID": "物品iconID",
+            "itemGetWay": "獲取方式",
+            "npcID": "聯絡人id",
+            "itemGetCondition": "獲取條件"
+        }
+    ],
+    "classify": [
+        {
+            "classifyName": "農場",
+            "classifyNameEN": "map2010101"
+        },
+        {
+            "classifyName": "山谷",
+            "classifyNameEN": "map2020101"
+        },
+        {
+            "classifyName": "北山",
+            "classifyNameEN": "map2030101"
+        },
+        {
+            "classifyName": "前線要塞",
+            "classifyNameEN": "map2040101"
+        },
+        {
+            "classifyName": "電視台",
+            "classifyNameEN": "map2050101"
+        },
+        {
+            "classifyName": "軍港",
+            "classifyNameEN": "map2060101"
+        },
+        {
+            "classifyName": "礦區",
+            "classifyNameEN": "map2080101"
+        },
+        {
+            "classifyName": "機場",
+            "classifyNameEN": "map2090101"
+        }
+    ]
+}

@@ -1,0 +1,98 @@
+{
+    "legarmor": [
+        {
+            "itemName": "SA101防彈腿甲",
+            "itemID": 301160003,
+            "itemDesc": "赫爾卡公司出品的高階防彈腿甲，防彈插板選用芳綸材料，輕便耐用，主要適配於SA101戰術重裝防彈衣。裝配後，將提供大腿部位防護，但會影響移動速度。",
+            "itemLevel": 3,
+            "itemMaterialId": 1,
+            "itemStructureStrength": "強",
+            "itemProtect": "大腿",
+            "itemTypesOfFire": 15,
+            "itemWeight": 2,
+            "itemEngonomics": -2,
+            "itemMoveSpeed": -0.02,
+            "itemSize": "2*2",
+            "itemGetWay": "1|2",
+            "npcID": 6,
+            "itemGetCondition": 1
+        },
+        {
+            "itemName": "BN30防彈腿甲",
+            "itemID": 301160004,
+            "itemDesc": "格勒製造的彈掛腿甲，防彈插板選用聚乙烯材料，擁有不錯的防彈性能，主要適配於BN30全護甲重裝防彈衣。裝配後，將提供大腿部位防護，但會影響移動速度。",
+            "itemLevel": 3,
+            "itemMaterialId": 2,
+            "itemStructureStrength": "強",
+            "itemProtect": "大腿",
+            "itemTypesOfFire": 18,
+            "itemWeight": 2.5,
+            "itemEngonomics": -3,
+            "itemMoveSpeed": -0.03,
+            "itemSize": "2*2",
+            "itemGetWay": "1|2",
+            "npcID": 4,
+            "itemGetCondition": 1
+        }
+    ],
+    "info": [
+        {
+            "itemName": "物品名",
+            "itemID": "物品id",
+            "itemDesc": "物品描述",
+            "itemLevel": "防彈級別",
+            "itemMaterialId": "材質id",
+            "itemMaterialName": "材質",
+            "itemProtect": "防護部位",
+            "itemTypesOfFire": "耐久度",
+            "itemWeight": "重量（KG）",
+            "itemEngonomics": "人機工效",
+            "itemMoveSpeed": "移動速度",
+            "itemSize": "所佔格子",
+            "itemSoundBlock": "聽力影響",
+            "itemStructureStrength": "結構強度",
+            "itemMutex": "互斥關係",
+            "itemAccessories": "可裝接配件",
+            "itemNoiseReduce": "降噪度",
+            "itemSoundPick": "拾音度",
+            "itemCapacity": "總容量",
+            "itemGetWay": "獲取方式",
+            "npcID": "聯絡人/boss id",
+            "itemGetCondition": "獲取條件"
+        }
+    ],
+    "material": [
+        {
+            "id": 1,
+            "name": "芳綸"
+        },
+        {
+            "id": 2,
+            "name": "聚乙烯"
+        },
+        {
+            "id": 3,
+            "name": "鈦"
+        },
+        {
+            "id": 4,
+            "name": "鋁"
+        },
+        {
+            "id": 5,
+            "name": "複合材料"
+        },
+        {
+            "id": 6,
+            "name": "裝甲鋼"
+        },
+        {
+            "id": 7,
+            "name": "陶瓷"
+        },
+        {
+            "id": 8,
+            "name": "玻璃"
+        }
+    ]
+}

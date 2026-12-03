@@ -1,0 +1,233 @@
+{
+  "bag": [
+      {
+          "itemID": "301020002",
+          "itemName": "簡易背包",
+          "itemDesc": "輕便簡單的雙肩通勤背囊，可以輕鬆裝下筆記本和錢包。",
+          "itemWeight": "0.8",
+          "itemSize": "2*4",
+          "itemCapacity": "8",
+          "itemGetWay": "2"
+      },
+      {
+          "itemID": "301020009",
+          "itemName": "簡易挎包",
+          "itemDesc": "郵差和一些上班族喜歡使用的單肩挎包，拿取東西很方便。但是裝不了太多東西",
+          "itemWeight": "0.6",
+          "itemSize": "2*4",
+          "itemCapacity": "6",
+          "itemGetWay": "1",
+          "npcID": "3",
+          "itemGetCondition": "1"
+      },
+      {
+          "itemID": "301020001",
+          "itemName": "帆布背包",
+          "itemDesc": "粗糙的帆布小背包，好處是很結實。伐木工人和貨車司機經常用來裝工具。帶出去拾荒也很合適",
+          "itemWeight": "0.7",
+          "itemSize": "3*3",
+          "itemCapacity": "9",
+          "itemGetWay": "2"
+      },
+      {
+          "itemID": "301020003",
+          "itemName": "輕型登山背包",
+          "itemDesc": "輕量化的民用登山包，簡單實用價格便宜",
+          "itemWeight": "0.9",
+          "itemSize": "3*4",
+          "itemCapacity": "12",
+          "itemGetWay": "1",
+          "npcID": "3",
+          "itemGetCondition": "1"
+      },
+      {
+          "itemID": "301020004",
+          "itemName": "中型登山背包",
+          "itemDesc": "中型的登山背包，野外旅行的好幫手。但是當你需要攜帶一些大型裝備的時候，就有點無奈了",
+          "itemWeight": "0.7",
+          "itemSize": "4*4",
+          "itemCapacity": "16",
+          "itemGetWay": "1",
+          "npcID": "3",
+          "itemGetCondition": "7"
+      },
+      {
+          "itemID": "301020011",
+          "itemName": "運動背囊",
+          "itemDesc": "防水面料和輕量化的設計，可以揹著進行各種戶外運動。容量也足夠裝下你的棒球手套和頭盔",
+          "itemWeight": "0.8",
+          "itemSize": "4*5",
+          "itemCapacity": "20",
+          "itemGetWay": "1",
+          "npcID": "3",
+          "itemGetCondition": "7"
+      },
+      {
+          "itemID": "301020012",
+          "itemName": "帆布野營背囊",
+          "itemDesc": "專門為野外旅行和野營設計的帆布背包，有獨立的工具空間。重量適中，裝的也夠多",
+          "itemWeight": "0.75",
+          "itemSize": "4*5",
+          "itemCapacity": "20",
+          "itemGetWay": "1",
+          "npcID": "3",
+          "itemGetCondition": "7"
+      },
+      {
+          "itemID": "301020016",
+          "itemName": "RUSH戰術背包",
+          "itemDesc": "查普曼裝備公司生產的戰術背包，容量大結構緊湊。",
+          "itemWeight": "1.2",
+          "itemSize": "4*5",
+          "itemCapacity": "24",
+          "itemGetWay": "1",
+          "npcID": "3",
+          "itemGetCondition": "11"
+      },
+      {
+          "itemID": "301020018",
+          "itemName": "牛皮背包",
+          "itemDesc": "一款樸實無華的老式牛皮背包，具有強烈的時代氣息。雖然稍顯陳舊，但是不影響使用。",
+          "itemWeight": "1.5",
+          "itemSize": "4*5",
+          "itemCapacity": "25",
+          "itemGetWay": "1",
+          "npcID": "3",
+          "itemGetCondition": "11"
+      },
+      {
+          "itemID": "301020020",
+          "itemName": "老式行軍背囊",
+          "itemDesc": "一個老式的行軍背囊，面料簡單，設計實用。結實能裝是主要的設計目的，也是最大的優點。",
+          "itemWeight": "1",
+          "itemSize": "5*5",
+          "itemCapacity": "30",
+          "itemGetWay": "1|3",
+          "npcID": "3|2010101|2030101",
+          "itemGetCondition": "15"
+      },
+      {
+          "itemID": "301020005",
+          "itemName": "戶外旅行背包",
+          "itemDesc": "查普曼裝備公司生產的戶外旅行用登山背包，適合人機工學的設計，複合材質面料，防水耐熱。緊急情況還可以用來渡河",
+          "itemWeight": "1.1",
+          "itemSize": "4*6",
+          "itemCapacity": "24",
+          "itemGetWay": "1|3",
+          "npcID": "3|2010101",
+          "itemGetCondition": "11"
+      },
+      {
+          "itemID": "301020019",
+          "itemName": "大型登山背包",
+          "itemDesc": "查普曼出品的大型登山背包，透氣的材料保證了長時間使用的舒適性。作為野外用具，鮮豔的顏色增加了使用者遇險時的獲救機率，但在暗區裡，其效果可能恰恰相反。",
+          "itemWeight": "1.75",
+          "itemSize": "4*7",
+          "itemCapacity": "28",
+          "itemGetWay": "1|3",
+          "npcID": "3|2010101|2030101",
+          "itemGetCondition": "15"
+      },
+      {
+          "itemID": "301020013",
+          "itemName": "查普曼軍用背包",
+          "itemDesc": "查普曼裝備公司生產的軍用多功能背包，野戰單位專用。",
+          "itemWeight": "1.3",
+          "itemSize": "5*6",
+          "itemCapacity": "30",
+          "itemGetWay": "1",
+          "npcID": "3",
+          "itemGetCondition": "15"
+      },
+      {
+          "itemID": "301020014",
+          "itemName": "Med野戰背包",
+          "itemDesc": "926裝備公司製造的專業軍用背包，原本作為支援單位和救援人員專用的醫療設備背囊，後來被野戰單位廣泛裝備使用。",
+          "itemWeight": "1.15",
+          "itemSize": "4*7",
+          "itemCapacity": "28",
+          "itemGetWay": "1",
+          "npcID": "3",
+          "itemGetCondition": "15"
+      },
+      {
+          "itemID": "301020015",
+          "itemName": "AMP7突擊背包",
+          "itemDesc": "查普曼裝備公司生產的戰術突擊背包，為精英單位設計。保持極好的人機工學和靈活性同時提供較大的容納空間。",
+          "itemWeight": "1.6",
+          "itemSize": "5*6",
+          "itemCapacity": "32",
+          "itemGetWay": "1",
+          "npcID": "3",
+          "itemGetCondition": "15"
+      },
+      {
+          "itemID": "301020006",
+          "itemName": "XA4戰術背包",
+          "itemDesc": "零界點裝備公司生產的XA系列軍用戰術背囊，模組化儲存空間提供了大量容納空間。",
+          "itemWeight": "1.45",
+          "itemSize": "5*6",
+          "itemCapacity": "32",
+          "itemGetWay": "1|3",
+          "npcID": "3|2010101|2030101",
+          "itemGetCondition": "15"
+      },
+      {
+          "itemID": "301020007",
+          "itemName": "926野戰背包",
+          "itemDesc": "產品原型是為戶外運動和背包客設計的擴容大背囊，經過面料和肩帶部分的優化設計，成為十分適合野外使用的軍用裝備。",
+          "itemWeight": "1.75",
+          "itemSize": "5*8",
+          "itemCapacity": "40",
+          "itemGetWay": "1",
+          "npcID": "3",
+          "itemGetCondition": "限時物品"
+      },
+      {
+          "itemID": "301020008",
+          "itemName": "野戰登山背包",
+          "itemDesc": "查普曼裝備公司出品的超容量野外生存用登山包，巨大的容量讓人懷疑使用者揹著它進入戰場的真實意圖是什麼？",
+          "itemWeight": "1.9",
+          "itemSize": "5*9",
+          "itemCapacity": "44",
+          "itemGetWay": "3",
+          "npcID": 2030101
+      },
+      {
+          "itemID": "301020010",
+          "itemName": "LUC擴容戰術背包",
+          "itemDesc": "有人覺得這麼大的背包在戰場上太過顯眼，但是那些滿載而歸的人有別的想法。",
+          "itemWeight": "2",
+          "itemSize": "5*9",
+          "itemCapacity": "45",
+          "itemGetWay": "1",
+          "npcID": "3",
+          "itemGetCondition": "限時物品"
+      },
+      {
+          "itemID": "301020017",
+          "itemName": "RAL重型軍用背包",
+          "itemDesc": "零界點裝備公司生產的RAL超大容量軍用包，單純看容積，使用者會有一種擁有全世界的錯覺。",
+          "itemWeight": "1.4",
+          "itemSize": "5*9",
+          "itemCapacity": "50",
+          "itemGetWay": "1",
+          "npcID": "3",
+          "itemGetCondition": "限時物品"
+      }
+  ],
+  "info": [
+      {
+          "物品ID": "itemID",
+          "物品名稱": "itemName",
+          "物品描述": "itemDesc",
+          "物品重量": "itemWeight",
+          "所佔格子": "itemSize",
+          "總容量": "itemCapacity",
+          "格子分佈": "itemDistribution",
+          "獲取方式": "itemGetWay",
+          "聯絡人/boss id": "npcID",
+          "獲取條件": "itemGetCondition"
+      }
+  ]
+}

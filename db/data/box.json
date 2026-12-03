@@ -1,0 +1,204 @@
+{
+    "box": [
+        {
+            "itemID": 407010001,
+            "itemName": "標準槍械儲存箱",
+            "itemShortName": "標準槍械盒",
+            "itemDesc": "【容積：7*6】專門為存放槍械和槍械配件打造的槍械盒，內襯材質可以起到保護槍械的作用。",
+            "SizeX": 4,
+            "SizeY": 2,
+            "Weight": 18
+        },
+        {
+            "itemID": 407010002,
+            "itemName": "大型槍械儲存箱",
+            "itemShortName": "大型槍械盒",
+            "itemDesc": "【容積：7*10】專門為存放槍械和槍械配件打造的槍械盒，內襯材質可以起到保護槍械的作用。",
+            "SizeX": 4,
+            "SizeY": 2,
+            "Weight": 18
+        },
+        {
+            "itemID": 407010003,
+            "itemName": "小型槍械儲存箱",
+            "itemShortName": "小型槍械盒",
+            "itemDesc": "【容積：7*3】專門為存放槍械和槍械配件打造的槍械盒，內襯材質可以起到保護槍械的作用。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 18
+        },
+        {
+            "itemID": 407020001,
+            "itemName": "醫療用品箱",
+            "itemShortName": "醫藥箱",
+            "itemDesc": "【容積：7*5】一個藥箱，裡面有很多格子可以用來存放藥品和醫療用具。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 16
+        },
+        {
+            "itemID": 407020002,
+            "itemName": "大型醫療箱",
+            "itemShortName": "大型醫療箱",
+            "itemDesc": "【容積：7*10】一個非常大的藥箱，裡面有很多格子和抽屜可以用來分別存放藥品和醫療用具。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 16
+        },
+        {
+            "itemID": 407030001,
+            "itemName": "食品保鮮箱",
+            "itemShortName": "食物盒",
+            "itemDesc": "【容積：7*5】這個食物保溫便攜盒有著特殊的設計，可以使儲存在裡面的食物飲料保持乾燥涼爽，從而在惡劣環境下延長它們的保質期。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 12
+        },
+        {
+            "itemID": 407030002,
+            "itemName": "大型食品箱",
+            "itemShortName": "大型食品箱",
+            "itemDesc": "【容積：7*10】這個食物保溫便攜盒有著特殊的設計，可以使儲存在裡面的食物飲料保持乾燥涼爽，從而在惡劣環境下延長它們的保質期。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 12
+        },
+        {
+            "itemID": 407040001,
+            "itemName": "標準雜物箱",
+            "itemShortName": "標準雜物箱",
+            "itemDesc": "【容積：7*8】這個簡單的塑膠箱裡面能裝下非常多雜物，能把你從雜亂的倉庫中解放出來。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 15
+        },
+        {
+            "itemID": 407040002,
+            "itemName": "大型雜物箱",
+            "itemShortName": "大型雜物箱",
+            "itemDesc": "【容積：7*12】堅固的雜物盒，有著牢固的搭扣和溼度計，裡面可以妥善保存不少雜物。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 15
+        },
+        {
+            "itemID": 407040003,
+            "itemName": "小型雜物箱",
+            "itemShortName": "小型雜物箱",
+            "itemDesc": "【容積：7*5】這個簡單的塑膠箱裡面能裝一些雜物，能暫時緩解倉庫的雜亂情況。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 15
+        },
+        {
+            "itemID": 407040004,
+            "itemName": "超大雜物箱",
+            "itemShortName": "超大雜物箱",
+            "itemDesc": "【容積：7*20】這個超大的雜物箱，能裝下非常多的雜物，能大大緩解倉庫的雜亂。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 15
+        },
+        {
+            "itemID": 407050001,
+            "itemName": "彈匣儲存箱",
+            "itemShortName": "彈匣盒",
+            "itemDesc": "【容積：7*5】內部有多個插槽和柔軟內襯的彈匣盒，能夠穩固地保護彈匣在運輸中不會遭到損傷。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 12
+        },
+        {
+            "itemID": 407060001,
+            "itemName": "子彈儲存箱",
+            "itemShortName": "子彈盒",
+            "itemDesc": "【容積：7*5】這個小盒子裡面有多個抽屜，可以分類裝下多種口徑的子彈。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 6
+        },
+        {
+            "itemID": 407060002,
+            "itemName": "大型子彈箱",
+            "itemShortName": "大型子彈箱",
+            "itemDesc": "【容積：7*10】這個小盒子裡面有多個抽屜，可以分類裝下多種口徑的子彈。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 6
+        },
+        {
+            "itemID": 407070001,
+            "itemName": "柯恩幣箱",
+            "itemShortName": "柯恩幣箱",
+            "itemDesc": "【容積：7*3】存放柯恩幣的箱子，具有很好的保密功能。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 6
+        },
+        {
+            "itemID": 407080001,
+            "itemName": "大型擴展箱",
+            "itemShortName": "大型擴展箱",
+            "itemDesc": "【容積：7*10】特製的雜物盒，可存放任何物品。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 6
+        },
+        {
+            "itemID": 407080002,
+            "itemName": "中型擴展箱",
+            "itemShortName": "中型擴展箱",
+            "itemDesc": "【容積：7*5】特製的雜物盒，可存放任何物品。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 6
+        },
+        {
+            "itemID": 407090001,
+            "itemName": "手雷箱",
+            "itemShortName": "手雷箱",
+            "itemDesc": "【容積：7*5】專門運輸手雷的運輸盒。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 6
+        },
+        {
+            "itemID": 407100001,
+            "itemName": "小型防具箱",
+            "itemShortName": "小型防具箱",
+            "itemDesc": "【容積：7*6】堅固的防具箱，用於存放各種防具。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 10
+        },
+        {
+            "itemID": 407100002,
+            "itemName": "中型防具箱",
+            "itemShortName": "中型防具箱",
+            "itemDesc": "【容積：7*10】堅固的防具箱，用於存放各種防具。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 12
+        },
+        {
+            "itemID": 407100003,
+            "itemName": "大型防具箱",
+            "itemShortName": "大型防具箱",
+            "itemDesc": "【容積：7*15】堅固的防具箱，用於存放各種防具。",
+            "SizeX": 3,
+            "SizeY": 3,
+            "Weight": 15
+        }
+    ],
+    "info": [
+        {
+            "itemID": "物品名",
+            "itemName": "物品id",
+            "itemShortName": "物品簡稱",
+            "itemDesc": "物品描述",
+            "SizeX": "物品大小X",
+            "SizeY": "物品大小Y",
+            "Weight": "物品重量"
+        }
+    ]
+}

@@ -1,0 +1,1113 @@
+{
+	"magazine": [
+			{
+					"itemID": 201050001,
+					"itemName": "AKM系列40發彈匣",
+					"itemShortName": "AKM 40",
+					"itemDesc": "歐特斯標準40發金屬彈匣，適用於AKM和其餘相容性武器，使用7.62×39毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 3,
+					"Weight": 0.11
+			},
+			{
+					"itemID": 201050002,
+					"itemName": "MP5標準30發彈匣",
+					"itemShortName": "MP5 30",
+					"itemDesc": "赫爾卡為MP5生產的30發容彈量彈匣，使用9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050003,
+					"itemName": "MP5 50發彈匣",
+					"itemShortName": "MP5 50",
+					"itemDesc": "赫爾卡為MP5生產的50發容彈量彈匣，使用9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.13
+			},
+			{
+					"itemID": 201050004,
+					"itemName": "G系手槍 17發彈匣",
+					"itemShortName": "G系 17",
+					"itemDesc": "赫爾卡G系手槍標配17發彈匣，使用9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.07
+			},
+			{
+					"itemID": 201050005,
+					"itemName": "G系手槍 33發加長彈匣",
+					"itemShortName": "G系 33",
+					"itemDesc": "赫爾卡G系手槍33發加長彈匣，使用9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.08
+			},
+			{
+					"itemID": 201050006,
+					"itemName": "AR30發國際標準彈匣",
+					"itemShortName": "AR 30",
+					"itemDesc": "零界點公司遵循國際標準製造的30發AR 15金屬彈匣，使用5.56×45毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.11
+			},
+			{
+					"itemID": 201050007,
+					"itemName": "AR 60發大容量彈匣",
+					"itemShortName": "AR 60",
+					"itemDesc": "產自零界點的具有60發容彈量的大型彈匣，使用5.56×45毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.16
+			},
+			{
+					"itemID": 201050008,
+					"itemName": "莫辛步槍標準彈倉",
+					"itemShortName": "莫辛彈倉",
+					"itemDesc": "莫辛納甘步槍的標準彈倉，使用7.62×54毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.04
+			},
+			{
+					"itemID": 201050009,
+					"itemName": "M870 4發彈倉",
+					"itemShortName": "M870 4",
+					"itemDesc": "弗萊明頓為M870原4發彈倉配備的蓋帽，可以蓋住M870槍身一體的彈倉，彈倉使用12×70毫米霰彈槍彈藥。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.09
+			},
+			{
+					"itemID": 201050010,
+					"itemName": "M870 7發加長彈倉",
+					"itemShortName": "M870 7",
+					"itemDesc": "弗萊明頓專為M870生產的加長型彈倉，配合M870槍身一體彈倉，可以容納共7發12×70毫米霰彈槍彈藥。",
+					"SizeX": 2,
+					"SizeY": 1,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050011,
+					"itemName": "M870 10發加長彈倉",
+					"itemShortName": "M870 10",
+					"itemDesc": "弗萊明頓專為M870生產的加長型彈倉，配合M870槍身一體彈倉，可以容納共10發12×70毫米霰彈槍彈藥。",
+					"SizeX": 3,
+					"SizeY": 1,
+					"Weight": 0.13
+			},
+			{
+					"itemID": 201050012,
+					"itemName": "FAL 50發彈鼓",
+					"itemShortName": "FAL 50",
+					"itemDesc": "FA公司出品的FAL金屬大彈鼓，容彈量50發，使用7.62×51毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.18
+			},
+			{
+					"itemID": 201050013,
+					"itemName": "FAL 20發金屬彈匣",
+					"itemShortName": "FAL 20",
+					"itemDesc": "FA公司出品的FAL20發容彈量金屬彈匣，使用7.62×51毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.08
+			},
+			{
+					"itemID": 201050014,
+					"itemName": "AKM 30發輕量合金彈匣",
+					"itemShortName": "AK 30",
+					"itemDesc": "由輕量級鋁合金製造的歐特斯30發彈匣，適用於同口徑的AK槍族武器，使用7.62×39毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050015,
+					"itemName": "SKS 10發內置盒式彈倉",
+					"itemShortName": "SKS彈倉",
+					"itemDesc": "SKS步槍專用的內置彈倉，不可隨意拆卸，可以從槍膛裝入10發7.62×39毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.04
+			},
+			{
+					"itemID": 201050016,
+					"itemName": "MPX 30發標準半透明彈匣",
+					"itemShortName": "MPX 30",
+					"itemDesc": "赫爾卡產MPX標準半透明彈匣，使用9×19毫米子彈，30發容彈量。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.09
+			},
+			{
+					"itemID": 201050017,
+					"itemName": "M9A3 17發標準彈匣",
+					"itemShortName": "M9A3 17",
+					"itemDesc": "FA公司為M9A3手槍製造的標準17發彈匣，使用9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.05
+			},
+			{
+					"itemID": 201050018,
+					"itemName": "P90 50發聚合彈匣",
+					"itemShortName": "P90 50",
+					"itemDesc": "P90使用的50發容彈量聚合物專用彈匣，由FA公司製造，使用5.7×28毫米子彈。",
+					"SizeX": 2,
+					"SizeY": 1,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050019,
+					"itemName": "P90 30發聚合彈匣",
+					"itemShortName": "P90 30",
+					"itemDesc": "P90使用的30發容彈量聚合物專用彈匣，由FA公司製造，使用5.7×28毫米子彈。",
+					"SizeX": 2,
+					"SizeY": 1,
+					"Weight": 0.09
+			},
+			{
+					"itemID": 201050020,
+					"itemName": "SVDS10發鐵製彈匣",
+					"itemShortName": "SVDS 10",
+					"itemDesc": "可以裝載10發子彈的SVDS鐵製彈匣，產自格勒，使用7.62×54毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.08
+			},
+			{
+					"itemID": 201050021,
+					"itemName": "SVDS20發鐵製彈匣",
+					"itemShortName": "SVDS 20",
+					"itemDesc": "可以裝載20發子彈的SVDS鐵製彈匣，產自格勒，使用7.62×54毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.08
+			},
+			{
+					"itemID": 201050022,
+					"itemName": "MP 133 6發擴容彈倉",
+					"itemShortName": "MP133 6",
+					"itemDesc": "MP 133擴容彈倉，產自格勒，能裝載6發12×70毫米霰彈槍彈藥。",
+					"SizeX": 2,
+					"SizeY": 1,
+					"Weight": 0.06
+			},
+			{
+					"itemID": 201050023,
+					"itemName": "MP 133 8發擴容彈倉",
+					"itemShortName": "MP133 8",
+					"itemDesc": "MP 133擴容彈倉，產自格勒，能裝載8發12×70毫米霰彈槍彈藥。",
+					"SizeX": 3,
+					"SizeY": 1,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050026,
+					"itemName": "AR槍族通用10發聚合彈匣",
+					"itemShortName": "AR 10聚合",
+					"itemDesc": "零界點產AR通用聚合物材質10發容量彈匣，使用5.56×45毫米子彈",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.11
+			},
+			{
+					"itemID": 201050027,
+					"itemName": "AR槍族通用20發聚合彈匣",
+					"itemShortName": "AR 20聚合",
+					"itemDesc": "零界點產AR通用聚合物材質20發容量彈匣，使用5.56×45毫米子彈",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.11
+			},
+			{
+					"itemID": 201050028,
+					"itemName": "AR槍族通用30發聚合彈匣",
+					"itemShortName": "AR 30聚合",
+					"itemDesc": "零界點產AR通用聚合物材質30發容量彈匣，使用5.56×45毫米子彈",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.11
+			},
+			{
+					"itemID": 201050029,
+					"itemName": "AR槍族通用40發聚合彈匣",
+					"itemShortName": "AR 40聚合",
+					"itemDesc": "零界點產AR通用聚合物材質40發容量彈匣，使用5.56×45毫米子彈",
+					"SizeX": 1,
+					"SizeY": 3,
+					"Weight": 0.12
+			},
+			{
+					"itemID": 201050030,
+					"itemName": "VSS10發標準彈匣",
+					"itemShortName": "VSS 10",
+					"itemDesc": "VSS的格勒原廠標配10發容量彈匣，使用9×39毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.09
+			},
+			{
+					"itemID": 201050031,
+					"itemName": "VSS20發標準彈匣",
+					"itemShortName": "VSS 20",
+					"itemDesc": "VSS的格勒原廠標配20發容量彈匣，使用9×39毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.09
+			},
+			{
+					"itemID": 201050032,
+					"itemName": "VSS30發標準彈匣",
+					"itemShortName": "VSS 30",
+					"itemDesc": "VSS的格勒原廠標配30發容量鐵製彈匣，使用9×39毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050033,
+					"itemName": "AK100系列30發標準彈匣",
+					"itemShortName": "AK100 30",
+					"itemDesc": "格勒產AK100系列的30發標準彈匣，使用5.56×45毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050034,
+					"itemName": "AK100系列30發聚合彈匣",
+					"itemShortName": "AK100 30",
+					"itemDesc": "格勒產AK100系列的30發聚合彈匣，使用5.56×45毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.11
+			},
+			{
+					"itemID": 201050035,
+					"itemName": "莫辛專用10發快速彈匣",
+					"itemShortName": "莫辛 10",
+					"itemDesc": "莫辛專用10發容量彈匣，需要搭配特殊的槍托才能使用。此彈匣可以讓莫辛直接更換彈匣，而無需從槍膛壓子彈，使用7.62×54毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.07
+			},
+			{
+					"itemID": 201050036,
+					"itemName": "SKS專屬20發卡口彈匣",
+					"itemShortName": "SKS 20",
+					"itemDesc": "SKS卡賓槍專用的20發容量彈匣，卡扣式設計便於直接拆卸，無需從槍膛壓子彈，使用7.62×39毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.07
+			},
+			{
+					"itemID": 201050037,
+					"itemName": "UZI 20發容量彈匣",
+					"itemShortName": "UZI 20",
+					"itemDesc": "適用於UZI微型衝鋒槍的20發容量彈匣，使用9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.06
+			},
+			{
+					"itemID": 201050038,
+					"itemName": "G系手槍 50發彈鼓",
+					"itemShortName": "G系 50",
+					"itemDesc": "赫爾卡G系手槍50發大容量彈鼓，使用9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.07
+			},
+			{
+					"itemID": 201050039,
+					"itemName": "AK74相容30發彈匣",
+					"itemShortName": "AK74 30",
+					"itemDesc": "格勒AK74系列相容30發彈匣，使用5.45×39毫米口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050040,
+					"itemName": "AK74相容60發彈匣",
+					"itemShortName": "AK74 60",
+					"itemDesc": "格勒AK74系列相容60發彈匣，使用5.45×39毫米口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.15
+			},
+			{
+					"itemID": 201050041,
+					"itemName": "RPK 95發高容量彈鼓",
+					"itemShortName": "RPK 95",
+					"itemDesc": "RPK系列的95發彈鼓，使用5.45×39毫米口徑子彈，產自格勒。",
+					"SizeX": 2,
+					"SizeY": 2,
+					"Weight": 0.15
+			},
+			{
+					"itemID": 201050042,
+					"itemName": "M14 20發雙排盒式彈匣",
+					"itemShortName": "M14 20",
+					"itemDesc": "M14專用20發盒式彈匣，採用雙排式設計以便節約彈匣空間。使用7.62×51毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.11
+			},
+			{
+					"itemID": 201050043,
+					"itemName": "M14 30發雙排盒式彈匣",
+					"itemShortName": "M14 30",
+					"itemDesc": "M14專用30發盒式彈匣，採用雙排式設計以便節約彈匣空間。使用7.62×51毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.14
+			},
+			{
+					"itemID": 201050044,
+					"itemName": "MP9標準32發彈匣",
+					"itemShortName": "MP9 32",
+					"itemDesc": "FA公司為MP9生產的標準32發容量彈匣，使用9×19毫米口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.11
+			},
+			{
+					"itemID": 201050045,
+					"itemName": "AKM系10發小型彈匣",
+					"itemShortName": "AKM 10",
+					"itemDesc": "歐特斯產AK系步槍10發小型彈匣，使用7.62×39毫米口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050046,
+					"itemName": "AKM系列75發特大彈鼓",
+					"itemShortName": "AKM 75",
+					"itemDesc": "歐特斯產AK系步槍75發特大彈鼓，使用7.62×39毫米口徑子彈。",
+					"SizeX": 2,
+					"SizeY": 2,
+					"Weight": 0.16
+			},
+			{
+					"itemID": 201050047,
+					"itemName": "AKM系列73發聚合彈鼓",
+					"itemShortName": "AKM 73",
+					"itemDesc": "歐特斯為AK系相容口徑特製的73發聚合物彈鼓，降低了其本體重量，使用7.62×39毫米子彈。",
+					"SizeX": 2,
+					"SizeY": 2,
+					"Weight": 0.16
+			},
+			{
+					"itemID": 201050048,
+					"itemName": "AKM系列50發相容彈鼓",
+					"itemShortName": "AKM 50",
+					"itemDesc": "歐特斯為AK系相容口徑打造的50發彈鼓，使用7.62×39毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.15
+			},
+			{
+					"itemID": 201050049,
+					"itemName": "AR槍族通用60發聚合彈鼓",
+					"itemShortName": "AR 60聚合",
+					"itemDesc": "AR系槍械使用的60發聚合物彈鼓，產自零界點，使用5.56×45毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.16
+			},
+			{
+					"itemID": 201050050,
+					"itemName": "AR系100發超長彈匣",
+					"itemShortName": "AR 100",
+					"itemDesc": "AR通用金屬100發超長彈匣，產自零界點，使用5.56×45毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 3,
+					"Weight": 0.19
+			},
+			{
+					"itemID": 201050051,
+					"itemName": "MP5標準20發彈匣",
+					"itemShortName": "MP5 20",
+					"itemDesc": "赫爾卡為MP5生產的20發容彈量彈匣，使用9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.09
+			},
+			{
+					"itemID": 201050052,
+					"itemName": "MPX 50發聚合彈鼓",
+					"itemShortName": "MPX 50",
+					"itemDesc": "赫爾卡為MPX研發的50發聚合物彈鼓，使用9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050053,
+					"itemName": "MPX 41發加長擴容彈匣",
+					"itemShortName": "MPX 41",
+					"itemDesc": "赫爾卡為MPX研發的41發加長擴容彈匣，使用9×19毫米子彈",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050054,
+					"itemName": "M96 10發金屬彈匣",
+					"itemShortName": "M96 10",
+					"itemDesc": "M96專用10發金屬彈匣，使用5.56×45毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.06
+			},
+			{
+					"itemID": 201050055,
+					"itemName": "Mini14 10發彈匣",
+					"itemShortName": "Mini14 10",
+					"itemDesc": "專用的國際裝備Mini14標準10發彈匣，使用5.56×45毫米口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.07
+			},
+			{
+					"itemID": 201050056,
+					"itemName": "Mini14 20發彈匣",
+					"itemShortName": "Mini14 20",
+					"itemDesc": "專用的國際裝備Mini14標準20發彈匣，使用5.56×45毫米口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.07
+			},
+			{
+					"itemID": 201050057,
+					"itemName": "Mini14 30發彈匣",
+					"itemShortName": "Mini14 30",
+					"itemDesc": "專用的國際裝備Mini14標準30發彈匣，使用5.56×45毫米口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.07
+			},
+			{
+					"itemID": 201050058,
+					"itemName": "AX50 5發彈匣",
+					"itemShortName": "AX50 5",
+					"itemDesc": "FA公司為AX50生產的5發彈匣，可裝填12.7×99毫米口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.09
+			},
+			{
+					"itemID": 201050059,
+					"itemName": "AX50 10發彈匣",
+					"itemShortName": "AX50 10",
+					"itemDesc": "FA公司為AX50生產的10發彈匣，可裝填12.7×99毫米口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050060,
+					"itemName": "沙漠之鷹8發彈匣",
+					"itemShortName": "沙鷹 8",
+					"itemDesc": "FA公司為沙漠之鷹設計的8發彈匣，使用.44口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.19
+			},
+			{
+					"itemID": 201050061,
+					"itemName": "S12K 20發彈鼓",
+					"itemShortName": "S12K 20",
+					"itemDesc": "歐特斯製造為S12K打造的20發彈鼓，使用12×70毫米霰彈槍彈藥。",
+					"SizeX": 2,
+					"SizeY": 2,
+					"Weight": 0.66
+			},
+			{
+					"itemID": 201050062,
+					"itemName": "S12K 10發彈匣",
+					"itemShortName": "S12K 10",
+					"itemDesc": "歐特斯製造為S12K打造的10發彈匣，使用12×70毫米霰彈槍彈藥。",
+					"SizeX": 1,
+					"SizeY": 3,
+					"Weight": 0.21
+			},
+			{
+					"itemID": 201050063,
+					"itemName": "S12K 5發彈匣",
+					"itemShortName": "S12K 5",
+					"itemDesc": "歐特斯製造為S12K打造的5發彈匣，使用12×70毫米霰彈槍彈藥。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.19
+			},
+			{
+					"itemID": 201050064,
+					"itemName": "UMP45 25發彈匣",
+					"itemShortName": "UMP45 25",
+					"itemDesc": "UMP45微型衝鋒槍彈匣，可裝填25發.45口徑子彈，由赫爾卡公司製造。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.17
+			},
+			{
+					"itemID": 201050065,
+					"itemName": "M110 10發彈匣",
+					"itemShortName": "M110 10",
+					"itemDesc": "M110專用10發彈匣，產自零界點，裝填7.62×51毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.41
+			},
+			{
+					"itemID": 201050066,
+					"itemName": "M110 20發彈匣",
+					"itemShortName": "M110 20",
+					"itemDesc": "M110專用20發彈匣，產自零界點，裝填7.62×51毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.52
+			},
+			{
+					"itemID": 201050067,
+					"itemName": "M110 20發快速彈匣",
+					"itemShortName": "M110 20快速",
+					"itemDesc": "M110專用20發快速彈匣，產自零界點，裝填7.62×51毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.35
+			},
+			{
+					"itemID": 201050068,
+					"itemName": "MK14 50發彈鼓",
+					"itemShortName": "MK14 50",
+					"itemDesc": "MK14專用50發彈鼓，產自零界點，裝填7.62×51毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.7
+			},
+			{
+					"itemID": 201050069,
+					"itemName": "T54 8發彈匣",
+					"itemShortName": "T54 8",
+					"itemDesc": "T54專用8發彈匣，裝填7.62×25毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.19
+			},
+			{
+					"itemID": 201050071,
+					"itemName": "M1911 7發彈匣",
+					"itemShortName": "M1911 7",
+					"itemDesc": "M1911專用7發彈匣，裝填.45口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.19
+			},
+			{
+					"itemID": 201050072,
+					"itemName": "M1911 11發彈匣",
+					"itemShortName": "M1911 11",
+					"itemDesc": "M1911專用11發彈匣，裝填.45口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.18
+			},
+			{
+					"itemID": 201050073,
+					"itemName": "M3A1 30發彈匣",
+					"itemShortName": "M3A1 30",
+					"itemDesc": "M3A1專用30發彈匣，裝填.45口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.18
+			},
+			{
+					"itemID": 201050074,
+					"itemName": "F2000 50發彈匣",
+					"itemShortName": "F2000 50",
+					"itemDesc": "FA產F2000專用50發彈匣，裝填5.56×45毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.7
+			},
+			{
+					"itemID": 201050075,
+					"itemName": "MP40 32發彈匣",
+					"itemShortName": "MP40 32",
+					"itemDesc": "MP40專用32發彈匣，裝填9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.2
+			},
+			{
+					"itemID": 201050076,
+					"itemName": "MAC10 30發彈匣",
+					"itemShortName": "MAC10 30",
+					"itemDesc": "MAC 10微型衝鋒槍彈匣，可裝填30發.45口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.17
+			},
+			{
+					"itemID": 201050077,
+					"itemName": "T79 20發彈匣",
+					"itemShortName": "T79 20",
+					"itemDesc": "T79微型衝鋒槍彈匣，可裝填20發7.62×25毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.16
+			},
+			{
+					"itemID": 201050078,
+					"itemName": "T79 30發彈匣",
+					"itemShortName": "T79 30",
+					"itemDesc": "T79微型衝鋒槍彈匣，可裝填30發7.62×25毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.19
+			},
+			{
+					"itemID": 201050079,
+					"itemName": "SKS 35發彈匣",
+					"itemShortName": "SKS 35",
+					"itemDesc": "SKS卡賓槍專用的35發容量彈匣，卡扣式設計便於直接拆卸，無需從槍膛壓子彈，使用7.62×39毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.18
+			},
+			{
+					"itemID": 201050080,
+					"itemName": "AUG 30發彈匣",
+					"itemShortName": "AUG 30",
+					"itemDesc": "AUG專用30發彈匣，產自赫爾卡，裝填5.56×45毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.17
+			},
+			{
+					"itemID": 201050081,
+					"itemName": "AUG 42發彈匣",
+					"itemShortName": "AUG 42",
+					"itemDesc": "AUG專用42發彈匣，產自赫爾卡，裝填5.56×45毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.17
+			},
+			{
+					"itemID": 201050082,
+					"itemName": "BM59 10發彈匣",
+					"itemShortName": "BM59 10",
+					"itemDesc": "FA生產的BM59專用10發彈匣，裝填7.62×51毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.17
+			},
+			{
+					"itemID": 201050083,
+					"itemName": "BM59 20發彈匣",
+					"itemShortName": "BM59 20",
+					"itemDesc": "FA生產的BM59專用20發彈匣，裝填7.62×51毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.18
+			},
+			{
+					"itemID": 201050084,
+					"itemName": "M45A1 7發彈匣",
+					"itemShortName": "M45A1 7",
+					"itemDesc": "產自國際裝備的M45A1專用彈匣，可裝填7發.45口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.12
+			},
+			{
+					"itemID": 201050085,
+					"itemName": "AK74相容10發小型彈匣",
+					"itemShortName": "AK 10",
+					"itemDesc": "格勒AK74系列相容10發彈匣，使用5.45×39毫米口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.15
+			},
+			{
+					"itemID": 201050086,
+					"itemName": "G系手槍 10發彈匣",
+					"itemShortName": "G系 10",
+					"itemDesc": "赫爾卡G系手槍標配10發彈匣，使用9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.11
+			},
+			{
+					"itemID": 201050087,
+					"itemName": "M9A3 10發小型彈匣",
+					"itemShortName": "M9A3 10",
+					"itemDesc": "FA公司為M9A3手槍設計的小型10發彈匣，使用9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.11
+			},
+			{
+					"itemID": 201050088,
+					"itemName": "UMP45 15發彈匣",
+					"itemShortName": "UMP45 15",
+					"itemDesc": "UMP45微型衝鋒槍彈匣，可裝填15發.45口徑子彈，由赫爾卡公司製造。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.12
+			},
+			{
+					"itemID": 201050089,
+					"itemName": "MAC10 15發彈匣",
+					"itemShortName": "MAC10 15",
+					"itemDesc": "MAC 10微型衝鋒槍彈匣，可裝填15發.45口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.13
+			},
+			{
+					"itemID": 201050090,
+					"itemName": "M3A1 15發彈匣",
+					"itemShortName": "M3A1 15",
+					"itemDesc": "M3A1專用15發彈匣，裝填.45口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.12
+			},
+			{
+					"itemID": 201050091,
+					"itemName": "AK74相容100發彈匣",
+					"itemShortName": "AK 100",
+					"itemDesc": "格勒AK74系列相容100發彈匣，使用5.45×39毫米口徑子彈。",
+					"SizeX": 3,
+					"SizeY": 2,
+					"Weight": 0.3
+			},
+			{
+					"itemID": 201050092,
+					"itemName": "黃金沙鷹8發彈匣",
+					"itemShortName": "金鷹 8",
+					"itemDesc": "FA公司為黃金沙鷹設計的8發彈匣，使用.44口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.19
+			},
+			{
+					"itemID": 201050095,
+					"itemName": "QC61 20發彈匣",
+					"itemShortName": "QC61 20",
+					"itemDesc": "QC61專用彈匣，使用7.62×25毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.17
+			},
+			{
+					"itemID": 201050096,
+					"itemName": "QC61 30發彈匣",
+					"itemShortName": "QC61 30",
+					"itemDesc": "QC61專用彈匣，使用7.62×25毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.19
+			},
+			{
+					"itemID": 201050097,
+					"itemName": "MPF45 20發彈匣",
+					"itemShortName": "MPF45 20",
+					"itemDesc": "赫爾卡製造的MPF45專用彈匣，使用.45口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.15
+			},
+			{
+					"itemID": 201050098,
+					"itemName": "MPF45 30發彈匣",
+					"itemShortName": "MPF45 30",
+					"itemDesc": "赫爾卡製造的MPF45專用彈匣，使用.45口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.16
+			},
+			{
+					"itemID": 201050099,
+					"itemName": "VSS 50發彈匣",
+					"itemShortName": "VSS 50",
+					"itemDesc": "VSS50發容量彈匣，使用9×39毫米子彈，產自格勒。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.17
+			},
+			{
+					"itemID": 201050100,
+					"itemName": "AUG 60發彈鼓",
+					"itemShortName": "AUG 60",
+					"itemDesc": "AUG專用60發彈鼓，產自赫爾卡，裝填5.56×45毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.17
+			},
+			{
+					"itemID": 201050101,
+					"itemName": "UZI 32發彈匣",
+					"itemShortName": "UZI 32",
+					"itemDesc": "適用於UZI微型衝鋒槍的32發容量彈匣，使用9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.08
+			},
+			{
+					"itemID": 201050102,
+					"itemName": "MP9 15發彈匣",
+					"itemShortName": "MP9 15",
+					"itemDesc": "FA公司為MP9生產的標準15發容量彈匣，使用9×19毫米口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050103,
+					"itemName": "BM59 5發彈匣",
+					"itemShortName": "BM59 5",
+					"itemDesc": "FA生產的BM59專用5發彈匣，裝填7.62×51毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050104,
+					"itemName": "AK102 60發彈匣",
+					"itemShortName": "AK102 60",
+					"itemDesc": "相容AK100系列武器的60發彈匣，使用5.56×45毫米子彈，由格勒集團生產。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.17
+			},
+			{
+					"itemID": 201050105,
+					"itemName": "FAL 30發彈匣",
+					"itemShortName": "FAL 30",
+					"itemDesc": "FA公司出品的FAL30發容彈量金屬彈匣，使用7.62×51毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.1
+			},
+			{
+					"itemID": 201050106,
+					"itemName": "Vector45 30發彈匣",
+					"itemShortName": "Vector45 30",
+					"itemDesc": "Vector45微型衝鋒槍彈匣，產自零界點，可裝填30發.45口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.17
+			},
+			{
+					"itemID": 201050107,
+					"itemName": "Vector45 50發彈鼓",
+					"itemShortName": "Vector45 50",
+					"itemDesc": "Vector45微型衝鋒槍彈鼓，產自零界點，可裝填50發.45口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.25
+			},
+			{
+					"itemID": 201050108,
+					"itemName": "T85 30發彈匣",
+					"itemShortName": "T85 30",
+					"itemDesc": "T85微型衝鋒槍彈匣，可裝填30發7.62×25毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.18
+			},
+			{
+					"itemID": 201050109,
+					"itemName": "USAS12 10發彈匣",
+					"itemShortName": "U12 10",
+					"itemDesc": "弗萊明頓為USAS12打造的10發彈匣，使用12×70毫米霰彈槍子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.18
+			},
+			{
+					"itemID": 201050110,
+					"itemName": "USAS12 20發彈鼓",
+					"itemShortName": "U12 20",
+					"itemDesc": "弗萊明頓為USAS12打造的20發彈鼓，使用12×70毫米霰彈槍子彈。",
+					"SizeX": 2,
+					"SizeY": 2,
+					"Weight": 0.22
+			},
+			{
+					"itemID": 201050111,
+					"itemName": "AR30 5發彈匣",
+					"itemShortName": "AR30 5",
+					"itemDesc": "零界點為AR30打造的5發彈匣，使用.338拉普阿馬格南子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.23
+			},
+			{
+					"itemID": 201050112,
+					"itemName": "SJ16 5發彈匣",
+					"itemShortName": "SJ16 5",
+					"itemDesc": "為SJ16打造的5發彈匣，使用.338拉普阿馬格南子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.25
+			},
+			{
+					"itemID": 201050113,
+					"itemName": "SJ16 10發彈匣",
+					"itemShortName": "SJ16 10",
+					"itemDesc": "為SJ16打造的10發彈匣，使用.338拉普阿馬格南子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.32
+			},
+			{
+					"itemID": 201050114,
+					"itemName": "Vector9 30發彈匣",
+					"itemShortName": "Vector9 30",
+					"itemDesc": "Vector9微型衝鋒槍彈匣，產自零界點，可裝填30發9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.24
+			},
+			{
+					"itemID": 201050115,
+					"itemName": "Vector9 50發彈鼓",
+					"itemShortName": "Vector9 50",
+					"itemDesc": "Vector9微型衝鋒槍彈鼓，產自零界點，可裝填50發9×19毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.26
+			},
+			{
+					"itemID": 201050116,
+					"itemName": "CZ52 8發彈匣",
+					"itemShortName": "CZ52 8",
+					"itemDesc": "CZ52手槍的標準8發彈匣，裝填7.62×25毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.12
+			},
+			{
+					"itemID": 201050117,
+					"itemName": "SVTU 5發彈匣",
+					"itemShortName": "SVTU 5",
+					"itemDesc": "SVTU專用彈匣，可裝填5發7.62×54毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.12
+			},
+			{
+					"itemID": 201050118,
+					"itemName": "SVTU 10發彈匣",
+					"itemShortName": "SVTU 10",
+					"itemDesc": "SVTU專用彈匣，可裝填10發7.62×54毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.14
+			},
+			{
+					"itemID": 201050119,
+					"itemName": "F57 10發彈匣",
+					"itemShortName": "F57 10",
+					"itemDesc": "F57專用彈匣，可裝填10發5.7×28毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.15
+			},
+			{
+					"itemID": 201050120,
+					"itemName": "F57 20發彈匣",
+					"itemShortName": "F57 20",
+					"itemDesc": "F57專用彈匣，可裝填20發5.7×28毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.16
+			},
+			{
+					"itemID": 201050121,
+					"itemName": "M24 5發彈匣",
+					"itemShortName": "M24 5",
+					"itemDesc": "M24專用彈匣，可裝填5發7.62×51毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.11
+			},
+			{
+					"itemID": 201050122,
+					"itemName": "M24 10發彈匣",
+					"itemShortName": "M24 10",
+					"itemDesc": "M24專用彈匣，可裝填10發7.62×51毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.14
+			},
+			{
+					"itemID": 201050123,
+					"itemName": "AN94 30發彈匣",
+					"itemShortName": "AN94 30",
+					"itemDesc": "AN94專用彈匣，可裝填30發5.45×39毫米子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.18
+			},
+			{
+					"itemID": 201050126,
+					"itemName": "AR30 10發彈匣",
+					"itemShortName": "AR30 10",
+					"itemDesc": "零界點為AR30打造的10發彈匣，使用.338拉普阿馬格南子彈。",
+					"SizeX": 1,
+					"SizeY": 1,
+					"Weight": 0.18
+			},
+			{
+					"itemID": 201050128,
+					"itemName": "AKM系列100發特大彈鼓",
+					"itemShortName": "AKM 100",
+					"itemDesc": "歐特斯產AK系步槍100發特大彈鼓，使用7.62×39毫米口徑子彈。",
+					"SizeX": 2,
+					"SizeY": 2,
+					"Weight": 0.17
+			},
+			{
+					"itemID": 201050129,
+					"itemName": "AK繫帶觀察窗30發彈匣",
+					"itemShortName": "AK 30窗",
+					"itemDesc": "AK繫帶觀察窗彈匣，在觀察窗範圍內可快速讀出具體子彈數量，使用7.62×39毫米口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.18
+			},
+			{
+					"itemID": 201050130,
+					"itemName": "AR繫帶觀察窗30發彈匣",
+					"itemShortName": "AR 30窗",
+					"itemDesc": "AR繫帶觀察窗彈匣，在觀察窗範圍內可快速讀出具體子彈數量，使用5.56×45毫米口徑子彈。",
+					"SizeX": 1,
+					"SizeY": 2,
+					"Weight": 0.18
+			}
+	],
+	"info": [
+			{
+					"itemID": "物品名",
+					"itemName": "物品id",
+					"itemShortName": "物品簡稱",
+					"itemDesc": "物品描述",
+					"SizeX": "物品大小X",
+					"SizeY": "物品大小Y",
+					"Weight": "物品重量"
+			}
+	]
+}

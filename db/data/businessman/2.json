@@ -1,0 +1,468 @@
+{
+    "medical": [
+        {
+            "itemID": 401040006,
+            "itemName": "簡易急救盒",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 200,
+            "itemJson": "drug"
+        },
+        {
+            "itemID": 401040001,
+            "itemName": "標準軍用急救包",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 400,
+            "itemJson": "drug",
+            "itemPlayerLevel": 8
+        },
+        {
+            "itemID": 401040008,
+            "itemName": "926快速急救包",
+            "itemExchangeMaterials": "408070004|408060006",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "drug",
+            "itemPlayerLevel": 8
+        },
+        {
+            "itemID": 401040005,
+            "itemName": "E3軍用醫療包",
+            "itemExchangeMaterials": "408070005|408070008",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "drug",
+            "itemPlayerLevel": 14
+        },
+        {
+            "itemID": 401040009,
+            "itemName": "100D戰地醫療包",
+            "itemExchangeMaterials": "408070002|408060001",
+            "itemExchangeNumber": "1|5",
+            "itemJson": "drug",
+            "itemPlayerLevel": 20
+        }
+    ],
+    "ops": [
+        {
+            "itemID": 401010005,
+            "itemName": "消炎止痛藥",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 300,
+            "itemJson": "drug"
+        },
+        {
+            "itemID": 401010008,
+            "itemName": "提神口服液",
+            "itemExchangeMaterials": "408070004|408060001",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "drug",
+            "itemPlayerLevel": 8
+        },
+        {
+            "itemID": 401010007,
+            "itemName": "濃縮鎮痛劑",
+            "itemExchangeMaterials": "408070008|408060001",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "drug",
+            "itemPlayerLevel": 8
+        },
+        {
+            "itemID": 401010001,
+            "itemName": "速效止痛藥",
+            "itemExchangeMaterials": "408060008|408120004",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "drug",
+            "itemPlayerLevel": 14
+        },
+        {
+            "itemID": 401010003,
+            "itemName": "AP鎮痛片",
+            "itemExchangeMaterials": "408060017|408070008",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "drug",
+            "itemPlayerLevel": 20
+        },
+        {
+            "itemID": 401030101,
+            "itemName": "快捷繃帶",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 80,
+            "itemJson": "drug"
+        },
+        {
+            "itemID": 401030102,
+            "itemName": "野戰繃帶",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 240,
+            "itemJson": "drug",
+            "itemPlayerLevel": 8
+        },
+        {
+            "itemID": 401030103,
+            "itemName": "OPM繃帶",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 600,
+            "itemJson": "drug",
+            "itemPlayerLevel": 14
+        },
+        {
+            "itemID": 401030201,
+            "itemName": "簡易手術袋",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 400,
+            "itemJson": "drug",
+            "itemPlayerLevel": 14
+        },
+        {
+            "itemID": 401030202,
+            "itemName": "標準軍用手術包",
+            "itemExchangeMaterials": "408070002|408070009",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "drug",
+            "itemPlayerLevel": 20
+        }
+    ],
+    "drug": [
+        {
+            "itemID": 401050005,
+            "itemName": "耐力注射劑",
+            "itemPlayerLevel": 8,
+            "itemExchangeMaterials": "408070005|408060006",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "drug"
+        },
+        {
+            "itemID": 401050007,
+            "itemName": "肌肉注射劑",
+            "itemPlayerLevel": 14,
+            "itemExchangeMaterials": "408070002|408060001",
+            "itemExchangeNumber": "1|3",
+            "itemJson": "drug"
+        },
+        {
+            "itemID": 401050003,
+            "itemName": "再生注射劑",
+            "itemPlayerLevel": 20,
+            "itemExchangeMaterials": "408070001|408060004",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "drug"
+        }
+    ],
+    "food": [
+        {
+            "itemID": 404010001,
+            "itemName": "高山清泉",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 180,
+            "itemJson": "drink"
+        },
+        {
+            "itemID": 404020007,
+            "itemName": "餅乾",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 280,
+            "itemJson": "food"
+        }
+    ],
+    "box": [
+        {
+            "itemID": 407010003,
+            "itemName": "小型槍械儲存箱",
+            "itemExchangeMaterials": "408120003|408120014|408030009",
+            "itemExchangeNumber": "5|3|3",
+            "itemJson": "box"
+        },
+        {
+            "itemID": 407040003,
+            "itemName": "小型雜物箱",
+            "itemExchangeMaterials": "408080001|408030019|408050006",
+            "itemExchangeNumber": "3|1|2",
+            "itemJson": "box"
+        },
+        {
+            "itemID": 407060001,
+            "itemName": "子彈儲存箱",
+            "itemExchangeMaterials": "408010011|408010010|408010004",
+            "itemExchangeNumber": "4|6|6",
+            "itemJson": "box",
+            "itemPlayerLevel": 8
+        },
+        {
+            "itemID": 407050001,
+            "itemName": "彈匣儲存箱",
+            "itemExchangeMaterials": "408080001|408080013|408010005",
+            "itemExchangeNumber": "3|1|5",
+            "itemJson": "box",
+            "itemPlayerLevel": 8
+        },
+        {
+            "itemID": 407030001,
+            "itemName": "食品保鮮箱",
+            "itemExchangeMaterials": "408100005|408100003|408120014",
+            "itemExchangeNumber": "4|4|2",
+            "itemJson": "box",
+            "itemPlayerLevel": 8
+        },
+        {
+            "itemID": 407010001,
+            "itemName": "標準槍械儲存箱",
+            "itemExchangeMaterials": "408040005|408140001",
+            "itemExchangeNumber": "1|3",
+            "itemJson": "box",
+            "itemPlayerLevel": 14
+        },
+        {
+            "itemID": 407090001,
+            "itemName": "手雷箱",
+            "itemExchangeMaterials": "408080016|408120008|408060037",
+            "itemExchangeNumber": "3|3|2",
+            "itemJson": "box",
+            "itemPlayerLevel": 14
+        },
+        {
+            "itemID": 407100001,
+            "itemName": "小型防具箱",
+            "itemExchangeMaterials": "408120010|408040006|408030002",
+            "itemExchangeNumber": "2|3|2",
+            "itemJson": "box",
+            "itemPlayerLevel": 14
+        },
+        {
+            "itemID": 407020001,
+            "itemName": "醫療用品箱",
+            "itemExchangeMaterials": "408070007|408050006|408060037|408070006",
+            "itemExchangeNumber": "5|3|3|10",
+            "itemJson": "box",
+            "itemPlayerLevel": 14
+        },
+        {
+            "itemID": 407040001,
+            "itemName": "標準雜物箱",
+            "itemExchangeMaterials": "408060043|408080025|408080016",
+            "itemExchangeNumber": "1|2|1",
+            "itemJson": "box",
+            "itemPlayerLevel": 14
+        },
+        {
+            "itemID": 407070001,
+            "itemName": "柯恩幣箱",
+            "itemExchangeMaterials": "408130004|408080002",
+            "itemExchangeNumber": "3|2",
+            "itemJson": "box",
+            "itemPlayerLevel": 20
+        },
+        {
+            "itemID": 407010002,
+            "itemName": "大型槍械儲存箱",
+            "itemExchangeMaterials": "408120010|408120002|408040005",
+            "itemExchangeNumber": "3|6|3",
+            "itemJson": "box",
+            "itemPlayerLevel": 20
+        },
+        {
+            "itemID": 407060002,
+            "itemName": "大型子彈箱",
+            "itemExchangeMaterials": "408010009|408080009|408010006",
+            "itemExchangeNumber": "3|3|4",
+            "itemJson": "box",
+            "itemPlayerLevel": 20
+        },
+        {
+            "itemID": 407100002,
+            "itemName": "中型防具箱",
+            "itemExchangeMaterials": "408080019|408050026|408030008",
+            "itemExchangeNumber": "1|3|3",
+            "itemJson": "box",
+            "itemPlayerLevel": 20
+        },
+        {
+            "itemID": 407100003,
+            "itemName": "大型防具箱",
+            "itemExchangeMaterials": "408120017|408080014|408140001|408080016",
+            "itemExchangeNumber": "2|2|3|3",
+            "itemJson": "box",
+            "itemPlayerLevel": 20
+        },
+        {
+            "itemID": 407030002,
+            "itemName": "大型食品箱",
+            "itemExchangeMaterials": "408050009|408050027|408010006",
+            "itemExchangeNumber": "3|3|5",
+            "itemJson": "box",
+            "itemPlayerLevel": 20
+        },
+        {
+            "itemID": 407020002,
+            "itemName": "大型醫療箱",
+            "itemExchangeMaterials": "408080014|408060035|408070010",
+            "itemExchangeNumber": "1|3|5",
+            "itemJson": "box",
+            "itemPlayerLevel": 20
+        },
+        {
+            "itemID": 407040002,
+            "itemName": "大型雜物箱",
+            "itemExchangeMaterials": "408130004|408130003|408130002",
+            "itemExchangeNumber": "5|7|10",
+            "itemJson": "box",
+            "itemPlayerLevel": 20
+        },
+        {
+            "itemID": 407040004,
+            "itemName": "超大雜物箱",
+            "itemExchangeMaterials": "408080026|408120010|408040004|408140019",
+            "itemExchangeNumber": "5|4|5|5",
+            "itemJson": "box",
+            "itemPlayerLevel": 20
+        },
+        {
+            "itemID": 407080001,
+            "itemName": "大型擴展箱",
+            "itemExchangeMaterials": "408140022|408080028|408080024|408020025",
+            "itemExchangeNumber": "3|3|2|6",
+            "itemJson": "box",
+            "itemPlayerLevel": 20
+        }
+    ],
+    "sundries": [
+        {
+            "itemID": 405010010,
+            "itemName": "民宅鑰匙",
+            "itemExchangeMaterials": "408010003|408010002|408050010",
+            "itemExchangeNumber": "4|4|4",
+            "itemJson": "sundries"
+        },
+        {
+            "itemID": 408010004,
+            "itemName": "藍色火藥",
+            "itemExchangeMaterials": "408060001|408060006|408060005",
+            "itemExchangeNumber": "1|2|1",
+            "itemJson": "sundries"
+        },
+        {
+            "itemID": 408010010,
+            "itemName": "綠色火藥",
+            "itemExchangeMaterials": 408010004,
+            "itemExchangeNumber": 2,
+            "itemJson": "sundries",
+            "itemPlayerLevel": 8
+        },
+        {
+            "itemID": 408010011,
+            "itemName": "紅色火藥",
+            "itemExchangeMaterials": 408010010,
+            "itemExchangeNumber": 2,
+            "itemJson": "sundries",
+            "itemPlayerLevel": 8
+        },
+        {
+            "itemID": 408010008,
+            "itemName": "丙烷罐",
+            "itemExchangeMaterials": "408010012|408100003|408120006",
+            "itemExchangeNumber": "1|1|1",
+            "itemJson": "sundries",
+            "itemPlayerLevel": 14
+        },
+        {
+            "itemID": 408010009,
+            "itemName": "燃料桶",
+            "itemExchangeMaterials": "408050001|408010006",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "sundries",
+            "itemPlayerLevel": 20
+        },
+        {
+            "itemID": 408020019,
+            "itemName": "鈦合金板",
+            "itemExchangeMaterials": "408010008|408020020",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "sundries",
+            "itemPlayerLevel": 20
+        },
+        {
+            "itemID": 408030008,
+            "itemName": "完好的螢幕",
+            "itemExchangeMaterials": "408030007|408140007",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "sundries",
+            "itemPlayerLevel": 20
+        },
+        {
+            "itemID": 408050006,
+            "itemName": "工具套組",
+            "itemExchangeMaterials": "408050005|408050012|408050007|408050003",
+            "itemExchangeNumber": "1|1|1|1",
+            "itemJson": "sundries",
+            "itemPlayerLevel": 8
+        },
+        {
+            "itemID": 408070001,
+            "itemName": "注射用葡萄糖",
+            "itemExchangeMaterials": "401040001|408070004|408070005",
+            "itemExchangeNumber": "4|1|1",
+            "itemJson": "sundries",
+            "itemPlayerLevel": 8
+        },
+        {
+            "itemID": 408070006,
+            "itemName": "醫用雜物盒",
+            "itemExchangeMaterials": "408070008|408070009",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "sundries",
+            "itemPlayerLevel": 8
+        },
+        {
+            "itemID": 408070007,
+            "itemName": "藥物霧化吸入器",
+            "itemExchangeMaterials": "408070001|408070004|408070008",
+            "itemExchangeNumber": "1|2|2",
+            "itemJson": "sundries",
+            "itemPlayerLevel": 8
+        },
+        {
+            "itemID": 408070003,
+            "itemName": "體溫槍",
+            "itemExchangeMaterials": "408070002|408070011|408070006",
+            "itemExchangeNumber": "1|2|2",
+            "itemJson": "sundries",
+            "itemPlayerLevel": 14
+        },
+        {
+            "itemID": 408140020,
+            "itemName": "手機",
+            "itemExchangeMaterials": "408140018|408050012|408040003",
+            "itemExchangeNumber": "1|1|1",
+            "itemJson": "sundries",
+            "itemPlayerLevel": 8
+        }
+    ],
+    "info": [
+        {
+            "itemID": "物品id",
+            "itemName": "物品名稱",
+            "itemPlayerLevel": "玩家所需等級",
+            "itemExchangeMaterials": "兌換所需物品",
+            "itemExchangeNumber": "兌換物品所需數量"
+        }
+    ],
+    "classify": [
+        {
+            "classifyName": "醫療包",
+            "classifyNameEN": "medical"
+        },
+        {
+            "classifyName": "傷害救治",
+            "classifyNameEN": "ops"
+        },
+        {
+            "classifyName": "藥劑",
+            "classifyNameEN": "drug"
+        },
+        {
+            "classifyName": "飲食",
+            "classifyNameEN": "food"
+        },
+        {
+            "classifyName": "雜物",
+            "classifyNameEN": "sundries"
+        }
+    ]
+}

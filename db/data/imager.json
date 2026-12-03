@@ -1,0 +1,93 @@
+{
+    "imager": [
+        {
+            "itemName": "熱成像儀",
+            "itemID": 301120001,
+            "itemDesc": "可以安裝在多功能戰術導軌上的熱成像儀，使用者會得到良好的紅外視野。草叢裡的人現在要考慮一下自己的處境。",
+            "itemWeight": 0.92,
+            "itemSize": "2*1",
+            "itemGetWay": "1|2",
+            "npcID": 6,
+            "itemGetCondition": 24
+        },
+        {
+            "itemName": "頭帶式熱成像儀",
+            "itemID": 301150301,
+            "itemDesc": "某新興科研工作室接受黑金國際資助後製造的實驗性熱成像儀，性能較常見的T7熱成像更佳且重量更輕，為了使用靈活性，採用了頭帶式固定，目前僅在部分特戰單位試用。",
+            "itemWeight": 0.5,
+            "itemSize": "2*2",
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemName": "四目白磷管夜視儀",
+            "itemID": 301120101,
+            "itemDesc": "四倍顯像四倍快樂，四目夜視儀的優秀視場使其成為了特戰單位的新寵，同時，因為使用了白磷映像管，該款夜視儀的視野呈現為藍色。",
+            "itemWeight": 0.77,
+            "itemSize": "2*1",
+            "itemGetWay": "",
+            "npcID": "",
+            "itemGetCondition": ""
+        }
+    ],
+    "info": [
+        {
+            "itemName": "物品名",
+            "itemID": "物品id",
+            "itemDesc": "物品描述",
+            "itemWeight": "重量（KG）",
+            "itemSize": "所佔格子",
+            "itemGetWay": "獲取方式",
+            "npcID": "聯絡人/boss id",
+            "itemGetCondition": "獲取條件",
+            "itemLevel": "防彈級別",
+            "itemMaterialId": "材質id",
+            "itemMaterialName": "材質",
+            "itemProtect": "防護部位",
+            "itemTypesOfFire": "耐久度",
+            "itemEngonomics": "人機工效",
+            "itemMoveSpeed": "移動速度",
+            "itemSoundBlock": "聽力影響",
+            "itemMutex": "互斥關係",
+            "itemAccessories": "可裝接配件",
+            "itemNoiseReduce": "降噪度",
+            "itemSoundPick": "拾音度",
+            "itemCapacity": "總容量"
+        }
+    ],
+    "material": [
+        {
+            "id": 1,
+            "name": "芳綸"
+        },
+        {
+            "id": 2,
+            "name": "聚乙烯"
+        },
+        {
+            "id": 3,
+            "name": "鈦"
+        },
+        {
+            "id": 4,
+            "name": "鋁"
+        },
+        {
+            "id": 5,
+            "name": "複合材料"
+        },
+        {
+            "id": 6,
+            "name": "裝甲鋼"
+        },
+        {
+            "id": 7,
+            "name": "陶瓷"
+        },
+        {
+            "id": 8,
+            "name": "玻璃"
+        }
+    ]
+}

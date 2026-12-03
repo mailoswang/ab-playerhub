@@ -1,0 +1,533 @@
+{
+    "weapons": [
+        {
+            "itemID": 801011001,
+            "itemName": "AKS 74U標準",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 6456,
+            "itemJson": "gun"
+        },
+        {
+            "itemID": 801040101,
+            "itemName": "莫辛納甘標準",
+            "itemExchangeMaterials": "408120003|408020002",
+            "itemExchangeNumber": "1|8",
+            "itemJson": "gun"
+        },
+        {
+            "itemID": 801010101,
+            "itemName": "AKM標準",
+            "itemExchangeMaterials": "408060011|408140018",
+            "itemExchangeNumber": "3|2",
+            "itemJson": "gun",
+            "itemPlayerLevel": 12
+        },
+        {
+            "itemID": 801010601,
+            "itemName": "AK 102標準",
+            "itemExchangeMaterials": "408030007|408020011|408050015",
+            "itemExchangeNumber": "3|1|1",
+            "itemJson": "gun",
+            "itemPlayerLevel": 17
+        },
+        {
+            "itemID": 801010901,
+            "itemName": "AK 74N標準",
+            "itemExchangeMaterials": "408060008|408060012|408020011",
+            "itemExchangeNumber": "3|2|1",
+            "itemJson": "gun",
+            "itemPlayerLevel": 17
+        },
+        {
+            "itemID": 801040101,
+            "itemName": "莫辛納甘標準",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 6287,
+            "itemJson": "gun",
+            "itemPlayerLevel": 17
+        },
+        {
+            "itemID": 801030101,
+            "itemName": "SVDS標準",
+            "itemExchangeMaterials": "408010008|408030005",
+            "itemExchangeNumber": "2|4",
+            "itemJson": "gun",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 801030201,
+            "itemName": "VSS標準",
+            "itemExchangeMaterials": "408140016|408050001",
+            "itemExchangeNumber": "4|3",
+            "itemJson": "gun",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 801050101,
+            "itemName": "RPK16標準",
+            "itemExchangeMaterials": "408060046|408050020",
+            "itemExchangeNumber": "4|4",
+            "itemJson": "gun",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 801011701,
+            "itemName": "AN94標準",
+            "itemExchangeMaterials": "408060046|408140021",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "gun",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 801011601,
+            "itemName": "AEK標準",
+            "itemExchangeMaterials": "408020025|408030023",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "gun",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 801011501,
+            "itemName": "ACE 31標準",
+            "itemExchangeMaterials": "408060044|408050031",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "gun",
+            "itemPlayerLevel": 17
+        },
+        {
+            "itemID": 801080901,
+            "itemName": "SVT-40標準",
+            "itemExchangeMaterials": "408060047|408030022",
+            "itemExchangeNumber": "1|3",
+            "itemJson": "gun",
+            "itemPlayerLevel": 17
+        },
+        {
+            "itemID": 801050201,
+            "itemName": "RPD",
+            "itemExchangeMaterials": "408040004|408030013",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "gun",
+            "itemPlayerLevel": 24
+        }
+    ],
+    "magazine": [
+        {
+            "itemID": 201050039,
+            "itemName": "AK74相容30發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 807,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050045,
+            "itemName": "AKM系10發小型彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 162,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050014,
+            "itemName": "AKM 30發輕量合金彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 538,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 12
+        },
+        {
+            "itemID": 201050033,
+            "itemName": "AK100系列30發標準彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1210,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 17
+        },
+        {
+            "itemID": 201050034,
+            "itemName": "AK100系列30發聚合彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1216,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 17
+        },
+        {
+            "itemID": 201050048,
+            "itemName": "AKM系列50發相容彈鼓",
+            "itemExchangeMaterials": "408060019|408020024",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "magazine",
+            "itemPlayerLevel": 17
+        },
+        {
+            "itemID": 201050020,
+            "itemName": "SVDS10發鐵製彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 2105,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 201050030,
+            "itemName": "VSS10發標準彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 2227,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 201050031,
+            "itemName": "VSS20發標準彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 3290,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 201050117,
+            "itemName": "SVTU 5發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 186,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 17
+        }
+    ],
+    "bullets": [
+        {
+            "itemID": 202010001,
+            "itemName": "7.62×39毫米HP子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 93,
+            "itemJson": "bullet"
+        },
+        {
+            "itemID": 202010002,
+            "itemName": "7.62×39毫米US子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 24,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 12
+        },
+        {
+            "itemID": 202010003,
+            "itemName": "7.62×39毫米PS子彈",
+            "itemExchangeMaterials": "408100010|408010002",
+            "itemExchangeNumber": "1|3",
+            "itemJson": "bullet",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 202100006,
+            "itemName": "5.45×39毫米PRS子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 11,
+            "itemJson": "bullet"
+        },
+        {
+            "itemID": 202100002,
+            "itemName": "5.45×39毫米PS子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 22,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 12
+        },
+        {
+            "itemID": 202100001,
+            "itemName": "5.45×39毫米HP子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 64,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 17
+        },
+        {
+            "itemID": 202100005,
+            "itemName": "5.45×39毫米PP子彈",
+            "itemExchangeMaterials": "408010004|408020012",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "bullet",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 202020004,
+            "itemName": "7.62×54毫米T46M子彈",
+            "itemExchangeMaterials": "408030006|408050015",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "bullet",
+            "itemPlayerLevel": 21
+        }
+    ],
+    "functionalcomponents": [
+        {
+            "itemID": 201070305,
+            "itemName": "DT螺紋槍口轉接器",
+            "itemPlayerLevel": 12,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 309,
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070219,
+            "itemName": "AKS 74U標準消焰器",
+            "itemPlayerLevel": 12,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 324,
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070312,
+            "itemName": "AKM槍口轉接器",
+            "itemPlayerLevel": 17,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 261,
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070311,
+            "itemName": "莫辛7.62×39口徑轉接器",
+            "itemPlayerLevel": 17,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 449,
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070313,
+            "itemName": "莫辛7.62×51口徑轉接器",
+            "itemPlayerLevel": 17,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 493,
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070109,
+            "itemName": "莫辛栓動步槍消音器",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408060039|408050016",
+            "itemExchangeNumber": "1|3",
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070110,
+            "itemName": "46多口徑消音器",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408060019|408140018",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070222,
+            "itemName": "AKM精確消焰器",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408020014|408020012",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070114,
+            "itemName": "AK系列5.45×39口徑消音器",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408030020|408030006",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070303,
+            "itemName": "SVDS螺紋槍口轉接器",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1832,
+            "itemJson": "functionalcomponents"
+        }
+    ],
+    "corecomponents": [
+        {
+            "itemID": 201040117,
+            "itemName": "莫辛卡賓狙擊型木製槍托",
+            "itemPlayerLevel": 12,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1148,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040145,
+            "itemName": "AK系列FAB後托",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": 408060016,
+            "itemExchangeNumber": 4,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040166,
+            "itemName": "81式槍托",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408140014|408050003",
+            "itemExchangeNumber": "3|2",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040303,
+            "itemName": "AKS適配PT轉接器",
+            "itemPlayerLevel": 17,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 776,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060108,
+            "itemName": "緊湊瞄具高位導軌",
+            "itemPlayerLevel": 17,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 417,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060109,
+            "itemName": "緊湊瞄具低位導軌",
+            "itemPlayerLevel": 17,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 359,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060101,
+            "itemName": "莫辛步槍準鏡支架",
+            "itemPlayerLevel": 17,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 507,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060102,
+            "itemName": "3.5倍鏡環形基座",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 685,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060110,
+            "itemName": "莫辛瞄具拓展導軌",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408010003|408040001",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060107,
+            "itemName": "緊湊型倍率瞄具導軌",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 940,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060308,
+            "itemName": "鋁製瞄具導軌",
+            "itemPlayerLevel": 17,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 402,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060316,
+            "itemName": "RPK16戰術導軌",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 922,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201080044,
+            "itemName": "AK系列木製護木",
+            "itemPlayerLevel": 12,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 379,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201080034,
+            "itemName": "AK系列CAA聚合前護木",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408120011|408020001",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201080056,
+            "itemName": "AK便捷改裝護木",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408010010|408070006",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201100007,
+            "itemName": "AKM系列標準防塵蓋",
+            "itemPlayerLevel": 12,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 564,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201100001,
+            "itemName": "AK定製導軌防塵蓋",
+            "itemPlayerLevel": 17,
+            "itemExchangeMaterials": "408020003|408020012",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201100017,
+            "itemName": "AK適配導軌直列防塵蓋",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408010002|408060025",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201140002,
+            "itemName": "AKM標準導氣管",
+            "itemPlayerLevel": 12,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 442,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201150001,
+            "itemName": "AK系列合金拉機柄帽",
+            "itemPlayerLevel": 17,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 107,
+            "itemJson": "corecomponents"
+        }
+    ],
+    "info": [
+        {
+            "itemID": "物品id",
+            "itemName": "物品名稱",
+            "itemPlayerLevel": "玩家所需等級",
+            "itemExchangeMaterials": "兌換所需物品",
+            "itemExchangeNumber": "兌換物品所需數量"
+        }
+    ],
+    "classify": [
+        {
+            "classifyName": "槍械武器",
+            "classifyNameEN": "weapons"
+        },
+        {
+            "classifyName": "彈匣",
+            "classifyNameEN": "magazine"
+        },
+        {
+            "classifyName": "彈藥",
+            "classifyNameEN": "bullets"
+        },
+        {
+            "classifyName": "功能配件",
+            "classifyNameEN": "functionalcomponents"
+        },
+        {
+            "classifyName": "核心配件",
+            "classifyNameEN": "corecomponents"
+        }
+    ]
+}

@@ -1,0 +1,697 @@
+{
+    "weapons": [
+        {
+            "itemID": 801020801,
+            "itemName": "M3A1標準",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1168,
+            "itemJson": "gun"
+        },
+        {
+            "itemID": 801060101,
+            "itemName": "M870初級",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 2266,
+            "itemJson": "gun"
+        },
+        {
+            "itemID": 801060201,
+            "itemName": "MP 133標準",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1326,
+            "itemJson": "gun"
+        },
+        {
+            "itemID": 801020601,
+            "itemName": "UMP45標準",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 3370,
+            "itemJson": "gun",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 801020901,
+            "itemName": "T79標準",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 2135,
+            "itemJson": "gun",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 801080101,
+            "itemName": "SKS標準",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1888,
+            "itemJson": "gun",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 801021401,
+            "itemName": "T85標準",
+            "itemExchangeMaterials": "408060033|408120004",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "gun",
+            "itemPlayerLevel": 9
+        },
+        {
+            "itemID": 801020701,
+            "itemName": "MAC 10標準",
+            "itemExchangeMaterials": "408140014|408040001",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "gun",
+            "itemPlayerLevel": 9
+        },
+        {
+            "itemID": 801021501,
+            "itemName": "Vector45標準",
+            "itemExchangeMaterials": "408050013|408030009",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "gun",
+            "itemPlayerLevel": 9
+        },
+        {
+            "itemID": 801060401,
+            "itemName": "USAS12",
+            "itemExchangeMaterials": "408060021|408050019",
+            "itemExchangeNumber": "4|3",
+            "itemJson": "gun",
+            "itemPlayerLevel": 13
+        },
+        {
+            "itemID": 801060301,
+            "itemName": "S12K標準",
+            "itemExchangeMaterials": "408120007|408060016",
+            "itemExchangeNumber": "2|3",
+            "itemJson": "gun",
+            "itemPlayerLevel": 13
+        },
+        {
+            "itemID": 801060501,
+            "itemName": "SPR310",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1045,
+            "itemJson": "gun"
+        },
+        {
+            "itemID": 802010501,
+            "itemName": "T54標準",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 431,
+            "itemJson": "gun"
+        },
+        {
+            "itemID": 802010701,
+            "itemName": "M1911標準",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 948,
+            "itemJson": "gun"
+        },
+        {
+            "itemID": 802011201,
+            "itemName": "CZ52標準",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1054,
+            "itemJson": "gun"
+        },
+        {
+            "itemID": 801012901,
+            "itemName": "QBZ191",
+            "itemExchangeMaterials": "408020019|408020017",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "gun",
+            "itemPlayerLevel": 24
+        },
+        {
+            "itemID": 801013001,
+            "itemName": "QBZ192",
+            "itemExchangeMaterials": "408010012|408030009",
+            "itemExchangeNumber": "4|4",
+            "itemJson": "gun",
+            "itemPlayerLevel": 24
+        }
+    ],
+    "magazine": [
+        {
+            "itemID": 201050064,
+            "itemName": "UMP45 25發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 759,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050071,
+            "itemName": "M1911 7發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 125,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050084,
+            "itemName": "M45A1 7發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 121,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050069,
+            "itemName": "T54 8發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 143,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050116,
+            "itemName": "CZ52 8發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 132,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050073,
+            "itemName": "M3A1 30發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 299,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 201050077,
+            "itemName": "T79 20發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 173,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 201050076,
+            "itemName": "MAC10 30發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 549,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 201050095,
+            "itemName": "QC61 20發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 173,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 201050097,
+            "itemName": "MPF45 20發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 166,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 201050010,
+            "itemName": "M870 7發加長彈倉",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 948,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 201050023,
+            "itemName": "MP 133 8發擴容彈倉",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 620,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 201050072,
+            "itemName": "M1911 11發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 133,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 201050078,
+            "itemName": "T79 30發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 549,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 9
+        },
+        {
+            "itemID": 201050108,
+            "itemName": "T85 30發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 549,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 9
+        },
+        {
+            "itemID": 201050106,
+            "itemName": "Vector45 30發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1076,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 9
+        },
+        {
+            "itemID": 201050109,
+            "itemName": "USAS12 10發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 2422,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 13
+        },
+        {
+            "itemID": 201050063,
+            "itemName": "S12K 5發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 363,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 13
+        },
+        {
+            "itemID": 201050062,
+            "itemName": "S12K 10發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 613,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 13
+        }
+    ],
+    "bullets": [
+        {
+            "itemID": 202130002,
+            "itemName": ".45口徑FMJ子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 11,
+            "itemJson": "bullet"
+        },
+        {
+            "itemID": 202130003,
+            "itemName": ".45口徑HS子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 16,
+            "itemJson": "bullet"
+        },
+        {
+            "itemID": 202130001,
+            "itemName": ".45口徑AP子彈",
+            "itemExchangeMaterials": "408060036|408060025",
+            "itemExchangeNumber": "3|2",
+            "itemJson": "bullet",
+            "itemPlayerLevel": 18
+        },
+        {
+            "itemID": 202010006,
+            "itemName": "7.62×39毫米LP子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 11,
+            "itemJson": "bullet"
+        },
+        {
+            "itemID": 202050002,
+            "itemName": "12×70毫米7型鹿彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 31,
+            "itemJson": "bullet"
+        },
+        {
+            "itemID": 202050008,
+            "itemName": "12×70毫米5型鹿彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 28,
+            "itemJson": "bullet"
+        },
+        {
+            "itemID": 202050004,
+            "itemName": "12×70毫米灰熊獨頭彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 57,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 202050003,
+            "itemName": "12×70毫米Led獨頭彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 81,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 202050010,
+            "itemName": "12×70毫米雙頭彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 81,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 202050007,
+            "itemName": "12×70毫米8型鹿彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 62,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 9
+        },
+        {
+            "itemID": 202050001,
+            "itemName": "12×70毫米RIP獨頭彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 104,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 9
+        },
+        {
+            "itemID": 202050005,
+            "itemName": "12×70毫米GT獨頭彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 124,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 9
+        },
+        {
+            "itemID": 202140002,
+            "itemName": "7.62×25毫米LRN子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 41,
+            "itemJson": "bullet"
+        },
+        {
+            "itemID": 202140003,
+            "itemName": "7.62×25毫米AKBS子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 44,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 202140005,
+            "itemName": "7.62×25毫米PT子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 13,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 5
+        },
+        {
+            "itemID": 202140004,
+            "itemName": "7.62×25毫米Pst子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 38,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 9
+        }
+    ],
+    "functionalcomponents": [
+        {
+            "itemID": 201010004,
+            "itemName": "輕量戰術前握把",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 971,
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201030103,
+            "itemName": "簡易紅點瞄具",
+            "itemPlayerLevel": 9,
+            "itemExchangeMaterials": "408030021|408060019",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070309,
+            "itemName": "12×70口徑霰彈槍轉接器",
+            "itemPlayerLevel": 9,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1396,
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070315,
+            "itemName": "SKS槍口轉接器",
+            "itemPlayerLevel": 9,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 195,
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070316,
+            "itemName": "M1911槍口轉接器",
+            "itemPlayerLevel": 9,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 244,
+            "itemJson": "functionalcomponents"
+        }
+    ],
+    "corecomponents": [
+        {
+            "itemID": 201020027,
+            "itemName": "M1911專用握把",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 141,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201020025,
+            "itemName": "M870轉AR握把",
+            "itemPlayerLevel": 13,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 267,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040132,
+            "itemName": "MP 133聚合槍托",
+            "itemPlayerLevel": "",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 217,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040173,
+            "itemName": "M3A1摺疊槍托",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 191,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040131,
+            "itemName": "MP 133聚合握把",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 271,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040163,
+            "itemName": "MAC 10高級摺疊槍托",
+            "itemPlayerLevel": 13,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1364,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040305,
+            "itemName": "MP 133槍托轉接器",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 289,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040307,
+            "itemName": "T79槍托轉接器",
+            "itemPlayerLevel": 9,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 284,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040308,
+            "itemName": "M870專用緩衝轉接器",
+            "itemPlayerLevel": 13,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 275,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060105,
+            "itemName": "十字插槽鏡架",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 386,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060104,
+            "itemName": "小型紅點瞄具滑軌",
+            "itemPlayerLevel": 9,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 204,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060322,
+            "itemName": "M3A1專用導軌",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 206,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060310,
+            "itemName": "SKS步槍準鏡支架",
+            "itemPlayerLevel": 9,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 227,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060324,
+            "itemName": "T79上導軌",
+            "itemPlayerLevel": 9,
+            "itemExchangeMaterials": "408060038|408020012",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060318,
+            "itemName": "UMP45專屬導軌",
+            "itemPlayerLevel": 13,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 641,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201080023,
+            "itemName": "MP 133塑膠護木",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 585,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201080053,
+            "itemName": "T79改進型護木",
+            "itemPlayerLevel": 9,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1247,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201080054,
+            "itemName": "T79現代護木",
+            "itemPlayerLevel": 9,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1262,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201080048,
+            "itemName": "S12K頂級短護木",
+            "itemPlayerLevel": 13,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1959,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201110009,
+            "itemName": "M870截短式槍管",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 176,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201110010,
+            "itemName": "M870標準槍管",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 113,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201110025,
+            "itemName": "MP 133 510毫米槍管",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 134,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201110026,
+            "itemName": "MP 133 540毫米槍管",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 211,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201110028,
+            "itemName": "MP 133 660毫米槍管",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 301,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201110029,
+            "itemName": "MP 133 710毫米槍管",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": "408060025|408060006",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201110041,
+            "itemName": "M1911螺紋槍管",
+            "itemPlayerLevel": 5,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 90,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201110044,
+            "itemName": "MAC 10加長槍管",
+            "itemPlayerLevel": 13,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 931,
+            "itemJson": "corecomponents"
+        }
+    ],
+    "info": [
+        {
+            "itemID": "物品id",
+            "itemName": "物品名稱",
+            "itemPlayerLevel": "玩家所需等級",
+            "itemExchangeMaterials": "兌換所需物品",
+            "itemExchangeNumber": "兌換物品所需數量"
+        }
+    ],
+    "classify": [
+        {
+            "classifyName": "武器",
+            "classifyNameEN": "weapons"
+        },
+        {
+            "classifyName": "彈匣",
+            "classifyNameEN": "magazine"
+        },
+        {
+            "classifyName": "彈藥",
+            "classifyNameEN": "bullets"
+        },
+        {
+            "classifyName": "功能配件",
+            "classifyNameEN": "functionalcomponents"
+        },
+        {
+            "classifyName": "核心配件",
+            "classifyNameEN": "corecomponents"
+        }
+    ]
+}

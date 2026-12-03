@@ -1,0 +1,683 @@
+{
+    "weapons": [
+        {
+            "itemID": 801020101,
+            "itemName": "MP5標準",
+            "itemExchangeMaterials": "408120001|408050003",
+            "itemExchangeNumber": "2|3",
+            "itemJson": "gun"
+        },
+        {
+            "itemID": 801021601,
+            "itemName": "Vector9標準",
+            "itemExchangeMaterials": "408020020|408020018",
+            "itemExchangeNumber": "4|1",
+            "itemJson": "gun",
+            "itemPlayerLevel": 16
+        },
+        {
+            "itemID": 801080601,
+            "itemName": "Mini14標準",
+            "itemExchangeMaterials": "408060013|408050022",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "gun",
+            "itemPlayerLevel": 16
+        },
+        {
+            "itemID": 802010801,
+            "itemName": "MP9標準",
+            "itemExchangeMaterials": "408050019|408040007",
+            "itemExchangeNumber": "2|3",
+            "itemJson": "gun",
+            "itemPlayerLevel": 16
+        },
+        {
+            "itemID": 801010201,
+            "itemName": "M4A1標準",
+            "itemExchangeMaterials": "408020015|408140017",
+            "itemExchangeNumber": "2|3",
+            "itemJson": "gun",
+            "itemPlayerLevel": 19
+        },
+        {
+            "itemID": 801020201,
+            "itemName": "MPX標準",
+            "itemExchangeMaterials": "408050006|408090002",
+            "itemExchangeNumber": "4|4",
+            "itemJson": "gun",
+            "itemPlayerLevel": 19
+        },
+        {
+            "itemID": 801040401,
+            "itemName": "SJ16",
+            "itemExchangeMaterials": "408020016|408030009",
+            "itemExchangeNumber": "3|4",
+            "itemJson": "gun",
+            "itemPlayerLevel": 19
+        },
+        {
+            "itemID": 801010401,
+            "itemName": "H416標準",
+            "itemExchangeMaterials": "408060043|408040003",
+            "itemExchangeNumber": "3|3",
+            "itemJson": "gun",
+            "itemPlayerLevel": 22
+        },
+        {
+            "itemID": 801010501,
+            "itemName": "MDR標準",
+            "itemExchangeMaterials": "408130003|408050028",
+            "itemExchangeNumber": "4|4",
+            "itemJson": "gun",
+            "itemPlayerLevel": 22
+        },
+        {
+            "itemID": 801011301,
+            "itemName": "F2000",
+            "itemExchangeMaterials": "408030009|408100004|408030020",
+            "itemExchangeNumber": "3|6|5",
+            "itemJson": "gun",
+            "itemPlayerLevel": 22
+        },
+        {
+            "itemID": 801040301,
+            "itemName": "AR30",
+            "itemExchangeMaterials": "408020015|408060037|408020024",
+            "itemExchangeNumber": "4|4|1",
+            "itemJson": "gun",
+            "itemPlayerLevel": 22
+        },
+        {
+            "itemID": 801081001,
+            "itemName": "M16標準",
+            "itemExchangeMaterials": "408100012|408140023",
+            "itemExchangeNumber": "1|4",
+            "itemJson": "gun",
+            "itemPlayerLevel": 16
+        },
+        {
+            "itemID": 802010301,
+            "itemName": "G18C標準",
+            "itemExchangeMaterials": "408080011|408120003",
+            "itemExchangeNumber": "2|4",
+            "itemJson": "gun",
+            "itemPlayerLevel": 16
+        },
+        {
+            "itemID": 802010401,
+            "itemName": "沙漠之鷹手槍標準",
+            "itemExchangeMaterials": "408060031|408020005|408020003",
+            "itemExchangeNumber": "3|4|2",
+            "itemJson": "gun",
+            "itemPlayerLevel": 19
+        },
+        {
+            "itemID": 801050301,
+            "itemName": "M249",
+            "itemExchangeMaterials": "408010009|408050001",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "gun",
+            "itemPlayerLevel": 24
+        }
+    ],
+    "magazine": [
+        {
+            "itemID": 201050051,
+            "itemName": "MP5標準20發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 224,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050002,
+            "itemName": "MP5標準30發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 855,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050054,
+            "itemName": "M96 10發金屬彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 150,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050026,
+            "itemName": "AR槍族通用10發聚合彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 282,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050027,
+            "itemName": "AR槍族通用20發聚合彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 244,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050037,
+            "itemName": "UZI 20發容量彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 166,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050102,
+            "itemName": "MP9 15發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1075,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050086,
+            "itemName": "G系手槍 10發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 155,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050004,
+            "itemName": "G系手槍 17發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 154,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050017,
+            "itemName": "M9A3 17發標準彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 163,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050075,
+            "itemName": "MP40 32發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 197,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050114,
+            "itemName": "Vector9 30發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1276,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 16
+        },
+        {
+            "itemID": 201050006,
+            "itemName": "AR30發國際標準彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1692,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 16
+        },
+        {
+            "itemID": 201050028,
+            "itemName": "AR槍族通用30發聚合彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1578,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 16
+        },
+        {
+            "itemID": 201050044,
+            "itemName": "MP9標準32發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 2411,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 16
+        },
+        {
+            "itemID": 201050003,
+            "itemName": "MP5 50發彈匣",
+            "itemExchangeMaterials": 408040007,
+            "itemExchangeNumber": 3,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 16
+        },
+        {
+            "itemID": 201050055,
+            "itemName": "Mini14 10發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 141,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 16
+        },
+        {
+            "itemID": 201050056,
+            "itemName": "Mini14 20發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 489,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 16
+        },
+        {
+            "itemID": 201050016,
+            "itemName": "MPX 30發標準半透明彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1083,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 19
+        },
+        {
+            "itemID": 201050053,
+            "itemName": "MPX 41發加長擴容彈匣",
+            "itemExchangeMaterials": "408020002|408090003",
+            "itemExchangeNumber": "2|4",
+            "itemJson": "magazine",
+            "itemPlayerLevel": 19
+        },
+        {
+            "itemID": 201050052,
+            "itemName": "MPX 50發聚合彈鼓",
+            "itemExchangeMaterials": "408120004|408140005",
+            "itemExchangeNumber": "3|2",
+            "itemJson": "magazine",
+            "itemPlayerLevel": 19
+        },
+        {
+            "itemID": 201050112,
+            "itemName": "SJ16 5發彈匣",
+            "itemExchangeMaterials": "408050011|408020013",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "magazine",
+            "itemPlayerLevel": 19
+        },
+        {
+            "itemID": 201050060,
+            "itemName": "沙漠之鷹8發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1309,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 19
+        },
+        {
+            "itemID": 201050049,
+            "itemName": "AR槍族通用60發聚合彈鼓",
+            "itemExchangeMaterials": "408080002|408050006",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "magazine",
+            "itemPlayerLevel": 22
+        },
+        {
+            "itemID": 201050111,
+            "itemName": "AR30 5發彈匣",
+            "itemExchangeMaterials": "408020022|408060005",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "magazine",
+            "itemPlayerLevel": 22
+        },
+        {
+            "itemID": 201050005,
+            "itemName": "G系手槍 33發加長彈匣",
+            "itemExchangeMaterials": "408030017|408060004",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "magazine",
+            "itemPlayerLevel": 22
+        }
+    ],
+    "bullets": [
+        {
+            "itemID": 202030006,
+            "itemName": "5.56×45毫米WG子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 12,
+            "itemJson": "bullet"
+        },
+        {
+            "itemID": 202030002,
+            "itemName": "5.56×45毫米FMJ狩獵彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 25,
+            "itemJson": "bullet"
+        },
+        {
+            "itemID": 202030001,
+            "itemName": "5.56×45毫米HP狩獵彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 36,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 19
+        },
+        {
+            "itemID": 202030003,
+            "itemName": "5.56×45毫米M855子彈",
+            "itemExchangeMaterials": "408010004|408020002",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "bullet",
+            "itemPlayerLevel": 22
+        },
+        {
+            "itemID": 202040001,
+            "itemName": "9×19毫米PSO子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 29,
+            "itemJson": "bullet"
+        },
+        {
+            "itemID": 202040002,
+            "itemName": "9×19毫米Pst子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 21,
+            "itemJson": "bullet"
+        },
+        {
+            "itemID": 202040005,
+            "itemName": "9×19毫米達姆彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 76,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 16
+        },
+        {
+            "itemID": 202040004,
+            "itemName": "9×19毫米AP6.3子彈",
+            "itemExchangeMaterials": "408020018|408020012",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "bullet",
+            "itemPlayerLevel": 22
+        },
+        {
+            "itemID": 202120002,
+            "itemName": ".44口徑JHP子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 48,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 19
+        },
+        {
+            "itemID": 202120005,
+            "itemName": ".44口徑LFN子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 115,
+            "itemJson": "bullet",
+            "itemPlayerLevel": 19
+        }
+    ],
+    "functionalcomponents": [
+        {
+            "itemID": 201030201,
+            "itemName": "4倍率準鏡",
+            "itemPlayerLevel": 22,
+            "itemExchangeMaterials": "408080020|408030016",
+            "itemExchangeNumber": "3|2",
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201030204,
+            "itemName": "3.5倍準鏡",
+            "itemPlayerLevel": 22,
+            "itemExchangeMaterials": "408120008|408050005",
+            "itemExchangeNumber": "4|1",
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070102,
+            "itemName": "5.56×45口徑消音器",
+            "itemPlayerLevel": 22,
+            "itemExchangeMaterials": "408060030|408060038",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201160001,
+            "itemName": "小型藍點鐳指器",
+            "itemPlayerLevel": "",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1710,
+            "itemJson": "functionalcomponents"
+        }
+    ],
+    "corecomponents": [
+        {
+            "itemID": 201020003,
+            "itemName": "相容AR後握把",
+            "itemPlayerLevel": 19,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 327,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040141,
+            "itemName": "烏茲轉接器",
+            "itemPlayerLevel": 16,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 734,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040142,
+            "itemName": "烏茲木製槍托",
+            "itemPlayerLevel": 16,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 280,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040105,
+            "itemName": "M4標準槍托",
+            "itemPlayerLevel": 19,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1452,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040169,
+            "itemName": "MP5戰術槍托",
+            "itemPlayerLevel": 19,
+            "itemExchangeMaterials": "408060021|408090003",
+            "itemExchangeNumber": "1|3",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040149,
+            "itemName": "AR緩衝槍托",
+            "itemPlayerLevel": 22,
+            "itemExchangeMaterials": "408050023|408120006",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060114,
+            "itemName": "UZI上導軌",
+            "itemPlayerLevel": "",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 215,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060203,
+            "itemName": "2.5英寸模組鎖導軌",
+            "itemPlayerLevel": "",
+            "itemExchangeMaterials": "408020003|408020001",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060205,
+            "itemName": "2英寸模組鎖導軌",
+            "itemPlayerLevel": "",
+            "itemExchangeMaterials": "408050010|408060001",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060204,
+            "itemName": "4.1英寸模組鎖導軌",
+            "itemPlayerLevel": 16,
+            "itemExchangeMaterials": 408010003,
+            "itemExchangeNumber": 2,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060103,
+            "itemName": "緊湊型通用瞄具基座",
+            "itemPlayerLevel": 16,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 245,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060317,
+            "itemName": "MP5SD槍管導軌",
+            "itemPlayerLevel": 19,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 954,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060315,
+            "itemName": "Mini14上導軌",
+            "itemPlayerLevel": 19,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 387,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201080012,
+            "itemName": "AR特製通用護木",
+            "itemPlayerLevel": 22,
+            "itemExchangeMaterials": "408050012|408120012",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201080026,
+            "itemName": "AR系列卡賓槍長度護木",
+            "itemPlayerLevel": 22,
+            "itemExchangeMaterials": "408140007|408050005",
+            "itemExchangeNumber": "3|2",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201080033,
+            "itemName": "MP5SD聚合護木",
+            "itemPlayerLevel": 22,
+            "itemExchangeMaterials": "408100001|408050010",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201080015,
+            "itemName": "MPX10.5英寸模組鎖護木",
+            "itemPlayerLevel": 22,
+            "itemExchangeMaterials": "408030011|408120012",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201080043,
+            "itemName": "MPX14英寸模組鎖護木",
+            "itemPlayerLevel": 22,
+            "itemExchangeMaterials": "408060013|408080020",
+            "itemExchangeNumber": "3|1",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201100022,
+            "itemName": "G17碳纖維機匣",
+            "itemPlayerLevel": 19,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 318,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201100023,
+            "itemName": "G17沙漠碳纖維機匣",
+            "itemPlayerLevel": 19,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 477,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201100024,
+            "itemName": "G17金屬切割機匣",
+            "itemPlayerLevel": 19,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 111,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201100019,
+            "itemName": "MP5高性能SD上機匣",
+            "itemPlayerLevel": 22,
+            "itemExchangeMaterials": "408090003|408140008",
+            "itemExchangeNumber": "3|2",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201110002,
+            "itemName": "G17螺紋槍管",
+            "itemPlayerLevel": 16,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 200,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201110019,
+            "itemName": "MPX標準槍管",
+            "itemPlayerLevel": 22,
+            "itemExchangeMaterials": "408140011|408070005",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201110020,
+            "itemName": "MPX加長槍管",
+            "itemPlayerLevel": 22,
+            "itemExchangeMaterials": "408060024|408020014",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201110016,
+            "itemName": "H416A5通用標準槍管",
+            "itemPlayerLevel": 22,
+            "itemExchangeMaterials": "408030016|408040002",
+            "itemExchangeNumber": "1|3",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201110046,
+            "itemName": "H416A5通用中型槍管",
+            "itemPlayerLevel": 22,
+            "itemExchangeMaterials": "408120003|408060003",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "corecomponents"
+        }
+    ],
+    "info": [
+        {
+            "itemID": "物品id",
+            "itemName": "物品名稱",
+            "itemPlayerLevel": "玩家所需等級",
+            "itemExchangeMaterials": "兌換所需物品",
+            "itemExchangeNumber": "兌換物品所需數量"
+        }
+    ],
+    "classify": [
+        {
+            "classifyName": "武器",
+            "classifyNameEN": "weapons"
+        },
+        {
+            "classifyName": "彈匣",
+            "classifyNameEN": "magazine"
+        },
+        {
+            "classifyName": "彈藥",
+            "classifyNameEN": "bullets"
+        },
+        {
+            "classifyName": "功能配件",
+            "classifyNameEN": "functionalcomponents"
+        },
+        {
+            "classifyName": "核心配件",
+            "classifyNameEN": "corecomponents"
+        }
+    ]
+}

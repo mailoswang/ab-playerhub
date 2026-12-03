@@ -1,0 +1,286 @@
+{
+    "helmet": [
+        {
+            "itemID": 301040015,
+            "itemName": "安保頭盔",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1895,
+            "itemJson": "helmet"
+        },
+        {
+            "itemID": 301040001,
+            "itemName": "安保防暴頭盔",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1900,
+            "itemJson": "helmet",
+            "itemPlayerLevel": 7
+        },
+        {
+            "itemID": 301040017,
+            "itemName": "PAS標準頭盔",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 2500,
+            "itemJson": "helmet",
+            "itemPlayerLevel": 7
+        },
+        {
+            "itemID": 301040022,
+            "itemName": "SH12軍用頭盔",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 5002,
+            "itemJson": "helmet",
+            "itemPlayerLevel": 11
+        },
+        {
+            "itemID": 301040013,
+            "itemName": "SH18軍用頭盔",
+            "itemExchangeMaterials": "408140005|408140008",
+            "itemExchangeNumber": "2|3",
+            "itemJson": "helmet",
+            "itemPlayerLevel": 15
+        },
+        {
+            "itemID": 301040023,
+            "itemName": "SH40軍用頭盔",
+            "itemExchangeMaterials": "408140020|408030015",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "helmet",
+            "itemPlayerLevel": 15
+        }
+    ],
+    "armor": [
+        {
+            "itemID": 301060023,
+            "itemName": "安保防彈衣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1419,
+            "itemJson": "armor"
+        },
+        {
+            "itemID": 301060001,
+            "itemName": "220防彈衣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 2100,
+            "itemJson": "armor"
+        },
+        {
+            "itemID": 301060007,
+            "itemName": "H-Tac特勤防彈衣",
+            "itemExchangeMaterials": "408020013|408020005|408040002",
+            "itemExchangeNumber": "2|1|2",
+            "itemJson": "armor",
+            "itemPlayerLevel": 11
+        },
+        {
+            "itemID": 301060018,
+            "itemName": "斯巴達B型防彈衣",
+            "itemExchangeMaterials": "408060046|408060027",
+            "itemExchangeNumber": "1|4",
+            "itemJson": "armor",
+            "itemPlayerLevel": 15
+        },
+        {
+            "itemID": 301060017,
+            "itemName": "926 複合防彈衣",
+            "itemExchangeMaterials": "408100011|408030021",
+            "itemExchangeNumber": "1|5",
+            "itemJson": "armor",
+            "itemPlayerLevel": 15
+        }
+    ],
+    "armorhanging": [
+        {
+            "itemID": 301010101,
+            "itemName": "狩獵馬甲",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 500,
+            "itemJson": "armorlessammo"
+        },
+        {
+            "itemID": 301010102,
+            "itemName": "ALS攜行彈掛",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 582,
+            "itemJson": "armorlessammo"
+        },
+        {
+            "itemID": 301010109,
+            "itemName": "926輕型胸掛",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 800,
+            "itemJson": "armorlessammo",
+            "itemPlayerLevel": 7
+        },
+        {
+            "itemID": 301010103,
+            "itemName": "BH步兵胸掛",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 721,
+            "itemJson": "armorlessammo",
+            "itemPlayerLevel": 11
+        },
+        {
+            "itemID": 301010110,
+            "itemName": "RAP簡易彈掛",
+            "itemExchangeMaterials": "408090001|408050005",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "armorlessammo",
+            "itemPlayerLevel": 11
+        },
+        {
+            "itemID": 301010108,
+            "itemName": "B4戰術彈掛",
+            "itemExchangeMaterials": "408030007|408060016",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "armorlessammo",
+            "itemPlayerLevel": 15
+        },
+        {
+            "itemID": 301010212,
+            "itemName": "M1955戰鬥馬甲",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 2100,
+            "itemJson": "armorhanging",
+            "itemPlayerLevel": 11
+        }
+    ],
+    "bag": [
+        {
+            "itemID": 301020009,
+            "itemName": "簡易挎包",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 500,
+            "itemJson": "bag"
+        },
+        {
+            "itemID": 301020003,
+            "itemName": "輕型登山背包",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 630,
+            "itemJson": "bag"
+        },
+        {
+            "itemID": 301020004,
+            "itemName": "中型登山背包",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 800,
+            "itemJson": "bag",
+            "itemPlayerLevel": 7
+        },
+        {
+            "itemID": 301020011,
+            "itemName": "運動背囊",
+            "itemExchangeMaterials": "408070011|408060005",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "bag",
+            "itemPlayerLevel": 7
+        },
+        {
+            "itemID": 301020012,
+            "itemName": "帆布野營背囊",
+            "itemExchangeMaterials": "408020007|408020002",
+            "itemExchangeNumber": "2|3",
+            "itemJson": "bag",
+            "itemPlayerLevel": 7
+        },
+        {
+            "itemID": 301020005,
+            "itemName": "戶外旅行背包",
+            "itemExchangeMaterials": "408060003|408060028",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "bag",
+            "itemPlayerLevel": 11
+        },
+        {
+            "itemID": 301020016,
+            "itemName": "RUSH戰術背包",
+            "itemExchangeMaterials": "408140011|408020021",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "bag",
+            "itemPlayerLevel": 11
+        },
+        {
+            "itemID": 301020018,
+            "itemName": "牛皮背包",
+            "itemExchangeMaterials": "408140014|408010002",
+            "itemExchangeNumber": "1|4",
+            "itemJson": "bag",
+            "itemPlayerLevel": 11
+        },
+        {
+            "itemID": 301020019,
+            "itemName": "大型登山背包",
+            "itemExchangeMaterials": "408080021|408040007",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "bag",
+            "itemPlayerLevel": 15
+        },
+        {
+            "itemID": 301020014,
+            "itemName": "Med野戰背包",
+            "itemExchangeMaterials": "408090001|408060026",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "bag",
+            "itemPlayerLevel": 15
+        },
+        {
+            "itemID": 301020020,
+            "itemName": "老式行軍背囊",
+            "itemExchangeMaterials": "408060024|408120003",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "bag",
+            "itemPlayerLevel": 15
+        },
+        {
+            "itemID": 301020013,
+            "itemName": "查普曼軍用背包",
+            "itemExchangeMaterials": "408120005|408050002",
+            "itemExchangeNumber": "4|4",
+            "itemJson": "bag",
+            "itemPlayerLevel": 15
+        },
+        {
+            "itemID": 301020006,
+            "itemName": "XA4戰術背包",
+            "itemExchangeMaterials": "408060041|408040001",
+            "itemExchangeNumber": "1|3",
+            "itemJson": "bag",
+            "itemPlayerLevel": 15
+        },
+        {
+            "itemID": 301020015,
+            "itemName": "AMP7突擊背包",
+            "itemExchangeMaterials": "408020017|408060013",
+            "itemExchangeNumber": "1|4",
+            "itemJson": "bag",
+            "itemPlayerLevel": 15
+        }
+    ],
+    "info": [
+        {
+            "itemID": "物品id",
+            "itemName": "物品名稱",
+            "itemPlayerLevel": "玩家所需等級",
+            "itemExchangeMaterials": "兌換所需物品",
+            "itemExchangeNumber": "兌換物品所需數量"
+        }
+    ],
+    "classify": [
+        {
+            "classifyName": "頭盔",
+            "classifyNameEN": "helmet"
+        },
+        {
+            "classifyName": "防彈衣",
+            "classifyNameEN": "armor"
+        },
+        {
+            "classifyName": "彈掛",
+            "classifyNameEN": "armorhanging"
+        },
+        {
+            "classifyName": "背包",
+            "classifyNameEN": "bag"
+        }
+    ]
+}

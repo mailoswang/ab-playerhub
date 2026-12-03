@@ -1,0 +1,482 @@
+{
+    "weapons": [
+        {
+            "itemID": 801080801,
+            "itemName": "BM59",
+            "itemExchangeMaterials": "408050023|408030003",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "gun"
+        },
+        {
+            "itemID": 801080401,
+            "itemName": "M14標準",
+            "itemExchangeMaterials": "408120011|408020001",
+            "itemExchangeNumber": "2|6",
+            "itemJson": "gun"
+        },
+        {
+            "itemID": 801010301,
+            "itemName": "FAL標準",
+            "itemExchangeMaterials": "408080015|408090001",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "gun",
+            "itemPlayerLevel": 18
+        },
+        {
+            "itemID": 801030401,
+            "itemName": "M110標準",
+            "itemExchangeMaterials": "408100002|408020017",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "gun",
+            "itemPlayerLevel": 18
+        },
+        {
+            "itemID": 801020301,
+            "itemName": "P90標準",
+            "itemExchangeMaterials": "408020019|408140020",
+            "itemExchangeNumber": "2|3",
+            "itemJson": "gun",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 801030301,
+            "itemName": "MK14標準",
+            "itemExchangeMaterials": "408020020|408030008|408120007",
+            "itemExchangeNumber": "6|4|5",
+            "itemJson": "gun",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 801011401,
+            "itemName": "AR57",
+            "itemExchangeMaterials": "408010006|408060037",
+            "itemExchangeNumber": "3|3",
+            "itemJson": "gun",
+            "itemPlayerLevel": 24
+        },
+        {
+            "itemID": 801040201,
+            "itemName": "AX50標準",
+            "itemExchangeMaterials": "408050009|408090004",
+            "itemExchangeNumber": "2|3",
+            "itemJson": "gun",
+            "itemPlayerLevel": 24
+        },
+        {
+            "itemID": 801040501,
+            "itemName": "M24標準",
+            "itemExchangeMaterials": "408050030|408030022",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "gun",
+            "itemPlayerLevel": 18
+        },
+        {
+            "itemID": 802011301,
+            "itemName": "F57標準",
+            "itemExchangeMaterials": "408060041|408060047",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "gun",
+            "itemPlayerLevel": 18
+        }
+    ],
+    "magazine": [
+        {
+            "itemID": 201050103,
+            "itemName": "BM59 5發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 132,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050082,
+            "itemName": "BM59 10發彈匣",
+            "itemExchangeMaterials": "408050002|408010013",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050042,
+            "itemName": "M14 20發雙排盒式彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 535,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050043,
+            "itemName": "M14 30發雙排盒式彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1076,
+            "itemJson": "magazine"
+        },
+        {
+            "itemID": 201050065,
+            "itemName": "M110 10發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 639,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 18
+        },
+        {
+            "itemID": 201050067,
+            "itemName": "M110 20發快速彈匣",
+            "itemExchangeMaterials": "408050007|408060028",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "magazine",
+            "itemPlayerLevel": 18
+        },
+        {
+            "itemID": 201050013,
+            "itemName": "FAL 20發金屬彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 869,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 18
+        },
+        {
+            "itemID": 201050019,
+            "itemName": "P90 30發聚合彈匣",
+            "itemExchangeMaterials": "408050007|408140011",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "magazine",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 201050012,
+            "itemName": "FAL 50發彈鼓",
+            "itemExchangeMaterials": "408050013|408010013",
+            "itemExchangeNumber": "3|1",
+            "itemJson": "magazine",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 201050058,
+            "itemName": "AX50 5發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 4307,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 24
+        },
+        {
+            "itemID": 201050119,
+            "itemName": "F57 10發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 599,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 18
+        },
+        {
+            "itemID": 201050121,
+            "itemName": "M24 5發彈匣",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 567,
+            "itemJson": "magazine",
+            "itemPlayerLevel": 18
+        }
+    ],
+    "bullets": [
+        {
+            "itemID": 202060004,
+            "itemName": "7.62×51毫米UN子彈",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 35,
+            "itemJson": "bullet"
+        },
+        {
+            "itemID": 202060005,
+            "itemName": "7.62×51毫米BPZ子彈",
+            "itemExchangeMaterials": "408100010|408060018",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "bullet",
+            "itemPlayerLevel": 24
+        },
+        {
+            "itemID": 202080002,
+            "itemName": "5.7×28毫米SS197SR子彈",
+            "itemExchangeMaterials": "408080021|408020004",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "bullet",
+            "itemPlayerLevel": 18
+        }
+    ],
+    "helmet": [
+        {
+            "itemID": 301040009,
+            "itemName": "F70戰術頭盔",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 3168,
+            "itemJson": "helmet"
+        },
+        {
+            "itemID": 301040025,
+            "itemName": "IND200頭盔",
+            "itemExchangeMaterials": "408120009|408020007",
+            "itemExchangeNumber": "1|4",
+            "itemJson": "helmet",
+            "itemPlayerLevel": 21
+        },
+        {
+            "itemID": 301040026,
+            "itemName": "03重型戰術頭盔",
+            "itemExchangeMaterials": "408040004|408070003",
+            "itemExchangeNumber": "1|4",
+            "itemJson": "helmet",
+            "itemPlayerLevel": 24
+        },
+        {
+            "itemID": 301120001,
+            "itemName": "T7熱成像儀",
+            "itemExchangeMaterials": "408120013|408050028|408050013",
+            "itemExchangeNumber": "1|3|3",
+            "itemJson": "imager",
+            "itemPlayerLevel": 24
+        }
+    ],
+    "armor": [
+        {
+            "itemID": 301060029,
+            "itemName": "IND401型防彈衣",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408120009|408050005",
+            "itemExchangeNumber": "2|3",
+            "itemJson": "armor"
+        },
+        {
+            "itemID": 301060010,
+            "itemName": "BT6重型防彈衣",
+            "itemPlayerLevel": 24,
+            "itemExchangeMaterials": "408060046|408100005|408100010",
+            "itemExchangeNumber": "8|6|6",
+            "itemJson": "armor"
+        }
+    ],
+    "armorhanging": [
+        {
+            "itemID": 301010205,
+            "itemName": "6B5彈掛甲",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408120006|408020004",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "armorhanging"
+        },
+        {
+            "itemID": 301010208,
+            "itemName": "哨兵305胸掛甲",
+            "itemPlayerLevel": 24,
+            "itemExchangeMaterials": "408020015|408060026",
+            "itemExchangeNumber": "1|4",
+            "itemJson": "armorhanging"
+        },
+        {
+            "itemID": 301010206,
+            "itemName": "TM1胸掛甲",
+            "itemPlayerLevel": 24,
+            "itemExchangeMaterials": "408010008|408090002",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "armorhanging"
+        }
+    ],
+    "earphone": [
+        {
+            "itemID": 301030002,
+            "itemName": "Com1戰術耳機",
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1500,
+            "itemJson": "earphone"
+        },
+        {
+            "itemID": 301030007,
+            "itemName": "指揮官A戰術耳機",
+            "itemExchangeMaterials": "408030011|408030015",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "earphone",
+            "itemPlayerLevel": 24
+        }
+    ],
+    "functionalcomponents": [
+        {
+            "itemID": 201010009,
+            "itemName": "輕便型戰術垂直前握把",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408100002|408060012",
+            "itemExchangeNumber": "1|3",
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201010011,
+            "itemName": "AR緊湊戰術前握把",
+            "itemPlayerLevel": 24,
+            "itemExchangeMaterials": "408140005|408140008",
+            "itemExchangeNumber": "1|4",
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070308,
+            "itemName": "M14螺紋槍口轉接器",
+            "itemPlayerLevel": 18,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 1282,
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070111,
+            "itemName": "P90常規消音器",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408140009|408140015",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201070119,
+            "itemName": "7.62×51輕量化消音器",
+            "itemPlayerLevel": 24,
+            "itemExchangeMaterials": "408030012|408100004",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201160003,
+            "itemName": "多功能鐳指器",
+            "itemPlayerLevel": 24,
+            "itemExchangeMaterials": "408120005|408140015",
+            "itemExchangeNumber": "3|3",
+            "itemJson": "functionalcomponents"
+        },
+        {
+            "itemID": 201160005,
+            "itemName": "綠色鐳指器",
+            "itemPlayerLevel": 24,
+            "itemExchangeMaterials": "408050011|408100004",
+            "itemExchangeNumber": "3|4",
+            "itemJson": "functionalcomponents"
+        }
+    ],
+    "corecomponents": [
+        {
+            "itemID": 201020021,
+            "itemName": "工業AR後握把",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408060013|408030018",
+            "itemExchangeNumber": "2|1",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040121,
+            "itemName": "FAL特種槍托",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408140018|408140011",
+            "itemExchangeNumber": "3|2",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201040165,
+            "itemName": "FAL斜三角槍托",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408030014|408030003",
+            "itemExchangeNumber": "2|2",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060106,
+            "itemName": "30毫米導軌鏡架",
+            "itemPlayerLevel": 24,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 589,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060120,
+            "itemName": "34毫米混合鏡架",
+            "itemPlayerLevel": 24,
+            "itemExchangeMaterials": "408030017|408050007",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201060121,
+            "itemName": "34毫米準鏡環",
+            "itemPlayerLevel": 24,
+            "itemExchangeMaterials": 403010001,
+            "itemExchangeNumber": 582,
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201080041,
+            "itemName": "FAL帶孔前護木",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408060017|408010012",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201080060,
+            "itemName": "P90專用護木",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408100001|408070009",
+            "itemExchangeNumber": "1|4",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201100006,
+            "itemName": "FAL鏡架機匣蓋",
+            "itemPlayerLevel": 18,
+            "itemExchangeMaterials": "408060009|408060025",
+            "itemExchangeNumber": "1|1",
+            "itemJson": "corecomponents"
+        },
+        {
+            "itemID": 201110039,
+            "itemName": "M110加長槍管",
+            "itemPlayerLevel": 21,
+            "itemExchangeMaterials": "408070007|408060016",
+            "itemExchangeNumber": "1|2",
+            "itemJson": "corecomponents"
+        }
+    ],
+    "info": [
+        {
+            "itemID": "物品id",
+            "itemName": "物品名稱",
+            "itemPlayerLevel": "玩家所需等級",
+            "itemExchangeMaterials": "兌換所需物品",
+            "itemExchangeNumber": "兌換物品所需數量"
+        }
+    ],
+    "classify": [
+        {
+            "classifyName": "武器",
+            "classifyNameEN": "weapons"
+        },
+        {
+            "classifyName": "彈匣",
+            "classifyNameEN": "magazine"
+        },
+        {
+            "classifyName": "彈藥",
+            "classifyNameEN": "bullets"
+        },
+        {
+            "classifyName": "頭盔",
+            "classifyNameEN": "helmet"
+        },
+        {
+            "classifyName": "防彈衣",
+            "classifyNameEN": "armor"
+        },
+        {
+            "classifyName": "有甲彈掛",
+            "classifyNameEN": "armorhanging"
+        },
+        {
+            "classifyName": "耳機",
+            "classifyNameEN": "earphone"
+        },
+        {
+            "classifyName": "功能配件",
+            "classifyNameEN": "functionalcomponents"
+        },
+        {
+            "classifyName": "核心配件",
+            "classifyNameEN": "corecomponents"
+        }
+    ]
+}

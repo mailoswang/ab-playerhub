@@ -1,0 +1,105 @@
+{
+    "antigasmask": [
+        {
+            "itemName": "SH-3型防毒面具",
+            "itemID": 301150203,
+            "itemDesc": "格勒製造的通用防毒面具，為方便左撇子士兵，在兩側均設計了可拆卸端口，並附有轉接器，便於安裝不同型號的過濾器。",
+            "itemDefensePoison": "弱",
+            "itemTypesOfFire": 30,
+            "itemWeight": 0.5,
+            "itemSize": "2*2",
+            "itemGetWay": 2,
+            "itemDefenseFlash": "無"
+        },
+        {
+            "itemName": "RAL10通用防毒面具",
+            "itemID": 301150202,
+            "itemDesc": "為了保證在特殊環境下作業，零界點公司生產了大批RAL10通用防毒面具，沒想到居然可以有效應對催淚瓦斯的攻擊。",
+            "itemDefensePoison": "強",
+            "itemTypesOfFire": 35,
+            "itemWeight": 0.4,
+            "itemSize": "2*2",
+            "itemGetWay": 2,
+            "itemDefenseFlash": "中"
+        },
+        {
+            "itemName": "RAL20半面罩防毒面具",
+            "itemID": 301150206,
+            "itemDesc": "海上作戰單位首選的半面罩式防毒面具，由零界點公司生產，目鏡採用聚碳酸酯材料，可防止紫外線和強光。另裝配有新型過濾罐。",
+            "itemDefensePoison": "強",
+            "itemTypesOfFire": 35,
+            "itemWeight": 0.6,
+            "itemSize": "2*2",
+            "itemGetWay": 2,
+            "itemDefenseFlash": "弱"
+        },
+        {
+            "itemName": "RAL40高級防毒面具",
+            "itemID": 301150205,
+            "itemDesc": "零界點公司製造的雙罐式防毒面具，面罩組件由氯化丁基橡膠與 矽膠混合物製成，可防止腐蝕及滲透。擁有高度的靈活性和舒適性，可長時間使用。因其出色的設計而廣受歡迎。\r\n\r\n",
+            "itemDefensePoison": "強",
+            "itemTypesOfFire": 60,
+            "itemWeight": 0.8,
+            "itemSize": "2*2",
+            "itemGetWay": 2,
+            "itemDefenseFlash": "強"
+        },
+        {
+            "itemName": "SH-4型防毒面具",
+            "itemID": 301150204,
+            "itemDesc": "由格勒工業所設計的新型緊湊型組合面罩，比前代擁有更大的目鏡，是一款全面罩。雙螺紋的銜接適配裝置給予最嚴密的防護。",
+            "itemDefensePoison": "中",
+            "itemTypesOfFire": 45,
+            "itemWeight": 0.5,
+            "itemSize": "2*2",
+            "itemGetWay": 2,
+            "itemDefenseFlash": "強"
+        },
+        {
+            "itemName": "RAL全面罩防毒面具",
+            "itemID": 301150201,
+            "itemDesc": "零界點公司使用堅固的溴化丁基橡膠生產的面罩，具有出色的密封性與廣角視野，能夠確保使用者的安全和視野。",
+            "itemDefensePoison": "強",
+            "itemTypesOfFire": 45,
+            "itemWeight": 0.5,
+            "itemSize": "2*2",
+            "itemGetWay": 2,
+            "itemDefenseFlash": "無"
+        },
+        {
+            "itemName": "RAL大目鏡防毒面具",
+            "itemID": 301150207,
+            "itemDesc": "零界點公司設計的新一代防毒面具，面罩主體由專有的丁基混合材料製成，大目鏡設計使士兵擁有更廣闊的視野。",
+            "itemDefensePoison": "強",
+            "itemTypesOfFire": 55,
+            "itemWeight": 0.7,
+            "itemSize": "2*2",
+            "itemGetWay": 2,
+            "itemDefenseFlash": "中"
+        },
+        {
+            "itemName": "SW-5半面罩防毒面具",
+            "itemID": 301150212,
+            "itemDesc": "926裝備公司出品的高級半面防毒面具，擁有出眾的人體工程學設計，濾芯採用最新技術，在整體輕量化的同時，保證了可觀的防毒性能。",
+            "itemDefensePoison": "中",
+            "itemTypesOfFire": 40,
+            "itemWeight": 0.3,
+            "itemSize": "2*2",
+            "itemGetWay": 2,
+            "itemDefenseFlash": "無"
+        }
+    ],
+    "info": [
+        {
+            "itemName": "物品名",
+            "itemID": "物品id",
+            "itemDesc": "物品描述",
+            "itemDefensePoison": "防毒效果",
+            "itemDefenseFlash": "防閃光效果",
+            "itemTypesOfFire": "耐久度",
+            "itemWeight": "重量（KG）",
+            "itemSize": "所佔格子",
+            "itemGetWay": "獲取方式"
+        }
+    ]
+}

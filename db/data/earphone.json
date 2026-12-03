@@ -1,0 +1,135 @@
+{
+    "earphone": [
+        {
+            "itemName": "Com1戰術耳機",
+            "itemID": 301030002,
+            "itemDesc": "國際裝備公司出品的拾音降噪戰術耳機，隔絕爆破噪音保護聽覺，同時放大輕微聲音。適合CQB作戰和隱秘行動",
+            "itemWeight": 0.4,
+            "itemSize": "2*2",
+            "itemNoiseReduce": "弱",
+            "itemSoundPick": "弱",
+            "itemGetWay": "1|3|2",
+            "npcID": "6|2010101|0",
+            "itemGetCondition": 1
+        },
+        {
+            "itemName": "M32戰術耳機",
+            "itemID": 301030004,
+            "itemDesc": "環球聯合通訊公司生產的戰術耳機，曾大量裝備特勤人員。",
+            "itemWeight": 0.6,
+            "itemSize": "2*2",
+            "itemNoiseReduce": "弱",
+            "itemSoundPick": "中",
+            "itemGetWay": "3|2",
+            "npcID": 2030101,
+            "itemGetCondition": ""
+        },
+        {
+            "itemName": "Z038戰術耳機",
+            "itemID": 301030005,
+            "itemDesc": "國際裝備公司出品的拾音戰術耳機，採用跟符合人機工學的結構設計，佩戴的舒適感有很大提升。更大功率的拾音麥克風提高了監聽範圍",
+            "itemWeight": 0.65,
+            "itemSize": "2*2",
+            "itemNoiseReduce": "中",
+            "itemSoundPick": "中",
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemName": "GS2戰術耳機",
+            "itemID": 301030006,
+            "itemDesc": "聯合通訊公司的升級款戰術耳機，增加了低頻聲波的過濾加強處理功能，在對聲音位置的還原性上更好。",
+            "itemWeight": 0.8,
+            "itemSize": "2*2",
+            "itemNoiseReduce": "中",
+            "itemSoundPick": "強",
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemName": "指揮官A戰術耳機",
+            "itemID": 301030007,
+            "itemDesc": "聯合通訊公司高級戰術耳機產品，戰場指揮官和戰術大師的選擇。",
+            "itemWeight": 0.7,
+            "itemSize": "2*2",
+            "itemNoiseReduce": "強",
+            "itemSoundPick": "中",
+            "itemGetWay": "1|2",
+            "npcID": 6,
+            "itemGetCondition": 24
+        },
+        {
+            "itemName": "TSE靶場射擊耳機",
+            "itemID": 301030011,
+            "itemDesc": "被設計用於靶場環境的入耳式拾音降噪耳機，因其特殊的入耳佩戴方式，可與一些原本不相容耳機的頭盔配合使用。",
+            "itemWeight": 0.1,
+            "itemSize": "1x1",
+            "itemNoiseReduce": "中",
+            "itemSoundPick": "中",
+            "itemGetWay": "",
+            "npcID": "",
+            "itemGetCondition": ""
+        }
+    ],
+    "info": [
+        {
+            "itemName": "物品名",
+            "itemID": "物品id",
+            "itemDesc": "物品描述",
+            "itemWeight": "重量（KG）",
+            "itemSize": "所佔格子",
+            "itemNoiseReduce": "降噪度",
+            "itemSoundPick": "拾音度",
+            "itemGetWay": "獲取方式",
+            "npcID": "聯絡人/boss id",
+            "itemGetCondition": "獲取條件",
+            "itemLevel": "防彈級別",
+            "itemMaterialId": "材質id",
+            "itemMaterialName": "材質",
+            "itemProtect": "防護部位",
+            "itemTypesOfFire": "耐久度",
+            "itemEngonomics": "人機工效",
+            "itemMoveSpeed": "移動速度",
+            "itemSoundBlock": "聽力影響",
+            "itemMutex": "互斥關係",
+            "itemAccessories": "可裝接配件",
+            "itemCapacity": "總容量"
+        }
+    ],
+    "material": [
+        {
+            "id": 1,
+            "name": "芳綸"
+        },
+        {
+            "id": 2,
+            "name": "聚乙烯"
+        },
+        {
+            "id": 3,
+            "name": "鈦"
+        },
+        {
+            "id": 4,
+            "name": "鋁"
+        },
+        {
+            "id": 5,
+            "name": "複合材料"
+        },
+        {
+            "id": 6,
+            "name": "裝甲鋼"
+        },
+        {
+            "id": 7,
+            "name": "陶瓷"
+        },
+        {
+            "id": 8,
+            "name": "玻璃"
+        }
+    ]
+}

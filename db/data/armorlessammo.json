@@ -1,0 +1,314 @@
+{
+    "armorlessammo": [
+        {
+            "itemID": 301010102,
+            "itemName": "ALS攜行彈掛",
+            "itemDesc": "過往的戰爭中大量生產和裝備的單兵攜行掛具。帆布和棉麻材料，結實耐磨。",
+            "itemWeight": 0.8,
+            "itemSize": "2*3",
+            "itemCapacity": 6,
+            "itemGetWay": 1,
+            "npcID": 3,
+            "itemGetCondition": 1
+        },
+        {
+            "itemID": 301010101,
+            "itemName": "狩獵馬甲",
+            "itemDesc": "漁夫和狩獵愛好者的必備馬甲，不論是小刀指南針還是大號鹿彈都可以裝。簡單實用",
+            "itemWeight": 0.4,
+            "itemSize": "2*3",
+            "itemCapacity": 6,
+            "itemGetWay": 1,
+            "npcID": 3,
+            "itemGetCondition": 1
+        },
+        {
+            "itemID": 301010109,
+            "itemName": "926輕型胸掛",
+            "itemDesc": "926裝備公司生產的輕量型攜載掛具，符合人機工學的設計。適合攜帶少量小口徑彈匣或者一些必要的醫療物品。",
+            "itemWeight": 0.6,
+            "itemSize": "3*2",
+            "itemCapacity": 8,
+            "itemGetWay": "1|3",
+            "npcID": "3|2020101",
+            "itemGetCondition": 7
+        },
+        {
+            "itemID": 301010103,
+            "itemName": "BH步兵胸掛",
+            "itemDesc": "零界點裝備公司生產的通用型軍用攜行掛具。使用簡單，容量適中。",
+            "itemWeight": 1,
+            "itemSize": "3*3",
+            "itemCapacity": 10,
+            "itemGetWay": 1,
+            "npcID": 3,
+            "itemGetCondition": 11
+        },
+        {
+            "itemID": 301010110,
+            "itemName": "RAP簡易彈掛",
+            "itemDesc": "格勒製造的輕量型軍用攜行掛具，簡單實用。曾經大量裝備安保單位和內務部門。",
+            "itemWeight": 1.3,
+            "itemSize": "3*3",
+            "itemCapacity": 14,
+            "itemGetWay": 1,
+            "npcID": 3,
+            "itemGetCondition": 11
+        },
+        {
+            "itemID": 301010104,
+            "itemName": "BH2型胸掛",
+            "itemDesc": "零界點裝備公司生產的BH型彈掛升級版本，增加了一些額外的容納空間",
+            "itemWeight": 0.9,
+            "itemSize": "3*3",
+            "itemCapacity": 12,
+            "itemGetWay": 3,
+            "npcID": 2030101,
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 301010105,
+            "itemName": "衝鋒手2型彈掛",
+            "itemDesc": "格勒製造的標準型軍用攜行掛具，針對大容量軍用步槍的彈匣做出擴容設計。一線戰鬥人員必備",
+            "itemWeight": 1.4,
+            "itemSize": "4*3",
+            "itemCapacity": 12,
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 301010107,
+            "itemName": "926獵手背心",
+            "itemDesc": "926裝備公司生產的專業型野戰背心。充分考慮野外作戰和生存的需要。可以裝載大量彈藥和生存物資。",
+            "itemWeight": 1.5,
+            "itemSize": "4*3",
+            "itemCapacity": 14,
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 301010113,
+            "itemName": "B3通用彈掛",
+            "itemDesc": "歐特斯製造的軍用攜行掛具，被大量生產和裝備。美觀實用，AK系列步槍的好搭檔。",
+            "itemWeight": 1.5,
+            "itemSize": "4*3",
+            "itemCapacity": 16,
+            "itemGetWay": 3,
+            "npcID": 2010101,
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 301010108,
+            "itemName": "B4戰術彈掛",
+            "itemDesc": "歐特斯製造的軍用攜行掛具，B3系列的升級款式。可以應對更多使用情況",
+            "itemWeight": 1.7,
+            "itemSize": "3*4",
+            "itemCapacity": 15,
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 301010112,
+            "itemName": "FA多功能胸掛",
+            "itemDesc": "FA公司生產的多功能戰術攜行掛具。適合野戰單位使用。",
+            "itemWeight": 1.6,
+            "itemSize": "4*3",
+            "itemCapacity": 18,
+            "itemGetWay": 3,
+            "npcID": 2040101,
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 301010114,
+            "itemName": "衝鋒手3型戰術彈掛",
+            "itemDesc": "格勒製造的高級軍用攜行掛具，根據內務部單位實際戰鬥反饋，對容量和佈局都進行了升級。",
+            "itemWeight": 1.9,
+            "itemSize": "4*4",
+            "itemCapacity": 20,
+            "itemGetWay": 1,
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 301010106,
+            "itemName": "B6戰術彈掛",
+            "itemDesc": "歐特斯製造的高級軍用攜行掛具，主要針對海外市場。面料和做工都提升了檔次。價格也更貴了",
+            "itemWeight": 1.8,
+            "itemSize": "3*4",
+            "itemCapacity": 20,
+            "itemGetWay": 1,
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 301010111,
+            "itemName": "FA指揮官胸掛",
+            "itemDesc": "FA公司生產的指揮官系列戰術攜行掛具。專為精英單位設計，在滿足大量彈藥攜帶需求同時可以配裝各種戰術道具。",
+            "itemWeight": 1.9,
+            "itemSize": "3*4",
+            "itemCapacity": 20,
+            "itemGetWay": 1,
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 301010115,
+            "itemName": "衝鋒手4型戰術彈掛",
+            "itemDesc": "格勒製造的高級軍用攜行掛具，衝鋒手系列的升級款。主要面對海外市場，面料和設計都更加國際化。",
+            "itemWeight": 1.8,
+            "itemSize": "4*4",
+            "itemCapacity": 22,
+            "itemGetWay": 1,
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 301010116,
+            "itemName": "926高級野戰胸掛",
+            "itemDesc": "926裝備公司生產的專業型野戰背心升級款。唯一的缺點是使用者往往不知不覺攜帶了很多用不到的裝備。",
+            "itemWeight": 2,
+            "itemSize": "4*4",
+            "itemCapacity": 24,
+            "itemGetWay": 1,
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 301010117,
+            "itemName": "勤務戰術背心",
+            "itemDesc": "提供給非一線戰鬥人員使用的戰術背心，較大的容量是其主要特點，基本能夠滿足使用者的需求。",
+            "itemWeight": 0.7,
+            "itemSize": "3*3",
+            "itemCapacity": 12,
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 301010119,
+            "itemName": "牛皮摩托背心",
+            "itemDesc": "真牛皮製成的摩托背心，採用當下最流行的修身款式，兩側別緻的繫繩裝飾可調節鬆緊。頗受摩托車手和搖滾人士的喜愛。",
+            "itemWeight": 0.9,
+            "itemSize": "3*3",
+            "itemCapacity": 10,
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 301010118,
+            "itemName": "朋克摩托背心",
+            "itemDesc": "朋克風格的摩托車手背心，由頂級羊皮縫製，柔軟厚實，採用防靜電緞面裡襯，經典風格的刺繡使它更有格調。",
+            "itemWeight": 0.8,
+            "itemSize": "2*3",
+            "itemCapacity": 8,
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 301010124,
+            "itemName": "衝鋒手4C型戰術指揮彈掛",
+            "itemDesc": "格勒製造的高級軍用攜行掛具，衝鋒手4型的改良款。主要提供給北方安全聯合的高級軍官，面料和設計都大幅提高了舒適性。\r\n德爾文控制了軍港後，合作伙伴羅德里格斯向他贈送了這件彈掛。沒有了上級的掣肘，雙方的合作也擺在了牌面上。",
+            "itemWeight": 1.7,
+            "itemSize": "4*4",
+            "itemCapacity": 16,
+            "itemGetWay": 3,
+            "npcID": 2060101,
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 301010125,
+            "itemName": "B3護衛彈掛",
+            "itemDesc": "歐特斯製造的軍用攜行掛具，B3系列的改良款式之一。在整體設計上略作調整，增加了更多的掛載欄位。該彈掛主要供給於護衛部隊。",
+            "itemWeight": 1.6,
+            "itemSize": "4*3",
+            "itemCapacity": 14,
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 301010126,
+            "itemName": "B3戰術彈掛",
+            "itemDesc": "歐特斯製造的軍用攜行掛具，B3系列的改良款式之一。在裝載容量的設計上略作調整，使彈掛整體的重量更為輕便，適合快速作戰部隊裝配。",
+            "itemWeight": 1.4,
+            "itemSize": "4*3",
+            "itemCapacity": 14,
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 301010122,
+            "itemName": "926夜梟胸掛",
+            "itemDesc": "926裝備公司生產的頂級安保胸掛，夜梟胸掛採用整體性設計，優秀的人工機效設計在保證了大容量的同時，也兼顧了舒適度與保暖性，該胸掛可以滿足使用者在特種安保任務中的全部狀況。",
+            "itemWeight": 1.8,
+            "itemSize": "4*4",
+            "itemCapacity": 20,
+            "itemGetWay": "1|2",
+            "npcID": 3,
+            "itemGetCondition": "限時物品"
+        },
+        {
+            "itemID": 301010127,
+            "itemName": "FA便攜型胸掛",
+            "itemDesc": "由FA公司所生產的外銷型多功能攜行掛具，同時提供了優秀的人機體驗與掛載容量，是FA外售款型中的熱門產品。",
+            "itemWeight": 1.6,
+            "itemSize": "4*3",
+            "itemCapacity": 12,
+            "itemGetWay": 3,
+            "npcID": 2020101,
+            "itemGetCondition": ""
+        },
+        {
+            "itemID": 301010128,
+            "itemName": "游擊胸掛",
+            "itemDesc": "一款由帆布和棉麻材料製成的簡易胸掛，具有便於攜帶、耐髒耐磨、方便清洗等特點。南北戰事期間，南方陣線曾大批訂購了該款胸掛並配發給了前線士兵。",
+            "itemWeight": 1.6,
+            "itemSize": "3*4",
+            "itemCapacity": 12,
+            "itemGetWay": 2,
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+          {
+            "itemName": "叢林巡邏兵彈掛",
+            "itemID": 301010133,
+            "itemDesc": "在數年的叢林戰鬥後，第一先鋒總結了LRRP小組在戰鬥中使用胸掛的經驗，推出了這款保留胸部承載特點，並擴展附包以增加載荷的新一代產品。",
+            "itemWeight": 1.9,
+            "itemSize": "4x5",
+            "itemCapacity": 20,
+            "itemGetWay": "",
+            "npcID": "",
+            "itemGetCondition": ""
+        },
+        {
+            "itemName": "HGR偵察彈掛",
+            "itemID": 301010134,
+            "itemDesc": "國際裝備推出的偵察胸掛，通過對掛載系統和附包的設計，使其在結構緊湊的同時，也擁有了並不算差的裝載性能。",
+            "itemWeight": 1.5,
+            "itemSize": "4x3",
+            "itemCapacity": 16,
+            "itemGetWay": "",
+            "npcID": "",
+            "itemGetCondition": ""
+        }
+    ],
+    "info": [
+        {
+            "itemID": "物品ID",
+            "itemName": "物品名稱",
+            "itemDesc": "物品描述",
+            "itemWeight": "物品重量",
+            "itemSize": "所佔格子",
+            "itemCapacity": "總容量",
+            "itemGetWay": "獲取方式",
+            "npcID": "聯絡人/boss id",
+            "itemGetCondition": "獲取條件"
+        }
+    ]
+}

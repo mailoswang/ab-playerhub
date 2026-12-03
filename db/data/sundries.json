@@ -1,0 +1,1702 @@
+{
+    "sundries": [
+        {
+            "itemID": 408010001,
+            "itemName": "火柴",
+            "itemShortName": "火柴",
+            "itemDesc": "一盒容易受潮的火柴。",
+            "itemClassify": "易燃物品"
+        },
+        {
+            "itemID": 408010002,
+            "itemName": "打火機",
+            "itemShortName": "打火機",
+            "itemDesc": "一個十分常見的打火機。",
+            "itemClassify": "易燃物品"
+        },
+        {
+            "itemID": 408010003,
+            "itemName": "金屬火機",
+            "itemShortName": "金屬火機",
+            "itemDesc": "野營探險最可靠的夥伴之一，野外生存者的必備幫手。",
+            "itemClassify": "易燃物品"
+        },
+        {
+            "itemID": 408010004,
+            "itemName": "藍色火藥",
+            "itemShortName": "藍色火藥",
+            "itemDesc": "含有錫的火藥，是製作墨盒的原料。",
+            "itemClassify": "易燃物品"
+        },
+        {
+            "itemID": 408010005,
+            "itemName": "機油",
+            "itemShortName": "機油",
+            "itemDesc": "一般用於發動機，可以起到潤滑、防漏、防鏽、減震等作用。",
+            "itemClassify": "易燃物品"
+        },
+        {
+            "itemID": 408010006,
+            "itemName": "油桶",
+            "itemShortName": "油桶",
+            "itemDesc": "空的塑膠油桶，可以用來裝燃料。",
+            "itemClassify": "易燃物品"
+        },
+        {
+            "itemID": 408010007,
+            "itemName": "除鏽劑（需下架）",
+            "itemShortName": "除鏽劑",
+            "itemDesc": "家用除鏽劑，可以去除生鏽物件表面的鐵鏽，或者對金屬工具進行日常維護。",
+            "itemClassify": "易燃物品"
+        },
+        {
+            "itemID": 408010008,
+            "itemName": "丙烷罐",
+            "itemShortName": "丙烷罐",
+            "itemDesc": "丙烷是一種極易爆炸的氣體，常用於焊接。",
+            "itemClassify": "易燃物品"
+        },
+        {
+            "itemID": 408010009,
+            "itemName": "燃料桶",
+            "itemShortName": "燃料桶",
+            "itemDesc": "金屬燃料桶，用於盛放液體易燃材料。",
+            "itemClassify": "易燃物品"
+        },
+        {
+            "itemID": 408010010,
+            "itemName": "綠色火藥",
+            "itemShortName": "綠色火藥",
+            "itemDesc": "在燃燒過程中釋放大量能量的特殊火藥，非專業人士請勿接觸。",
+            "itemClassify": "易燃物品"
+        },
+        {
+            "itemID": 408010011,
+            "itemName": "紅色火藥",
+            "itemShortName": "紅色火藥",
+            "itemDesc": "含有稀有混合物的高級彈道火藥。",
+            "itemClassify": "易燃物品"
+        },
+        {
+            "itemID": 408010012,
+            "itemName": "煤油燈",
+            "itemShortName": "煤油燈",
+            "itemDesc": "一盞老舊的煤油燈，可以提供較為穩定的光源。",
+            "itemClassify": "易燃物品"
+        },
+        {
+            "itemID": 408010013,
+            "itemName": "蠟燭",
+            "itemShortName": "蠟燭",
+            "itemDesc": "由石蠟製造的廉價照明工具，燃燒時會發出微弱光亮。",
+            "itemClassify": "易燃物品"
+        },
+        {
+            "itemID": 408020001,
+            "itemName": "螺母",
+            "itemShortName": "螺母",
+            "itemDesc": "普通的螺母，看起來沒什麼特別的地方。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020002,
+            "itemName": "螺釘",
+            "itemShortName": "螺釘",
+            "itemDesc": "裝床架和造火箭都需要用到的東西。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020003,
+            "itemName": "膠帶",
+            "itemShortName": "膠帶",
+            "itemDesc": "一捆膠帶，打包時很有用。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020004,
+            "itemName": "波紋管",
+            "itemShortName": "波紋管",
+            "itemDesc": "盥洗室常用的排水管。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020005,
+            "itemName": "防水膠帶",
+            "itemShortName": "防水膠帶",
+            "itemDesc": "有著防水功能的膠帶。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020006,
+            "itemName": "一盒釘子",
+            "itemShortName": "一盒釘子",
+            "itemDesc": "一盒釘子，可以用來搭建帳篷。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020007,
+            "itemName": "有機玻璃",
+            "itemShortName": "有機玻璃",
+            "itemDesc": "一種高分子透明材料，俗稱亞克力，具有較好的透明性、化學穩定性、力學性能和耐性。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020008,
+            "itemName": "軟管",
+            "itemShortName": "軟管",
+            "itemDesc": "經常在花園中使用的軟管。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020009,
+            "itemName": "泡沫膠",
+            "itemShortName": "泡沫膠",
+            "itemDesc": "常用來填補房屋裂縫的發泡膠。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020010,
+            "itemName": "密封泡沫",
+            "itemShortName": "密封泡沫",
+            "itemDesc": "搭配泡沫槍使用的密封泡沫，用於防止房屋漏水。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020011,
+            "itemName": "矽膠管",
+            "itemShortName": "矽膠管",
+            "itemDesc": "直徑20毫米的矽膠軟管，是常見的建築材料。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020012,
+            "itemName": "電線",
+            "itemShortName": "電線",
+            "itemDesc": "十分常見的電線。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020013,
+            "itemName": "T型插頭",
+            "itemShortName": "T型插頭",
+            "itemDesc": "電子產品的連接頭。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020014,
+            "itemName": "電纜",
+            "itemShortName": "電纜",
+            "itemDesc": "增強型電纜，專門用於對強度有極高要求的系統。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020015,
+            "itemName": "耐衝擊硬膠",
+            "itemShortName": "耐衝擊硬膠",
+            "itemDesc": "耐衝擊級塑膠硬膠，可用於製作電器外殼。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020016,
+            "itemName": "防彈膠",
+            "itemShortName": "防彈膠",
+            "itemDesc": "一種可以防彈的熱塑性工程塑膠。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020017,
+            "itemName": "一袋水泥",
+            "itemShortName": "水泥",
+            "itemDesc": "由本地公司生產的一袋建築用水泥。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020018,
+            "itemName": "黃銅管",
+            "itemShortName": "黃銅管",
+            "itemDesc": "黃銅製金屬管，絕佳的供水管道。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020019,
+            "itemName": "鈦合金板",
+            "itemShortName": "鈦合金板",
+            "itemDesc": "一款高強度TC4鈦合金板。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020020,
+            "itemName": "鋼管",
+            "itemShortName": "鋼管",
+            "itemDesc": "一根結實的鋼管。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020021,
+            "itemName": "橡膠墊",
+            "itemShortName": "橡膠墊",
+            "itemDesc": "十分厚實的橡膠墊塊。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020022,
+            "itemName": "吸音板材",
+            "itemShortName": "吸音板材",
+            "itemDesc": "一塊高級吸音裝飾板材，常見於各類聲學場所，可以有效緩和噪聲。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020024,
+            "itemName": "橡木片",
+            "itemShortName": "橡木片",
+            "itemDesc": "由切削打磨加工而成的橡木片，是常見的建築材料。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408020025,
+            "itemName": "隔音棉",
+            "itemShortName": "隔音棉",
+            "itemDesc": "海外進口的隔音棉，在吸收噪音的同時，還具有良好的防水、隔熱效果。",
+            "itemClassify": "建築材料"
+        },
+        {
+            "itemID": 408030001,
+            "itemName": "資料硬碟",
+            "itemShortName": "資料硬碟",
+            "itemDesc": "有加固外殼的SAS硬碟驅動器，用於工業中的資料儲存。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030002,
+            "itemName": "CPU",
+            "itemShortName": "CPU",
+            "itemDesc": "電腦的中央處理器。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030003,
+            "itemName": "電源線",
+            "itemShortName": "電源線",
+            "itemDesc": "給電腦供電的電源線。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030004,
+            "itemName": "顯示卡",
+            "itemShortName": "顯示卡",
+            "itemDesc": "民用的顯示卡，有了它，電腦便可以流暢地運行掃雷遊戲。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030005,
+            "itemName": "GPU",
+            "itemShortName": "GPU",
+            "itemDesc": "是顯示卡的核心組件。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030006,
+            "itemName": "CPU風扇",
+            "itemShortName": "CPU風扇",
+            "itemDesc": "專門用於CPU降溫的風扇。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030007,
+            "itemName": "破損的螢幕",
+            "itemShortName": "破損的螢幕",
+            "itemDesc": "表面破損的螢幕，其內部仍包含許多有用的微電子零件。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030008,
+            "itemName": "完好的螢幕",
+            "itemShortName": "完好的螢幕",
+            "itemDesc": "可以作為訊號視覺化設備，用於監視系統中。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030009,
+            "itemName": "PSU電源",
+            "itemShortName": "PSU電源",
+            "itemDesc": "電腦的供電單元，是一種電能轉換類的電源。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030010,
+            "itemName": "USB轉接器",
+            "itemShortName": "USB轉接器",
+            "itemDesc": "帶USB輸出口的電池充電器。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030011,
+            "itemName": "手寫板",
+            "itemShortName": "手寫板",
+            "itemDesc": "連接電腦的手寫繪圖輸入設備，部分附帶鍵盤模組。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030012,
+            "itemName": "機械硬碟",
+            "itemShortName": "機械硬碟",
+            "itemDesc": "已經損壞的機械硬碟，裡面的磁鐵看起來還有點用。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030013,
+            "itemName": "固態硬碟",
+            "itemShortName": "固態硬碟",
+            "itemDesc": "固態硬碟。用於儲存資料，具有極強的讀寫性能。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030014,
+            "itemName": "晶片處理器",
+            "itemShortName": "晶片處理器",
+            "itemDesc": "是一個科技含量極高的專用裝置處理器，價格高昂。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030015,
+            "itemName": "電容",
+            "itemShortName": "電容",
+            "itemDesc": "各種電氣電容器，常在電機工程中使用。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030016,
+            "itemName": "記憶體條",
+            "itemShortName": "記憶體條",
+            "itemDesc": "一條價格便宜的記憶體條。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030017,
+            "itemName": "電路板",
+            "itemShortName": "電路板",
+            "itemDesc": "電子設備中最常見的組件之一。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030018,
+            "itemName": "U盤",
+            "itemShortName": "U盤",
+            "itemDesc": "一個大容量U盤，疑似存有重要資料。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030019,
+            "itemName": "專用電路板",
+            "itemShortName": "專用電路板",
+            "itemDesc": "專用車輛和系統中使用的電子零件。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030020,
+            "itemName": "軟盤",
+            "itemShortName": "軟盤",
+            "itemDesc": "用於儲存資料的高CP 值選擇。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030021,
+            "itemName": "半導體晶片",
+            "itemShortName": "半導體晶片",
+            "itemDesc": "一塊超高速晶片，高精度電子儀器的核心器件。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030022,
+            "itemName": "老式散熱器",
+            "itemShortName": "老式散熱器",
+            "itemDesc": "略有年代感的老式散熱器，可以為部分電子元件提供散熱。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030023,
+            "itemName": "軟盤讀卡器",
+            "itemShortName": "軟盤讀卡器",
+            "itemDesc": "軟盤讀卡器，可以讀取軟盤內的資訊。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408030024,
+            "itemName": "vga連接線",
+            "itemShortName": "vga連接線",
+            "itemDesc": "海外生產的vga連接線，因為傳輸效果穩定，被當地專業人士所青睞。",
+            "itemClassify": "電腦配件"
+        },
+        {
+            "itemID": 408040001,
+            "itemName": "電池",
+            "itemShortName": "電池",
+            "itemDesc": "廣泛用於各種便攜設備的電池。",
+            "itemClassify": "能源物品"
+        },
+        {
+            "itemID": 408040002,
+            "itemName": "D型電池",
+            "itemShortName": "D型電池",
+            "itemDesc": "大號D型電池，常用於功率比較大的設備",
+            "itemClassify": "能源物品"
+        },
+        {
+            "itemID": 408040003,
+            "itemName": "手機電池",
+            "itemShortName": "手機電池",
+            "itemDesc": "可重複使用的充電電池。",
+            "itemClassify": "能源物品"
+        },
+        {
+            "itemID": 408040004,
+            "itemName": "汽車蓄電池",
+            "itemShortName": "汽車蓄電池",
+            "itemDesc": "汽車蓄電池。商人們經常轉售它們。",
+            "itemClassify": "能源物品"
+        },
+        {
+            "itemID": 408040005,
+            "itemName": "專用電池組",
+            "itemShortName": "專用電池組",
+            "itemDesc": "專用的電池組，價格昂貴，質量可靠。",
+            "itemClassify": "能源物品"
+        },
+        {
+            "itemID": 408040006,
+            "itemName": "太陽能板",
+            "itemShortName": "太陽能板",
+            "itemDesc": "太陽能發電系統中的核心部分，在陰天時工作效率會降低。",
+            "itemClassify": "能源物品"
+        },
+        {
+            "itemID": 408040007,
+            "itemName": "移動電源",
+            "itemShortName": "移動電源",
+            "itemDesc": "可充電的大容量電池。",
+            "itemClassify": "能源物品"
+        },
+        {
+            "itemID": 408050001,
+            "itemName": "電鑽",
+            "itemShortName": "電鑽",
+            "itemDesc": "一個被遺棄的電鑽，充電的接口已經被破壞。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050002,
+            "itemName": "捲尺",
+            "itemShortName": "捲尺",
+            "itemDesc": "用來測量長度的工具。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050003,
+            "itemName": "螺絲刀",
+            "itemShortName": "螺絲刀",
+            "itemDesc": "有些破舊的螺絲刀，看起來還能用。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050004,
+            "itemName": "扳手",
+            "itemShortName": "扳手",
+            "itemDesc": "雙頭扳手。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050005,
+            "itemName": "老虎鉗",
+            "itemShortName": "老虎鉗",
+            "itemDesc": "又名鋼絲鉗，本地工人多用其夾斷釘子和鐵絲。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050006,
+            "itemName": "工具套組",
+            "itemShortName": "工具套組",
+            "itemDesc": "電工木工的知己，在戰亂地區十分稀有。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050007,
+            "itemName": "大力剪",
+            "itemShortName": "大力剪",
+            "itemDesc": "當地園林工人用於修剪冗餘樹枝的工具。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050008,
+            "itemName": "花剪",
+            "itemShortName": "花剪",
+            "itemDesc": "修剪花園的專用剪刀。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050009,
+            "itemName": "液壓電動鋼筋剪",
+            "itemShortName": "鋼筋剪",
+            "itemDesc": "內置電動液壓裝置，當地建築工人用其剪斷鋼筋。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050010,
+            "itemName": "錐子",
+            "itemShortName": "錐子",
+            "itemDesc": "很關鍵的工具，能發揮意想不到的作用。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050011,
+            "itemName": "管鉗",
+            "itemShortName": "管鉗",
+            "itemDesc": "用於切割水管的管鉗。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050012,
+            "itemName": "多功能工具",
+            "itemShortName": "多功能工具",
+            "itemDesc": "深受當地工人的喜愛。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050013,
+            "itemName": "工具箱",
+            "itemShortName": "工具箱",
+            "itemDesc": "一個常用的多功能工具包。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050014,
+            "itemName": "工具盒",
+            "itemShortName": "工具盒",
+            "itemDesc": "多功能工具套件。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050015,
+            "itemName": "磁鐵",
+            "itemShortName": "磁鐵",
+            "itemDesc": "手工製作的磁鐵，用途非常廣泛。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050016,
+            "itemName": "靜電膠帶",
+            "itemShortName": "靜電膠帶",
+            "itemDesc": "電路作業常用的的靜電膠帶，適用於粘貼靜電敏感器件。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050019,
+            "itemName": "鼓風機",
+            "itemShortName": "鼓風機",
+            "itemDesc": "一個小型鼓風機。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050020,
+            "itemName": "火花塞",
+            "itemShortName": "火花塞",
+            "itemDesc": "汽油內燃機所使用的火花塞。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050021,
+            "itemName": "桿秤",
+            "itemShortName": "桿秤",
+            "itemDesc": "來自東方的質量稱量簡易衡器，看起來有些年頭。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050022,
+            "itemName": "手電筒",
+            "itemShortName": "手電筒",
+            "itemDesc": "可照明的鎢絲手電筒，必要時可以用來防身。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050023,
+            "itemName": "高能手電筒",
+            "itemShortName": "高能手電",
+            "itemDesc": "能照亮黑暗的角落，也能照亮寂靜的長夜。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050026,
+            "itemName": "液壓扳手",
+            "itemShortName": "液壓扳手",
+            "itemDesc": "使用高強度合金製作的液壓扳手，能夠在小空間內快速緊固螺栓。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050027,
+            "itemName": "緩降器",
+            "itemShortName": "緩降器",
+            "itemDesc": "用於安全逃生的緩降器，固定後能夠讓使用者從高速安全緩速降落至地面。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050028,
+            "itemName": "安全錘",
+            "itemShortName": "安全錘",
+            "itemDesc": "輕便的安全錘，特殊的尖端錘頭設計能夠幫助使用者快速擊碎硬質表面。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050029,
+            "itemName": "便攜式千斤頂",
+            "itemShortName": "千斤頂",
+            "itemDesc": "小型液壓千斤頂，能夠滿足一定重量範圍內物體的抬升需求。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050030,
+            "itemName": "通槍工具組",
+            "itemShortName": "通槍工具組",
+            "itemDesc": "家用通槍工具組，能夠輕鬆解決管道疏通問題。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050031,
+            "itemName": "機油壺",
+            "itemShortName": "機油壺",
+            "itemDesc": "外形小巧的機油壺，可以用於家用電器的日常養護。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408050032,
+            "itemName": "打膠槍",
+            "itemShortName": "打膠槍",
+            "itemDesc": "家用膠槍，以手力按壓動板實現打膠，但打膠效率偏低。",
+            "itemClassify": "工具"
+        },
+        {
+            "itemID": 408060001,
+            "itemName": "牙膏",
+            "itemShortName": "牙膏",
+            "itemDesc": "隨處可見的普通牙膏。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060002,
+            "itemName": "殺蟲劑",
+            "itemShortName": "殺蟲劑",
+            "itemDesc": "消滅蟑螂和螞蟻的利器，別噴到自己的眼睛。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060003,
+            "itemName": "表面清潔劑",
+            "itemShortName": "清潔劑",
+            "itemDesc": "一般用於洗滌衣物、用具或清潔傢俱，是一種高效的清潔產品",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060004,
+            "itemName": "漂白劑",
+            "itemShortName": "漂白劑",
+            "itemDesc": "特殊的去汙劑和漂白劑。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060005,
+            "itemName": "管道疏通劑",
+            "itemShortName": "疏通劑",
+            "itemDesc": "能解決管道內小體積的堵塞物，是針對廚衛管道的清潔產品，",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060006,
+            "itemName": "肥皂",
+            "itemShortName": "肥皂",
+            "itemDesc": "一塊普通的肥皂，不可食用。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060007,
+            "itemName": "衛生紙",
+            "itemShortName": "衛生紙",
+            "itemDesc": "一卷乾淨的雙層衛生紙。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060008,
+            "itemName": "車用尿素",
+            "itemShortName": "車用尿素",
+            "itemDesc": "又稱柴油機尾氣處理液，是針對尾氣處理的清潔消耗品。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060009,
+            "itemName": "咖啡罐",
+            "itemShortName": "咖啡罐",
+            "itemDesc": "密封良好的咖啡罐，看起來還可以保存很久。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060010,
+            "itemName": "茶包",
+            "itemShortName": "茶包",
+            "itemDesc": "聞起來有些發苦的綠茶。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060011,
+            "itemName": "膠水",
+            "itemShortName": "膠水",
+            "itemDesc": "用於日常粘合物體，在低溫環境下容易結成固體。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060012,
+            "itemName": "洗髮液",
+            "itemShortName": "洗髮液",
+            "itemDesc": "甜瓜香味的洗髮液。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060013,
+            "itemName": "水壺",
+            "itemShortName": "水壺",
+            "itemDesc": "普通的金屬水壺，外出的人經常用它攜帶乾淨的水。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060016,
+            "itemName": "節能燈",
+            "itemShortName": "節能燈",
+            "itemDesc": "與白熾燈相比，有更高的發光效率。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060017,
+            "itemName": "紫外線燈",
+            "itemShortName": "紫外線燈",
+            "itemDesc": "紫外線燈是一種家用燈泡，發出人眼看不見的光源。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060018,
+            "itemName": "燈泡",
+            "itemShortName": "燈泡",
+            "itemDesc": "常用的白熾燈泡。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060019,
+            "itemName": "撲克牌",
+            "itemShortName": "撲克牌",
+            "itemDesc": "一副落滿塵灰但未拆封的撲克牌。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060020,
+            "itemName": "玻璃彈子",
+            "itemShortName": "玻璃彈子",
+            "itemDesc": "一些彩色的玻璃珠，孩童時代的伴侶。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060021,
+            "itemName": "相框",
+            "itemShortName": "相框",
+            "itemDesc": "老舊的木製相框，也許曾經保存過珍貴的回憶。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060023,
+            "itemName": "鐵鉛筆盒",
+            "itemShortName": "鐵鉛筆盒",
+            "itemDesc": "粗糙的鐵製鉛筆盒，同其他物品碰撞會發出響聲。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060024,
+            "itemName": "發條小汽車",
+            "itemShortName": "發條小汽車",
+            "itemDesc": "深受兒童喜愛的發條小汽車。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060025,
+            "itemName": "搪瓷杯",
+            "itemShortName": "搪瓷杯",
+            "itemDesc": "堅固且保溫的搪瓷杯，是常見的生活物資。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060026,
+            "itemName": "化纖",
+            "itemShortName": "化纖",
+            "itemDesc": "化學纖維布料，是石油工業的副產品。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060027,
+            "itemName": "呢絨布",
+            "itemShortName": "呢絨布",
+            "itemDesc": "羊毛織成的高檔布料。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060028,
+            "itemName": "麻布",
+            "itemShortName": "麻布",
+            "itemDesc": "一款由亞麻纖維製成的布料。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060029,
+            "itemName": "面巾紙",
+            "itemShortName": "面巾紙",
+            "itemDesc": "一包面巾紙，可以使用數次。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060030,
+            "itemName": "遊戲卡帶",
+            "itemShortName": "遊戲卡帶",
+            "itemDesc": "一款遊戲卡帶。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060031,
+            "itemName": "捲筆刀",
+            "itemShortName": "捲筆刀",
+            "itemDesc": "一款用於削鉛筆的刀具。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060032,
+            "itemName": "針線包",
+            "itemShortName": "針線包",
+            "itemDesc": "簡易的針線包，可以縫補較小的衣物裂口。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060033,
+            "itemName": "棉布",
+            "itemShortName": "棉布",
+            "itemDesc": "潔白柔軟的棉布，是人們生活中的必需品之一。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060035,
+            "itemName": "香水",
+            "itemShortName": "香水",
+            "itemDesc": "一瓶進口的紀念款山脈淡香水，使用時需避開眼部。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060036,
+            "itemName": "剃鬚刀",
+            "itemShortName": "剃鬚刀",
+            "itemDesc": "一把簡易剃鬚刀，需配合泡沫並調整接觸角度才可達到最優效果。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060037,
+            "itemName": "助聽器",
+            "itemShortName": "助聽器",
+            "itemDesc": "一個迷你助聽器，能夠幫助殘障人士進行日常對話，並不能當作戰術耳機使用。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060038,
+            "itemName": "除鏽劑",
+            "itemShortName": "除鏽劑",
+            "itemDesc": "家用除鏽劑，可以去除生鏽物件表面的鐵鏽，或者對金屬工具進行日常維護。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060039,
+            "itemName": "腕錶",
+            "itemShortName": "腕錶",
+            "itemDesc": "當地老牌錶廠所製作的普通腕錶，質量普通、CP 值高，主要面向前來度假、旅遊的外來遊客。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060040,
+            "itemName": "馬用鐵梳",
+            "itemShortName": "馬用鐵梳",
+            "itemDesc": "當地人梳理馬毛的特製鐵梳，常見於牧場或馬廄。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060041,
+            "itemName": "小袋肥料",
+            "itemShortName": "小袋肥料",
+            "itemDesc": "海外進口的小袋肥料，CP 值高，被當地農戶廣泛使用。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060042,
+            "itemName": "遮雨篷布",
+            "itemShortName": "遮雨篷布",
+            "itemDesc": "野外露營時用的遮雨棚布，能夠有效應對下雨天氣。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060043,
+            "itemName": "電影膠片",
+            "itemShortName": "電影膠片",
+            "itemDesc": "海外引入的電影膠片，如今已無法正常使用。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060044,
+            "itemName": "手持補光燈",
+            "itemShortName": "手持補光燈",
+            "itemDesc": "手持型補光燈，在缺乏光照度的環境下進行燈光補償。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060045,
+            "itemName": "一袋種子",
+            "itemShortName": "一袋種子",
+            "itemDesc": "一袋作物種子，經由塑膠袋進行密封保存。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060046,
+            "itemName": "便攜酒精爐",
+            "itemShortName": "便攜酒精爐",
+            "itemDesc": "便攜式酒精爐，能夠在野外環境簡單生火，是露營的常備物件之一。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408060047,
+            "itemName": "露營燈",
+            "itemShortName": "露營燈",
+            "itemDesc": "防水露營燈，能為夜晚的營地提供一個可靠的光源。",
+            "itemClassify": "生活用品"
+        },
+        {
+            "itemID": 408070001,
+            "itemName": "注射用葡萄糖",
+            "itemShortName": "葡萄糖",
+            "itemDesc": "當地醫院常備的輸液包，可以維持病人的體液平衡。",
+            "itemClassify": "醫療用品"
+        },
+        {
+            "itemID": 408070002,
+            "itemName": "針管",
+            "itemShortName": "針管",
+            "itemDesc": "無菌包裝的一次性注射工具。",
+            "itemClassify": "醫療用品"
+        },
+        {
+            "itemID": 408070003,
+            "itemName": "體溫槍",
+            "itemShortName": "體溫槍",
+            "itemDesc": "一種用於快速檢查體溫的醫療設備。",
+            "itemClassify": "醫療用品"
+        },
+        {
+            "itemID": 408070004,
+            "itemName": "生理鹽水",
+            "itemShortName": "生理鹽水",
+            "itemDesc": "NaCl生理鹽水。",
+            "itemClassify": "醫療用品"
+        },
+        {
+            "itemID": 408070005,
+            "itemName": "雙氧水",
+            "itemShortName": "雙氧水",
+            "itemDesc": "醫用雙氧水，一般被醫院護士用於快速消毒。",
+            "itemClassify": "醫療用品"
+        },
+        {
+            "itemID": 408070006,
+            "itemName": "醫用雜物盒",
+            "itemShortName": "醫用雜物盒",
+            "itemDesc": "含有諸多醫用物品的雜物盒。",
+            "itemClassify": "醫療用品"
+        },
+        {
+            "itemID": 408070007,
+            "itemName": "藥物霧化吸入器",
+            "itemShortName": "霧化吸入器",
+            "itemDesc": "將藥液霧化成微小顆粒，通過呼吸吸入的方式進入呼吸道，從而達到治療目的。",
+            "itemClassify": "醫療用品"
+        },
+        {
+            "itemID": 408070008,
+            "itemName": "醫用海綿",
+            "itemShortName": "醫用海綿",
+            "itemDesc": "手術中常用的醫療耗材，具有充當填充物，快速修復創口等功效。",
+            "itemClassify": "醫療用品"
+        },
+        {
+            "itemID": 408070009,
+            "itemName": "醫用剪刀",
+            "itemShortName": "醫用剪刀",
+            "itemDesc": "一把醫用手術剪刀。",
+            "itemClassify": "醫療用品"
+        },
+        {
+            "itemID": 408070010,
+            "itemName": "生物樣本",
+            "itemShortName": "生物樣本",
+            "itemDesc": "某間診所流出的未知生物樣本，市場中一直有人在收購。",
+            "itemClassify": "醫療用品"
+        },
+        {
+            "itemID": 408070011,
+            "itemName": "消毒水",
+            "itemShortName": "消毒水",
+            "itemDesc": "常見的消毒水。",
+            "itemClassify": "醫療用品"
+        },
+        {
+            "itemID": 408080001,
+            "itemName": "金豹雕像",
+            "itemShortName": "金豹雕像",
+            "itemDesc": "一尊飛馳的金質獵豹雕像。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080002,
+            "itemName": "紀念硬幣",
+            "itemShortName": "紀念硬幣",
+            "itemDesc": "有價值的紀念硬幣，可能是贗品。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080003,
+            "itemName": "花瓶",
+            "itemShortName": "花瓶",
+            "itemDesc": "看起來很昂貴的花瓶，上面記載了一個貴族的生活。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080004,
+            "itemName": "金手錶",
+            "itemShortName": "金手錶",
+            "itemDesc": "價值昂貴的金手錶，但時針貌似有些問題。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080008,
+            "itemName": "金獅雕像",
+            "itemShortName": "金獅雕像",
+            "itemDesc": "一尊價值不菲的金獅雕像。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080009,
+            "itemName": "座鐘",
+            "itemShortName": "座鐘",
+            "itemDesc": "工藝極其精巧的座鐘。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080010,
+            "itemName": "古董茶壺",
+            "itemShortName": "古董茶壺",
+            "itemDesc": "一件稀有的古董陶瓷茶壺。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080011,
+            "itemName": "銀徽章",
+            "itemShortName": "銀徽章",
+            "itemDesc": "有特殊寓意的銀色徽章。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080012,
+            "itemName": "銀片手鍊",
+            "itemShortName": "銀片手鍊",
+            "itemDesc": "做工粗糙的銀質手鍊。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080013,
+            "itemName": "金手鐲",
+            "itemShortName": "金手鐲",
+            "itemDesc": "做工粗糙的金手鐲。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080014,
+            "itemName": "宮廷銀器",
+            "itemShortName": "宮廷銀器",
+            "itemDesc": "海外流入的宮廷銀器，保存完好、做工精良，有極佳的收藏價值。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080015,
+            "itemName": "金絲邊眼鏡",
+            "itemShortName": "金絲邊眼鏡",
+            "itemDesc": "金邊的眼鏡，能夠體現佩戴者的身價。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080016,
+            "itemName": "集郵冊",
+            "itemShortName": "集郵冊",
+            "itemDesc": "用來妥善保存郵票的特製收藏冊。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080019,
+            "itemName": "唱片機",
+            "itemShortName": "唱片機",
+            "itemDesc": "用於播放唱片的電動設備。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080020,
+            "itemName": "懷錶",
+            "itemShortName": "懷錶",
+            "itemDesc": "工藝複雜的鏈式懷錶，後蓋紋飾精美。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080021,
+            "itemName": "郵票",
+            "itemShortName": "郵票",
+            "itemDesc": "寄送郵件的憑證，也能作為收藏品。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080022,
+            "itemName": "馬刺",
+            "itemShortName": "馬刺",
+            "itemDesc": "馬斯頓的兒子從小就想成為一名牛仔，於是馬斯頓拜托鄰鎮鐵匠打造了一對馬刺，想在孩子12歲生日當天，給他一個驚喜。孩子生日那天，他早早去鄰鎮鐵匠那裡取了馬刺。當他快回到農場的時候，突然聽到了槍炮聲。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080023,
+            "itemName": "裝飾金鍊",
+            "itemShortName": "金鍊",
+            "itemDesc": "一條當地工匠用歐特斯黃金所製作的金項鍊，簡單的結構與設計粗暴地展現著擁有者的財富與能力。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080024,
+            "itemName": "金塊",
+            "itemShortName": "金塊",
+            "itemDesc": "原材料來自歐特斯金礦場，經由當地專業的工坊冶煉而成；因為具有保值屬性，當地富人常在家中囤積此物。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080025,
+            "itemName": "鑽戒",
+            "itemShortName": "鑽戒",
+            "itemDesc": "昂貴的鑽石戒指，戒指表面鑲有一顆大塊的整鑽。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080026,
+            "itemName": "胸針",
+            "itemShortName": "胸針",
+            "itemDesc": "當地工匠製作的寶石胸針，雖然價格不菲，但因精美的造型，在當地的珠寶店中依然十分暢銷。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080027,
+            "itemName": "機密文件",
+            "itemShortName": "機密文件",
+            "itemDesc": "傳聞與某場事件的真相有關，是暗區中最神秘的文件，各方勢力都不惜花大價錢在市場中購買這份文件。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080028,
+            "itemName": "金魔方",
+            "itemShortName": "金魔方",
+            "itemDesc": "卡莫納歷史上最為出名的金匠在鍛造金飾時，突發奇想打造成了一個黃金魔方，後來黃金魔方隨著金匠一起從島上消失了。為了紀念這位傳奇工匠，後世的金匠們都開始仿製這個金魔方，結果金魔方靡然成風，成為了當地備受追捧的收藏品。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080029,
+            "itemName": "寶石項鍊",
+            "itemShortName": "寶石項鍊",
+            "itemDesc": "精選的寶石，搭配足量的歐特斯黃金，通過老練工匠的精湛的技藝，最終打造出了這條繁華炫目的寶石項鍊。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408080030,
+            "itemName": "金盃",
+            "itemShortName": "金盃",
+            "itemDesc": "經由工匠大家親手打造的金盃，在一場拍賣會上被賣出了驚人的價格，讓人們開始意識到卡莫納金器的收藏價值。",
+            "itemClassify": "收藏品"
+        },
+        {
+            "itemID": 408090001,
+            "itemName": "文件",
+            "itemShortName": "文件",
+            "itemDesc": "看上去像是已經廢棄了的文件。",
+            "itemClassify": "紙製品"
+        },
+        {
+            "itemID": 408090002,
+            "itemName": "硬皮本",
+            "itemShortName": "硬皮本",
+            "itemDesc": "老牌文具廠生產的硬皮本，深受當地富家子弟的喜愛。",
+            "itemClassify": "紙製品"
+        },
+        {
+            "itemID": 408090003,
+            "itemName": "筆記本",
+            "itemShortName": "筆記本",
+            "itemDesc": "一本筆記，裡面的字跡很難辨認。",
+            "itemClassify": "紙製品"
+        },
+        {
+            "itemID": 408090004,
+            "itemName": "維修手冊",
+            "itemShortName": "維修手冊",
+            "itemDesc": "一本沒有封面的維修手冊，裡面記錄了許多難以理解的公式與圖形，從一些能夠勉強識別的文字中，可以發現岡格尼爾四個字。傳聞最先是在農場發現了這本手冊。",
+            "itemClassify": "紙製品"
+        },
+        {
+            "itemID": 408090005,
+            "itemName": "檯曆",
+            "itemShortName": "檯曆",
+            "itemDesc": "紙質日曆，上面的每一天都有不同的意義。",
+            "itemClassify": "紙製品"
+        },
+        {
+            "itemID": 408090006,
+            "itemName": "連環畫",
+            "itemShortName": "連環畫",
+            "itemDesc": "極易攜帶的圖畫類通俗讀本。",
+            "itemClassify": "紙製品"
+        },
+        {
+            "itemID": 408090008,
+            "itemName": "暗區情報",
+            "itemShortName": "暗區情報",
+            "itemDesc": "記錄暗區戰鬥的筆記。",
+            "itemClassify": "紙製品"
+        },
+        {
+            "itemID": 408090009,
+            "itemName": "運貨單",
+            "itemShortName": "運貨單",
+            "itemDesc": "記錄別墅運貨員日常的日記本，內容看上去平平無奇，不知道為什麼會被運貨員貼身攜帶。\r\n活動限時道具，用於獎勵兌換。",
+            "itemClassify": "紙製品"
+        },
+        {
+            "itemID": 408100001,
+            "itemName": "氣體分析儀",
+            "itemShortName": "氣體分析儀",
+            "itemDesc": "科學家用於分析氣體中所含成分的分析儀。",
+            "itemClassify": "儀器儀表"
+        },
+        {
+            "itemID": 408100002,
+            "itemName": "氣密性檢測儀",
+            "itemShortName": "檢測儀",
+            "itemDesc": "本地生產的氣密性檢測儀，因價格便宜、設備簡單，深受工程師的喜愛。",
+            "itemClassify": "儀器儀表"
+        },
+        {
+            "itemID": 408100003,
+            "itemName": "壓力錶",
+            "itemShortName": "壓力錶",
+            "itemDesc": "測量壓力的裝置，但無法測量人的精神壓力。",
+            "itemClassify": "儀器儀表"
+        },
+        {
+            "itemID": 408100004,
+            "itemName": "萬用電表",
+            "itemShortName": "萬用電表",
+            "itemDesc": "看不出是計數器還是萬用電表。",
+            "itemClassify": "儀器儀表"
+        },
+        {
+            "itemID": 408100005,
+            "itemName": "濾波器",
+            "itemShortName": "濾波器",
+            "itemDesc": "裝甲車中使用的專用電源濾波器。",
+            "itemClassify": "儀器儀表"
+        },
+        {
+            "itemID": 408100007,
+            "itemName": "示波器",
+            "itemShortName": "示波器",
+            "itemDesc": "可以輔助使用者觀測電訊號的儀器。",
+            "itemClassify": "儀器儀表"
+        },
+        {
+            "itemID": 408100010,
+            "itemName": "整流器",
+            "itemShortName": "整流器",
+            "itemDesc": "把交流電轉換成直流電的裝置，也可以給蓄電池充電。",
+            "itemClassify": "儀器儀表"
+        },
+        {
+            "itemID": 408100011,
+            "itemName": "天線",
+            "itemShortName": "天線",
+            "itemDesc": "普通的民用接收天線，在當地只有少數家庭有安裝需求。",
+            "itemClassify": "儀器儀表"
+        },
+        {
+            "itemID": 408100012,
+            "itemName": "平衡儀",
+            "itemShortName": "平衡儀",
+            "itemDesc": "攝相機用平衡儀，用於照相、攝影時以穩定鏡頭。",
+            "itemClassify": "儀器儀表"
+        },
+        {
+            "itemID": 408100013,
+            "itemName": "測光表",
+            "itemShortName": "測光表",
+            "itemDesc": "測量光照強度的儀器，在滿足條件時，可以算出最佳曝光的光圈值。",
+            "itemClassify": "儀器儀表"
+        },
+        {
+            "itemID": 408120001,
+            "itemName": "武器零件",
+            "itemShortName": "武器零件",
+            "itemDesc": "武器拆解出的零件，可用於再次加工。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408120002,
+            "itemName": "炮彈",
+            "itemShortName": "炮彈",
+            "itemDesc": "高爆破片炮彈彈殼。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408120003,
+            "itemName": "傘繩",
+            "itemShortName": "傘繩",
+            "itemDesc": "降落傘傘繩，極其堅固可靠。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408120004,
+            "itemName": "安全繩",
+            "itemShortName": "安全繩",
+            "itemDesc": "安全繩是繩降運動中的生命線。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408120005,
+            "itemName": "軍用水壺",
+            "itemShortName": "軍用水壺",
+            "itemDesc": "鋁材質的軍用水壺，便於攜帶乾淨用水。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408120006,
+            "itemName": "過濾罐",
+            "itemShortName": "過濾罐",
+            "itemDesc": "防毒面具的過濾裝置，尚在使用期內。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408120007,
+            "itemName": "軍用羅盤",
+            "itemShortName": "軍用羅盤",
+            "itemDesc": "軍用羅盤儀，用於指示方向。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408120008,
+            "itemName": "測距望遠鏡",
+            "itemShortName": "測距望遠鏡",
+            "itemDesc": "該望遠鏡具有雷射測距功能。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408120009,
+            "itemName": "無線對講機",
+            "itemShortName": "無線對講機",
+            "itemDesc": "超短波頻段的手持無線對講機。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408120010,
+            "itemName": "軍用電台",
+            "itemShortName": "軍用電台",
+            "itemDesc": "年代久遠的電台，或許還能截獲有用情報。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408120011,
+            "itemName": "訊號接收器",
+            "itemShortName": "訊號接收器",
+            "itemDesc": "訊號接收器，用於接收訊號。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408120012,
+            "itemName": "訊號干擾器",
+            "itemShortName": "訊號干擾器",
+            "itemDesc": "組裝好的訊號干擾裝置。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408120013,
+            "itemName": "熱成像模組",
+            "itemShortName": "熱成像模組",
+            "itemDesc": "熱成像系統的元件。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408120014,
+            "itemName": "電台",
+            "itemShortName": "電台",
+            "itemDesc": "具有發送和接收無線電訊號的台站，常見於當地訊號站。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408120017,
+            "itemName": "水平儀",
+            "itemShortName": "水平儀",
+            "itemDesc": "用於測試水平與垂直位置的水平儀，為保證精度，在使用時需小心輕放。",
+            "itemClassify": "軍用物品"
+        },
+        {
+            "itemID": 408130001,
+            "itemName": "歷戰的徽章",
+            "itemShortName": "身份徽章",
+            "itemDesc": "一個劃痕累累的徽章，正面標誌早已佈滿劃痕。在雷諾伊爾眼裡，它早已不再象徵著榮耀。",
+            "itemClassify": "首領信物"
+        },
+        {
+            "itemID": 408130002,
+            "itemName": "養護如新的軍刀",
+            "itemShortName": "裝飾軍刀",
+            "itemDesc": "一把結構精巧的軍刀，用於戰鬥可能力有未逮。但對於阿賈克斯來說，當權者的認可遠比優秀的裝備更為重要。",
+            "itemClassify": "首領信物"
+        },
+        {
+            "itemID": 408130003,
+            "itemName": "弗雷德的婚戒",
+            "itemShortName": "婚戒",
+            "itemDesc": "一枚金製的戒指，被弗雷德貼身保存。雖然戒指的重量可以被感知，但它代表的人卻再也不會回來了。",
+            "itemClassify": "首領信物"
+        },
+        {
+            "itemID": 408130004,
+            "itemName": "手工製金幣",
+            "itemShortName": "金幣信物",
+            "itemDesc": "刻有圖樣的古金幣，很多地方早已磨損。多斯每日握住它，感受自己親手奪來的權與力。",
+            "itemClassify": "首領信物"
+        },
+        {
+            "itemID": 408130005,
+            "itemName": "作戰指南針",
+            "itemShortName": "作戰指南針",
+            "itemDesc": "精密的特種作戰指南針，可以幫助隊伍快速測定距離與方位角度。這枚指南針是科特曾經的隊長贈予他的離別禮物，科特曾用這枚指南針，在環境複雜的沙漠戰場中，帶領隊伍脫離險境。",
+            "itemClassify": "首領信物"
+        },
+        {
+            "itemID": 408130006,
+            "itemName": "指虎",
+            "itemShortName": "指虎",
+            "itemDesc": "一隻沉重的指虎，從它表面各異的劃痕，不難看出它的使用年限；同時略顯光澤的質感，證明了有人時常擦拭。熱衷戰鬥的羅爾夫，如今已經用上更趁手的武器，但這只代表羅爾夫過去的指虎仍被他隨身攜帶。",
+            "itemClassify": "首領信物"
+        },
+        {
+            "itemID": 408130007,
+            "itemName": "空降兵徽章",
+            "itemShortName": "空降兵徽章",
+            "itemDesc": "科倫空勤特遣隊的制式徽章，每一位徽章的擁有者，都稱得上是絕對的精銳。伯納德退役後依然隨身攜帶著這枚徽章，上面的降落傘圖案代表著他往日的榮耀。",
+            "itemClassify": "首領信物"
+        },
+        {
+            "itemID": 408140001,
+            "itemName": "遊戲機",
+            "itemShortName": "遊戲機",
+            "itemDesc": "在海外熱賣的明星產品，現已無法開機。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140005,
+            "itemName": "DVD",
+            "itemShortName": "DVD",
+            "itemDesc": "是最新款的播放器，前提是你買得起對應的光碟。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140007,
+            "itemName": "攝像頭",
+            "itemShortName": "攝像頭",
+            "itemDesc": "監控攝像頭。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140008,
+            "itemName": "保險絲",
+            "itemShortName": "保險絲",
+            "itemDesc": "民用保險絲，常用於保護電路的安全運行。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140009,
+            "itemName": "刷卡器",
+            "itemShortName": "刷卡器",
+            "itemDesc": "用來識別門禁卡的儀器，十分稀有。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140011,
+            "itemName": "BP機",
+            "itemShortName": "BP機",
+            "itemDesc": "藍色的尋呼機，無線尋呼系統中的被叫使用者接收機。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140014,
+            "itemName": "老式收音機",
+            "itemShortName": "老式收音機",
+            "itemDesc": "音質不佳的收音機。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140015,
+            "itemName": "鏡頭",
+            "itemShortName": "鏡頭",
+            "itemDesc": "用於影片設備和安全系統的鏡頭，十分脆弱，妥善保管。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140016,
+            "itemName": "照相機",
+            "itemShortName": "照相機",
+            "itemDesc": "沉重的光學裝置，所攜帶的閃光燈可用於夜間拍照。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140017,
+            "itemName": "磁帶隨身聽",
+            "itemShortName": "磁帶隨身聽",
+            "itemDesc": "可放置磁帶的便攜播音設備。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140018,
+            "itemName": "損毀的手機",
+            "itemShortName": "損毀的手機",
+            "itemDesc": "殘破的手機，粉碎得無法修復。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140019,
+            "itemName": "金色手機",
+            "itemShortName": "金色手機",
+            "itemDesc": "看起來很昂貴的金色手機。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140020,
+            "itemName": "手機",
+            "itemShortName": "手機",
+            "itemDesc": "看起來很便宜的手機。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140021,
+            "itemName": "資料鏈接線",
+            "itemShortName": "資料鏈接線",
+            "itemDesc": "一根普通的資料連接線，用於電腦資料的傳輸與轉移。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140022,
+            "itemName": "攝影機",
+            "itemShortName": "攝影機",
+            "itemDesc": "來自海外的民用攝影機，雖然略顯老舊，但仍能正常使用。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408140023,
+            "itemName": "快門線",
+            "itemShortName": "快門線",
+            "itemDesc": "普通的相機快門線，遠距離控制快門的遙控線。",
+            "itemClassify": "電子產品"
+        },
+        {
+            "itemID": 408150006,
+            "itemName": "電視台憑證",
+            "itemShortName": "電視台憑證",
+            "itemDesc": "一份臨時准入憑證，受邀來賓可使用此物通過門禁進入電視台，僅可使用一次。",
+            "itemClassify": "憑證"
+        },
+        {
+            "itemID": 301110002,
+            "itemName": "普通鑰匙鏈",
+            "itemShortName": "普通鑰匙鏈",
+            "itemDesc": "普通鑰匙鏈",
+            "itemClassify": "鑰匙鏈"
+        }
+    ],
+    "info": [
+        {
+            "itemID": "物品名",
+            "itemName": "物品id",
+            "itemShortName": "物品簡稱",
+            "itemDesc": "物品描述",
+            "itemClassify": "物品所屬子類"
+        }
+    ],
+    "classify": [
+        {
+            "classifyID": 4080100,
+            "classifyName": "易燃物品"
+        },
+        {
+            "classifyID": 4080200,
+            "classifyName": "建築材料"
+        },
+        {
+            "classifyID": 4080300,
+            "classifyName": "電腦配件"
+        },
+        {
+            "classifyID": 4080400,
+            "classifyName": "能源物品"
+        },
+        {
+            "classifyID": 4080500,
+            "classifyName": "工具"
+        },
+        {
+            "classifyID": 4080600,
+            "classifyName": "生活用品"
+        },
+        {
+            "classifyID": 4080700,
+            "classifyName": "醫療用品"
+        },
+        {
+            "classifyID": 4080800,
+            "classifyName": "收藏品"
+        },
+        {
+            "classifyID": 4080900,
+            "classifyName": "紙製品"
+        },
+        {
+            "classifyID": 4081000,
+            "classifyName": "儀器儀表"
+        },
+        {
+            "classifyID": 4081200,
+            "classifyName": "軍用物品"
+        },
+        {
+            "classifyID": 4081300,
+            "classifyName": "首領信物"
+        },
+        {
+            "classifyID": 4081400,
+            "classifyName": "電子產品"
+        },
+        {
+            "classifyID": 4081500,
+            "classifyName": "憑證"
+        }
+    ]
+}

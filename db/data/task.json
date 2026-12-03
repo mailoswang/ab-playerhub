@@ -1,0 +1,438 @@
+{
+    "businessman1": [
+        {
+            "itemID": 1000002,
+            "itemTaskList": "搜尋一次保險箱|收集並帶出維修手冊",
+            "itemTitle": "潛入訓練",
+            "itemAwardEXP": 2000,
+            "itemAwardCoin": 3500,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "聽著新兵，每個人在暗區都得證明自己。這有一個委託，要求不難：淘汰兩個遊蕩者，然後上交一些武器作為證明。我看挺適合你練練手，你說呢？"
+        },
+        {
+            "itemID": 1011001,
+            "itemTaskList": "成功從農場撤離",
+            "itemTitle": "初入暗區",
+            "itemAwardEXP": 2000,
+            "itemAwardCoin": 5000,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "新兵，我相信你有著不錯的基礎素質，所以才敢來到暗區。但暗區可不是一般的戰場，這裡的人員魚龍混雜，敵友關係混亂，危險更是來自四面八方。無論你來到這裡的目的是什麼，你都必須牢牢記住，達成目的的前提條件只有一個，那就是成功撤離。"
+        },
+        {
+            "itemID": 1011002,
+            "itemTaskList": "帶出價值10000的物資",
+            "itemTitle": "小有收穫",
+            "itemAwardEXP": 3500,
+            "itemAwardCoin": 7000,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "更好的裝備，更多的彈藥，是你在暗區存活的根本。但你得付出實打實的柯恩幣才能得到它們。能兌換柯恩幣的東西到處都是，但大都是些普通玩意。真正值錢的東西得到保險箱裡找。比如說，在交易站的那一個。"
+        },
+        {
+            "itemID": 1011003,
+            "itemTaskList": "農場淘汰2名敵人|前往農場馬廄|前往農場穀物交易站",
+            "itemTitle": "維護秩序",
+            "itemAwardEXP": 3500,
+            "itemAwardCoin": 7000,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "過去的農場是一片豐饒之地，陽光下的麥浪閃爍著金色的光芒，成熟的作物散發出迷人的清香。但南北戰事摧毀了這一切，現如今農場被危險的遊蕩者佔據。有人想嘗試改變這狀況，所以他發佈了一個委託，希望有人能到馬廄和穀物交易站去維持秩序。我不想評價這個想法是否天真，而要不要接受則由你決定。"
+        },
+        {
+            "itemID": 1011004,
+            "itemTaskList": "在農場淘汰2名敵人|收集並帶出1把任意主武器",
+            "itemTitle": "臨時任務",
+            "itemAwardEXP": 5000,
+            "itemAwardCoin": 10000,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "最近農場的局勢又變得混亂了起來，我的委託人似乎想弄清楚這些搗亂的傢伙是什麼來路。也許，我們能從他們的裝備上找到一點線索。這次你得在農場隨便解決兩個倒黴蛋，然後拿走他們的武器。記得安全撤離，把物證轉交給我。"
+        },
+        {
+            "itemID": 1011005,
+            "itemTaskList": "淘汰5名遊蕩者|收集1個彈掛|上交1個彈掛",
+            "itemTitle": "釋放訊號",
+            "itemAwardEXP": 3500,
+            "itemAwardCoin": 7000,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "又有委託人想維護一下暗區的秩序了。要求非常簡單，解決一些遊蕩者就行了，地點不限。唯一的要求是順便找一個彈掛回來。別問為什麼，快去快回。"
+        },
+        {
+            "itemID": 1011006,
+            "itemTaskList": "前往農場露天堆放處|前往農場回收站|前往農場人工湖",
+            "itemTitle": "瞭解農場",
+            "itemAwardEXP": 10000,
+            "itemAwardCoin": 10000,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "想要在這個地方生存，你得十分了解你腳下的這片地方。之前你已經去過農場了，不妨再多調查瞭解一番。露天堆放處、回收站和人工湖都去看看，熟悉那裡的每一輛車，每一棵樹，只有把整個農場都裝在腦子裡，你才能在這裡活下去。"
+        },
+        {
+            "itemID": 1011007,
+            "itemTaskList": "小隊在穀物交易站淘汰2人|小隊在回收站淘汰2人|小隊在別墅淘汰2人",
+            "itemTitle": "組隊行動",
+            "itemAwardEXP": 13500,
+            "itemAwardCoin": 15000,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "你上次帶隊的行動很不錯，下一個任務也不難，帶一隊人去農場，在幾個關鍵的位置擊敗一些敵人。記住不要自己一個人去，多帶上一些人，場面要大一些，我的委託人希望能夠引起別人的注意。你應該知道怎麼找幾個好手組隊吧？"
+        },
+        {
+            "itemID": 1011008,
+            "itemTaskList": "前往農場汽車旅館二樓走廊|淘汰阿賈克斯|上交養護如新的軍刀1個",
+            "itemTitle": "未竟之責",
+            "itemAwardEXP": 13500,
+            "itemAwardCoin": 0,
+            "itemAwardID": "801010978|301010113|301040009|301060018|301020004",
+            "itemAwardName": "AK 74N突擊步槍|B3通用彈掛|F70戰術頭盔|斯巴達B型防彈衣|中型登山包",
+            "itemAwardType": "gun|armorlessammo|helmet|armor|bag",
+            "itemAwardNumber": "1|1|1|1|1",
+            "itemDesc": "新兵，不，現在你已經不再是新兵了，還記得那次調查任務嗎？我們撿回一條命的那次。我們在汽車旅館被那個卑鄙小人埋伏，要不是有支援，我倆甚至都沒法逃出來，而騎士和公爵……現在，你和我都更加成熟，更有面對一切挑戰的信心。再回到那裡去吧，把這個任務做完，至少，讓那個卑鄙的傢伙付出代價！"
+        }
+    ],
+    "businessman2": [
+        {
+            "itemID": 1071001,
+            "itemTaskList": "累計帶出總價值20000的物品",
+            "itemTitle": "拾荒指南",
+            "itemAwardEXP": 8500,
+            "itemAwardCoin": 8000,
+            "itemAwardID": "401040009|401030202",
+            "itemAwardName": "100D戰地醫療包|標準軍用手術包",
+            "itemAwardType": "drug|drug",
+            "itemAwardNumber": "2|2",
+            "itemDesc": "代表無國界醫生向你問好，希望喬爾的訓練沒把你累垮。想來我們以後會經常來往，因此我有些建議，以便你熟悉本地的物品價格和市場。不過你得先去外面到處逛逛，收集點你覺得值錢的東西。"
+        },
+        {
+            "itemID": 1071002,
+            "itemTaskList": "累計帶出總價值80000的物品",
+            "itemTitle": "未雨綢繆",
+            "itemAwardEXP": 13500,
+            "itemAwardCoin": 15000,
+            "itemAwardID": "401010002|401030203",
+            "itemAwardName": "特效止痛藥|TMK軍用手術包",
+            "itemAwardType": "drug|drug",
+            "itemAwardNumber": "2|2",
+            "itemDesc": "最近日子還算順利吧？如果受傷了，我這兒的藥品很充足，記得治療好再出門。不過生活總是沒有容易的時候。為了應對各類藥品的消耗，你肯定已經意識到囤積物資的重要性。我建議今天再出門探索一番，看看能不能有更多的收穫。"
+        },
+        {
+            "itemID": 1071003,
+            "itemTaskList": "累計帶出總價值200000的物品",
+            "itemTitle": "後顧之憂",
+            "itemAwardEXP": 25000,
+            "itemAwardCoin": 30000,
+            "itemAwardID": "401040010|401030204",
+            "itemAwardName": "STO急救套裝|STO戰地手術套裝",
+            "itemAwardType": "drug|drug",
+            "itemAwardNumber": "2|2",
+            "itemDesc": "我們組織的經費本來不是問題，但這裡的混亂局勢很容易影響與外界的聯繫，我不得不經常去考慮治病以外的事情。要是你能在外頭找到物資儲備豐富的地方，一定會對我們的運營有所幫助。當然口說無憑，請帶上足夠的物資回來給我看看。"
+        }
+    ],
+    "businessman3": [
+        {
+            "itemID": 1031001,
+            "itemTaskList": "完成1次偽裝潛入模式",
+            "itemTitle": "遊蕩生財",
+            "itemAwardEXP": 10000,
+            "itemAwardCoin": 10000,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "以遊蕩者的身份可以在暗區做很多事。只要穿上這一身，就能和他們混到一塊兒。聰明人可不能只會打架。如何賺錢，怎樣保命，這些本地的江湖經驗會對你有用的。希望以後我們還能合作。"
+        },
+        {
+            "itemID": 1031002,
+            "itemTaskList": "完成1次偽裝潛入模式|不能淘汰其他遊蕩者|偽裝潛入模式下，成功撤離",
+            "itemTitle": "發家致富",
+            "itemAwardEXP": 10000,
+            "itemAwardCoin": 10000,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "朋友，這邊需要一個身手利落的傢伙扮成遊蕩者去戰區看看情況。能不能幫個忙？悄悄行動就好，不要製造衝突。"
+        },
+        {
+            "itemID": 1031003,
+            "itemTaskList": "偽裝潛入模式下，淘汰敵人|提交1個耐久低於25的防彈衣",
+            "itemTitle": "一點糾紛",
+            "itemAwardEXP": 17000,
+            "itemAwardCoin": 10000,
+            "itemAwardID": 301020019,
+            "itemAwardName": "大型登山背包",
+            "itemAwardType": "bag",
+            "itemAwardNumber": 1,
+            "itemDesc": "一個缺心眼的遊蕩者幫派在給我們的生意找麻煩，我需要人去擺平他們，這可是你的老本行。道上的事，自有道上的規矩，你得穿上幫派的行頭和他們幹仗。結束了之後，再扒走一件他們的破衣服。別問為什麼，速去速回。"
+        },
+        {
+            "itemID": 1031004,
+            "itemTaskList": "偽裝模式下，搜尋1個保險箱|偽裝潛入模式下，搜尋1個特遣隊員的隨機獎勵盒|偽裝潛入模式下，累積帶出50000價值的戰利品",
+            "itemTitle": "認路",
+            "itemAwardEXP": 33500,
+            "itemAwardCoin": 30000,
+            "itemAwardID": 301020013,
+            "itemAwardName": "查普曼軍用背包",
+            "itemAwardType": "bag",
+            "itemAwardNumber": 1,
+            "itemDesc": "作為遊蕩者，在廢墟裡找到好東西的能力可是必備的。要想做到這一點，除了本領高強，更要耳聰目明。你沒想過靠一些釘子和捲筒紙過上好日子吧？我想看看你在這方面的嗅覺。"
+        },
+        {
+            "itemID": 1031005,
+            "itemTaskList": "偽裝潛入模式下，累積帶出總價值100000的物品",
+            "itemTitle": "財寶達人",
+            "itemAwardEXP": 50000,
+            "itemAwardCoin": 60000,
+            "itemAwardID": "301060024|301040018",
+            "itemAwardName": "6B13防彈衣|KSS戰術頭盔",
+            "itemAwardType": "armor|helmet",
+            "itemAwardNumber": "1|1",
+            "itemDesc": "海外的大客戶一直想讓我們中斷和本地幫派的生意。他們管的太寬，可能嫌自己倉庫裡物資太多了。幫兄弟們一把，扮成遊蕩者去清空他們在山谷的秘密庫存吧。也讓他們明白幫派的秩序有時不是壞事。"
+        }
+    ],
+    "businessman4": [
+        {
+            "itemID": 1041001,
+            "itemTaskList": "前往山谷港口|前往山谷小型工廠|前往山谷皮諾廣播站",
+            "itemTitle": "消息驗證",
+            "itemAwardEXP": 11000,
+            "itemAwardCoin": 10000,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "我聽到有傳聞說深淵小隊前些日子在山谷活動，所以士兵，我需要你去證實一下，我不會管你怎麼偵查，但實話說，你沒必要和那些本地人糾纏。"
+        },
+        {
+            "itemID": 1041002,
+            "itemTaskList": "前往山谷淘汰敵人",
+            "itemTitle": "清潔工",
+            "itemAwardEXP": 18500,
+            "itemAwardCoin": 5000,
+            "itemAwardID": 801010924,
+            "itemAwardName": "AK 74N",
+            "itemAwardType": "gun",
+            "itemAwardNumber": 1,
+            "itemDesc": "士兵，你帶回的資訊與安東尼家族成員的消息交叉驗證了，深淵來過山谷。那麼，黑卡蒂既然把爪子伸了出來，就由你去清理一下他們留下的“影響”。"
+        },
+        {
+            "itemID": 1041003,
+            "itemTaskList": "前往北部山區登山服務區|前往北部山區伐木場|前往北部山區北村|前往北部山區累積帶出目標價值的戰利品",
+            "itemTitle": "監視深淵",
+            "itemAwardEXP": 55000,
+            "itemAwardCoin": 10000,
+            "itemAwardID": "801030108|201050021",
+            "itemAwardName": "SVDS|7.62×54R SVDS 20 7N1",
+            "itemAwardType": "gun|magazine",
+            "itemAwardNumber": "1|1",
+            "itemDesc": "北部山區易主了，但我們對那裡的監視不能丟。去佈置一些監視設備，我不希望看到有哪條水蛇順著山區，滲透到咱們光輝的“旗幟”臉上，而如果你看見了任何有價值的東西，也別給那些深淵的傢伙留\r\n人。"
+        },
+        {
+            "itemID": 1041004,
+            "itemTaskList": "累積在電視台存活3分鐘|前往電視台大堂",
+            "itemTitle": "打探電視台",
+            "itemAwardEXP": 8000,
+            "itemAwardCoin": 10000,
+            "itemAwardID": "301060024|301040018",
+            "itemAwardName": "6B13防彈衣|KSS戰術頭盔",
+            "itemAwardType": "armor|helmet",
+            "itemAwardNumber": "1|1",
+            "itemDesc": "卡莫納電視台，知道嗎？算是這地方的地標了，我聽說裡面有兩隊人打的相當熱鬧。士兵，幫我去電視台裡看一眼，報酬已經準備好，就等你回來拿呢。"
+        },
+        {
+            "itemID": 1041005,
+            "itemTaskList": "前往電視台二樓|從二樓錄音室外的電腦提取資料|從二樓經理室外的電腦提取資料",
+            "itemTitle": "二樓摸底",
+            "itemAwardEXP": 12000,
+            "itemAwardCoin": 40000,
+            "itemAwardID": 301040029,
+            "itemAwardName": "SH馬斯卡2型頭盔",
+            "itemAwardType": "helmet",
+            "itemAwardNumber": 1,
+            "itemDesc": "士兵，你知道電視台對吧，你上次進去過的那地方。被困在電視台裡的其中一撥是我們的人，雖然他們現在被堵在了裡面，但有些資料我得拿到手。所以你替我去取一趟。另外我估計他們沒耐心聽你解釋是誰派的，所以把防彈衣穿厚點。"
+        }
+    ],
+    "businessman5": [
+        {
+            "itemID": 1051001,
+            "itemTaskList": "前往山谷前沿陣地|前往山谷補給營地|前往山谷穀倉",
+            "itemTitle": "山谷探索",
+            "itemAwardEXP": 10000,
+            "itemAwardCoin": 0,
+            "itemAwardID": 801020120,
+            "itemAwardName": "MP5",
+            "itemAwardType": "gun",
+            "itemAwardNumber": 1,
+            "itemDesc": "你好，朋友。聽說過弗洛安皮諾嗎？這個地方在內戰時幾度易手，最後卻被當地的團體佔據了。我想知道這個地方的近況。如果你願意，我們的合作可以從這個山谷開始。"
+        },
+        {
+            "itemID": 1051002,
+            "itemTaskList": "在山谷擊敗5名遊蕩者",
+            "itemTitle": "清理山谷",
+            "itemAwardEXP": 10000,
+            "itemAwardCoin": 0,
+            "itemAwardID": 802010301,
+            "itemAwardName": "G18C標準",
+            "itemAwardType": "gun",
+            "itemAwardNumber": 1,
+            "itemDesc": "朋友，從你帶回來的情報看，這個地方如往常一樣不安寧，很多遊蕩者威脅著人們的安全。看來我們過去的努力全都白費了，但我現在沒法親自去處理，還請你去把那裡變得清靜些。"
+        },
+        {
+            "itemID": 1051003,
+            "itemTaskList": "前往山谷皮諾廣播站|前往山谷灘頭陣地|前往山谷雷達站",
+            "itemTitle": "四處調查",
+            "itemAwardEXP": 10000,
+            "itemAwardCoin": 0,
+            "itemAwardID": 301060003,
+            "itemAwardName": "SEK堡壘防彈衣",
+            "itemAwardType": "armor",
+            "itemAwardNumber": 1,
+            "itemDesc": "朋友，我有件事想委託你去辦。我們曾經幫助過山谷裡的本地團體。但這些滑頭們立場搖擺不定，拿到了好處就轉眼投向了另一邊。為了重新部署我們在這兒的戰略。有幾個關鍵地點需要你去詳細調查一下。"
+        },
+        {
+            "itemID": 1051004,
+            "itemTaskList": "充分調查電視台（搜尋容器/淘汰敵人/區域內存活可積累進度）",
+            "itemTitle": "改旗易幟",
+            "itemAwardEXP": 7500,
+            "itemAwardCoin": 7000,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "最近的局勢變幻真可謂你來我往，朋友。我們得到了北山，但失去了對電視台的控制。最近，北方那邊一支叫“旗幟”的小分隊加入了戰線。他們的情報之後我會和你分享。這次你去探探那邊的近況就好，不必過於涉險。"
+        },
+        {
+            "itemID": 1051005,
+            "itemTaskList": "在北部山區登山服務區及汙水處理廠附近內淘汰敵人",
+            "itemTitle": "待客之道",
+            "itemAwardEXP": 7500,
+            "itemAwardCoin": 7000,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "好消息，朋友，有沒有興趣來我們的北山做客？想拿下這個山頭可不容易。不過呢，像是服務區和汙水廠這些角落應該還有些殘兵敗將，或是趁亂流竄過來的遊蕩者在窩藏著。還得請你去幫忙打掃一下。要是渡鴉那傢伙還在就好了，他幹這活很麻利。不過，我相信你和蝮蛇也能做到。"
+        },
+        {
+            "itemID": 1051006,
+            "itemTaskList": "前往前線要塞穀倉|前往前線要塞靶場|前往前線要塞雷達站",
+            "itemTitle": "一探前線要塞",
+            "itemAwardEXP": 11000,
+            "itemAwardCoin": 17500,
+            "itemAwardID": 301010112,
+            "itemAwardName": "FA多功能胸掛",
+            "itemAwardType": "armorlessammo",
+            "itemAwardNumber": 1,
+            "itemDesc": "所有路過要塞的隊伍，都得留神盤踞在那裡的部隊。作為南北戰事的遺民，這些自立的傢伙軍備充足，不好對付。不過，這次的任務需要你到那裡去偵查幾個關鍵地點。如果願意接手的話，記得去到那裡後保持冷靜，別上頭了。"
+        },
+        {
+            "itemID": 1051007,
+            "itemTaskList": "前往前線要塞外的加油站，調查其車庫內的軍車|前往前線要塞外戰地醫院，在檔案室內搜尋資訊|進入前線要塞內部，在東側入口的登記室內拷貝電腦中的資料",
+            "itemTitle": "潛入前線要塞",
+            "itemAwardEXP": 29500,
+            "itemAwardCoin": 0,
+            "itemAwardID": "801010222|201050006",
+            "itemAwardName": "M4A1|5.56×45 AR 30 M855A1",
+            "itemAwardType": "gun|magazine",
+            "itemAwardNumber": "1|2",
+            "itemDesc": "鑑於他們的武備庫存，要塞的近衛團無疑是和平的最大威脅。我很希望你能幫我們一把，進去獲取情報，以便掌握這些危險分子的動向。這個任務並不輕鬆，但我實在想不出更合適的人選了，朋友。"
+        }
+    ],
+    "businessman6": [
+        {
+            "itemID": 1061001,
+            "itemTaskList": "前往北山公車總站|前往北山北村|前往北山臨檢站",
+            "itemTitle": "前往北山",
+            "itemAwardEXP": 7500,
+            "itemAwardCoin": 7000,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "我是蘭德爾。有批黑金國際的貨在北山失蹤了，當地人搞的鬼。我需要你檢查一下公交總站、北村和臨檢站，看看東西哪去了。友情提醒你，做好準備再走。"
+        },
+        {
+            "itemID": 1061002,
+            "itemTaskList": "前往北山汙水處理廠|前往北山水壩|前往北山通行橋",
+            "itemTitle": "再探再報",
+            "itemAwardEXP": 11000,
+            "itemAwardCoin": 0,
+            "itemAwardID": 301030007,
+            "itemAwardName": "指揮官A戰術耳機",
+            "itemAwardType": "earphone",
+            "itemAwardNumber": 1,
+            "itemDesc": "直說吧，你沒找到貨是正常的，我這查到那些箱子的失蹤和當地的地頭蛇弗雷德有關，所以我們得到他的地盤上看看，目標和上次一樣，看看貨丟哪了。"
+        },
+        {
+            "itemID": 1061003,
+            "itemTaskList": "在北部山區登山服務區擊敗1名敵人|小隊在北部山區擊敗8名敵人|在北部山區撤離1次",
+            "itemTitle": "控制北山",
+            "itemAwardEXP": 11000,
+            "itemAwardCoin": 10000,
+            "itemAwardID": 0,
+            "itemAwardName": 0,
+            "itemAwardType": 0,
+            "itemAwardNumber": 0,
+            "itemDesc": "丟貨那事現在由黑金國際介入了。上邊的意思是他們去談判，但也需要我倆給那位地頭蛇上點壓力。所以我選擇找你，然後用槍說話。"
+        }
+    ],
+    "info": [
+        {
+            "itemID": "任務id",
+            "itemTaskList": "詳細目標",
+            "itemTitle": "任務標題",
+            "itemAwardEXP": "經驗獎勵",
+            "itemAwardCoin": "紙幣獎勵",
+            "itemAwardID": "獎勵道具ID",
+            "itemAwardName": "獎勵道具名稱",
+            "itemAwardType": "獎勵道具所屬",
+            "itemAwardNumber": "獎勵道具數量",
+            "itemDesc": "任務描述"
+        }
+    ],
+    "classify": [
+        {
+            "classifyName": "喬爾·加里森",
+            "classifyNameEN": "businessman1"
+        },
+        {
+            "classifyName": "拉里·馬里亞姆",
+            "classifyNameEN": "businessman2"
+        },
+        {
+            "classifyName": "迪克·文森",
+            "classifyNameEN": "businessman3"
+        },
+        {
+            "classifyName": "弗拉德倫",
+            "classifyNameEN": "businessman4"
+        },
+        {
+            "classifyName": "托馬斯·愛德華",
+            "classifyNameEN": "businessman5"
+        },
+        {
+            "classifyName": "蘭德爾·費舍",
+            "classifyNameEN": "businessman6"
+        }
+    ]
+}
