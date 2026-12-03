@@ -9,7 +9,7 @@ window.SITE_DATA = {
     {
       "span": "2",
       "icon": "flask",
-      "title": "C2S1 體驗服專區",
+      "title": "C2S1：剛格尼爾 體驗服專區",
       "short": "C2S1 體驗服",
       "sub": "測試時程、體驗服情報一次看",
       "url": "#c2s1",
