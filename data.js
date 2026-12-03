@@ -14,7 +14,8 @@ window.SITE_DATA = {
       "sub": "測試時程、體驗服情報一次看",
       "url": "#c2s1",
       "hot": true,
-      "img": ""
+      "img": "",
+      "wideImg": "images/20261203-202109-TW.webp"
     },
     {
       "icon": "rocket",
