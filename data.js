@@ -192,7 +192,7 @@ window.SITE_DATA = {
           "title": "違規處理週報 2026/11/23-29",
           "sub": "",
           "date": "2026.12.04",
-          "ratio": "16:9",
+          "ratio": "4:5",
           "img": "images/20261204-164132-tw.webp",
           "action": "image",
           "cta": "READ",
