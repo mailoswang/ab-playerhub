@@ -423,6 +423,17 @@ window.SITE_DATA = {
     ],
     "posts": [
       {
+        "title": " 不只是天際 | 第二章 賽季一：岡格尼爾計劃 劇情預告片",
+        "sub": "天際的東西從未停下，這裡本該和暗區的一切毫無瓜葛。\n直到有人親眼看見燃燒的城市，倒數才真正開始。\n \n如今剛格尼爾計劃啟動，不是替誰接管這座基地，而是為所有人啟動軌道發射。\n這一次，你不再是旁觀者。\n \n唯一的希望，獻給所有人。",
+        "date": "2026.12.10",
+        "ratio": "16:9",
+        "img": "https://i.ytimg.com/vi/fwulxwYu82w/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBtq1iGdyRNcHIoK2Sqcn5kTjBLEg",
+        "action": "link",
+        "cta": "READ",
+        "url": "https://www.youtube.com/watch?v=fwulxwYu82w",
+        "zoom": ""
+      },
+      {
         "title": "C2S1 體驗服招募開跑",
         "sub": "ARENA BREAKOUT C2S1 體驗服招募開跑！🔥\n\n特遣們，準備好了嗎？\n我們正在招募更多玩家加入，一起讓這次測試變得更好。\n\n📅 報名期間：12 月 5 日 – 12 月 12 日\n🎮 體驗服開放：12 月 14 日\n📩 報名方式：查看遊戲內信件，依照說明完成報名。\n\n你的參與和回饋非常重要，立即報名吧！💪",
         "date": "2026.12.05",
