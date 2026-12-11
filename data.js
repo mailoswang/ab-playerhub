@@ -424,7 +424,7 @@ window.SITE_DATA = {
     "chip": "C2S1：剛格尼爾 · 體驗服",
     "title": "C2S1：剛格尼爾 體驗服專區",
     "tag": "體驗服",
-    "intro": "C2S1：剛格尼爾 體驗服的測試時程與最新情報整理。\n內容會隨官方公告持續更新。",
+    "intro": "C2S1：剛格尼爾 體驗服的測試時程與最新情報整理\n內容會隨官方公告持續更新",
     "timeline": [
       {
         "date": "2026.11.24",
@@ -488,7 +488,49 @@ window.SITE_DATA = {
         "zoom": ""
       }
     ],
-    "heroImg": "images/20261203-180729-TW.webp"
+    "heroImg": "images/20261203-180729-TW.webp",
+    "actions": [
+      {
+        "label": "Android 標準版",
+        "sub": "",
+        "icon": "dl",
+        "style": "dark",
+        "action": "link",
+        "url": "",
+        "cardTitle": "",
+        "cardText": "",
+        "cardImg": "",
+        "cardBtn": "",
+        "cardUrl": ""
+      },
+      {
+        "label": "Android Lite版",
+        "sub": "Lite版提供給設備性能較低的使用",
+        "icon": "dl",
+        "style": "dark",
+        "action": "link",
+        "url": "",
+        "cardTitle": "",
+        "cardText": "",
+        "cardImg": "",
+        "cardBtn": "",
+        "cardUrl": ""
+      },
+      {
+        "label": "iOS/iPad OS",
+        "sub": "",
+        "icon": "dl",
+        "style": "dark",
+        "action": "card",
+        "url": "",
+        "cardTitle": "iOS/iPad OS 體驗服下載方式",
+        "cardText": "iOS/iPad OS 將會在可供下載時，寄送一份Testflight邀請信件至您預留的郵件信箱中，請透過該邀請信進入Testflight下載頁面，邀請信無法轉移至其他郵件信箱中，若您無法下載、無法開啟邀請信或是未收到邀請信，請與我們聯繫。",
+        "cardImg": "images/20261211-182156-SCR-20261211-qbev.png",
+        "cardBtn": "",
+        "cardUrl": ""
+      }
+    ],
+    "heroImgPos": "50% 36%"
   },
   "contact": {
     "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSczbpmJ03l9WbpqO6GHf3Fbnf4A5d8nh0b5OY9k8K2cQj__DA/viewform",
