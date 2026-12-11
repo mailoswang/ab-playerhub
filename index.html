@@ -373,6 +373,10 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
   .act-b b{font-size:15px}.act-b small,.act-b .aa{display:none}
 }
 /* 按鈕的彈出卡片 */
+#soonTip{position:fixed;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));margin:0 auto;width:fit-content;max-width:calc(100% - 32px);z-index:90;display:flex;align-items:center;gap:10px;padding:12px 18px;background:var(--panel);border:1px solid var(--line3);border-left:3px solid var(--or);color:var(--txt);font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#soonTip.show{opacity:1;visibility:visible}
+#soonTip svg{width:18px;height:18px;color:var(--or2);flex:none}
+.act-b.soon .aa{opacity:.7}
 #pop{width:min(560px,calc(100% - 32px));max-height:calc(100% - 48px);padding:0;border:0;background:transparent;color:var(--txt);overflow:visible}
 #pop::backdrop{background:rgba(6,7,8,.78)}
 #pop .pop-card{position:relative;max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line3);background:var(--panel)}
@@ -993,6 +997,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 </section>
 </main>
 
+<div id="soonTip" role="status" aria-live="polite"><svg aria-hidden="true"><use href="#i-lock"/></svg><span id="soonTipText"></span></div>
 <dialog id="pop" aria-labelledby="popTitle">
   <div class="pop-card">
     <button type="button" class="pop-x" id="popClose" aria-label="關閉">✕</button>
@@ -1126,19 +1131,22 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   const C1TL = (C2S1.timeline||[]).filter(t=>t.date||t.label);
   $('#c2s1TlBand').hidden = !C1TL.length;
   $('#c2s1Timeline').innerHTML = C1TL.map(t=>`<div><b>${esc(t.date)}</b><span>${esc(t.label)}</span></div>`).join('');
-  // 標題區下方的按鈕（最多 3 顆）：開啟連結，或彈出卡片
+  // 標題區下方的按鈕（最多 3 顆）：開啟連結、彈出卡片，或提示尚未開放
   const C1ACTS = (C2S1.actions||[]).filter(a=>a.label).slice(0,3);
   $('#c2s1ActBand').hidden = !C1ACTS.length;
   $('#c2s1Acts').style.setProperty('--n', C1ACTS.length);
   $('#c2s1Acts').innerHTML = C1ACTS.map((a,i)=>{
     const st=['pri','line'].includes(a.style)?a.style:'';
     const inner=`<span class="ai">${ico(a.icon||'arrow')}</span><span class="at"><b>${esc(a.label)}</b>${a.sub?`<small>${esc(a.sub)}</small>`:''}</span>`;
+    if(a.action==='soon') return `<button type="button" class="act-b ${st} soon" data-soon="${i}">${inner}<svg class="aa" aria-hidden="true"><use href="#i-lock"/></svg></button>`;
     if(a.action==='card') return `<button type="button" class="act-b ${st}" data-pop="${i}" aria-haspopup="dialog">${inner}<svg class="aa" aria-hidden="true"><use href="#i-arrow"/></svg></button>`;
     const ext=/^https?:/.test(a.url||'');
     return `<a class="act-b ${st}" href="${safeHref(a.url||'#')}" ${ext?'target="_blank" rel="noopener noreferrer"':''}>${inner}<svg class="aa" aria-hidden="true"><use href="#i-${ext?'ext':'arrow'}"/></svg></a>`;
   }).join('');
   const pop=$('#pop');
   $('#c2s1Acts').addEventListener('click',e=>{
+    const s=e.target.closest('[data-soon]');
+    if(s){ const tip=$('#soonTip'); $('#soonTipText').textContent=C1ACTS[+s.dataset.soon].soonText||'尚未開放，敬請期待'; tip.classList.add('show'); clearTimeout(tip._t); tip._t=setTimeout(()=>tip.classList.remove('show'),2600); return; }
     const b=e.target.closest('[data-pop]'); if(!b) return;
     const a=C1ACTS[+b.dataset.pop], ext=/^https?:/.test(a.cardUrl||'');
     $('#popBody').innerHTML = `${a.cardImg?`<img class="pop-img" src="${esc(a.cardImg)}" alt="">`:''}<div class="pop-in"><h3 id="popTitle">${esc(a.cardTitle||a.label)}</h3>${a.cardText?`<p>${esc(a.cardText)}</p>`:''}${a.cardUrl?`<a class="btn pri" href="${safeHref(a.cardUrl)}" ${ext?'target="_blank" rel="noopener noreferrer"':''}>${esc(a.cardBtn||'前往')} ›</a>`:''}</div>`;
