@@ -352,6 +352,39 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 .guide figcaption b{color:var(--or2);font-family:var(--fd);font-weight:500;margin-right:8px}
 @media(hover:none){.guide .zoom{opacity:1}}
 /* 放大檢視 */
+/* C2S1 標題區下方的按鈕列（後台可設定，最多一排 3 顆，手機也維持橫排） */
+.acts-band{padding:28px 0 0}
+.acts{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:14px}
+.act-b{position:relative;display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 20px;border:1px solid var(--line3);background:var(--panel);color:var(--txt);font:inherit;text-align:left;cursor:pointer;text-decoration:none;transition:border-color .2s,background .2s}
+.act-b::before{content:"";position:absolute;left:-1px;top:-1px;width:12px;height:12px;border-left:2px solid var(--or);border-top:2px solid var(--or)}
+.act-b:hover{border-color:var(--or2)}
+.act-b .ai{flex:none;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line3);background:rgba(0,0,0,.25)}
+.act-b .ai svg{width:22px;height:22px;color:var(--or2)}
+.act-b .at{min-width:0;flex:1}.act-b b{display:block;font-size:18px;font-weight:700;line-height:1.3}
+.act-b small{display:block;margin-top:2px;font-size:14px;color:var(--txt2);line-height:1.4}
+.act-b .aa{flex:none;width:18px;height:18px;color:var(--txt3)}
+.act-b.pri{background:var(--or);border-color:var(--or-edge);color:var(--or-ink)}.act-b.pri::before{border-color:#fff}
+.act-b.pri .ai{border-color:rgba(0,0,0,.25);background:rgba(0,0,0,.12)}.act-b.pri .ai svg,.act-b.pri .aa{color:var(--or-ink)}.act-b.pri small{color:rgba(18,18,16,.75)}.act-b.pri:hover{background:var(--or2)}
+.act-b.line{background:transparent;border-color:var(--or)}.act-b.line::before{display:none}
+@media(max-width:700px){
+  .acts-band{padding-top:18px}.acts{gap:8px}
+  .act-b{flex-direction:column;justify-content:center;gap:8px;min-height:96px;padding:12px 6px;text-align:center}
+  .act-b .ai{width:36px;height:36px}.act-b .ai svg{width:20px;height:20px}
+  .act-b b{font-size:15px}.act-b small,.act-b .aa{display:none}
+}
+/* 按鈕的彈出卡片 */
+#pop{width:min(560px,calc(100% - 32px));max-height:calc(100% - 48px);padding:0;border:0;background:transparent;color:var(--txt);overflow:visible}
+#pop::backdrop{background:rgba(6,7,8,.78)}
+#pop .pop-card{position:relative;max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line3);background:var(--panel)}
+#pop .pop-card::before{content:"";position:absolute;left:-1px;top:-1px;width:18px;height:18px;border-left:3px solid var(--or);border-top:3px solid var(--or);z-index:1}
+#pop .pop-x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px;border:1px solid var(--line3);background:rgba(10,11,13,.75);color:var(--txt);font-size:16px;cursor:pointer}
+#pop .pop-x:hover{border-color:var(--or2)}
+#pop .pop-img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain;background:#08090a}
+#pop .pop-in{padding:22px 24px 24px}
+#pop h3{margin:0 48px 10px 0;font-size:22px;line-height:1.35}
+#pop .pop-img+.pop-in h3{margin-right:0}
+#pop p{margin:0;color:var(--txt2);white-space:pre-line;line-height:1.7}
+#pop .btn{margin-top:20px;width:100%}
 #lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(6,7,8,.96);color:var(--txt)}
 #lb::backdrop{background:transparent}
 #lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
@@ -447,7 +480,8 @@ footer ul a:hover{color:var(--or2)}
 .hero .kv{transform:scale(1.05)}
 /* 主視覺圖片 / 影片（由後台設定；沒設定時顯示插畫背景） */
 .hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden;transform:scale(1.06)}
-.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kvIn 2.2s var(--ease) both}
+.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pd,50% 50%);animation:kvIn 2.2s var(--ease) both}
+@media(max-width:700px){.hero-media img,.hero-media video{object-position:var(--pm,var(--pd,50% 50%))}}
 .hero-media::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 55%,rgba(11,12,14,.25),rgba(11,12,14,.7))}
 @keyframes kvIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
 .hero.has-media .kv{opacity:.35}
@@ -885,6 +919,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       <p id="c2s1Intro" style="white-space:pre-line"></p>
     </div>
   </div>
+  <div class="acts-band" id="c2s1ActBand" hidden><div class="wrap"><div class="acts" id="c2s1Acts"></div></div></div>
   <div class="band" id="c2s1TlBand"><div class="wrap">
     <div class="sec-h"><span class="ico"><svg><use href="#i-cal"/></svg></span><div><h2>體驗服時程</h2><small>TIMELINE</small></div></div>
     <div class="timeline" id="c2s1Timeline" style="max-width:760px"></div>
@@ -958,6 +993,12 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 </section>
 </main>
 
+<dialog id="pop" aria-labelledby="popTitle">
+  <div class="pop-card">
+    <button type="button" class="pop-x" id="popClose" aria-label="關閉">✕</button>
+    <div id="popBody"></div>
+  </div>
+</dialog>
 <dialog id="lb" aria-label="圖片檢視">
   <div class="lb-bar">
     <span id="lbCount"></span>
@@ -1009,6 +1050,9 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   const ico = id=>`<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const isTodo = u=>!u || u==='#';
   // 連結只接受 https://、http://、#、mailto:、scroll: 或站內相對路徑；其他（例如 javascript:）一律改成 #
+  // 後台設定的裁切重點（"x% y%"），只接受百分比格式
+  const okPos = p=>/^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/.test(p||'') ? p : '';
+  const opos = p=>okPos(p) ? ` style="object-position:${okPos(p)}"` : '';
   const safeHref = u=>{ u=String(u??'').trim(); return esc(/^(https?:\/\/|#|mailto:|scroll:)/i.test(u) || (u && !/^[a-z][a-z0-9+.-]*:/i.test(u)) ? u : '#'); };
 
   // 主視覺圖片 / 影片
@@ -1018,6 +1062,8 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     hm.innerHTML = HERO.video && !REDUCED
       ? `<video autoplay muted loop playsinline preload="metadata" ${desk?`poster="${esc(desk)}"`:''}><source src="${esc(HERO.video)}"></video>`
       : `<picture>${mob!==desk?`<source media="(max-width: 700px)" srcset="${esc(mob)}">`:''}<img src="${esc(desk)}" alt="" fetchpriority="high"></picture>`;
+    const pd=okPos(HERO.image?HERO.imagePos:HERO.imageMobilePos), pm=okPos(HERO.imageMobile?HERO.imageMobilePos:HERO.imagePos);
+    if(pd) hm.style.setProperty('--pd',pd); if(pm) hm.style.setProperty('--pm',pm);
     hm.hidden = false; $('.hero').classList.add('has-media');
   }
 
@@ -1063,13 +1109,13 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   }).join('') : '<div class="roles-empty">目前沒有開放的職缺，敬請期待。</div>';
 
   // 內頁標題區背景圖
-  function pageBg(page, url){
+  function pageBg(page, url, pos){
     const ph=$(`[data-page="${page}"] .page-hero`); if(!ph || !url) return;
-    ph.insertAdjacentHTML('afterbegin', `<div class="pg-bg" aria-hidden="true"><img src="${esc(url)}" alt="" decoding="async"></div>`);
+    ph.insertAdjacentHTML('afterbegin', `<div class="pg-bg" aria-hidden="true"><img src="${esc(url)}" alt="" decoding="async"${opos(pos)}></div>`);
   }
-  pageBg('c2s0', SEASON.heroImg);
-  pageBg('c2s1', (D.c2s1||{}).heroImg);
-  pageBg('tools', (D.toolsPage||{}).heroImg);
+  pageBg('c2s0', SEASON.heroImg, SEASON.heroImgPos);
+  pageBg('c2s1', (D.c2s1||{}).heroImg, (D.c2s1||{}).heroImgPos);
+  pageBg('tools', (D.toolsPage||{}).heroImg, (D.toolsPage||{}).heroImgPos);
   // 資料庫先隱藏 pageBg('db', 'images/db-hero.webp');
 
   // C2S1 體驗服專區
@@ -1080,6 +1126,28 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   const C1TL = (C2S1.timeline||[]).filter(t=>t.date||t.label);
   $('#c2s1TlBand').hidden = !C1TL.length;
   $('#c2s1Timeline').innerHTML = C1TL.map(t=>`<div><b>${esc(t.date)}</b><span>${esc(t.label)}</span></div>`).join('');
+  // 標題區下方的按鈕（最多 3 顆）：開啟連結，或彈出卡片
+  const C1ACTS = (C2S1.actions||[]).filter(a=>a.label).slice(0,3);
+  $('#c2s1ActBand').hidden = !C1ACTS.length;
+  $('#c2s1Acts').style.setProperty('--n', C1ACTS.length);
+  $('#c2s1Acts').innerHTML = C1ACTS.map((a,i)=>{
+    const st=['pri','line'].includes(a.style)?a.style:'';
+    const inner=`<span class="ai">${ico(a.icon||'arrow')}</span><span class="at"><b>${esc(a.label)}</b>${a.sub?`<small>${esc(a.sub)}</small>`:''}</span>`;
+    if(a.action==='card') return `<button type="button" class="act-b ${st}" data-pop="${i}" aria-haspopup="dialog">${inner}<svg class="aa" aria-hidden="true"><use href="#i-arrow"/></svg></button>`;
+    const ext=/^https?:/.test(a.url||'');
+    return `<a class="act-b ${st}" href="${safeHref(a.url||'#')}" ${ext?'target="_blank" rel="noopener noreferrer"':''}>${inner}<svg class="aa" aria-hidden="true"><use href="#i-${ext?'ext':'arrow'}"/></svg></a>`;
+  }).join('');
+  const pop=$('#pop');
+  $('#c2s1Acts').addEventListener('click',e=>{
+    const b=e.target.closest('[data-pop]'); if(!b) return;
+    const a=C1ACTS[+b.dataset.pop], ext=/^https?:/.test(a.cardUrl||'');
+    $('#popBody').innerHTML = `${a.cardImg?`<img class="pop-img" src="${esc(a.cardImg)}" alt="">`:''}<div class="pop-in"><h3 id="popTitle">${esc(a.cardTitle||a.label)}</h3>${a.cardText?`<p>${esc(a.cardText)}</p>`:''}${a.cardUrl?`<a class="btn pri" href="${safeHref(a.cardUrl)}" ${ext?'target="_blank" rel="noopener noreferrer"':''}>${esc(a.cardBtn||'前往')} ›</a>`:''}</div>`;
+    pop.showModal(); document.body.style.overflow='hidden';
+  });
+  pop.addEventListener('close',()=>{ document.body.style.overflow=''; });
+  $('#popClose').addEventListener('click',()=>pop.close());
+  pop.addEventListener('click',e=>{ if(e.target===pop) pop.close(); });   // 點卡片外面關閉
+
   const C1POSTS = (C2S1.posts||[]).filter(p=>p.title||p.img);
   // 卡片要用到後面才定義的函式，所以在最後初始化時才產生（見 renderC2S1）
   function renderC2S1(){
@@ -1191,10 +1259,10 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     const span=Math.min(4,Math.max(1,parseInt(t.span,10)||1));
     // 寬圖片只在 2 格以上的方塊使用
     const wimg = span>1 && t.wideImg ? t.wideImg : '', wmode = t.wideMode==='icon' ? 'icon' : 'bg';
-    const icon = wimg && wmode==='icon' ? `<span class="qi wide-img"><img src="${esc(wimg)}" alt="" loading="lazy"></span>`
-               : t.img ? `<span class="qi logo"><img src="${esc(t.img)}" alt="" loading="lazy"></span>` : `<span class="qi">${ico(t.icon)}</span>`;
+    const icon = wimg && wmode==='icon' ? `<span class="qi wide-img"><img src="${esc(wimg)}" alt="" loading="lazy"${opos(t.wideImgPos)}></span>`
+               : t.img ? `<span class="qi logo"><img src="${esc(t.img)}" alt="" loading="lazy"${opos(t.imgPos)}></span>` : `<span class="qi">${ico(t.icon)}</span>`;
     return `<a class="q${t.hot?' hot':''}${span>1?' wide':''}${wimg&&wmode==='bg'?' has-wbg':''}" data-span="${span}" style="--i:${qi}" ${attrs}>
-      ${wimg&&wmode==='bg'?`<span class="q-wbg" aria-hidden="true"><img src="${esc(wimg)}" alt="" loading="lazy"></span>`:''}
+      ${wimg&&wmode==='bg'?`<span class="q-wbg" aria-hidden="true"><img src="${esc(wimg)}" alt="" loading="lazy"${opos(t.wideImgPos)}></span>`:''}
       ${icon}
       <span><b><span class="long">${esc(t.title)}</span><span class="short" aria-hidden="true">${esc(t.short||t.title)}</span></b><small>${esc(t.sub)}</small></span>
       ${ext?'<svg class="ext" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr">（另開新分頁）</span>':''}
