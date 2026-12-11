@@ -7,7 +7,7 @@ window.SITE_DATA = {
   },
   "quick": [
     {
-      "span": "2",
+      "span": "4",
       "icon": "flask",
       "title": "C2S1：剛格尼爾 體驗服專區",
       "short": "C2S1 體驗服",
