@@ -495,26 +495,28 @@ window.SITE_DATA = {
         "sub": "",
         "icon": "dl",
         "style": "dark",
-        "action": "link",
+        "action": "soon",
         "url": "",
         "cardTitle": "",
         "cardText": "",
         "cardImg": "",
         "cardBtn": "",
-        "cardUrl": ""
+        "cardUrl": "",
+        "soonText": "12/14登場，敬請期待"
       },
       {
         "label": "Android Lite版",
         "sub": "Lite版提供給設備性能較低的使用",
         "icon": "dl",
         "style": "dark",
-        "action": "link",
+        "action": "soon",
         "url": "",
         "cardTitle": "",
         "cardText": "",
         "cardImg": "",
         "cardBtn": "",
-        "cardUrl": ""
+        "cardUrl": "",
+        "soonText": "12/14登場，敬請期待"
       },
       {
         "label": "iOS/iPad OS",
