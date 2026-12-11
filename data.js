@@ -227,14 +227,14 @@ window.SITE_DATA = {
       "name": "活動",
       "posts": [
         {
-          "title": "聯動確定：#ArenaBreakout ×《#魔鬼終結者2：審判日》！",
-          "sub": "聯動確定：#ArenaBreakout ×《#魔鬼終結者2：審判日》！\n更多詳情，敬請期待",
-          "date": "2026.12.06",
+          "title": "審判日 12 月 15 日降臨｜Arena Breakout ×《魔鬼終結者2》聯動預告",
+          "sub": "ArenaBreakout ×《#魔鬼終結者2：審判日》聯動將於 12 月 15 日登場，推出專屬軍需補給抽獎！\n登入並參賽對局，即可獲得免費60抽！\n熟悉的面孔，傳奇的台詞，令你難忘的回歸。\n『我會回來的』",
+          "date": "2026.12.11",
           "ratio": "16:9",
-          "img": "images/20261211-180005-tw_1.jpg",
-          "action": "none",
-          "cta": "",
-          "url": "",
+          "img": "images/20261211-200636-TW-1.webp",
+          "action": "link",
+          "cta": "READ",
+          "url": "https://www.youtube.com/watch?v=0vYnGQx4v70",
           "zoom": ""
         },
         {
