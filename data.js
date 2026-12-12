@@ -15,7 +15,8 @@ window.SITE_DATA = {
       "url": "#c2s1",
       "hot": true,
       "img": "",
-      "wideImg": "images/20261203-202109-TW.webp"
+      "wideImg": "images/20261203-202109-TW.webp",
+      "wideImgPos": "50% 32%"
     },
     {
       "icon": "rocket",
