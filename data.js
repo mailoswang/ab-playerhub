@@ -537,7 +537,7 @@ window.SITE_DATA = {
         "action": "card",
         "url": "",
         "cardTitle": "iOS/iPad OS 體驗服下載方式",
-        "cardText": "iOS/iPad OS 將會在可供下載時，寄送一份Testflight邀請信件至您預留的郵件信箱中，請透過該邀請信進入Testflight下載頁面，邀請信無法轉移至其他郵件信箱中，若您無法下載、無法開啟邀請信或是未收到邀請信，請與我們聯繫。",
+        "cardText": "iOS/iPad OS 將會在可供下載時，寄送一份Testflight邀請信件至您預留的郵件信箱中，請透過該邀請信進入Testflight下載頁面，邀請信無法轉移至其他郵件信箱中，若您無法下載、無法開啟邀請信或是未收到邀請信，請與我們聯繫。\niOS 版本須經 Apple 審核，可能會延後上線。",
         "cardImg": "images/20261211-182156-SCR-20261211-qbev.png",
         "cardBtn": "",
         "cardUrl": ""
