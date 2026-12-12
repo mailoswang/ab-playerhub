@@ -235,7 +235,7 @@ window.SITE_DATA = {
           "img": "images/20261211-200636-TW-1.webp",
           "action": "link",
           "cta": "READ",
-          "url": "https://www.youtube.com/watch?v=0vYnGQx4v70",
+          "url": "https://www.youtube.com/watch?v=1hddRCFfKps",
           "zoom": ""
         },
         {
