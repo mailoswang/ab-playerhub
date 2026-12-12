@@ -377,17 +377,58 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 #soonTip.show{opacity:1;visibility:visible}
 #soonTip svg{width:18px;height:18px;color:var(--or2);flex:none}
 .act-b.soon .aa{opacity:.7}
+.acts-wide{margin-top:14px}.acts-wide .act-b{width:100%}
+.acts-wide[hidden],.acts[hidden]{display:none}
+@media(max-width:700px){.acts-wide{margin-top:8px}.acts-wide .act-b{flex-direction:row;justify-content:flex-start;min-height:68px;padding:12px 14px;text-align:left;gap:12px}.acts-wide .act-b small,.acts-wide .act-b .aa{display:block}}
 #pop{width:min(560px,calc(100% - 32px));max-height:calc(100% - 48px);padding:0;border:0;background:transparent;color:var(--txt);overflow:visible}
 #pop::backdrop{background:rgba(6,7,8,.78)}
-#pop .pop-card{position:relative;max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line3);background:var(--panel)}
+#pop .pop-card{position:relative;max-height:calc(100dvh - 48px);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line3);background:var(--panel)}
 #pop .pop-card::before{content:"";position:absolute;left:-1px;top:-1px;width:18px;height:18px;border-left:3px solid var(--or);border-top:3px solid var(--or);z-index:1}
 #pop .pop-x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px;border:1px solid var(--line3);background:rgba(10,11,13,.75);color:var(--txt);font-size:16px;cursor:pointer}
 #pop .pop-x:hover{border-color:var(--or2)}
 #pop .pop-img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain;background:#08090a}
 #pop .pop-in{padding:22px 24px 24px}
-#pop h3{margin:0 48px 10px 0;font-size:22px;line-height:1.35}
-#pop .pop-img+.pop-in h3{margin-right:0}
-#pop p{margin:0;color:var(--txt2);white-space:pre-line;line-height:1.7}
+#pop #popTitle{margin:0 48px 10px 0;font-size:22px;line-height:1.35}
+#pop .pop-img+.pop-in #popTitle{margin-right:0}
+#pop .pop-in>p{margin:0;color:var(--txt2);white-space:pre-line;line-height:1.7}
+#popBody{overflow:auto;overscroll-behavior:contain;min-height:0}
+/* 更新內容視窗（Markdown） */
+#pop.doc{width:min(780px,calc(100% - 32px))}
+#pop.doc #popBody{display:flex;flex-direction:column;overflow:hidden}
+#pop.doc .pop-in{display:flex;flex-direction:column;min-height:0;padding:28px 0 0 32px}
+#pop.doc #popTitle,#pop.doc .pop-sub{margin-right:80px}
+#pop.doc .md{overflow:auto;overscroll-behavior:contain;min-height:0;padding:6px 32px 34px 0}
+#pop.doc #popTitle{font-size:26px;margin-bottom:6px}
+#pop .pop-sub{color:var(--txt3);font-size:14px;margin:0 48px 6px 0}
+.md{color:var(--txt2);line-height:1.8;font-size:16px;border-top:1px solid var(--line2);margin-top:16px;padding-top:6px}
+.md>*:first-child{margin-top:12px}
+.md p{white-space:normal;margin:12px 0}
+.md h2,.md h3,.md h4,.md h5{color:var(--txt);line-height:1.4;margin:26px 0 10px}
+.md h2{font-size:22px;padding-bottom:8px;border-bottom:1px solid var(--line2)}
+.md h3{font-size:19px;padding-left:12px;border-left:3px solid var(--or)}
+.md h4{font-size:17px;color:var(--or2)}
+.md h5{font-size:15px}
+.md strong{color:var(--txt);font-weight:700}
+.md em{font-style:italic}
+.md del{opacity:.6}
+.md a{color:var(--or2);text-decoration:underline;text-underline-offset:3px}
+.md ul,.md ol{margin:10px 0;padding-left:1.4em}
+.md li{margin:4px 0}
+.md ul>li{list-style:none;position:relative}
+.md ul>li::before{content:"";position:absolute;left:-1em;top:.72em;width:6px;height:6px;background:var(--or)}
+.md ul ul>li::before{background:transparent;border:1px solid var(--or2)}
+.md ol>li::marker{color:var(--or2);font-weight:700}
+.md code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:rgba(255,255,255,.06);border:1px solid var(--line2);padding:1px 5px}
+.md pre{background:#08090a;border:1px solid var(--line2);padding:12px 14px;overflow:auto}.md pre code{border:0;padding:0;background:none}
+.md blockquote{margin:14px 0;padding:8px 16px;border-left:3px solid var(--or);background:rgba(232,98,10,.06)}
+.md blockquote p{margin:6px 0}
+.md hr{border:0;border-top:1px solid var(--line2);margin:24px 0}
+.md img{display:block;max-width:100%;height:auto;margin:14px 0;border:1px solid var(--line2)}
+.md-tw{overflow-x:auto;margin:14px 0}
+.md table{border-collapse:collapse;min-width:100%;font-size:15px}
+.md th,.md td{border:1px solid var(--line2);padding:8px 12px;text-align:left;vertical-align:top}
+.md th{background:rgba(255,255,255,.04);color:var(--txt)}
+@media(max-width:700px){#pop.doc .pop-in{padding:22px 0 0 18px}#pop.doc .md{padding:4px 18px 26px 0}#pop.doc #popTitle,#pop.doc .pop-sub{margin-right:60px}#pop.doc #popTitle{font-size:21px}.md{font-size:15px}}
 #pop .btn{margin-top:20px;width:100%}
 #lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(6,7,8,.96);color:var(--txt)}
 #lb::backdrop{background:transparent}
@@ -923,7 +964,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       <p id="c2s1Intro" style="white-space:pre-line"></p>
     </div>
   </div>
-  <div class="acts-band" id="c2s1ActBand" hidden><div class="wrap"><div class="acts" id="c2s1Acts"></div></div></div>
+  <div class="acts-band" id="c2s1ActBand" hidden><div class="wrap"><div class="acts" id="c2s1Acts"></div><div class="acts-wide" id="c2s1Wide"></div></div></div>
   <div class="band" id="c2s1TlBand"><div class="wrap">
     <div class="sec-h"><span class="ico"><svg><use href="#i-cal"/></svg></span><div><h2>體驗服時程</h2><small>TIMELINE</small></div></div>
     <div class="timeline" id="c2s1Timeline" style="max-width:760px"></div>
@@ -1033,6 +1074,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 </footer>
 
 <script src="data.js"></script>
+<script src="md.js"></script>
 <!-- 資料庫先隱藏 <script src="db.js"></script> -->
 <script>
 {
@@ -1133,7 +1175,16 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   $('#c2s1Timeline').innerHTML = C1TL.map(t=>`<div><b>${esc(t.date)}</b><span>${esc(t.label)}</span></div>`).join('');
   // 標題區下方的按鈕（最多 3 顆）：開啟連結、彈出卡片，或提示尚未開放
   const C1ACTS = (C2S1.actions||[]).filter(a=>a.label).slice(0,3);
-  $('#c2s1ActBand').hidden = !C1ACTS.length;
+  // 整排按鈕：打開可捲動的「更新內容」視窗（內容用 Markdown 撰寫）；專屬連結 #c2s1/notes
+  const C1NOTES = C2S1.notes || {};
+  const hasNotes = !!(C1NOTES.label && C1NOTES.md);
+  if(hasNotes){
+    const st=['pri','line'].includes(C1NOTES.style)?C1NOTES.style:'';
+    $('#c2s1Wide').innerHTML = `<button type="button" class="act-b ${st}" id="c2s1NotesBtn" aria-haspopup="dialog"><span class="ai">${ico(C1NOTES.icon||'doc')}</span><span class="at"><b>${esc(C1NOTES.label)}</b>${C1NOTES.sub?`<small>${esc(C1NOTES.sub)}</small>`:''}</span><svg class="aa" aria-hidden="true"><use href="#i-arrow"/></svg></button>`;
+  }
+  $('#c2s1Wide').hidden = !hasNotes;
+  $('#c2s1Acts').hidden = !C1ACTS.length;
+  $('#c2s1ActBand').hidden = !C1ACTS.length && !hasNotes;
   $('#c2s1Acts').style.setProperty('--n', C1ACTS.length);
   $('#c2s1Acts').innerHTML = C1ACTS.map((a,i)=>{
     const st=['pri','line'].includes(a.style)?a.style:'';
@@ -1148,11 +1199,19 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     const s=e.target.closest('[data-soon]');
     if(s){ const tip=$('#soonTip'); $('#soonTipText').textContent=C1ACTS[+s.dataset.soon].soonText||'尚未開放，敬請期待'; tip.classList.add('show'); clearTimeout(tip._t); tip._t=setTimeout(()=>tip.classList.remove('show'),2600); return; }
     const b=e.target.closest('[data-pop]'); if(!b) return;
-    const a=C1ACTS[+b.dataset.pop], ext=/^https?:/.test(a.cardUrl||'');
+    const a=C1ACTS[+b.dataset.pop], ext=/^https?:/.test(a.cardUrl||''); pop.classList.remove('doc');
     $('#popBody').innerHTML = `${a.cardImg?`<img class="pop-img" src="${esc(a.cardImg)}" alt="">`:''}<div class="pop-in"><h3 id="popTitle">${esc(a.cardTitle||a.label)}</h3>${a.cardText?`<p>${esc(a.cardText)}</p>`:''}${a.cardUrl?`<a class="btn pri" href="${safeHref(a.cardUrl)}" ${ext?'target="_blank" rel="noopener noreferrer"':''}>${esc(a.cardBtn||'前往')} ›</a>`:''}</div>`;
     pop.showModal(); document.body.style.overflow='hidden';
   });
-  pop.addEventListener('close',()=>{ document.body.style.overflow=''; });
+  function openC1Notes(){
+    if(!hasNotes || !window.MD || pop.open) return;
+    pop.classList.add('doc');
+    $('#popBody').innerHTML = `<div class="pop-in"><h3 id="popTitle">${esc(C1NOTES.title||C1NOTES.label)}</h3>${C1NOTES.subtitle?`<div class="pop-sub">${esc(C1NOTES.subtitle)}</div>`:''}<div class="md">${MD.render(C1NOTES.md)}</div></div>`;
+    pop.showModal(); document.body.style.overflow='hidden';
+    if(location.hash!=='#c2s1/notes') history.replaceState(null,'','#c2s1/notes');
+  }
+  $('#c2s1Wide').addEventListener('click',e=>{ if(e.target.closest('#c2s1NotesBtn')) openC1Notes(); });
+  pop.addEventListener('close',()=>{ document.body.style.overflow=''; if(location.hash==='#c2s1/notes') history.replaceState(null,'','#c2s1'); });
   $('#popClose').addEventListener('click',()=>pop.close());
   pop.addEventListener('click',e=>{ if(e.target===pop) pop.close(); });   // 點卡片外面關閉
 
@@ -1408,6 +1467,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     if(routed && !REDUCED && !inDb){ const sb=$('#scanbar'); sb.classList.remove('run'); void sb.offsetWidth; sb.classList.add('run'); }
     routed=true; moveInd(); setHalf(); foldHL();
     if(p==='db' && window.DBPage) DBPage.show();
+    if(p==='c2s1' && location.hash.split('/')[1]==='notes') openC1Notes();
   }
   window.addEventListener('hashchange',()=>route());
 
