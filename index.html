@@ -317,7 +317,7 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 .sp-play{position:absolute;z-index:3;right:clamp(14px,2.4vw,32px);top:calc(clamp(14px,2.4vw,32px) + 40px);width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(210,222,230,.32);background:rgba(10,11,13,.5);color:#fff;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .sp-play:hover{border-color:var(--or2)}
 .sp-play svg{width:16px;height:16px;fill:currentColor}.sp-play .pl,.sp-play.paused .ps{display:none}.sp-play.paused .pl{display:block}
-.page-hero.sp h1{margin:18px 0 12px;font-size:clamp(40px,6.4vw,92px);line-height:1.04;text-shadow:0 4px 34px rgba(0,0,0,.55)}
+.page-hero.sp h1{margin:16px 0 10px;font-size:clamp(34px,4.2vw,62px);line-height:1.04;text-shadow:0 4px 34px rgba(0,0,0,.55)}
 .page-hero.sp p{color:#d3d8dc;font-size:clamp(15px,1.3vw,18px);line-height:1.7;text-shadow:0 1px 12px rgba(0,0,0,.7)}
 .page-hero.sp .acts-band{padding-top:clamp(24px,3vw,36px);animation:fadeUp .7s var(--ease) .65s both}
 .page-hero.sp .act-b:not(.pri){background:rgba(13,15,18,.6);border-color:rgba(210,222,230,.26);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -329,7 +329,8 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
   .sp-media::after{background:linear-gradient(180deg,rgba(7,8,10,.45) 0%,rgba(7,8,10,0) 16%,rgba(7,8,10,0) 30%,rgba(11,12,14,.82) 62%,var(--bg) 100%)}
   .sp-corner{width:20px;height:20px}
   .sp-play{top:calc(clamp(14px,2.4vw,32px) + 28px);width:36px;height:36px}
-  .page-hero.sp h1{font-size:clamp(32px,9.4vw,44px)}
+  .page-hero.sp h1{font-size:clamp(28px,8.2vw,36px)}
+  .page-hero.sp h1.fit{white-space:nowrap}
 }
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
 .box{background:var(--panel);border:1px solid var(--line2);padding:24px}
@@ -1203,6 +1204,16 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   $('#c2s1Chip').textContent = C2S1.chip || 'C2S1 · 體驗服';
   $('#c2s1Title').textContent = C2S1.title || 'C2S1 體驗服專區';
   $('#c2s1Intro').textContent = C2S1.intro || '';
+  // 手機上把標題縮放成一行（太長、縮到 18px 以下還放不下時才換行）
+  function fitC1Title(){
+    const h=$('#c2s1Title'); h.style.fontSize=''; h.classList.remove('fit');
+    if(!matchMedia('(max-width: 700px)').matches || !h.offsetWidth) return;
+    h.classList.add('fit');
+    const base=parseFloat(getComputedStyle(h).fontSize), need=h.scrollWidth, have=h.clientWidth;
+    if(need>have){ const f=Math.floor(base*have/need*10)/10; if(f>=18) h.style.fontSize=f+'px'; else h.classList.remove('fit'); }
+  }
+  document.fonts?.ready.then(fitC1Title);
+  let fitT; addEventListener('resize',()=>{ clearTimeout(fitT); fitT=setTimeout(fitC1Title,150); });
   // 特設網頁背景：有影片播影片（圖片當作載入前的畫面），沒有影片就用圖片；手機可另外指定直式影片
   {
     const m=$('#c2s1Media'), img=C2S1.heroImg, pos=opos(C2S1.heroImgPos);
@@ -1520,6 +1531,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     if(routed && !REDUCED && !inDb){ const sb=$('#scanbar'); sb.classList.remove('run'); void sb.offsetWidth; sb.classList.add('run'); }
     routed=true; moveInd(); setHalf(); foldHL();
     if(p==='db' && window.DBPage) DBPage.show();
+    if(p==='c2s1') fitC1Title();
     if(p==='c2s1' && location.hash.split('/')[1]==='notes') openC1Notes();
   }
   window.addEventListener('hashchange',()=>route());
