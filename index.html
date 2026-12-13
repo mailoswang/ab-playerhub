@@ -301,6 +301,9 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 .page-hero h1{margin:16px 0 10px;font-family:var(--fd);font-weight:900;font-size:clamp(36px,5.4vw,64px);line-height:1.05;letter-spacing:.04em}
 .page-hero p{margin:0;color:var(--txt2);max-width:38em}
 #seasonIntro,.ap-intro{white-space:pre-line}
+/* ===== C2S1 特設網頁：整頁飄浮的橘色火花 ===== */
+#c2s1Embers{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;opacity:0;transition:opacity .8s}
+#c2s1Embers.on{opacity:1}
 /* ===== C2S1 特設網頁主視覺 ===== */
 .page-hero.sp{display:flex;align-items:flex-end;min-height:max(560px,calc(100svh - var(--top) - 150px));padding:clamp(72px,9vw,120px) 0 clamp(30px,4vw,48px);border-bottom:0;background:radial-gradient(70% 90% at 75% 20%,rgba(226,97,3,.16),transparent 60%),#07080a;isolation:isolate}
 .page-hero.sp>.wrap{position:relative;z-index:2}
@@ -987,6 +990,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 </section>
 
 <!-- ================= C2S1 體驗服專區 ================= -->
+<canvas id="c2s1Embers" aria-hidden="true"></canvas>
 <section data-page="c2s1">
   <!-- 特設網頁主視覺：背景影片（或圖片）＋ 標題 ＋ 按鈕 -->
   <div class="page-hero sp" id="c2s1Hero">
@@ -1214,6 +1218,39 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   }
   document.fonts?.ready.then(fitC1Title);
   let fitT; addEventListener('resize',()=>{ clearTimeout(fitT); fitT=setTimeout(fitC1Title,150); });
+  // 整頁橘色火花（只在 C2S1 頁面、且沒有開啟「減少動態效果」時播放）
+  const Embers=(()=>{
+    const cv=$("#c2s1Embers"), x=cv.getContext('2d'); let W=0,H=0,dpr=1,P=[],raf=0,on=false,last=0;
+    // 預先畫好一顆帶光暈的火花，之後直接貼圖，比每顆即時算光暈省效能
+    const spr=document.createElement('canvas'); spr.width=spr.height=32;
+    { const g=spr.getContext('2d'), r=g.createRadialGradient(16,16,0,16,16,16);
+      r.addColorStop(0,'rgba(255,214,150,1)'); r.addColorStop(.18,'rgba(255,150,50,.95)'); r.addColorStop(.45,'rgba(255,110,20,.28)'); r.addColorStop(1,'rgba(255,90,0,0)');
+      g.fillStyle=r; g.fillRect(0,0,32,32); }
+    const mk=(y)=>({x:Math.random()*W, y:y??Math.random()*H, v:18+Math.random()*46, s:1.6+Math.random()*3.4, a:.35+Math.random()*.55, ph:Math.random()*6.28, sw:8+Math.random()*22, f:1+Math.random()*3});
+    function size(){
+      dpr=Math.min(2,devicePixelRatio||1); W=innerWidth; H=innerHeight;
+      cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); x.setTransform(dpr,0,0,dpr,0,0);
+      const n=Math.round(Math.min(W<=700?45:90, W*H/14000));
+      while(P.length<n) P.push(mk()); P.length=n;
+    }
+    function frame(t){
+      raf=requestAnimationFrame(frame);
+      const dt=Math.min(.05,(t-(last||t))/1000); last=t;
+      x.clearRect(0,0,W,H); x.globalCompositeOperation='lighter';
+      for(const p of P){
+        p.y-=p.v*dt; p.ph+=dt*1.3;
+        if(p.y<-20){ Object.assign(p,mk(H+20)); }
+        const px=p.x+Math.sin(p.ph)*p.sw, fl=.65+.35*Math.sin(t/1000*p.f*3+p.ph), d=p.s*4;
+        x.globalAlpha=p.a*fl; x.drawImage(spr,px-d/2,p.y-d/2,d,d);
+      }
+      x.globalAlpha=1;
+    }
+    function start(){ if(on||REDUCED) return; on=true; size(); last=0; raf=requestAnimationFrame(frame); cv.classList.add('on'); }
+    function stop(){ if(!on) return; on=false; cancelAnimationFrame(raf); cv.classList.remove('on'); }
+    addEventListener('resize',()=>{ if(on) size(); });
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(on){ cancelAnimationFrame(raf); raf=0; } } else if(on && !raf){ last=0; raf=requestAnimationFrame(frame); } });
+    return {start,stop};
+  })();
   // 特設網頁背景：有影片播影片（圖片當作載入前的畫面），沒有影片就用圖片；手機可另外指定直式影片
   {
     const m=$('#c2s1Media'), img=C2S1.heroImg, pos=opos(C2S1.heroImgPos);
@@ -1532,6 +1569,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     routed=true; moveInd(); setHalf(); foldHL();
     if(p==='db' && window.DBPage) DBPage.show();
     if(p==='c2s1') fitC1Title();
+    p==='c2s1' ? Embers.start() : Embers.stop();
     if(p==='c2s1' && location.hash.split('/')[1]==='notes') openC1Notes();
   }
   window.addEventListener('hashchange',()=>route());
