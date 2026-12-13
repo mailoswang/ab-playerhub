@@ -497,7 +497,7 @@ window.SITE_DATA = {
         "cardImg": "",
         "cardBtn": "",
         "cardUrl": "",
-        "soonText": "12/14登場，敬請期待"
+        "soonText": "即將登場，敬請期待"
       },
       {
         "label": "Android Lite版",
@@ -511,7 +511,7 @@ window.SITE_DATA = {
         "cardImg": "",
         "cardBtn": "",
         "cardUrl": "",
-        "soonText": "12/14登場，敬請期待"
+        "soonText": "即將登場，敬請期待"
       },
       {
         "label": "iOS/iPad OS",
