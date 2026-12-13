@@ -305,6 +305,11 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 #c2s1Embers{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;opacity:0;transition:opacity .8s}
 #c2s1Embers.on{opacity:1}
 /* ===== C2S1 特設網頁主視覺 ===== */
+/* C2S1 大標題：英數字 Oswald、中文 LINE Seed TW Eb（SIL OFL，見 fonts/LINESeedTW-OFL.txt），中文字寬 75% */
+@font-face{font-family:"LINE Seed TW";src:url(fonts/LINESeedTW_OTF_Eb.woff2) format("woff2");font-weight:800;font-display:swap}
+#c2s1Title{font-family:"Oswald","LINE Seed TW","Noto Sans TC",sans-serif;font-weight:800}
+#c2s1Title .cjk{display:inline-block;width:.78em;transform:scaleX(.75);transform-origin:0 50%;letter-spacing:0;white-space:nowrap}
+#c2s1Title .dc.cjk{display:inline-grid}
 /* 標題進場：標籤打字、大標題解碼（由 JS 控制，取代原本的 clipIn） */
 .page-hero.sp.intro .chip,.page-hero.sp.intro h1{animation:none}
 .page-hero.sp.pre p,.page-hero.sp.pre .acts-band{animation:none;opacity:0}
@@ -1217,7 +1222,14 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   // C2S1 體驗服專區
   const C2S1 = D.c2s1 || {};
   $('#c2s1Chip').textContent = C2S1.chip || 'C2S1 · 體驗服';
-  $('#c2s1Title').textContent = C2S1.title || 'C2S1 體驗服專區';
+  // 中文字（含全形標點）包成 .cjk 以套用 75% 字寬；整個標題用 aria-label 提供給螢幕閱讀器
+  const isCJK = c=>/[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFF60\u3000-\u303F]/.test(c);
+  const titleHTML = t=>[...t].map(c=>isCJK(c)?`<span class="cjk">${esc(c)}</span>`:esc(c)).join('');
+  $('#c2s1Title').innerHTML = titleHTML(C2S1.title || 'C2S1 體驗服專區');
+  $('#c2s1Title').setAttribute('aria-label', C2S1.title || 'C2S1 體驗服專區');
+  // 標題字型只在 C2S1 頁面需要時才下載；最多等 1.5 秒再開始進場動畫
+  let c1FontP=null;
+  const c1Font=()=> c1FontP ||= Promise.race([document.fonts?.load('800 40px "LINE Seed TW"','岡').catch(()=>{}) ?? Promise.resolve(), new Promise(r=>setTimeout(r,1500))]);
   $('#c2s1Intro').textContent = C2S1.intro || '';
   // 標題進場：標籤逐字打出、大標題亂碼解碼後定格（每次進入 C2S1 頁面播一次）
   const DC_L='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&@', DC_C='暗區突圍岡格尼爾計劃航太城指揮封鎖禁區撤離物資天際啟動體驗服專區';
@@ -1229,13 +1241,14 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     hero.classList.remove('go'); hero.classList.add('intro','pre');
     chip.setAttribute('aria-label',chipT); h.setAttribute('aria-label',ttl);
     chip.innerHTML='<span aria-hidden="true"></span><i class="caret" aria-hidden="true"></i>';
-    h.innerHTML=[...ttl].map(c=>/\s/.test(c)?c:`<span class="dc" aria-hidden="true" data-g=""><i>${esc(c)}</i></span>`).join('');
+    h.innerHTML=[...ttl].map(c=>/\s/.test(c)?c:`<span class="dc${isCJK(c)?' cjk':''}" aria-hidden="true" data-g=""><i>${esc(c)}</i></span>`).join('');
     fitC1Title();
     const tw=chip.firstChild, cells=[...h.querySelectorAll('.dc')];
-    const finish=()=>{ chip.textContent=chipT; h.textContent=ttl; chip.removeAttribute('aria-label'); h.removeAttribute('aria-label'); fitC1Title(); };
+    const finish=()=>{ chip.textContent=chipT; h.innerHTML=titleHTML(ttl); chip.removeAttribute('aria-label'); fitC1Title(); };
     const begin=()=>{
       if(run!==introRun) return;
       if(document.documentElement.classList.contains('booting')) return setTimeout(begin,100);   // 等開機畫面結束
+      if(!begin.font){ begin.font=1; return c1Font().then(()=>{ fitC1Title(); begin(); }); }
       void hero.offsetWidth; hero.classList.remove('pre'); hero.classList.add('go');
       const t0=performance.now(), TS=350, STEP=55, SCR=280, end=TS+cells.length*STEP+SCR;
       let lastG=0;
@@ -1616,7 +1629,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     routed=true; moveInd(); setHalf(); foldHL();
     if(p==='db' && window.DBPage) DBPage.show();
     if(p==='c2s1' && lastRouteP!=='c2s1') playC1Intro();
-    if(p==='c2s1') fitC1Title();
+    if(p==='c2s1'){ fitC1Title(); c1Font().then(fitC1Title); }
     lastRouteP=p;
     p==='c2s1' ? Embers.start() : Embers.stop();
     if(p==='c2s1' && location.hash.split('/')[1]==='notes') openC1Notes();
