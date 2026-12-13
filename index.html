@@ -298,9 +298,39 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 .pg-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;animation:kvIn 1.6s var(--ease) both}
 .pg-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(11,12,14,.82) 30%,rgba(11,12,14,.25) 70%,rgba(11,12,14,.45) 100%),linear-gradient(180deg,rgba(11,12,14,.2) 0%,transparent 40%,var(--bg) 100%)}
 @media(max-width:700px){.pg-bg{opacity:.3}[data-page=db] .pg-bg{opacity:.5}.pg-bg::after{background:linear-gradient(180deg,rgba(11,12,14,.55) 0%,rgba(11,12,14,.75) 55%,var(--bg) 100%)}}
-.page-hero h1{margin:16px 0 10px;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(36px,5.4vw,64px);line-height:1.05;letter-spacing:.04em}
+.page-hero h1{margin:16px 0 10px;font-family:var(--fd);font-weight:900;font-size:clamp(36px,5.4vw,64px);line-height:1.05;letter-spacing:.04em}
 .page-hero p{margin:0;color:var(--txt2);max-width:38em}
 #seasonIntro,.ap-intro{white-space:pre-line}
+/* ===== C2S1 特設網頁主視覺 ===== */
+.page-hero.sp{display:flex;align-items:flex-end;min-height:max(560px,calc(100svh - var(--top) - 150px));padding:clamp(72px,9vw,120px) 0 clamp(30px,4vw,48px);border-bottom:0;background:radial-gradient(70% 90% at 75% 20%,rgba(226,97,3,.16),transparent 60%),#07080a;isolation:isolate}
+.page-hero.sp>.wrap{position:relative;z-index:2}
+.page-hero.sp~.band:not([hidden]):not(.alt){padding-top:clamp(20px,2.6vw,36px)}
+.sp-media{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.sp-media video,.sp-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;animation:kvIn 1.8s var(--ease) both}
+.sp-media::before{content:"";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.sp-media::after{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(180deg,rgba(7,8,10,.5) 0%,rgba(7,8,10,0) 18%,rgba(7,8,10,0) 38%,rgba(11,12,14,.78) 74%,var(--bg) 100%),
+  linear-gradient(90deg,rgba(7,8,10,.72) 0%,rgba(7,8,10,.3) 42%,rgba(7,8,10,0) 68%)}
+.sp-corner{position:absolute;z-index:2;width:28px;height:28px;border:0 solid rgba(255,255,255,.55);pointer-events:none}
+.sp-corner.tl{left:clamp(14px,2.4vw,32px);top:clamp(14px,2.4vw,32px);border-left-width:2px;border-top-width:2px}
+.sp-corner.tr{right:clamp(14px,2.4vw,32px);top:clamp(14px,2.4vw,32px);border-right-width:2px;border-top-width:2px;border-color:var(--or)}
+.sp-play{position:absolute;z-index:3;right:clamp(14px,2.4vw,32px);top:calc(clamp(14px,2.4vw,32px) + 40px);width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(210,222,230,.32);background:rgba(10,11,13,.5);color:#fff;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sp-play:hover{border-color:var(--or2)}
+.sp-play svg{width:16px;height:16px;fill:currentColor}.sp-play .pl,.sp-play.paused .ps{display:none}.sp-play.paused .pl{display:block}
+.page-hero.sp h1{margin:18px 0 12px;font-size:clamp(40px,6.4vw,92px);line-height:1.04;text-shadow:0 4px 34px rgba(0,0,0,.55)}
+.page-hero.sp p{color:#d3d8dc;font-size:clamp(15px,1.3vw,18px);line-height:1.7;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.page-hero.sp .acts-band{padding-top:clamp(24px,3vw,36px);animation:fadeUp .7s var(--ease) .65s both}
+.page-hero.sp .act-b:not(.pri){background:rgba(13,15,18,.6);border-color:rgba(210,222,230,.26);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.page-hero.sp .act-b.line{background:rgba(13,15,18,.4);border-color:var(--or)}
+.page-hero.sp .act-b:not(.pri):hover{background:rgba(20,23,27,.75);border-color:var(--or2)}
+@media(max-width:700px){
+  .page-hero.sp{min-height:max(580px,calc(100svh - var(--top) - 110px));padding-top:64px}
+  .page-hero.sp .act-b b{font-size:14px}
+  .sp-media::after{background:linear-gradient(180deg,rgba(7,8,10,.45) 0%,rgba(7,8,10,0) 16%,rgba(7,8,10,0) 30%,rgba(11,12,14,.82) 62%,var(--bg) 100%)}
+  .sp-corner{width:20px;height:20px}
+  .sp-play{top:calc(clamp(14px,2.4vw,32px) + 28px);width:36px;height:36px}
+  .page-hero.sp h1{font-size:clamp(32px,9.4vw,44px)}
+}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
 .box{background:var(--panel);border:1px solid var(--line2);padding:24px}
 .box h3{margin:0 0 8px;font-size:20px}
@@ -957,14 +987,18 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 
 <!-- ================= C2S1 體驗服專區 ================= -->
 <section data-page="c2s1">
-  <div class="page-hero">
+  <!-- 特設網頁主視覺：背景影片（或圖片）＋ 標題 ＋ 按鈕 -->
+  <div class="page-hero sp" id="c2s1Hero">
+    <div class="sp-media" id="c2s1Media" aria-hidden="true"></div>
+    <i class="sp-corner tl" aria-hidden="true"></i><i class="sp-corner tr" aria-hidden="true"></i>
+    <button type="button" class="sp-play" id="c2s1Play" hidden aria-label="暫停背景影片"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button>
     <div class="wrap">
       <span class="chip" id="c2s1Chip"></span>
       <h1 id="c2s1Title"></h1>
       <p id="c2s1Intro" style="white-space:pre-line"></p>
+      <div class="acts-band" id="c2s1ActBand" hidden><div class="acts" id="c2s1Acts"></div><div class="acts-wide" id="c2s1Wide"></div></div>
     </div>
   </div>
-  <div class="acts-band" id="c2s1ActBand" hidden><div class="wrap"><div class="acts" id="c2s1Acts"></div><div class="acts-wide" id="c2s1Wide"></div></div></div>
   <div class="band" id="c2s1TlBand"><div class="wrap">
     <div class="sec-h"><span class="ico"><svg><use href="#i-cal"/></svg></span><div><h2>體驗服時程</h2><small>TIMELINE</small></div></div>
     <div class="timeline" id="c2s1Timeline" style="max-width:760px"></div>
@@ -1161,7 +1195,6 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     ph.insertAdjacentHTML('afterbegin', `<div class="pg-bg" aria-hidden="true"><img src="${esc(url)}" alt="" decoding="async"${opos(pos)}></div>`);
   }
   pageBg('c2s0', SEASON.heroImg, SEASON.heroImgPos);
-  pageBg('c2s1', (D.c2s1||{}).heroImg, (D.c2s1||{}).heroImgPos);
   pageBg('tools', (D.toolsPage||{}).heroImg, (D.toolsPage||{}).heroImgPos);
   // 資料庫先隱藏 pageBg('db', 'images/db-hero.webp');
 
@@ -1170,8 +1203,28 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   $('#c2s1Chip').textContent = C2S1.chip || 'C2S1 · 體驗服';
   $('#c2s1Title').textContent = C2S1.title || 'C2S1 體驗服專區';
   $('#c2s1Intro').textContent = C2S1.intro || '';
+  // 特設網頁背景：有影片播影片（圖片當作載入前的畫面），沒有影片就用圖片；手機可另外指定直式影片
+  {
+    const m=$('#c2s1Media'), img=C2S1.heroImg, pos=opos(C2S1.heroImgPos);
+    const mob=matchMedia('(max-width: 700px)').matches, vid=(mob&&C2S1.heroVideoMobile)||C2S1.heroVideo||C2S1.heroVideoMobile;
+    if(vid){
+      m.innerHTML=`<video muted loop playsinline ${REDUCED?'':'autoplay'} preload="${REDUCED?'none':'auto'}" ${img?`poster="${esc(img)}"`:''}${pos}><source src="${esc(vid)}"></video>`;
+      const v=m.querySelector('video'), btn=$('#c2s1Play');
+      v.muted=true; btn.hidden=false;
+      const sync=()=>{ const on=!v.paused; btn.classList.toggle('paused',!on); btn.setAttribute('aria-label',on?'暫停背景影片':'播放背景影片'); };
+      v.addEventListener('play',sync); v.addEventListener('pause',sync); sync();
+      btn.addEventListener('click',()=>{ v.paused?v.play().catch(()=>{}):v.pause(); });
+      // 離開這一頁時暫停，回來再播（使用者自己按暫停的話就不自動播）
+      let userPaused=REDUCED; btn.addEventListener('click',()=>userPaused=!v.paused);
+      addEventListener('hashchange',()=>{ const here=location.hash.split('/')[0]==='#c2s1'; if(!here) v.pause(); else if(!userPaused) v.play().catch(()=>{}); });
+    } else if(img){
+      m.innerHTML=`<img src="${esc(img)}" alt="" decoding="async"${pos}>`;
+    }
+    m.classList.toggle('has', !!(vid||img));
+  }
   const C1TL = (C2S1.timeline||[]).filter(t=>t.date||t.label);
   $('#c2s1TlBand').hidden = !C1TL.length;
+  $('#c2s1Cards').closest('.band').classList.toggle('alt', !!C1TL.length);   // 沒有時程時，情報區直接接在主視覺下方，不換底色
   $('#c2s1Timeline').innerHTML = C1TL.map(t=>`<div><b>${esc(t.date)}</b><span>${esc(t.label)}</span></div>`).join('');
   // 標題區下方的按鈕（最多 3 顆）：開啟連結、彈出卡片，或提示尚未開放
   const C1ACTS = (C2S1.actions||[]).filter(a=>a.label).slice(0,3);

@@ -426,9 +426,10 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   }
   $('#fileInput').addEventListener('change', async e=>{
     const file=e.target.files[0]; e.target.value=''; if(!file||!uploadTarget) return;
-    if(!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) return toast('只接受 PNG、JPG、WebP、GIF 圖片（基於安全考量不接受 SVG）','err',6000);
+    if(!uploadTarget.video && !/^image\/(png|jpeg|webp|gif)$/.test(file.type)) return toast('只接受 PNG、JPG、WebP、GIF 圖片（基於安全考量不接受 SVG）','err',6000);
     if(!sha) return toast('上傳圖片需要先連線到 GitHub','err');
     const {list,i,k} = uploadTarget;
+    if(uploadTarget.video) return uploadVideo(file,list,i,k);
     toast('圖片上傳中…');
     try{
       const big = ['guides','hero','hl','seasonobj','c2s1obj','tpobj','tp-guides','tp-hl'].includes(list);
@@ -446,6 +447,23 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       toast('圖片已上傳，記得按「發佈」讓文章套用','good',5000);
     }catch(err){ toast(err.message,'err',6000); }
   });
+  // 影片直接上傳原檔（不壓縮）；建議先轉成 MP4（H.264）、10 MB 以內，手機載入才快
+  async function uploadVideo(file,list,i,k){
+    if(!/^video\/(mp4|webm)$/.test(file.type)) return toast('影片只接受 MP4 或 WebM','err',6000);
+    if(file.size>40*1024*1024) return toast(`影片太大（${(file.size/1048576).toFixed(1)} MB），請壓到 40 MB 以內；建議 10 MB 以內`,'err',8000);
+    toast(`影片上傳中（${(file.size/1048576).toFixed(1)} MB），請稍候…`,'',60000);
+    try{
+      const ext=file.type==='video/webm'?'.webm':'.mp4';
+      const base=file.name.replace(/\.\w+$/,'').replace(/[^\w-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'video';
+      const d=new Date(), stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+String(d.getSeconds()).padStart(2,'0');
+      const rel=`images/${stamp}-${base}${ext}`;
+      const dir=cfg.path.includes('/')?cfg.path.slice(0,cfg.path.lastIndexOf('/')+1):'';
+      await gh('PUT', dir+rel, {message:`上傳影片 ${rel}`, content:toB64(new Uint8Array(await file.arrayBuffer())), branch:cfg.branch});
+      listOf(list)[i][k]=rel; localThumbs.set(rel, URL.createObjectURL(file));
+      setDirty(true); render();
+      toast(`影片已上傳${file.size>12*1024*1024?'（檔案偏大，手機可能載入較慢）':''}，記得按「發佈」`,'good',6000);
+    }catch(err){ toast(err.message,'err',6000); }
+  }
   const localThumbs = new Map();
   const thumbSrc = v=>localThumbs.get(v) || v;
 
@@ -485,6 +503,14 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
           <div class="row"><button class="btn sm" data-act="upload" data-list="${esc(list)}" data-i="${i}" data-k="${f.k}">上傳圖片</button>${v?`<button class="btn sm danger" data-act="clearimg" data-list="${esc(list)}" data-i="${i}" data-k="${f.k}">移除</button>`:''}</div>
         </div>
       </div>${f.pos&&v?posPicker(list,i,f,v):''}</div>`;
+    if(f.t==='video') return `<div class="${cls}"><span style="font-size:13px;color:var(--txt2);font-weight:500">${lab}</span>
+      <div class="img-field" style="margin-top:4px">
+        <div class="thumb">${v?`<video src="${esc(thumbSrc(v))}" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:cover;display:block"></video>`:'無影片'}</div>
+        <div class="col">
+          <input type="text" ${a} value="${esc(v)}" placeholder="影片路徑或網址，或按「上傳影片」" aria-label="${esc(f.l)}" spellcheck="false">
+          <div class="row"><button class="btn sm" data-act="upload" data-video="1" data-list="${esc(list)}" data-i="${i}" data-k="${f.k}">上傳影片</button>${v?`<button class="btn sm danger" data-act="clearimg" data-list="${esc(list)}" data-i="${i}" data-k="${f.k}">移除</button>`:''}</div>
+        </div>
+      </div></div>`;
     const bad = f.t==='link' && v && !/^(https?:\/\/|#|scroll:|mailto:)/.test(v);
     return `<label class="${cls}">${lab}<input type="text" ${a} value="${esc(v)}" ${bad?'class="bad"':''} spellcheck="false"></label>`;
   }
@@ -594,13 +620,15 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     }
     else if(tab==='c2s1'){
       const c=data.c2s1;
-      P.innerHTML = `<h2>C2S1 體驗服專區</h2><p class="desc">「C2S1 體驗服專區」頁面：上方標題與簡介、標題下方的按鈕、體驗服時程、情報卡片（卡片欄位與內容中心相同）。時程沒有項目時整個區塊會隱藏。</p>
+      P.innerHTML = `<h2>C2S1 體驗服專區</h2><p class="desc">「C2S1 體驗服專區」特設頁面：最上方是全螢幕主視覺（背景影片＋標題＋按鈕）、標題下方的按鈕、體驗服時程、情報卡片（卡片欄位與內容中心相同）。時程沒有項目時整個區塊會隱藏。</p>
         <div class="fields" style="margin-bottom:24px">
           <label class="f">頁面標題<input type="text" data-c2s1="title" value="${esc(c.title)}" placeholder="C2S1 體驗服專區"></label>
           <label class="f">標題上方標籤<input type="text" data-c2s1="chip" value="${esc(c.chip)}" placeholder="C2S1 · 體驗服"></label>
           <label class="f">卡片左上角標籤<input type="text" data-c2s1="tag" value="${esc(c.tag)}" placeholder="體驗服"></label>
           <label class="f full">頁面簡介<textarea data-c2s1="intro">${esc(c.intro)}</textarea></label>
-          ${field('c2s1obj',0,{k:'heroImg',l:'標題區背景圖',t:'img',h:'選填，淡淡地顯示在頁面標題後方；建議橫圖 1920×600 以上',full:1,pos:PGPOS},c.heroImg)}
+          ${field('c2s1obj',0,{k:'heroVideo',l:'主視覺背景影片',t:'video',h:'選填，靜音循環播放；建議 1920×1080 的 MP4、10 MB 以內。手機會自動裁成直式（依下方背景圖的裁切重點）',full:1},c.heroVideo)}
+          ${field('c2s1obj',0,{k:'heroVideoMobile',l:'手機版背景影片',t:'video',h:'選填；想讓手機播另一支直式影片（例如 1080×1920）時才需要，留空則使用上面的影片',full:1},c.heroVideoMobile)}
+          ${field('c2s1obj',0,{k:'heroImg',l:'主視覺背景圖',t:'img',h:'沒有影片時顯示這張圖；有影片時當作影片載入前的畫面（建議用影片的第一格）',full:1,pos:{def:'50% 50%',r:[['電腦版',1.9],['手機版（直式）',0.56]]}},c.heroImg)}
         </div>
         <h2 style="font-size:17px;margin:0 0 4px">標題下方按鈕</h2><p class="desc" style="margin:0 0 10px">最多 3 顆，排成一列（手機也是）；超過 3 顆只顯示前 3 顆，沒有按鈕時這一列會隱藏。</p>${data.c2s1.actions.length>=3?renderList('c2s1acts',{collapsible:true,titleKey:'label',subKey:'sub'}).replace(/<div class="add-row">[\s\S]*?<\/div>$/,''):renderList('c2s1acts',{collapsible:true,addLabel:'新增按鈕',titleKey:'label',subKey:'sub'})}
         <h2 style="font-size:17px;margin:28px 0 4px">整排按鈕：更新內容視窗</h2><p class="desc" style="margin:0 0 10px">排在上面按鈕下方的整排按鈕，點擊後打開可以捲動的視窗。「按鈕名稱」和「視窗內容」都有填寫才會顯示。</p>
@@ -630,7 +658,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     else if(tab==='hero'){
       const H=[{k:'image',l:'電腦版背景圖',t:'img',h:'建議 1920×1080 橫圖',full:1,pos:{r:[['電腦版',16/10],['手機版（沒有手機版背景圖時）',9/19.5]]}},
                {k:'imageMobile',l:'手機版背景圖',t:'img',h:'建議 1080×1920 直圖；留空時使用電腦版',full:1,pos:{r:[['手機版',9/19.5]]}},
-               {k:'video',l:'背景影片',h:'選填。mp4 路徑（例如 images/kv.mp4）或網址；有影片時優先播放，圖片會當作載入前的預覽',full:1}];
+               {k:'video',l:'背景影片',t:'video',h:'選填。MP4 建議 10 MB 以內；有影片時優先播放，圖片會當作載入前的預覽',full:1}];
       P.innerHTML = `<h2>主視覺</h2><p class="desc">首頁最上方的背景。都留空時顯示預設的羅盤插畫；設定後，煙霧與進場動畫會疊在圖片上。請只使用你有權使用的素材。</p>
         <div class="fields">${H.map(f=>field('hero',0,f,data.hero[f.k])).join('')}</div>`;
     }
@@ -735,7 +763,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       [arr[i],arr[j]]=[arr[j],arr[i]]; if(list==='cats') catIdx=j;
     }
     else if(act==='dup'){ const n=clone(arr[i]); arr.splice(i+1,0,n); openSet.add(n); }
-    else if(act==='upload'){ uploadTarget={list,i,k:b.dataset.k}; return $('#fileInput').click(); }
+    else if(act==='upload'){ uploadTarget={list,i,k:b.dataset.k,video:!!b.dataset.video}; $('#fileInput').accept=b.dataset.video?'video/mp4,video/webm':'image/png,image/jpeg,image/webp,image/gif'; return $('#fileInput').click(); }
     else if(act==='clearimg'){ arr[i][b.dataset.k]=''; if(arr[i][b.dataset.k+'Pos']) arr[i][b.dataset.k+'Pos']=''; }
     else if(act==='resetpos'){ arr[i][b.dataset.k]=''; }
     else if(act==='copynotes'){ navigator.clipboard?.writeText(b.dataset.v).then(()=>toast('已複製連結','good'),()=>toast('無法自動複製，請手動選取','err')); return; }
