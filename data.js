@@ -565,7 +565,43 @@ window.SITE_DATA = {
         "url": "https://discord.com/channels/1018816353030901801/1410843715819405342"
       },
       {
-        "url": "https://discord.com/channels/1018816353030901801/1467051493306667040/1582050818985562205"
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSceWQARmUeHrpIbip2dUHBjW9Xw_91nWRTS3Wdzj2EN2QB58A/viewform",
+        "title": "體驗服帳戶問題",
+        "fields": [
+          {
+            "label": "您的手機系統",
+            "entry": "entry.521553413",
+            "type": "radio",
+            "options": [
+              "Android",
+              "iOS/iPad OS"
+            ]
+          },
+          {
+            "label": "您遇到的問題",
+            "entry": "entry.1103298211",
+            "type": "radio",
+            "options": [
+              "已有資格無法登入體驗服",
+              "（iOS/iPadOS用戶）未收到Testflight邀請信件"
+            ]
+          },
+          {
+            "label": "您當初預留的電子郵件地址",
+            "entry": "entry.1890786417",
+            "type": "email"
+          },
+          {
+            "label": "您的正式服角色編號",
+            "entry": "entry.1726240617",
+            "type": "text"
+          },
+          {
+            "label": "您的Discord帳號",
+            "entry": "entry.1922795255",
+            "type": "text"
+          }
+        ]
       }
     ]
   },

@@ -627,6 +627,22 @@ html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;bor
 #pop.doc #popTitle,#pop.doc .pop-sub{margin-right:80px}
 #pop.doc .md{overflow:auto;overscroll-behavior:contain;min-height:0;padding:6px 32px 34px 0}
 #pop.doc #popTitle{font-size:26px;margin-bottom:6px}
+#pop.form .hf{overflow:auto;overflow-x:hidden;overscroll-behavior:contain;min-height:0;padding:18px 32px 30px 0;gap:18px}
+.hf-f{border:0;margin:0;padding:0;min-width:0}
+.hf-f legend,label.hf-f>span{font-weight:500;color:var(--txt2);font-size:15px;padding:0;margin-bottom:8px}
+label.hf-f>span{margin-bottom:0}
+.hf-f i,.hf-act i{color:var(--or2);font-style:normal;margin-left:3px}
+.hf-opts{display:grid;gap:8px}
+.hf-opts label{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;background:var(--field);border:1px solid var(--line2);cursor:pointer;color:var(--txt);transition:border-color .2s,background .2s}
+.hf-opts label:hover{border-color:var(--line3)}
+.hf-opts input{appearance:none;flex:none;width:18px;height:18px;min-height:0;padding:0;border:1px solid var(--line3);border-radius:50%;background:none;display:grid;place-items:center;margin:0}
+.hf-opts input::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or);transform:scale(0);transition:transform .15s}
+.hf-opts input:checked::before{transform:scale(1)}
+.hf-opts label:has(input:checked){border-color:var(--or);background:rgba(226,97,3,.08)}
+.hf-opts input:focus-visible{outline:2px solid var(--or2);outline-offset:2px}
+.hf-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.hf-act .btn{flex:none;width:auto;min-width:160px}.hf-act small{color:var(--txt3);font-size:13px;white-space:nowrap}
+.hf-msg{display:none;padding:14px 16px;background:rgba(226,97,3,.1);border:1px solid var(--or);color:var(--or2)}
+.hf-msg.show{display:block}.hf-msg.err{background:rgba(229,72,77,.1);border-color:#e5484d;color:#ff8f93}.hf-msg a{color:inherit;text-decoration:underline}
 #pop .pop-sub{color:var(--txt3);font-size:14px;margin:0 48px 6px 0}
 .md{color:var(--txt2);line-height:1.8;font-size:16px;border-top:1px solid var(--line2);margin-top:16px;padding-top:6px}
 .md>*:first-child{margin-top:12px}
@@ -656,7 +672,7 @@ html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;bor
 .md table{border-collapse:collapse;min-width:100%;font-size:15px}
 .md th,.md td{border:1px solid var(--line2);padding:8px 12px;text-align:left;vertical-align:top}
 .md th{background:rgba(255,255,255,.04);color:var(--txt)}
-@media(max-width:700px){#pop.doc .pop-in{padding:22px 0 0 18px}#pop.doc .md{padding:4px 18px 26px 0}#pop.doc #popTitle,#pop.doc .pop-sub{margin-right:60px}#pop.doc #popTitle{font-size:21px}.md{font-size:15px}}
+@media(max-width:700px){#pop.doc .pop-in{padding:22px 0 0 18px}#pop.doc .md{padding:4px 18px 26px 0}#pop.doc #popTitle,#pop.doc .pop-sub{margin-right:60px}#pop.doc #popTitle{font-size:21px}#pop.form .hf{padding:14px 18px 24px 0}.md{font-size:15px}}
 #pop .btn{margin-top:20px;width:100%}
 #lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(6,7,8,.96);color:var(--txt)}
 #lb::backdrop{background:transparent}
@@ -1572,17 +1588,56 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       $('#c2s1Mode').querySelectorAll('[data-tz]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
   }
   // 協助按鈕：預設三顆，後台可填連結；連結留空時點了提示「即將開放」
+  // 站內表單：按鈕有 Google 表單網址＋欄位設定（fields）時，點了在網站內填寫，送出後轉交 Google 表單
+  const gfBase=u=>{ const m=String(u||'').match(/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\//); return m?m[0]:''; };
+  const hasForm=h=>!!(gfBase(h.url)&&Array.isArray(h.fields)&&h.fields.length);
   const C1HELP_DEF=[{label:'Bug 回報',en:'BUG REPORT',icon:'warning'},{label:'外掛檢舉',en:'CHEAT REPORT',icon:'shield'},{label:'帳戶協助',en:'ACCOUNT SUPPORT',icon:'user'}];
   const C1HELP=C1HELP_DEF.map((d,i)=>({...d,...Object.fromEntries(Object.entries((C2S1.help||[])[i]||{}).filter(([,v])=>v))}));
   $('#c2s1Help').innerHTML=C1HELP.map((h,i)=>{
-    const ext=/^https?:/.test(h.url||''), todo=isTodo(h.url);
-    const inner=`<span class="hi">${ico(h.icon)}</span><b>${esc(h.label)}${todo?'<em class="soon-l">即將開放</em>':''}</b><small>${esc(h.en)}</small><svg class="ha" aria-hidden="true"><use href="#i-${todo?'lock':ext?'ext':'arrow'}"/></svg><span class="hg" aria-hidden="true">${ico(h.icon)}</span><span class="ht" aria-hidden="true"></span>`;
-    return `<li>${todo?`<button type="button" class="soon" data-help="${i}">${inner}</button>`:`<a href="${safeHref(h.url)}" ${ext?'target="_blank" rel="noopener noreferrer"':''}>${inner}</a>`}</li>`;
+    const ext=/^https?:/.test(h.url||''), todo=isTodo(h.url), form=!todo&&hasForm(h);
+    const inner=`<span class="hi">${ico(h.icon)}</span><b>${esc(h.label)}${todo?'<em class="soon-l">即將開放</em>':''}</b><small>${esc(h.en)}</small><svg class="ha" aria-hidden="true"><use href="#i-${todo?'lock':form?'arrow':ext?'ext':'arrow'}"/></svg><span class="hg" aria-hidden="true">${ico(h.icon)}</span><span class="ht" aria-hidden="true"></span>`;
+    return `<li>${todo||form?`<button type="button"${todo?' class="soon"':''} data-help="${i}">${inner}</button>`:`<a href="${safeHref(h.url)}" ${ext?'target="_blank" rel="noopener noreferrer"':''}>${inner}</a>`}</li>`;
   }).join('');
   $('#c2s1Help').addEventListener('click',e=>{
     const b=e.target.closest('[data-help]'); if(!b) return;
+    const h=C1HELP[+b.dataset.help];
+    if(hasForm(h)){ openHelpForm(h); return; }
     const tip=$('#soonTip'); $('#soonTipText').textContent=`${C1HELP[+b.dataset.help].label}：即將開放，敬請期待`; tip.classList.add('show'); clearTimeout(tip._t); tip._t=setTimeout(()=>tip.classList.remove('show'),2600);
   });
+  function openHelpForm(h){
+    if(pop.open) return;
+    pop.classList.add('doc','form');
+    const fld=(f,i)=>{
+      const id='hf'+i, req=f.required!==false?' required':'', star=f.required!==false?'<i aria-hidden="true">*</i>':'';
+      if(f.type==='radio') return `<fieldset class="hf-f"><legend>${esc(f.label)}${star}</legend><div class="hf-opts">${(f.options||[]).map(o=>`<label><input type="radio" name="${id}" value="${esc(o)}"${req}><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`;
+      const t=f.type==='email'?'email':'text', ac=f.type==='email'?' autocomplete="email"':' autocomplete="off"';
+      return `<label class="f hf-f">${`<span>${esc(f.label)}${star}</span>`}<input name="${id}" type="${t}"${ac} maxlength="200"${f.placeholder?` placeholder="${esc(f.placeholder)}"`:''}${req}></label>`;
+    };
+    $('#popBody').innerHTML=`<div class="pop-in"><div class="pop-kick">${esc(h.en)}</div><h3 id="popTitle">${esc(h.title||h.label)}</h3>${h.intro?`<div class="pop-sub">${esc(h.intro)}</div>`:''}
+      <form class="hf" novalidate>${h.fields.map(fld).join('')}<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="hf-act"><button class="btn pri" type="submit">送出</button><small><i>*</i> 為必填</small></div><div class="hf-msg" role="status"></div></form></div>`;
+    pop.showModal(); document.body.style.overflow='hidden';
+    const form=$('#popBody .hf'), btn=form.querySelector('[type=submit]'), msg=form.querySelector('.hf-msg');
+    const say=(html,err)=>{ msg.innerHTML=html; msg.className='hf-msg show'+(err?' err':''); };
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(form.website.value){ say('已送出，我們會盡快協助你處理。'); form.reset(); return; }
+      const bad=[...form.querySelectorAll('input:not(.hp)')].find(x=>!x.checkValidity());
+      if(bad){ const box=bad.closest('.hf-f'); say(`請填寫「${esc(box.querySelector('legend,span').textContent.replace('*',''))}」${bad.type==='email'&&bad.value?'（電子郵件格式不正確）':''}`,true); bad.focus(); return; }
+      const body=new URLSearchParams();
+      h.fields.forEach((f,i)=>{ const v=f.type==='radio'?(form.querySelector(`[name=hf${i}]:checked`)||{}).value:form['hf'+i].value.trim(); if(v) body.append(f.entry,v); });
+      btn.disabled=true; btn.textContent='送出中…';
+      try{
+        // Google 表單不允許跨網站讀取回應，所以只能確認「已送出」
+        await fetch(gfBase(h.url)+'formResponse',{method:'POST',mode:'no-cors',body});
+        form.querySelectorAll('.hf-f').forEach(x=>x.hidden=true); form.querySelector('.hf-act').hidden=true;
+        say('已送出，我們會盡快協助你處理。請留意電子郵件與 Discord 訊息。');
+      }catch(err){
+        say(`送出失敗，請稍後再試，或<a href="${safeHref(h.url)}" target="_blank" rel="noopener noreferrer">直接開啟 Google 表單</a>填寫。`,true);
+        btn.disabled=false; btn.textContent='送出';
+      }
+    });
+  }
   const C1TL = (C2S1.timeline||[]).filter(t=>t.date||t.label);
   $('#c2s1TlBand').hidden = !C1TL.length;
   $('#c2s1Cards').closest('.band').classList.toggle('alt', !!C1TL.length);   // 沒有時程時，情報區直接接在主視覺下方，不換底色
@@ -1687,7 +1742,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       addEventListener('hashchange',()=>{ if(dlg.open && location.hash.split('/')[0]!=='#c2s1') dlg.close(); });
     }
   }
-  pop.addEventListener('close',()=>{ document.body.style.overflow=''; if(/^#c2s1\/(notes|supply|events|ranked)$/.test(location.hash)) history.replaceState(null,'','#c2s1'); });
+  pop.addEventListener('close',()=>{ document.body.style.overflow=''; pop.classList.remove('form'); if(pop.querySelector('.hf')) $('#popBody').innerHTML=''; if(/^#c2s1\/(notes|supply|events|ranked)$/.test(location.hash)) history.replaceState(null,'','#c2s1'); });
   $('#popClose').addEventListener('click',()=>pop.close());
   pop.addEventListener('click',e=>{ if(e.target===pop) pop.close(); });   // 點卡片外面關閉
 
