@@ -684,6 +684,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
         <h2 style="font-size:17px;margin:28px 0 4px">Mode Schedule 模式輪轉</h2><p class="desc" style="margin:0 0 10px">更新重點下方的區塊。圖片和內容都沒填時，網站上顯示「即將公布」。</p>
         <div class="fields" style="margin-bottom:8px">
           ${field('c2s1modes',0,{k:'img',l:'主圖',t:'img',h:'選填；例如模式輪轉表，會完整顯示不裁切',full:1},listOf('c2s1modes')[0].img)}
+          ${field('c2s1modes',0,{k:'img8',l:'UTC+8 版主圖',t:'img',h:'選填；裝置時區為 UTC+8 的使用者預設看到這張，兩張都有時網頁會出現 UTC+0／UTC+8 切換鈕',full:1},listOf('c2s1modes')[0].img8)}
           ${mdEditor('c2s1modes',0,listOf('c2s1modes')[0].md,'網站上區塊內的樣子')}
         </div>
         <h2 style="font-size:17px;margin:28px 0 4px">協助按鈕</h2><p class="desc" style="margin:0 0 10px">更新重點下方的「協助」區塊，固定三顆。連結留空時按鈕顯示「即將開放」，點了只會跳出提示；名稱留空則用預設名稱。</p>

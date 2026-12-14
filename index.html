@@ -358,6 +358,9 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 .sp-mode .sp-big b{font-size:clamp(46px,8.4vw,132px)}
 .sp-mode-img{position:relative;margin:0 0 clamp(18px,2.4vw,28px);padding:clamp(8px,1vw,12px);border:1px solid var(--line2);background:rgba(0,0,0,.25)}
 .sp-mode-img img{display:block;width:100%;height:auto}
+.sp-mode-tz{display:flex;width:max-content;margin:0 0 clamp(8px,1vw,12px) auto;border:1px solid var(--line2);background:rgba(0,0,0,.4)}
+.sp-mode-tz button{font:600 13px/1 var(--fd);letter-spacing:.08em;color:var(--txt2);background:none;border:0;padding:7px 12px;cursor:pointer}
+.sp-mode-tz button[aria-pressed="true"]{background:var(--or);color:var(--or-ink)}
 .sp-mode-img::before,.sp-mode-img::after{content:"";position:absolute;width:22px;height:22px;border:3px solid var(--or);pointer-events:none}
 .sp-mode-img::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
 .sp-mode-img::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
@@ -1557,9 +1560,16 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   // 模式輪轉
   {
     const M=C2S1.modes||{}, md=(M.md||'').trim();
-    $('#c2s1Mode').innerHTML = (M.img||md)
-      ? `${M.img?`<figure class="sp-mode-img"><img src="${esc(M.img)}" alt="模式輪轉" loading="lazy" decoding="async"></figure>`:''}${md&&window.MD?`<div class="md">${MD.render(md)}</div>`:''}`
+    // 裝置時區是 UTC+8 且後台有放 UTC+8 版時，預設顯示 UTC+8 版；兩張都有就給切換鈕
+    const both=!!(M.img&&M.img8), tz8=new Date().getTimezoneOffset()===-480;
+    const first=(tz8&&M.img8)||M.img||M.img8;
+    const tzBtns=both?`<div class="sp-mode-tz" role="group" aria-label="時區">${[['img','UTC+0'],['img8','UTC+8']].map(([k,l])=>`<button type="button" data-tz="${k}" aria-pressed="${M[k]===first}">${l}</button>`).join('')}</div>`:'';
+    $('#c2s1Mode').innerHTML = (first||md)
+      ? `${first?`<figure class="sp-mode-img">${tzBtns}<img src="${esc(first)}" alt="體驗服模式輪轉表" loading="lazy" decoding="async"></figure>`:''}${md&&window.MD?`<div class="md">${MD.render(md)}</div>`:''}`
       : `<div class="sp-mode-empty"><svg aria-hidden="true"><use href="#i-refresh"/></svg><div><b>模式輪轉資訊即將公布</b><small>COMING SOON</small></div></div>`;
+    $('#c2s1Mode').addEventListener('click',e=>{ const b=e.target.closest('[data-tz]'); if(!b) return;
+      $('#c2s1Mode .sp-mode-img img').src=M[b.dataset.tz];
+      $('#c2s1Mode').querySelectorAll('[data-tz]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
   }
   // 協助按鈕：預設三顆，後台可填連結；連結留空時點了提示「即將開放」
   const C1HELP_DEF=[{label:'Bug 回報',en:'BUG REPORT',icon:'warning'},{label:'外掛檢舉',en:'CHEAT REPORT',icon:'shield'},{label:'帳戶協助',en:'ACCOUNT SUPPORT',icon:'user'}];
