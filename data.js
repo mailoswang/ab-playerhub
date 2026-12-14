@@ -436,8 +436,9 @@ window.SITE_DATA = {
     "chip": "C2S1：岡格尼爾 · 特設網頁",
     "title": "C2S1：岡格尼爾 體驗服專區",
     "titleEn": "GUNGNIR",
+    "titleImg": "images/c2s1-title-gungnir.webp",
     "tag": "新賽季情報",
-    "intro": "C2S1：岡格尼爾 體驗服的測試時程與最新情報整理\n內容會隨官方公告持續更新",
+    "intro": "",
     "timeline": [],
     "posts": [
       {
