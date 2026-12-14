@@ -624,10 +624,13 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
         <div class="fields" style="margin-bottom:24px">
           <label class="f">頁面標題<input type="text" data-c2s1="title" value="${esc(c.title)}" placeholder="C2S1 體驗服專區"></label>
           <label class="f">標題上方標籤<input type="text" data-c2s1="chip" value="${esc(c.chip)}" placeholder="C2S1 · 體驗服"></label>
+          <label class="f">標題英文裝飾字 <em>代號旁的空心英文字；標題用「代號：主名稱 副標」格式會自動排成藝術字</em><input type="text" data-c2s1="titleEn" value="${esc(c.titleEn)}" placeholder="GUNGNIR"></label>
+          <label class="f">副標下方英文 <em>「體驗服專區」下方的橘色小字，清空就不顯示</em><input type="text" data-c2s1="titleTag" value="${esc(c.titleTag??'TEST SERVER')}" placeholder="TEST SERVER"></label>
           <label class="f">卡片左上角標籤<input type="text" data-c2s1="tag" value="${esc(c.tag)}" placeholder="體驗服"></label>
           <label class="f full">頁面簡介<textarea data-c2s1="intro">${esc(c.intro)}</textarea></label>
           ${field('c2s1obj',0,{k:'heroVideo',l:'主視覺背景影片',t:'video',h:'選填，靜音循環播放；建議 1920×1080 的 MP4、10 MB 以內。手機會自動裁成直式（依下方背景圖的裁切重點）',full:1},c.heroVideo)}
           ${field('c2s1obj',0,{k:'heroVideoMobile',l:'手機版背景影片',t:'video',h:'選填；想讓手機播另一支直式影片（例如 1080×1920）時才需要，留空則使用上面的影片',full:1},c.heroVideoMobile)}
+          ${field('c2s1obj',0,{k:'trailerVideo',l:'完整預告片（有聲）',t:'video',h:'選填；頁面左下角「預告片」按鈕播放的影片，留空則播放背景影片（有聲音）',full:1},c.trailerVideo)}
           ${field('c2s1obj',0,{k:'heroImg',l:'主視覺背景圖',t:'img',h:'沒有影片時顯示這張圖；有影片時當作影片載入前的畫面（建議用影片的第一格）',full:1,pos:{def:'50% 50%',r:[['電腦版',1.9],['手機版（直式）',0.56]]}},c.heroImg)}
         </div>
         <h2 style="font-size:17px;margin:0 0 4px">標題下方按鈕</h2><p class="desc" style="margin:0 0 10px">最多 3 顆，排成一列（手機也是）；超過 3 顆只顯示前 3 顆，沒有按鈕時這一列會隱藏。</p>${data.c2s1.actions.length>=3?renderList('c2s1acts',{collapsible:true,titleKey:'label',subKey:'sub'}).replace(/<div class="add-row">[\s\S]*?<\/div>$/,''):renderList('c2s1acts',{collapsible:true,addLabel:'新增按鈕',titleKey:'label',subKey:'sub'})}
