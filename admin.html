@@ -636,6 +636,8 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
         <h2 style="font-size:17px;margin:0 0 4px">標題下方按鈕</h2><p class="desc" style="margin:0 0 10px">最多 3 顆，排成一列（手機也是）；超過 3 顆只顯示前 3 顆，沒有按鈕時這一列會隱藏。</p>${data.c2s1.actions.length>=3?renderList('c2s1acts',{collapsible:true,titleKey:'label',subKey:'sub'}).replace(/<div class="add-row">[\s\S]*?<\/div>$/,''):renderList('c2s1acts',{collapsible:true,addLabel:'新增按鈕',titleKey:'label',subKey:'sub'})}
         <h2 style="font-size:17px;margin:28px 0 4px">整排按鈕：更新內容視窗</h2><p class="desc" style="margin:0 0 10px">排在上面按鈕下方的整排按鈕，點擊後打開可以捲動的視窗。「按鈕名稱」和「視窗內容」都有填寫才會顯示。</p>
         ${notesEditor()}
+        <h2 style="font-size:17px;margin:28px 0 4px">協助按鈕</h2><p class="desc" style="margin:0 0 10px">更新重點下方的「協助」區塊，固定三顆。連結留空時按鈕顯示「即將開放」，點了只會跳出提示；名稱留空則用預設名稱。</p>
+        <div class="fields" style="margin-bottom:8px">${[['Bug 回報','BUG REPORT'],['外掛檢舉','CHEAT REPORT'],['帳戶協助','ACCOUNT SUPPORT']].map(([l,en],i)=>{const h=(data.c2s1.help||[])[i]||{};return `<label class="f">按鈕 ${i+1} 名稱<input type="text" data-c2s1help="${i}.label" value="${esc(h.label||'')}" placeholder="${l}"></label><label class="f">按鈕 ${i+1} 連結 <em>網址、表單或 mailto:；留空＝即將開放</em><input type="text" data-c2s1help="${i}.url" value="${esc(h.url||'')}" placeholder="https://…" spellcheck="false"></label>`;}).join('')}</div>
         <h2 style="font-size:17px;margin:28px 0 10px">體驗服時程</h2>${renderList('c2s1tl',{addLabel:'新增時程',titleKey:'label',subKey:'date'})}
         <h2 style="font-size:17px;margin:28px 0 10px">體驗服情報卡片</h2>${renderList('c2s1posts',{collapsible:true,addLabel:'新增卡片',addTop:true,subKey:'date'})}`;
     }
@@ -704,6 +706,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   panel.addEventListener('input',e=>{
     const el=e.target;
     if(el.dataset.c2s1){ data.c2s1[el.dataset.c2s1]=el.value; return setDirty(true); }
+    if(el.dataset.c2s1help){ const [i,k]=el.dataset.c2s1help.split('.'); const h=data.c2s1.help||(data.c2s1.help=[{},{},{}]); while(h.length<3) h.push({}); h[+i][k]=el.value.trim(); return setDirty(true); }
     if(el.dataset.contact){
       const k=el.dataset.contact;
       if(k==='types') data.contact.types=el.value.split('\n').map(x=>x.trim()).filter(Boolean);

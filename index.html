@@ -333,6 +333,31 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 .sp-upd-list button:hover{background:#000;transform:translateX(4px)}.sp-upd-list button:hover::after{color:var(--or2);transform:translateX(3px)}
 .sp-upd-btn{margin-top:22px;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;background:transparent;border:2px solid #121210;color:#121210;font:inherit;font-size:17px;font-weight:900;cursor:pointer;transition:background .2s,color .2s}
 .sp-upd-btn:hover{background:#121210;color:var(--or2)}
+/* 協助：三顆大按鈕，切角黑底、橘色編號，懸停整塊翻成橘色 */
+.sp-help{position:relative;background:var(--bg)}
+.sp-help::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,var(--or) 0 10px,transparent 10px 20px);opacity:.85}
+.sp-help-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:h}
+.sp-help-list a,.sp-help-list button{counter-increment:h;position:relative;width:100%;height:100%;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:16px;row-gap:2px;min-height:112px;padding:20px 22px;background:var(--panel);border:1px solid var(--line2);border-left:4px solid var(--or);color:#fff;font:inherit;text-align:left;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);transition:background .2s,color .2s,transform .2s}
+/* 右側單色裝飾：放大的淡色圖示（被按鈕邊緣裁掉一部分）＋刻度線 */
+.sp-help-list .hg{position:absolute;right:46px;top:50%;width:132px;height:132px;transform:translateY(-50%) rotate(-8deg);color:rgba(255,255,255,.05);pointer-events:none;transition:color .2s,transform .4s var(--ease)}
+.sp-help-list .hg svg{width:100%;height:100%;stroke-width:1.2}
+.sp-help-list .ht{position:absolute;right:22px;bottom:12px;width:120px;height:8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 8px);-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
+.sp-help-list .ht::after{content:"";position:absolute;right:0;bottom:0;width:1px;height:14px;background:rgba(255,255,255,.4)}
+.sp-help-list :is(a,button):hover .hg{color:rgba(0,0,0,.12);transform:translateY(-50%) rotate(0deg)}
+.sp-help-list :is(a,button):hover .ht{background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 1px,transparent 1px 8px)}
+.sp-help-list :is(a,button):hover .ht::after{background:rgba(0,0,0,.5)}
+.sp-help-list .hi,.sp-help-list b,.sp-help-list small,.sp-help-list .ha{position:relative}
+.sp-help-list .hi{grid-column:1;grid-row:1/3;display:grid;place-items:center;width:52px;height:52px;background:var(--or);color:#121210}
+.sp-help-list .hi svg{width:26px;height:26px}
+.sp-help-list b{grid-column:2;grid-row:1;font-weight:900;font-size:20px;letter-spacing:.04em;align-self:end}
+.sp-help-list small{grid-column:2;grid-row:2;font-family:var(--fd);font-size:12px;letter-spacing:.26em;color:var(--or2);align-self:start;transition:color .2s}
+.sp-help-list .ha{grid-column:3;grid-row:1/3;width:20px;height:20px;color:var(--txt3);transition:transform .2s,color .2s}
+.sp-help-list .soon .ha{width:18px;height:18px}
+.sp-help-list a:hover,.sp-help-list button:hover{background:var(--or);color:#121210;transform:translateY(-2px)}
+.sp-help-list :is(a,button):hover small,.sp-help-list :is(a,button):hover .ha{color:#121210}
+.sp-help-list :is(a,button):hover .hi{background:#121210;color:var(--or2)}
+.sp-help-list a:hover .ha{transform:translateX(3px)}
+.sp-help-list .soon-l{display:inline-block;font-style:normal;margin-left:8px;padding:1px 6px;border:1px solid currentColor;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.08em;vertical-align:3px;opacity:.7}
 /* 情報區：軍用網格紋理、日期改成橘色色塊、可切換列表 */
 .sp-brief{background:linear-gradient(180deg,var(--bg2),var(--bg)),var(--bg)}
 .sp-brief::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%);pointer-events:none}
@@ -377,6 +402,7 @@ html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;bor
   .sp-scroll{right:3px;font-size:10px}.sp-scroll i{height:44px}
   .sp-big b{font-size:clamp(48px,15vw,72px)}
   .sp-view{margin-left:0}
+  .sp-help-list{grid-template-columns:1fr;gap:8px}.sp-help-list :is(a,button){min-height:76px;padding:12px 16px;column-gap:14px}.sp-help-list .hi{width:44px;height:44px}.sp-help-list .hi svg{width:22px;height:22px}.sp-help-list b{font-size:17px}.sp-help-list .hg{width:96px;height:96px;right:40px}.sp-help-list .ht{width:72px;bottom:8px}.sp-help-list small{letter-spacing:.14em;white-space:nowrap}
   .sp-upd{padding-top:16px}
   .c1-trailer{left:auto;right:14px}
   .c1-trailer{min-height:46px;width:46px;padding:0;justify-content:center}.c1-trailer span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -1133,6 +1159,11 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       <button type="button" class="sp-upd-btn" data-c1notes="-1">查看完整更新內容 <span aria-hidden="true">→</span></button>
     </div>
   </div>
+  <!-- 協助：Bug 回報、外掛檢舉、帳戶協助（連結留空時顯示「即將開放」） -->
+  <div class="band sp-help"><div class="wrap">
+    <div class="sp-big dark"><b>SUPPORT</b><span><em>協助</em><small>GUNGNIR · C2S1</small></span></div>
+    <ol class="sp-help-list" id="c2s1Help"></ol>
+  </div></div>
   <div class="band" id="c2s1TlBand"><div class="wrap">
     <div class="sp-big dark"><b>TIMELINE</b><span><em>體驗服時程</em><small>GUNGNIR · C2S1</small></span></div>
     <div class="timeline" id="c2s1Timeline" style="max-width:760px"></div>
@@ -1451,6 +1482,18 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     }
     m.classList.toggle('has', !!(vid||img));
   }
+  // 協助按鈕：預設三顆，後台可填連結；連結留空時點了提示「即將開放」
+  const C1HELP_DEF=[{label:'Bug 回報',en:'BUG REPORT',icon:'warning'},{label:'外掛檢舉',en:'CHEAT REPORT',icon:'shield'},{label:'帳戶協助',en:'ACCOUNT SUPPORT',icon:'user'}];
+  const C1HELP=C1HELP_DEF.map((d,i)=>({...d,...Object.fromEntries(Object.entries((C2S1.help||[])[i]||{}).filter(([,v])=>v))}));
+  $('#c2s1Help').innerHTML=C1HELP.map((h,i)=>{
+    const ext=/^https?:/.test(h.url||''), todo=isTodo(h.url);
+    const inner=`<span class="hi">${ico(h.icon)}</span><b>${esc(h.label)}${todo?'<em class="soon-l">即將開放</em>':''}</b><small>${esc(h.en)}</small><svg class="ha" aria-hidden="true"><use href="#i-${todo?'lock':ext?'ext':'arrow'}"/></svg><span class="hg" aria-hidden="true">${ico(h.icon)}</span><span class="ht" aria-hidden="true"></span>`;
+    return `<li>${todo?`<button type="button" class="soon" data-help="${i}">${inner}</button>`:`<a href="${safeHref(h.url)}" ${ext?'target="_blank" rel="noopener noreferrer"':''}>${inner}</a>`}</li>`;
+  }).join('');
+  $('#c2s1Help').addEventListener('click',e=>{
+    const b=e.target.closest('[data-help]'); if(!b) return;
+    const tip=$('#soonTip'); $('#soonTipText').textContent=`${C1HELP[+b.dataset.help].label}：即將開放，敬請期待`; tip.classList.add('show'); clearTimeout(tip._t); tip._t=setTimeout(()=>tip.classList.remove('show'),2600);
+  });
   const C1TL = (C2S1.timeline||[]).filter(t=>t.date||t.label);
   $('#c2s1TlBand').hidden = !C1TL.length;
   $('#c2s1Cards').closest('.band').classList.toggle('alt', !!C1TL.length);   // 沒有時程時，情報區直接接在主視覺下方，不換底色
