@@ -556,7 +556,18 @@ window.SITE_DATA = {
       "img": "images/c2s1-mode-schedule.webp",
       "md": "",
       "img8": "images/c2s1-mode-schedule-utc8.webp"
-    }
+    },
+    "help": [
+      {
+        "url": "https://discord.com/channels/1018816353030901801/1467051493306667040/1582050818985562205"
+      },
+      {
+        "url": "https://discord.com/channels/1018816353030901801/1410843715819405342"
+      },
+      {
+        "url": "https://discord.com/channels/1018816353030901801/1467051493306667040/1582050818985562205"
+      }
+    ]
   },
   "contact": {
     "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSczbpmJ03l9WbpqO6GHf3Fbnf4A5d8nh0b5OY9k8K2cQj__DA/viewform",
