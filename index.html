@@ -1465,9 +1465,9 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     const st=['pri','line'].includes(C1NOTES.style)?C1NOTES.style:'';
     $('#c2s1Wide').innerHTML = `<button type="button" class="act-b ${st}" id="c2s1NotesBtn" aria-haspopup="dialog"><span class="ai">${ico(C1NOTES.icon||'doc')}</span><span class="at"><b>${esc(C1NOTES.label)}</b>${C1NOTES.sub?`<small>${esc(C1NOTES.sub)}</small>`:''}</span><svg class="aa" aria-hidden="true"><use href="#i-arrow"/></svg></button>`;
   }
-  $('#c2s1Wide').hidden = !hasNotes;
+  $('#c2s1Wide').hidden = true;   // 主視覺不放「體驗服更新內容」按鈕，改由下方 UPDATE 區塊開啟
   $('#c2s1Acts').hidden = !C1ACTS.length;
-  $('#c2s1ActBand').hidden = !C1ACTS.length && !hasNotes;
+  $('#c2s1ActBand').hidden = !C1ACTS.length;
   $('#c2s1Acts').style.setProperty('--n', C1ACTS.length);
   $('#c2s1Acts').innerHTML = C1ACTS.map((a,i)=>{
     const st=['pri','line'].includes(a.style)?a.style:'';
