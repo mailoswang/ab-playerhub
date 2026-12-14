@@ -333,6 +333,39 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 .sp-upd-list button:hover{background:#000;transform:translateX(4px)}.sp-upd-list button:hover::after{color:var(--or2);transform:translateX(3px)}
 .sp-upd-btn{margin-top:22px;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;background:transparent;border:2px solid #121210;color:#121210;font:inherit;font-size:17px;font-weight:900;cursor:pointer;transition:background .2s,color .2s}
 .sp-upd-btn:hover{background:#121210;color:var(--or2)}
+/* 重點按鈕：橘色更新區塊裡、條列上方，三顆並排的黑色大按鈕（手機也並排） */
+.sp-feat-list{list-style:none;margin:0 0 clamp(14px,2vw,22px);padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1vw,14px)}
+.sp-feat-list button{position:relative;overflow:hidden;width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-height:clamp(84px,12vw,176px);padding:clamp(10px,1.6vw,22px) clamp(10px,1.8vw,26px);background:#121210;border:0;color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.08);font:inherit;text-align:left;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%);transition:background .25s,color .25s,transform .25s}
+.sp-feat-list .fi{position:relative;margin-bottom:auto;flex:none;display:grid;place-items:center;width:clamp(30px,3.2vw,44px);height:clamp(30px,3.2vw,44px);border:1px solid var(--or);color:var(--or2);transition:all .25s}
+.sp-feat-list .fi svg{width:55%;height:55%}
+.sp-feat-list .fg{position:absolute;right:-6%;top:50%;width:clamp(90px,12vw,170px);height:clamp(90px,12vw,170px);transform:translateY(-50%) rotate(-10deg);color:#fff;opacity:.05;pointer-events:none;transition:color .25s,opacity .25s,transform .4s var(--ease)}
+.sp-feat-list .fg svg{width:100%;height:100%;stroke-width:1.1}
+.sp-feat-list .fe{position:relative;margin-top:14px;font-family:var(--fd);font-weight:700;font-size:clamp(28px,3.6vw,52px);line-height:.9;letter-spacing:.02em}
+.sp-feat-list .fl{position:relative;display:flex;align-items:center;gap:8px;font-weight:900;font-size:clamp(14px,1.4vw,19px);letter-spacing:.06em;color:var(--or2);transition:color .25s}
+.sp-feat-list .fl em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;padding:1px 6px;border:1px solid currentColor;opacity:.75}
+.sp-feat-list .fa{position:absolute;right:clamp(12px,1.6vw,22px);top:clamp(12px,1.4vw,20px);width:20px;height:20px;color:var(--txt3);transition:transform .25s,color .25s}
+.sp-feat-list button:hover{background:#000;transform:translateY(-3px)}
+.sp-feat-list button:hover .fi{background:var(--or);color:#121210}
+.sp-feat-list button:hover .fa{color:var(--or2);transform:translate(3px,-3px)}
+.sp-feat-list button:hover .fg{color:var(--or);opacity:.16;transform:translateY(-50%) rotate(0deg)}
+/* 卡片視窗的封面與英文小標 */
+#pop .pop-cover{display:block;width:100%;height:auto;max-height:34vh;object-fit:cover;flex:none;border-bottom:3px solid var(--or)}
+#pop .pop-kick{font-family:var(--fd);font-size:13px;letter-spacing:.3em;color:var(--or2);margin:0 80px 4px 0}
+/* 模式輪轉：主圖加四角定位框，內容沿用 Markdown 樣式 */
+.sp-mode{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.sp-mode::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 120px);-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%);pointer-events:none}
+.sp-mode>.wrap{position:relative}
+.sp-mode .sp-big b{font-size:clamp(46px,8.4vw,132px)}
+.sp-mode-img{position:relative;margin:0 0 clamp(18px,2.4vw,28px);padding:clamp(8px,1vw,12px);border:1px solid var(--line2);background:rgba(0,0,0,.25)}
+.sp-mode-img img{display:block;width:100%;height:auto}
+.sp-mode-img::before,.sp-mode-img::after{content:"";position:absolute;width:22px;height:22px;border:3px solid var(--or);pointer-events:none}
+.sp-mode-img::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.sp-mode-img::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.sp-mode .md{max-width:880px}
+.sp-mode-empty{display:flex;align-items:center;gap:16px;min-height:150px;padding:24px clamp(18px,3vw,36px);border:1px dashed var(--line3);background:repeating-linear-gradient(-45deg,rgba(255,255,255,.02) 0 10px,transparent 10px 20px)}
+.sp-mode-empty svg{flex:none;width:34px;height:34px;color:var(--or2)}
+.sp-mode-empty b{display:block;font-size:18px;font-weight:900;letter-spacing:.04em}
+.sp-mode-empty small{display:block;margin-top:2px;font-family:var(--fd);font-size:12px;letter-spacing:.28em;color:var(--txt3)}
 /* 協助：三顆大按鈕，切角黑底、橘色編號，懸停整塊翻成橘色 */
 .sp-help{position:relative;overflow:hidden;background:radial-gradient(55% 70% at 0% 60%,rgba(226,97,3,.08),transparent 70%),var(--bg)}
 /* 協助背景：左側淡淡的橘光、右側等高線地形 */
@@ -343,11 +376,11 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 .sp-help-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:h}
 .sp-help-list a,.sp-help-list button{counter-increment:h;position:relative;width:100%;height:100%;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:16px;row-gap:2px;min-height:112px;padding:20px 22px;background:var(--panel);border:1px solid var(--line2);border-left:4px solid var(--or);color:#fff;font:inherit;text-align:left;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);transition:background .2s,color .2s,transform .2s}
 /* 右側單色裝飾：放大的淡色圖示（被按鈕邊緣裁掉一部分）＋刻度線 */
-.sp-help-list .hg{position:absolute;right:46px;top:50%;width:132px;height:132px;transform:translateY(-50%) rotate(-8deg);color:rgba(255,255,255,.05);pointer-events:none;transition:color .2s,transform .4s var(--ease)}
+.sp-help-list .hg{position:absolute;right:46px;top:50%;width:132px;height:132px;transform:translateY(-50%) rotate(-8deg);color:#fff;opacity:.05;pointer-events:none;transition:color .2s,opacity .2s,transform .4s var(--ease)}
 .sp-help-list .hg svg{width:100%;height:100%;stroke-width:1.2}
 .sp-help-list .ht{position:absolute;right:22px;bottom:12px;width:120px;height:8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 8px);-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
 .sp-help-list .ht::after{content:"";position:absolute;right:0;bottom:0;width:1px;height:14px;background:rgba(255,255,255,.4)}
-.sp-help-list :is(a,button):hover .hg{color:rgba(0,0,0,.12);transform:translateY(-50%) rotate(0deg)}
+.sp-help-list :is(a,button):hover .hg{color:#000;opacity:.12;transform:translateY(-50%) rotate(0deg)}
 .sp-help-list :is(a,button):hover .ht{background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 1px,transparent 1px 8px)}
 .sp-help-list :is(a,button):hover .ht::after{background:rgba(0,0,0,.5)}
 .sp-help-list .hi,.sp-help-list b,.sp-help-list small,.sp-help-list .ha{position:relative}
@@ -409,6 +442,15 @@ html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;bor
   .sp-scroll{right:3px;font-size:10px}.sp-scroll i{height:44px}
   .sp-big b{font-size:clamp(48px,15vw,72px)}
   .sp-view{margin-left:0}
+  .sp-feat-list button{align-items:center;justify-content:center;text-align:center;gap:2px;padding:30px 4px 10px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+  .sp-feat-list .fi{position:absolute;margin:0;left:50%;top:9px;transform:translateX(-50%);width:auto;height:auto;border:0}.sp-feat-list .fi svg{width:20px;height:20px}
+  .sp-feat-list{margin-bottom:6px}
+  .sp-feat-list button:hover .fi{background:none;color:var(--or2)}
+  .sp-feat-list .fe{margin-top:0;font-size:11px;font-weight:400;letter-spacing:.22em;color:var(--txt3);order:2}
+  .sp-feat-list .fl{font-size:15px;color:#fff;flex-direction:column;gap:3px;letter-spacing:.04em}
+  .sp-feat-list .fl em{font-size:9px;padding:0 4px}
+  .sp-feat-list .fa,.sp-feat-list .fg{display:none}
+  .sp-mode-empty{min-height:110px}
   .sp-help::after{width:130%;opacity:.06}.sp-brief-mark{height:140px;width:4px}
   .sp-help-list{grid-template-columns:1fr;gap:8px}.sp-help-list :is(a,button){min-height:76px;padding:12px 16px;column-gap:14px}.sp-help-list .hi{width:44px;height:44px}.sp-help-list .hi svg{width:22px;height:22px}.sp-help-list b{font-size:17px}.sp-help-list .hg{width:96px;height:96px;right:40px}.sp-help-list .ht{width:72px;bottom:8px}.sp-help-list small{letter-spacing:.14em;white-space:nowrap}
   .sp-upd{padding-top:16px}
@@ -1163,10 +1205,17 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     <div class="sp-upd-bg" aria-hidden="true">GUNGNIR</div>
     <div class="wrap">
       <div class="sp-big"><b>UPDATE</b><span><em>體驗服更新重點</em><small id="c2s1UpdSub">GUNGNIR · C2S1</small></span></div>
+      <!-- 重點按鈕：軍需補給、精選活動、排位模式（點了跳出卡片，內容在後台用 Markdown 撰寫） -->
+      <ul class="sp-feat-list" id="c2s1Feat"></ul>
       <ol class="sp-upd-list" id="c2s1UpdList"></ol>
       <button type="button" class="sp-upd-btn" data-c1notes="-1">查看完整更新內容 <span aria-hidden="true">→</span></button>
     </div>
   </div>
+  <!-- 模式輪轉：主圖＋Markdown 內容（都沒填時顯示即將公布） -->
+  <div class="band sp-mode"><div class="wrap">
+    <div class="sp-big dark"><b>MODE SCHEDULE</b><span><em>模式輪轉</em><small>GUNGNIR · C2S1</small></span></div>
+    <div id="c2s1Mode"></div>
+  </div></div>
   <!-- 協助：Bug 回報、外掛檢舉、帳戶協助（連結留空時顯示「即將開放」） -->
   <div class="band sp-help"><div class="wrap">
     <div class="sp-big dark"><b>SUPPORT</b><span><em>協助</em><small>GUNGNIR · C2S1</small></span></div>
@@ -1490,6 +1539,28 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     }
     m.classList.toggle('has', !!(vid||img));
   }
+  // 重點按鈕：軍需補給／精選活動／排位模式，點了跳出卡片；專屬連結 #c2s1/supply 等
+  const C1FEAT_DEF=[{label:'軍需補給',en:'SUPPLY',icon:'box',slug:'supply'},{label:'精選活動',en:'EVENTS',icon:'gift',slug:'events'},{label:'排位模式',en:'RANKED',icon:'trophy',slug:'ranked'}];
+  const C1FEAT=C1FEAT_DEF.map((d,i)=>({...d,...Object.fromEntries(Object.entries((C2S1.features||[])[i]||{}).filter(([k,v])=>v&&k!=='slug'))}));
+  const featReady=f=>!!((f.md||'').trim()||f.cover);
+  $('#c2s1Feat').innerHTML=C1FEAT.map((f,i)=>`<li><button type="button" data-feat="${i}" ${featReady(f)?'aria-haspopup="dialog"':''}><span class="fg" aria-hidden="true">${ico(f.icon)}</span><span class="fi">${ico(f.icon)}</span><span class="fe">${esc(f.en)}</span><span class="fl">${esc(f.label)}${featReady(f)?'':'<em>即將公布</em>'}</span><svg class="fa" aria-hidden="true"><use href="#i-arrow"/></svg></button></li>`).join('');
+  function openC1Feat(i){
+    const f=C1FEAT[i]; if(!f || pop.open) return;
+    if(!featReady(f) || !window.MD){ const tip=$('#soonTip'); $('#soonTipText').textContent=`${f.label}：即將公布，敬請期待`; tip.classList.add('show'); clearTimeout(tip._t); tip._t=setTimeout(()=>tip.classList.remove('show'),2600); return; }
+    pop.classList.add('doc');
+    $('#popBody').innerHTML = `${f.cover?`<img class="pop-cover" src="${esc(f.cover)}" alt="">`:''}<div class="pop-in"><div class="pop-kick">${esc(f.en)}</div><h3 id="popTitle">${esc(f.title||f.label)}</h3>${f.subtitle?`<div class="pop-sub">${esc(f.subtitle)}</div>`:''}<div class="md">${MD.render(f.md||'')}</div></div>`;
+    pop.showModal(); document.body.style.overflow='hidden';
+    if(location.hash!=='#c2s1/'+f.slug) history.replaceState(null,'','#c2s1/'+f.slug);
+  }
+  window.openC1Feat=openC1Feat;
+  $('#c2s1Feat').addEventListener('click',e=>{ const b=e.target.closest('[data-feat]'); if(b) openC1Feat(+b.dataset.feat); });
+  // 模式輪轉
+  {
+    const M=C2S1.modes||{}, md=(M.md||'').trim();
+    $('#c2s1Mode').innerHTML = (M.img||md)
+      ? `${M.img?`<figure class="sp-mode-img"><img src="${esc(M.img)}" alt="模式輪轉" loading="lazy" decoding="async"></figure>`:''}${md&&window.MD?`<div class="md">${MD.render(md)}</div>`:''}`
+      : `<div class="sp-mode-empty"><svg aria-hidden="true"><use href="#i-refresh"/></svg><div><b>模式輪轉資訊即將公布</b><small>COMING SOON</small></div></div>`;
+  }
   // 協助按鈕：預設三顆，後台可填連結；連結留空時點了提示「即將開放」
   const C1HELP_DEF=[{label:'Bug 回報',en:'BUG REPORT',icon:'warning'},{label:'外掛檢舉',en:'CHEAT REPORT',icon:'shield'},{label:'帳戶協助',en:'ACCOUNT SUPPORT',icon:'user'}];
   const C1HELP=C1HELP_DEF.map((d,i)=>({...d,...Object.fromEntries(Object.entries((C2S1.help||[])[i]||{}).filter(([,v])=>v))}));
@@ -1606,7 +1677,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       addEventListener('hashchange',()=>{ if(dlg.open && location.hash.split('/')[0]!=='#c2s1') dlg.close(); });
     }
   }
-  pop.addEventListener('close',()=>{ document.body.style.overflow=''; if(location.hash==='#c2s1/notes') history.replaceState(null,'','#c2s1'); });
+  pop.addEventListener('close',()=>{ document.body.style.overflow=''; if(/^#c2s1\/(notes|supply|events|ranked)$/.test(location.hash)) history.replaceState(null,'','#c2s1'); });
   $('#popClose').addEventListener('click',()=>pop.close());
   pop.addEventListener('click',e=>{ if(e.target===pop) pop.close(); });   // 點卡片外面關閉
 
@@ -1869,6 +1940,15 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     if(p==='c2s1' && window.c1ProgUpd) c1ProgUpd();
     p==='c2s1' ? Embers.start() : Embers.stop();
     if(p==='c2s1' && location.hash.split('/')[1]==='notes') openC1Notes();
+    // 直達連結 #c2s1/update：捲到更新重點區塊（等字型、標題排好後再對準一次）
+    if(p==='c2s1' && location.hash.split('/')[1]==='update'){
+      const el=$('#c2s1Upd');
+      if(el && !el.hidden){
+        const go=()=>{ const off=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||0; scrollTo(0,Math.round(el.getBoundingClientRect().top+scrollY-off)); };
+        go(); requestAnimationFrame(go); setTimeout(go,350); setTimeout(go,900); document.fonts?.ready.then(go);
+      }
+    }
+    if(p==='c2s1' && window.openC1Feat){ const fi=['supply','events','ranked'].indexOf(location.hash.split('/')[1]); if(fi>=0) openC1Feat(fi); }
   }
   window.addEventListener('hashchange',()=>route());
 
