@@ -623,9 +623,8 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       P.innerHTML = `<h2>C2S1 體驗服專區</h2><p class="desc">「C2S1 體驗服專區」特設頁面：最上方是全螢幕主視覺（背景影片＋標題＋按鈕）、標題下方的按鈕、體驗服時程、情報卡片（卡片欄位與內容中心相同）。時程沒有項目時整個區塊會隱藏。</p>
         <div class="fields" style="margin-bottom:24px">
           <label class="f">頁面標題<input type="text" data-c2s1="title" value="${esc(c.title)}" placeholder="C2S1 體驗服專區"></label>
-          <label class="f">標題上方標籤<input type="text" data-c2s1="chip" value="${esc(c.chip)}" placeholder="C2S1 · 體驗服"></label>
-          <label class="f">標題英文裝飾字 <em>代號旁的空心英文字；標題用「代號：主名稱 副標」格式會自動排成藝術字</em><input type="text" data-c2s1="titleEn" value="${esc(c.titleEn)}" placeholder="GUNGNIR"></label>
-          <label class="f">副標下方英文 <em>「體驗服專區」下方的橘色小字，清空就不顯示</em><input type="text" data-c2s1="titleTag" value="${esc(c.titleTag??'TEST SERVER')}" placeholder="TEST SERVER"></label>
+          <label class="f">標題上方小字 <em>例如 C2S1 // GUNGNIR PROJECT</em><input type="text" data-c2s1="chip" value="${esc(c.chip)}" placeholder="C2S1 · 體驗服"></label>
+          <label class="f">橘條右側英文 <em>標題下方橘條右邊的小字，清空就不顯示</em><input type="text" data-c2s1="titleTag" value="${esc(c.titleTag??'TEST SERVER')}" placeholder="TEST SERVER"></label>
           <label class="f">卡片左上角標籤<input type="text" data-c2s1="tag" value="${esc(c.tag)}" placeholder="體驗服"></label>
           <label class="f full">頁面簡介<textarea data-c2s1="intro">${esc(c.intro)}</textarea></label>
           ${field('c2s1obj',0,{k:'titleImg',l:'標題主名稱藝術字',t:'img',h:'選填；透明背景的 PNG／WebP，會取代標題裡的主名稱文字（例如「岡格尼爾」），留空則用文字',full:1},c.titleImg)}

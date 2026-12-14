@@ -433,8 +433,8 @@ window.SITE_DATA = {
     ]
   },
   "c2s1": {
-    "chip": "C2S1：岡格尼爾 · 特設網頁",
-    "title": "C2S1：岡格尼爾 體驗服專區",
+    "chip": "C2S1 // GUNGNIR PROJECT",
+    "title": "C2S1：岡格尼爾 體驗服特設網頁",
     "titleEn": "GUNGNIR",
     "titleImg": "images/c2s1-title-gungnir.webp",
     "tag": "新賽季情報",
