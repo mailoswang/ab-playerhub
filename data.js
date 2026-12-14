@@ -492,28 +492,28 @@ window.SITE_DATA = {
         "sub": "",
         "icon": "dl",
         "style": "dark",
-        "action": "soon",
-        "url": "",
+        "action": "link",
+        "url": "https://gcloud.arenabreakout.com/Public/1230/Beta/6028840_20261214165436_UAGame-Android-Shipping_signed_v3.107.198.198.0_2729127.shell.signed.apk",
         "cardTitle": "",
         "cardText": "",
         "cardImg": "",
         "cardBtn": "",
         "cardUrl": "",
-        "soonText": "即將登場，敬請期待"
+        "soonText": ""
       },
       {
         "label": "Android Lite版",
         "sub": "Lite版提供給設備性能較低的使用",
         "icon": "dl",
         "style": "dark",
-        "action": "soon",
-        "url": "",
+        "action": "link",
+        "url": "https://gcloud.arenabreakout.com/Public/1230/Beta/6028800_20261214164541_UAGame-Android-Shipping_signed_lite_v3.107.198.198.0_2729127.shell.signed.apk",
         "cardTitle": "",
         "cardText": "",
         "cardImg": "",
         "cardBtn": "",
         "cardUrl": "",
-        "soonText": "即將登場，敬請期待"
+        "soonText": ""
       },
       {
         "label": "iOS/iPad OS",
