@@ -438,6 +438,13 @@ html.on-c2s1 .drawer{background:var(--or);border-bottom:0;padding:18px 16px 24px
 html.on-c2s1 .drawer a:not(.btn){min-height:0;width:fit-content;padding:4px 12px;border:0;background:#fff;color:#121210;font-family:var(--fd);font-weight:700;font-size:24px;letter-spacing:.04em}
 html.on-c2s1 .drawer a:not(.btn) span{display:none}
 html.on-c2s1 .drawer a[aria-current=page]{background:#121210;color:var(--or2)}
+/* C2S1 頁面的導覽：只顯示「回首頁」和頁內區段；目前捲到的區段會標示 */
+a.c1nav{display:none!important}
+html.on-c2s1 nav.top a:not(.c1nav),html.on-c2s1 .drawer a:not(.c1nav):not(.btn){display:none!important}
+html.on-c2s1 a.c1nav{display:flex!important}
+html.on-c2s1 a.c1nav[hidden]{display:none!important}
+html.on-c2s1 nav.top a.c1nav[aria-current=true]{color:#fff}
+html.on-c2s1 .drawer a.c1nav[aria-current=true]{background:#121210;color:var(--or2)}
 html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;border-color:#121210;margin-top:10px}
 @media(max-width:700px){
   .sp-vert{font-size:10px;letter-spacing:.26em;right:auto;left:3px;top:clamp(90px,11vw,150px)}
@@ -998,6 +1005,13 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       <!-- 暗區指揮官先隱藏 <a class="brk" href="#commander">暗區指揮官</a> -->
       <a class="brk" href="#join">加入我們</a>
       <a class="brk" href="#contact">聯絡我們</a>
+      <!-- C2S1 頁面專用：回首頁＋頁內各區段（其他連結在 C2S1 頁面時隱藏） -->
+      <a class="brk c1nav" href="#home">回首頁</a>
+      <a class="brk c1nav" href="#c2s1/update" data-c1sec="c2s1Upd">更新重點</a>
+      <a class="brk c1nav" href="#c2s1/mode" data-c1sec="c2s1ModeBand">模式輪轉</a>
+      <a class="brk c1nav" href="#c2s1/support" data-c1sec="c2s1HelpBand">協助</a>
+      <a class="brk c1nav" href="#c2s1/timeline" data-c1sec="c2s1TlBand">時程</a>
+      <a class="brk c1nav" href="#c2s1/briefing" data-c1sec="c2s1BriefBand">情報</a>
     </nav>
     <span class="vsep" aria-hidden="true"></span>
     <a class="btn pri sm" href="https://arenabreakout.com/" target="_blank" rel="noopener noreferrer"><svg><use href="#i-ext"/></svg>官方網站</a>
@@ -1015,6 +1029,12 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   <!-- 暗區指揮官先隱藏 <a href="#commander">暗區指揮官 <span>›</span></a> -->
   <a href="#join">加入我們 <span>›</span></a>
   <a href="#contact">聯絡我們 <span>›</span></a>
+  <a class="c1nav" href="#home">回首頁 <span>›</span></a>
+  <a class="c1nav" href="#c2s1/update" data-c1sec="c2s1Upd">更新重點 <span>›</span></a>
+  <a class="c1nav" href="#c2s1/mode" data-c1sec="c2s1ModeBand">模式輪轉 <span>›</span></a>
+  <a class="c1nav" href="#c2s1/support" data-c1sec="c2s1HelpBand">協助 <span>›</span></a>
+  <a class="c1nav" href="#c2s1/timeline" data-c1sec="c2s1TlBand">時程 <span>›</span></a>
+  <a class="c1nav" href="#c2s1/briefing" data-c1sec="c2s1BriefBand">情報 <span>›</span></a>
   <a class="btn pri" href="https://arenabreakout.com/" target="_blank" rel="noopener noreferrer"><svg><use href="#i-ext"/></svg>官方網站</a>
 </nav>
 
@@ -1231,12 +1251,12 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     </div>
   </div>
   <!-- 模式輪轉：主圖＋Markdown 內容（都沒填時顯示即將公布） -->
-  <div class="band sp-mode"><div class="wrap">
+  <div class="band sp-mode" id="c2s1ModeBand"><div class="wrap">
     <div class="sp-big dark"><b>MODE SCHEDULE</b><span><em>模式輪轉</em><small>GUNGNIR · C2S1</small></span></div>
     <div id="c2s1Mode"></div>
   </div></div>
   <!-- 協助：Bug 回報、外掛檢舉、帳戶協助（連結留空時顯示「即將開放」） -->
-  <div class="band sp-help"><div class="wrap">
+  <div class="band sp-help" id="c2s1HelpBand"><div class="wrap">
     <div class="sp-big dark"><b>SUPPORT</b><span><em>協助</em><small>GUNGNIR · C2S1</small></span></div>
     <ol class="sp-help-list" id="c2s1Help"></ol>
   </div></div>
@@ -1244,7 +1264,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     <div class="sp-big dark"><b>TIMELINE</b><span><em>體驗服時程</em><small>GUNGNIR · C2S1</small></span></div>
     <div class="timeline" id="c2s1Timeline" style="max-width:760px"></div>
   </div></div>
-  <div class="band alt sp-brief"><span class="sp-brief-mark" aria-hidden="true"></span><div class="wrap">
+  <div class="band alt sp-brief" id="c2s1BriefBand"><span class="sp-brief-mark" aria-hidden="true"></span><div class="wrap">
     <div class="sp-big dark"><b>BRIEFING</b><span><em>體驗服情報</em><small>GUNGNIR · C2S1</small></span>
       <div class="sp-view" role="group" aria-label="顯示方式"><button type="button" data-c1view="grid" aria-pressed="true">卡片</button><button type="button" data-c1view="list" aria-pressed="false">列表</button></div></div>
     <div class="cards cards-in" id="c2s1Cards"></div>
@@ -1985,6 +2005,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   // 資料庫先隱藏：要恢復就在 PAGES 加回 'db'，並還原標示「資料庫先隱藏」的各處和網站描述
   // 暗區指揮官先隱藏：要恢復就在 PAGES 加回 'commander'，並還原導覽列、手機選單、頁尾的連結和網站描述
   const PAGES=['home','c2s1','c2s0','tools','join','contact'];
+  const C1SEC={update:'c2s1Upd',mode:'c2s1ModeBand',support:'c2s1HelpBand',timeline:'c2s1TlBand',briefing:'c2s1BriefBand'};
   let routed=false, lastRouteP='';
   function route(top=true){
     const h=location.hash.slice(1).split('/')[0], p=PAGES.includes(h)?h:'home';
@@ -2002,12 +2023,13 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     if(p==='c2s1'){ fitC1Title(); c1Font().then(fitC1Title); }
     lastRouteP=p;
     document.documentElement.classList.toggle('on-c2s1', p==='c2s1');
+    requestAnimationFrame(()=>{ c1Spy(); moveInd(); });   // 切換頁面後，導覽括號對準目前頁面／區段
     if(p==='c2s1' && window.c1ProgUpd) c1ProgUpd();
     p==='c2s1' ? Embers.start() : Embers.stop();
     if(p==='c2s1' && location.hash.split('/')[1]==='notes') openC1Notes();
-    // 直達連結 #c2s1/update：捲到更新重點區塊（等字型、標題排好後再對準一次）
-    if(p==='c2s1' && location.hash.split('/')[1]==='update'){
-      const el=$('#c2s1Upd');
+    // 直達連結 #c2s1/update、/mode、/support、/timeline、/briefing：捲到該區段（等字型、標題排好後再對準一次）
+    if(p==='c2s1' && C1SEC[location.hash.split('/')[1]]){
+      const el=$('#'+C1SEC[location.hash.split('/')[1]]);
       if(el && !el.hidden){
         const go=()=>{ const off=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||0; scrollTo(0,Math.round(el.getBoundingClientRect().top+scrollY-off)); };
         go(); requestAnimationFrame(go); setTimeout(go,350); setTimeout(go,900); document.fonts?.ready.then(go);
@@ -2016,6 +2038,26 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     if(p==='c2s1' && window.openC1Feat){ const fi=['supply','events','ranked'].indexOf(location.hash.split('/')[1]); if(fi>=0) openC1Feat(fi); }
   }
   window.addEventListener('hashchange',()=>route());
+  // C2S1 導覽列：點區段直接平滑捲動，不重新載入頁面；捲動時標示目前區段
+  $$('a[data-c1sec]').forEach(a=>{ a.hidden=!!$('#'+a.dataset.c1sec).hidden; });
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[data-c1sec]'); if(!a || !document.documentElement.classList.contains('on-c2s1')) return;
+    e.preventDefault(); closeDrawer();
+    const el=$('#'+a.dataset.c1sec), off=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||0;
+    scrollTo({top:Math.round(el.getBoundingClientRect().top+scrollY-off),behavior:REDUCED?'auto':'smooth'});
+    history.replaceState(null,'',a.getAttribute('href'));
+  });
+  let c1SpyRaf=0;
+  function c1Spy(){
+    c1SpyRaf=0;
+    if(!document.documentElement.classList.contains('on-c2s1')) return;
+    const off=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||0)+innerHeight*.3;
+    let cur='';
+    Object.values(C1SEC).forEach(id=>{ const el=$('#'+id); if(el && !el.hidden && el.getBoundingClientRect().top<=off) cur=id; });
+    $$('a[data-c1sec]').forEach(a=>a.dataset.c1sec===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+    moveInd();
+  }
+  addEventListener('scroll',()=>{ if(!c1SpyRaf) c1SpyRaf=requestAnimationFrame(c1Spy); },{passive:true});
 
   // 手機選單
   const menuBtn=$('#menuBtn'), drawer=$('#drawer'), mp=$('#menuPath');
@@ -2108,7 +2150,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   // 括號在目標項目的正中央出現，再往左右展開到項目兩側
   let indOn=null;
   function moveInd(a){
-    a = a || navTop.querySelector('a[aria-current=page]');
+    a = a || [...navTop.querySelectorAll('a[aria-current]')].find(x=>x.offsetWidth);
     if(!a || !a.offsetWidth){ ind.style.opacity=0; indOn=null; return; }
     if(a===indOn) return;
     indOn=a;
