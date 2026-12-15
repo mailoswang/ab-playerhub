@@ -241,7 +241,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   const SCHEMA = {
     quick:    [{k:'span',l:'寬度',t:'select',h:'首頁一排 4 格',opts:{'1':'1 格','2':'2 格','3':'3 格','4':'整排'}},{k:'title',l:'名稱'},{k:'short',l:'手機短名稱',h:'建議 4 字內'},{k:'sub',l:'說明',t:'area'},{k:'icon',l:'圖示',t:'icon'},{k:'url',l:'連結',t:'link',full:1},{k:'img',l:'自訂圖示圖片',t:'img',h:'有圖片時會取代上方的圖示，建議正方形',full:1,pos:{r:[['方塊圖示',1]]}},{k:'wideImg',l:'寬圖片（寬度 2 格以上才會顯示）',t:'img',h:'建議橫圖，例如 1200×400',full:1,pos:{r:o=>o.wideMode==='icon'?[['取代圖示時',2.4]]:[[`電腦版（${{2:'2 格',3:'3 格'}[o.span]||'整排'}）`,{2:5.7,3:8.8}[o.span]||11.8],['手機版',3.5]]}},{k:'wideMode',l:'寬圖片顯示方式',t:'select',opts:{bg:'漸變融入背景（保留圖示與文字）',icon:'取代原本的圖示'}},{k:'hot',l:'橘色強調',t:'bool'}],
     tools:    [{k:'title',l:'名稱'},{k:'sub',l:'說明',t:'area'},{k:'icon',l:'圖示',t:'icon'},{k:'badge',l:'角標',h:'例如 NEW，可留空'},{k:'url',l:'連結',t:'link',full:1}],
-    posts:    [{k:'title',l:'標題',full:1},{k:'sub',l:'小標題 / 摘要',t:'area',full:1},{k:'date',l:'日期',h:'例如 2026.11.23'},{k:'ratio',l:'封面圖比例',t:'select',h:'圖片會完整顯示不裁切',opts:{'16:9':'橫式 16:9（1920×1080）','4:5':'直式 4:5（1440×1800）'}},{k:'img',l:'封面圖',t:'img',h:'請依上方選擇的比例上傳',full:1},
+    posts:    [{k:'title',l:'標題',full:1},{k:'sub',l:'小標題 / 摘要',t:'area',full:1},{k:'date',l:'日期',h:'例如 2026.11.23'},{k:'ratio',l:'封面圖比例',t:'select',h:'圖片會完整顯示不裁切',opts:{'16:9':'橫式 16:9（1920×1080）','4:5':'直式 4:5（1440×1800）'}},{k:'img',l:'封面圖',t:'img',h:'請依上方選擇的比例上傳',full:1},{k:'more',l:'更多圖片',t:'imgs',full:1},
                {k:'action',l:'點擊卡片時',t:'select',opts:{link:'開啟連結',image:'放大顯示圖片',none:'不動作（卡片不可點擊）'}},{k:'cta',l:'按鈕文字',h:'例如 閱讀全文、查看大圖；留空不顯示箭頭'},
                {k:'url',l:'連結',t:'link',h:'「開啟連結」時使用；外部網址會開新分頁',full:1},{k:'zoom',l:'放大圖片',t:'img',h:'選填；「放大顯示圖片」時使用，留空則放大封面圖',full:1}],
     channels: [{k:'name',l:'名稱'},{k:'k',l:'圖示文字',h:'1 個字，例如 D'},{k:'sub',l:'說明',t:'area'},{k:'url',l:'連結',t:'link',h:'網址或 mailto:信箱'}],
@@ -520,6 +520,12 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
         <summary><span class="icon-cur">${icoSvg(v)}</span><b>${esc(ICONS[v]||'未選擇')}</b><em>更換圖示 ▾</em></summary>
         <div class="icon-grid">${Object.entries(ICONS).map(([k,n])=>`<button type="button" class="${k===v?'on':''}" data-act="seticon" data-list="${esc(list)}" data-i="${i}" data-k="${f.k}" data-v="${k}" title="${esc(n)}" aria-pressed="${k===v}">${icoSvg(k)}<span>${esc(n)}</span></button>`).join('')}</div>
       </details></div>`;
+    if(f.t==='imgs'){   // 只有 C2S1 情報卡片使用：img2～img8，填一張就多出下一格
+      if(list!=='c2s1posts') return '';
+      const o=listOf(list)[i]; let n=2; while(n<8 && o['img'+n]) n++;
+      return `<div class="f full" style="border-top:1px dashed var(--line);padding-top:12px"><span style="font-size:13px;color:var(--txt2);font-weight:500">更多圖片 <em>選填；和封面圖同一比例，最多 8 張（含封面），網站上可以左右滑動切換</em></span></div>`
+        + Array.from({length:n-1},(_,j)=>field(list,i,{k:'img'+(j+2),l:`第 ${j+2} 張圖片`,t:'img',full:1},o['img'+(j+2)])).join('');
+    }
     if(f.t==='area') return `<label class="${cls}">${lab}<textarea ${a}>${esc(v)}</textarea></label>`;
     if(f.t==='img') return `<div class="${cls}"><span style="font-size:13px;color:var(--txt2);font-weight:500">${lab}</span>
       <div class="img-field" style="margin-top:4px">

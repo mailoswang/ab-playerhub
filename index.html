@@ -372,6 +372,11 @@ html.c1fx [data-page=c2s1] .band .sp-big.c1in b .c1t{animation:c1Show .9s steps(
 html.c1fx [data-page=c2s1] .band .sp-big.c1in>span{opacity:1;transform:none;transition:opacity .6s var(--ease) .6s,transform .6s var(--ease) .6s}
 @keyframes c1Bar{0%{transform:scaleX(0);transform-origin:left}48%{transform:scaleX(1);transform-origin:left}52%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 @keyframes c1Show{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
+/* 卡片與按鈕進場：由下往上淡入滑入，依序出現 */
+html.c1fx [data-page=c2s1] .c1rv:not(.c1in){opacity:0;transform:translateY(28px)}
+html.c1fx #c2s1Cards.cards-in .card.c1rv{animation:none}
+html.c1fx [data-page=c2s1] .c1rv.c1in{animation:c1Up .7s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--d,0)*110ms)}
+@keyframes c1Up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 /* 4) 預告片按鈕：旋轉虛線圈 */
 .c1t-ic{position:relative;display:grid;place-items:center;width:30px;height:30px;margin-left:-4px}
 .c1t-ic svg{width:12px;height:12px;margin-left:2px}
@@ -435,6 +440,22 @@ html.c1fx [data-page=c2s1] .band .sp-big.c1in>span{opacity:1;transform:none;tran
 .sp-view button[aria-pressed=true]{background:var(--or);color:#121210;font-weight:700}
 #c2s1Cards.list{grid-template-columns:1fr;gap:10px}
 #c2s1Cards.list .card{flex-direction:row;align-items:stretch}
+/* 情報卡片：多張圖片輪播（原生捲動吸附） */
+.thumb.car .car-track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.thumb.car .car-track::-webkit-scrollbar{display:none}
+.thumb.car .car-track img{position:static;flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;scroll-snap-stop:always;-webkit-user-drag:none;user-select:none}
+.car-btn{position:absolute;top:50%;z-index:3;display:grid;place-items:center;width:38px;height:38px;margin-top:-19px;background:rgba(10,11,13,.72);border:1px solid var(--line3);color:#fff;cursor:pointer;opacity:0;transition:opacity .2s,background .2s,border-color .2s}
+.car-btn[hidden]{display:none}
+.car-btn.prev{left:10px}.car-btn.next{right:10px}
+.car-btn svg{position:static;inset:auto;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.card:hover .car-btn,.car-btn:focus-visible{opacity:1}
+.car-btn:hover{background:var(--or);border-color:var(--or);color:#121210}
+@media (hover:none){.car-btn{display:none}}
+.car-dots{position:absolute;left:50%;bottom:10px;z-index:3;display:flex;gap:6px;transform:translateX(-50%);pointer-events:none}
+.car-dots i{width:6px;height:6px;background:rgba(255,255,255,.45);transition:background .2s,width .25s}
+.car-dots i.on{width:18px;background:var(--or)}
+.car-n{position:absolute;right:10px;top:10px;z-index:3;padding:2px 8px;background:rgba(10,11,13,.72);font-family:var(--fd);font-size:12px;letter-spacing:.08em;color:var(--txt2);pointer-events:none}
+.car-n b{color:#fff;font-weight:600}
 #c2s1Cards.list .thumb{flex:none;width:clamp(120px,22vw,260px);aspect-ratio:16/9;height:auto}
 #c2s1Cards.list .thumb.r45{aspect-ratio:16/9}
 #c2s1Cards.list .body{min-width:0}
@@ -454,7 +475,39 @@ html.on-c2s1 .c1-trailer:not([hidden]){display:inline-flex}
 #c1Trailer video{display:block;width:100%;max-height:calc(100dvh - 120px);background:#000;border:1px solid var(--line3)}
 .c1t-x{position:absolute;right:0;top:0;width:40px;height:40px;border:1px solid var(--line3);background:rgba(10,11,13,.8);color:#fff;font-size:16px;cursor:pointer}
 /* 統一成橘色：選取文字、捲軸 */
-html.on-c2s1{scrollbar-color:var(--or) #0b0c0e}
+/* ===== C2S1 卡片與按鈕的滑過動畫（參考動畫官網：底線由左畫出、括號角收攏、填色掃過）；只在有滑鼠的裝置、未開啟減少動態時 ===== */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  /* 情報卡片：四角括號收攏、標題底線、READ 前面畫出一條線 */
+  [data-page=c2s1] .card{position:relative}
+  [data-page=c2s1] .card::before,[data-page=c2s1] .card::after{content:"";position:absolute;z-index:2;width:18px;height:18px;border:2px solid var(--or);opacity:0;pointer-events:none;transition:transform .35s var(--ease),opacity .25s}
+  [data-page=c2s1] .card::before{left:-7px;top:-7px;border-right:0;border-bottom:0;transform:translate(-8px,-8px)}
+  [data-page=c2s1] .card::after{right:-7px;bottom:-7px;border-left:0;border-top:0;transform:translate(8px,8px)}
+  [data-page=c2s1] .card:hover::before,[data-page=c2s1] .card:hover::after{opacity:1;transform:none}
+  [data-page=c2s1] .card h3 span{background:linear-gradient(var(--or),var(--or)) right bottom/0 2px no-repeat;transition:background-size .7s var(--ease);padding-bottom:2px}
+  [data-page=c2s1] .card:hover h3 span{background-size:100% 2px;background-position:left bottom}
+  [data-page=c2s1] .card .meta i::before{content:"";display:inline-block;vertical-align:middle;width:0;height:1px;margin-right:0;background:currentColor;transition:width .4s var(--ease),margin .4s var(--ease)}
+  [data-page=c2s1] .card:hover .meta i::before{width:22px;margin-right:8px}
+  [data-page=c2s1] .card:hover .meta i{transform:none}
+  /* 更新重點條列：文字底線由左畫出 */
+  .sp-upd-list button span{background:linear-gradient(var(--or2),var(--or2)) right bottom/0 1px no-repeat;transition:background-size .6s var(--ease);padding-bottom:2px}
+  .sp-upd-list button:hover span{background-size:100% 1px;background-position:left bottom}
+  /* 軍需補給／精選活動／排位模式：底部橘線由左掃過、英文字距微微拉開 */
+  .sp-feat-list button::after{content:"";position:absolute;left:clamp(10px,1.8vw,26px);right:clamp(28px,3vw,44px);bottom:clamp(10px,1.2vw,16px);height:2px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+  .sp-feat-list button:hover::after{transform:scaleX(1)}
+  .sp-feat-list .fe{transition:letter-spacing .45s var(--ease)}
+  .sp-feat-list button:hover .fe{letter-spacing:.05em}
+  /* 查看完整更新內容：黑色由左填滿、箭頭往右推 */
+  .sp-upd-btn{background:linear-gradient(#121210,#121210) left/0 100% no-repeat;transition:background-size .4s var(--ease),color .3s}
+  .sp-upd-btn:hover{background:linear-gradient(#121210,#121210) left/100% 100% no-repeat}
+  .sp-upd-btn span{display:inline-block;transition:transform .3s var(--ease)}
+  .sp-upd-btn:hover span{transform:translateX(5px)}
+  /* 協助按鈕：右下刻度線持續捲動 */
+  .sp-help-list :is(a,button):hover .ht{animation:c1Tick .8s linear infinite}
+  @keyframes c1Tick{to{background-position-x:8px}}
+}
+/* C2S1 頁面隱藏右側捲軸（仍可正常捲動；頂部有閱讀進度條） */
+html.on-c2s1{scrollbar-width:none}
+html.on-c2s1::-webkit-scrollbar{display:none}
 html.on-c2s1 ::selection{background:var(--or);color:#121210}
 /* C2S1 頁面時，手機選單改成整面橘色、大字色塊 */
 html.on-c2s1 .drawer{background:var(--or);border-bottom:0;padding:18px 16px 24px;gap:8px;justify-items:end}
@@ -1731,7 +1784,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       let hs=[...tmp.querySelectorAll('h3')]; if(hs.length<2) hs=[...tmp.querySelectorAll('h2')];
       const items=hs.map((h,i)=>({i,t:h.textContent.replace(/[☆★]/g,'').trim()})).filter(x=>x.t).slice(0,8);
       n=items.length;
-      list.innerHTML=items.map(x=>`<li><button type="button" data-c1notes="${x.i}">${esc(x.t)}</button></li>`).join('');
+      list.innerHTML=items.map(x=>`<li><button type="button" data-c1notes="${x.i}"><span>${esc(x.t)}</span></button></li>`).join('');
       if(C1NOTES.subtitle) $('#c2s1UpdSub').textContent=C1NOTES.subtitle;
     }
     $('#c2s1Upd').hidden=!n;
@@ -1792,9 +1845,13 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   const C1POSTS = (C2S1.posts||[]).filter(p=>p.title||p.img);
   // 卡片要用到後面才定義的函式，所以在最後初始化時才產生（見 renderC2S1）
   function renderC2S1(){
-    $('#c2s1Cards').innerHTML = C1POSTS.length ? C1POSTS.map((p,i)=>cardHTML(p,i,C2S1.tag||'體驗服')).join('') : '<div class="empty">目前還沒有體驗服情報，敬請期待。</div>';
+    $('#c2s1Cards').innerHTML = C1POSTS.length ? C1POSTS.map((p,i)=>cardHTML(p,i,C2S1.tag||'體驗服',0,true)).join('') : '<div class="empty">目前還沒有體驗服情報，敬請期待。</div>';
   }
-  $('#c2s1Cards').addEventListener('click',e=>{ const b=e.target.closest('[data-zoom]'); if(b) zoomCard(C1POSTS, C1POSTS[+b.dataset.zoom]); });
+  $('#c2s1Cards').addEventListener('click',e=>{ const b=e.target.closest('[data-zoom]'); if(!b) return;
+    const p=C1POSTS[+b.dataset.zoom], imgs=cardImgs(p), t=b.querySelector('.car-track');
+    if(imgs.length>1 && !p.zoom){ openLB(imgs.map(img=>({img,caption:p.title})), t?Math.round(t.scrollLeft/Math.max(1,t.clientWidth)):0); return; }
+    zoomCard(C1POSTS, p); });
+  carBind($('#c2s1Cards'));
 
   // ===== 文章型頁面的共用區塊（C2S0 新賽季、工具頁共用） =====
   // 懶人包大圖：沒有圖片時整個區塊隱藏
@@ -1943,18 +2000,38 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   // 卡片點擊動作：link 開啟連結（預設）、image 放大圖片、none 不可點擊
   const cardAct = p => p.action==='image' && (p.zoom||p.img) ? 'image' : p.action==='none' ? 'none' : 'link';
   // 一張卡片（內容中心、C2S1 專區共用）；label 是左上角標籤，from 之前的卡片不播放進場動畫
-  function cardHTML(p,i,label,from=0){
+  const cardImgs=p=>[p.img,...[2,3,4,5,6,7,8].map(n=>p['img'+n])].filter(Boolean);
+  function cardHTML(p,i,label,from=0,multi=false){
     const act=cardAct(p), cta=p.cta===undefined?'READ':p.cta;   // 舊資料沒有 cta 欄位時沿用 READ；空字串則不顯示
+    const imgs=multi?cardImgs(p):[p.img].filter(Boolean);
     const cls=`card${i<from?' old':''}${act==='none'?' static':''}`, sty=`style="--i:${Math.max(0,i-from)}"`;
     const inner=`
-      <div class="thumb${p.img&&p.ratio==='4:5'?' r45':''}">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:ph(i)+'<span class="ph">16:9</span>'}${label?`<span class="cat">${esc(label)}</span>`:''}</div>
-      <div class="body"><h3>${esc(p.title)}</h3><p>${esc(p.sub)}</p><div class="meta"><span>${esc(p.date||'')}</span>${cta?`<i>${esc(cta)} ›</i>`:''}</div></div>`;
+      <div class="thumb${p.img&&p.ratio==='4:5'?' r45':''}${imgs.length>1?' car':''}">${imgs.length>1?carHTML(imgs):p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:ph(i)+'<span class="ph">16:9</span>'}${label?`<span class="cat">${esc(label)}</span>`:''}</div>
+      <div class="body"><h3><span>${esc(p.title)}</span></h3><p>${esc(p.sub)}</p><div class="meta"><span>${esc(p.date||'')}</span>${cta?`<i>${esc(cta)} ›</i>`:''}</div></div>`;
     if(act==='image') return `<button type="button" class="${cls}" ${sty} data-zoom="${i}" aria-label="放大圖片：${esc(p.title)}">${inner}</button>`;
     if(act==='none') return `<div class="${cls}" ${sty}>${inner}</div>`;
     const ext=/^https?:/.test(p.url||'');
     return `<a class="${cls}" ${sty} href="${safeHref(p.url)}" ${isTodo(p.url)?'data-todo':''} ${ext?'target="_blank" rel="noopener noreferrer"':''}>${inner}</a>`;
   }
   // 點「放大顯示圖片」的卡片：在同一組卡片中可左右切換
+  // 多張圖片：原生橫向捲動（手機可直接左右滑），電腦版有左右箭頭與圓點
+  function carHTML(imgs){
+    return `<div class="car-track">${imgs.map((src,k)=>`<img src="${esc(src)}" alt="" loading="lazy" draggable="false">`).join('')}</div>
+      <span class="car-btn prev" data-car="-1" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span class="car-btn next" data-car="1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+      <span class="car-dots" aria-hidden="true">${imgs.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</span><span class="car-n" aria-hidden="true"><b>1</b> / ${imgs.length}</span>`;
+  }
+  function carSync(track){
+    const th=track.parentElement, n=track.children.length, k=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
+    th.querySelectorAll('.car-dots i').forEach((d,j)=>d.classList.toggle('on',j===k));
+    const b=th.querySelector('.car-n b'); if(b) b.textContent=k+1;
+    th.querySelector('.car-btn.prev').hidden=k<=0; th.querySelector('.car-btn.next').hidden=k>=n-1;
+  }
+  function carBind(root){
+    // 箭頭在卡片連結裡：攔下點擊，不要觸發卡片本身
+    root.addEventListener('click',e=>{ const b=e.target.closest('[data-car]'); if(!b) return; e.preventDefault(); e.stopPropagation();
+      const t=b.parentElement.querySelector('.car-track'); t.scrollBy({left:t.clientWidth*+b.dataset.car,behavior:REDUCED?'auto':'smooth'}); },true);
+    root.addEventListener('scroll',e=>{ if(e.target.classList?.contains('car-track')) carSync(e.target); },true);
+  }
   function zoomCard(list, p){
     const zl=list.filter(x=>cardAct(x)==='image').map(x=>({img:x.zoom||x.img, caption:x.title}));
     openLB(zl, Math.max(0, zl.findIndex(x=>x.img===(p.zoom||p.img))));
@@ -2245,6 +2322,21 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       el.classList.add('c1in');
     }),{rootMargin:'0px 0px -12% 0px',threshold:.15});
     $$('[data-page=c2s1] .sp-big').forEach(el=>{ if(!el.closest('.sp-upd')) fxIo.observe(el); });   // UPDATE 標題一開始就顯示，不做動畫
+    // 更新重點 8 顆、協助按鈕、情報卡片：進場時由下往上滑入；同一批進入畫面的依序出現
+    // 用捲動位置判斷是否進入畫面
+    let rvPend=$$('#c2s1UpdList > li, #c2s1Help > li, #c2s1Cards > .card'), rvRaf=0;
+    rvPend.forEach(el=>el.classList.add('c1rv'));
+    const rvCheck=()=>{ rvRaf=0; if(!rvPend.length || !document.documentElement.classList.contains('on-c2s1')) return;
+      let d=0; const line=innerHeight*.9;
+      rvPend=rvPend.filter(el=>{ const r=el.getBoundingClientRect(); if(!r.height || r.top>line || r.bottom<0) return true;
+        el.style.setProperty('--d',d++); el.classList.add('c1in');
+        el.addEventListener('animationend',e=>{ if(e.target===el){ el.classList.remove('c1rv','c1in'); el.style.removeProperty('--d'); } });
+        return false; });
+    };
+    addEventListener('scroll',()=>{ if(!rvRaf) rvRaf=requestAnimationFrame(rvCheck); },{passive:true});
+    addEventListener('resize',rvCheck); addEventListener('hashchange',()=>requestAnimationFrame(rvCheck));
+    $$('[data-c1view]').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(rvCheck)));
+    requestAnimationFrame(rvCheck);
     const drifts=$$('[data-drift]'); let dRaf=0;
     const drift=()=>{ dRaf=0;
       if(!document.documentElement.classList.contains('on-c2s1')) return;
