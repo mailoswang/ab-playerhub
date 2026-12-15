@@ -355,6 +355,29 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 .sp-mode{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg2),var(--bg))}
 .sp-mode::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 120px);-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%);pointer-events:none}
 .sp-mode>.wrap{position:relative}
+/* ===== C2S1 動態效果（參考動畫官網的手法，改成軍事情報風格；減少動態時全部關閉） ===== */
+/* 1) 背景英文大字：外框字，捲動時橫向漂移 */
+.c1-drift{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.c1-drift span{position:absolute;left:-10%;white-space:nowrap;font-family:var(--fd);font-weight:700;font-size:clamp(90px,12vw,210px);line-height:1;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);transform:translate3d(var(--dx,0px),0,0);will-change:transform}
+.c1-drift span:first-child{top:-.12em}
+.c1-drift span:last-child{bottom:-.18em;-webkit-text-stroke-color:rgba(226,97,3,.14)}
+.sp-upd-bg{transform:translate3d(var(--dx,0px),0,0);will-change:transform}
+/* 2) 區段大標題：橫條掃過後露出文字 */
+.sp-big b{position:relative}
+html.c1fx [data-page=c2s1] .band .sp-big b .c1t{opacity:0}
+html.c1fx [data-page=c2s1] .band .sp-big b::after{content:"";position:absolute;left:0;top:.04em;bottom:.02em;width:100%;background:var(--or);transform:scaleX(0);transform-origin:left;pointer-events:none}
+html.c1fx [data-page=c2s1] .band .sp-big>span{opacity:0;transform:translateX(-12px)}
+html.c1fx [data-page=c2s1] .band .sp-big.c1in b::after{animation:c1Bar .9s cubic-bezier(.7,0,.2,1) both}
+html.c1fx [data-page=c2s1] .band .sp-big.c1in b .c1t{animation:c1Show .9s steps(1,end) both}
+html.c1fx [data-page=c2s1] .band .sp-big.c1in>span{opacity:1;transform:none;transition:opacity .6s var(--ease) .6s,transform .6s var(--ease) .6s}
+@keyframes c1Bar{0%{transform:scaleX(0);transform-origin:left}48%{transform:scaleX(1);transform-origin:left}52%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes c1Show{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
+/* 4) 預告片按鈕：旋轉虛線圈 */
+.c1t-ic{position:relative;display:grid;place-items:center;width:30px;height:30px;margin-left:-4px}
+.c1t-ic svg{width:12px;height:12px;margin-left:2px}
+.c1t-ic::before{content:"";position:absolute;inset:0;border:1px dashed currentColor;border-radius:50%;animation:c1Spin 9s linear infinite}
+@keyframes c1Spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.c1t-ic::before{animation:none}}
 .sp-mode .sp-big b{font-size:clamp(46px,8.4vw,132px)}
 .sp-mode-img{position:relative;margin:0 0 clamp(18px,2.4vw,28px);padding:clamp(8px,1vw,12px);border:1px solid var(--line2);background:rgba(0,0,0,.25)}
 .sp-mode-img img{display:block;width:100%;height:auto}
@@ -423,7 +446,7 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 html.on-c2s1 .c1-prog{opacity:1}
 /* 固定的預告片按鈕＋全螢幕播放 */
 .c1-trailer{position:fixed;left:clamp(14px,2vw,28px);bottom:max(18px,env(safe-area-inset-bottom));z-index:48;display:none;align-items:center;gap:10px;min-height:50px;padding:0 20px 0 16px;background:#121210;border:1px solid var(--or);color:var(--or2);font:inherit;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
-.c1-trailer svg{width:16px;height:16px}
+.c1-trailer>svg{width:16px;height:16px}
 .c1-trailer:hover{background:var(--or);color:#121210}
 html.on-c2s1 .c1-trailer:not([hidden]){display:inline-flex}
 #c1Trailer{width:min(1200px,calc(100% - 24px));max-width:none;padding:48px 0 0;border:0;background:none;overflow:visible}
@@ -1222,7 +1245,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 <!-- ================= C2S1 體驗服專區 ================= -->
 <canvas id="c2s1Embers" aria-hidden="true"></canvas>
 <div class="c1-prog" id="c1Prog" aria-hidden="true"><i></i></div>
-<button type="button" class="c1-trailer" id="c1TrailerBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span>預告片</span></button>
+<button type="button" class="c1-trailer" id="c1TrailerBtn" hidden><i class="c1t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></i><span>預告片</span></button>
 <dialog id="c1Trailer" aria-label="預告片"><button type="button" class="c1t-x" id="c1TrailerClose" aria-label="關閉">✕</button><video id="c1TrailerVid" controls playsinline preload="none"></video></dialog>
 <section data-page="c2s1">
   <!-- 特設網頁主視覺：背景影片（或圖片）＋ 標題 ＋ 按鈕 -->
@@ -1241,7 +1264,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   </div>
   <!-- 整面橘底：更新重點（取自「體驗服更新內容」的小標題，點了直接跳到那一段） -->
   <div class="sp-upd" id="c2s1Upd" hidden>
-    <div class="sp-upd-bg" aria-hidden="true">GUNGNIR</div>
+    <div class="sp-upd-bg" aria-hidden="true" data-drift="-.6">GUNGNIR</div>
     <div class="wrap">
       <div class="sp-big"><b>UPDATE</b><span><em>體驗服更新重點</em><small id="c2s1UpdSub">GUNGNIR · C2S1</small></span></div>
       <!-- 重點按鈕：軍需補給、精選活動、排位模式（點了跳出卡片，內容在後台用 Markdown 撰寫） -->
@@ -1251,7 +1274,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     </div>
   </div>
   <!-- 模式輪轉：主圖＋Markdown 內容（都沒填時顯示即將公布） -->
-  <div class="band sp-mode" id="c2s1ModeBand"><div class="wrap">
+  <div class="band sp-mode" id="c2s1ModeBand"><div class="c1-drift" aria-hidden="true"><span data-drift="-1">GUNGNIR PROJECT ／ CHAPTER 2 SEASON 1 ／ GUNGNIR PROJECT ／ CHAPTER 2 SEASON 1 ／</span><span data-drift="1">STAR CITY ／ LAUNCH ZONE ／ STAR CITY ／ LAUNCH ZONE ／ STAR CITY ／</span></div><div class="wrap">
     <div class="sp-big dark"><b>MODE SCHEDULE</b><span><em>模式輪轉</em><small>GUNGNIR · C2S1</small></span></div>
     <div id="c2s1Mode"></div>
   </div></div>
@@ -2212,6 +2235,28 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   }
 
   renderTabs(); renderCards(); renderC2S1(); route();
+  // C2S1 動態效果：標題橫條掃出、圖片顯影、背景大字隨捲動漂移（減少動態時不啟用）
+  if(!REDUCED && 'IntersectionObserver' in window){
+    document.documentElement.classList.add('c1fx');
+    $$('[data-page=c2s1] .sp-big b').forEach(b=>{ if(b.closest('.sp-upd')) return; b.innerHTML=`<span class="c1t">${b.innerHTML}</span>`; });
+    const fxIo=new IntersectionObserver(es=>es.forEach(en=>{
+      if(!en.isIntersecting) return;
+      const el=en.target; fxIo.unobserve(el);
+      el.classList.add('c1in');
+    }),{rootMargin:'0px 0px -12% 0px',threshold:.15});
+    $$('[data-page=c2s1] .sp-big').forEach(el=>{ if(!el.closest('.sp-upd')) fxIo.observe(el); });   // UPDATE 標題一開始就顯示，不做動畫
+    const drifts=$$('[data-drift]'); let dRaf=0;
+    const drift=()=>{ dRaf=0;
+      if(!document.documentElement.classList.contains('on-c2s1')) return;
+      const vh=innerHeight;
+      drifts.forEach(el=>{ const r=el.parentElement.getBoundingClientRect(); if(r.bottom<0||r.top>vh) return;
+        const prog=(r.top+r.height/2-vh/2)/vh;   // 區段在畫面中央時為 0
+        el.style.setProperty('--dx',(prog*+el.dataset.drift*Math.min(vw(),1600)*.18).toFixed(1)+'px'); });
+    };
+    const vw=()=>innerWidth;
+    addEventListener('scroll',()=>{ if(!dRaf) dRaf=requestAnimationFrame(drift); },{passive:true});
+    addEventListener('resize',drift); addEventListener('hashchange',()=>requestAnimationFrame(drift)); drift();
+  }
 }
 </script>
 </body>
