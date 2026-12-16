@@ -378,11 +378,10 @@ html.c1fx #c2s1Cards.cards-in .card.c1rv{animation:none}
 html.c1fx [data-page=c2s1] .c1rv.c1in{animation:c1Up .7s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--d,0)*110ms)}
 @keyframes c1Up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 /* 4) 預告片按鈕：旋轉虛線圈 */
-.c1t-ic{position:relative;display:grid;place-items:center;width:30px;height:30px;margin-left:-4px}
-.c1t-ic svg{width:12px;height:12px;margin-left:2px}
-.c1t-ic::before{content:"";position:absolute;inset:0;border:1px dashed currentColor;border-radius:50%;animation:c1Spin 9s linear infinite}
+.c1t-ic{position:relative;display:grid;place-items:center;width:22px;height:22px}
+.c1t-ic svg{width:14px;height:14px;margin-left:2px}
 @keyframes c1Spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.c1t-ic::before{animation:none}}
+
 .sp-mode .sp-big b{font-size:clamp(46px,8.4vw,132px)}
 .sp-mode-img{position:relative;margin:0 0 clamp(18px,2.4vw,28px);padding:clamp(8px,1vw,12px);border:1px solid var(--line2);background:rgba(0,0,0,.25)}
 .sp-mode-img img{display:block;width:100%;height:auto}
@@ -466,10 +465,67 @@ html.c1fx [data-page=c2s1] .c1rv.c1in{animation:c1Up .7s cubic-bezier(.2,.7,.3,1
 .c1-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 10px rgba(255,115,58,.6)}
 html.on-c2s1 .c1-prog{opacity:1}
 /* 固定的預告片按鈕＋全螢幕播放 */
-.c1-trailer{position:fixed;left:clamp(14px,2vw,28px);bottom:max(18px,env(safe-area-inset-bottom));z-index:48;display:none;align-items:center;gap:10px;min-height:50px;padding:0 20px 0 16px;background:#121210;border:1px solid var(--or);color:var(--or2);font:inherit;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.c1-dock{position:fixed;left:clamp(14px,2vw,28px);bottom:max(18px,env(safe-area-inset-bottom));z-index:48;display:none;flex-direction:column;align-items:flex-start;gap:10px}
+html.on-c2s1 .c1-dock{display:flex}
+.c1-trailer{position:relative;display:none;align-items:center;gap:10px;min-height:50px;padding:0 20px 0 16px;background:#121210;border:1px solid var(--or);color:var(--or2);font:inherit;font-weight:900;font-size:16px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
 .c1-trailer>svg{width:16px;height:16px}
 .c1-trailer:hover{background:var(--or);color:#121210}
 html.on-c2s1 .c1-trailer:not([hidden]){display:inline-flex}
+/* C2S1 頁面：隱藏頂部導覽列，改用左下角「選單」按鈕 */
+html.on-c2s1{--top:0px}
+html.on-c2s1 header,html.on-c2s1 .drawer{display:none}
+/* 按鈕組加深色陰影（用 drop-shadow 才會貼著切角形狀），在橘色區段上也看得清楚 */
+.c1-dock{filter:drop-shadow(0 2px 3px rgba(0,0,0,.55)) drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.c1-trailer{transition:background .25s,color .25s}
+.c1-navbtn .c1t-ic svg{width:16px;height:16px;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
+.c1-navbtn .c1t-ic path{transition:transform .3s var(--ease),opacity .2s;transform-origin:12px 12px}
+.c1-navbtn[aria-expanded=true]{background:var(--or);color:#121210}
+.c1-navbtn[aria-expanded=true] .m1{transform:translateY(4px) rotate(45deg)}
+.c1-navbtn[aria-expanded=true] .m2{opacity:0}
+.c1-navbtn[aria-expanded=true] .m3{transform:translateY(-4px) rotate(-45deg)}
+/* 導航面板：從按鈕旁展開 */
+.c1-nav{position:fixed;z-index:49;width:var(--c1nw,340px);filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)) drop-shadow(0 18px 36px rgba(0,0,0,.6));transform-origin:var(--c1no,left bottom);opacity:0;transform:scale(.92);transition:opacity .22s ease,transform .32s var(--ease)}
+.c1n-in{max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;background-color:#111316;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 28px),linear-gradient(180deg,#14161a,#0b0c0e);border:1px solid var(--line2);border-left:3px solid var(--or);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.c1-nav.open{opacity:1;transform:none}
+.c1-nav[hidden]{display:none}
+.c1n-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 12px 18px;border-bottom:1px solid var(--line)}
+.c1n-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.c1n-logo svg{width:32px;height:32px;flex:none}
+.c1n-logo b{display:block;font-weight:900;font-size:16px;letter-spacing:.06em}
+.c1n-logo small{display:block;font-family:var(--fd);font-size:10px;letter-spacing:.2em;color:var(--txt3)}
+.c1n-x{display:grid;place-items:center;width:34px;height:34px;background:none;border:1px solid var(--line2);color:var(--txt2);cursor:pointer;transition:border-color .2s,color .2s}
+.c1n-x:hover{border-color:var(--or);color:#fff}
+.c1n-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.c1n-kick{display:flex;align-items:center;gap:10px;padding:14px 18px 6px;font-family:var(--fd);font-size:11px;letter-spacing:.26em;color:var(--or2)}
+.c1n-kick i{flex:1;height:1px;background:linear-gradient(90deg,var(--or),transparent)}
+.c1n-kick span:last-child{color:var(--txt3);letter-spacing:.16em}
+.c1n-list{list-style:none;margin:0;padding:4px 10px 10px;counter-reset:c1n}
+.c1n-list li:has(>a[hidden]){display:none}
+.c1n-list a{counter-increment:c1n;position:relative;display:grid;grid-template-columns:38px 1fr auto;align-items:baseline;gap:4px;padding:13px 12px 13px 10px;color:#fff;text-decoration:none;border-bottom:1px solid var(--line);transition:background .2s,padding .25s var(--ease)}
+.c1n-list li:last-child a{border-bottom:0}
+.c1n-list em{font-style:normal;font-family:var(--fd);font-size:14px;letter-spacing:.06em;color:var(--txt3);transition:color .2s}
+.c1n-list em::before{content:counter(c1n,decimal-leading-zero)}
+.c1n-list b{font-weight:900;font-size:19px;letter-spacing:.06em}
+.c1n-list small{font-family:var(--fd);font-size:11px;letter-spacing:.18em;color:var(--txt3);text-align:right;transition:color .2s}
+.c1n-list a::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:var(--or);transform:scaleY(0);transition:transform .25s var(--ease)}
+.c1n-list a:hover{background:rgba(226,97,3,.08);padding-left:16px}
+.c1n-list a:hover em,.c1n-list a:hover small{color:var(--or2)}
+.c1n-list a[aria-current=true]{background:rgba(226,97,3,.12)}
+.c1n-list a[aria-current=true]::before{transform:scaleY(1)}
+.c1n-list a[aria-current=true] em,.c1n-list a[aria-current=true] small{color:var(--or2)}
+.c1n-foot{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:auto;padding:12px 14px 14px;border-top:1px solid var(--line)}
+.c1n-home{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;background:var(--or);color:#121210;text-decoration:none;transition:background .2s}
+.c1n-home:hover{background:var(--or2)}
+.c1n-home svg{width:18px;height:18px;flex:none;transform:scaleX(-1)}
+.c1n-home b{display:block;font-weight:900;font-size:15px;line-height:1.2}
+.c1n-home small{display:block;font-size:11px;font-weight:700;opacity:.75}
+.c1n-ext{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:1px solid var(--line3);color:var(--txt);text-decoration:none;font-weight:700;font-size:14px;transition:border-color .2s,color .2s}
+.c1n-ext:hover{border-color:var(--or2);color:#fff}
+.c1n-ext svg{width:15px;height:15px}
+/* 展開時，項目依序滑入 */
+.c1-nav .c1n-list li,.c1-nav .c1n-foot{opacity:0;transform:translateX(-10px)}
+.c1-nav.open .c1n-list li,.c1-nav.open .c1n-foot{opacity:1;transform:none;transition:opacity .3s ease,transform .35s var(--ease);transition-delay:calc(60ms + var(--n,0)*45ms)}
+@media(prefers-reduced-motion:reduce){.c1-nav,.c1-nav .c1n-list li,.c1-nav .c1n-foot{transition:none!important;transform:none!important}}
 #c1Trailer{width:min(1200px,calc(100% - 24px));max-width:none;padding:48px 0 0;border:0;background:none;overflow:visible}
 #c1Trailer::backdrop{background:rgba(4,5,6,.92)}
 #c1Trailer video{display:block;width:100%;max-height:calc(100dvh - 120px);background:#000;border:1px solid var(--line3)}
@@ -540,7 +596,7 @@ html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;bor
   .sp-help::after{width:130%;opacity:.06}.sp-brief-mark{height:140px;width:4px}
   .sp-help-list{grid-template-columns:1fr;gap:8px}.sp-help-list :is(a,button){min-height:76px;padding:12px 16px;column-gap:14px}.sp-help-list .hi{width:44px;height:44px}.sp-help-list .hi svg{width:22px;height:22px}.sp-help-list b{font-size:17px}.sp-help-list .hg{width:96px;height:96px;right:40px}.sp-help-list .ht{width:72px;bottom:8px}.sp-help-list small{letter-spacing:.14em;white-space:nowrap}
   .sp-upd{padding-top:16px}
-  .c1-trailer{left:auto;right:14px}
+  .c1-dock{left:auto;right:14px;align-items:flex-end}
   .c1-trailer{min-height:46px;width:46px;padding:0;justify-content:center}.c1-trailer span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media(max-width:340px){.sp-vert{display:none}}
@@ -1298,7 +1354,29 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 <!-- ================= C2S1 體驗服專區 ================= -->
 <canvas id="c2s1Embers" aria-hidden="true"></canvas>
 <div class="c1-prog" id="c1Prog" aria-hidden="true"><i></i></div>
+<!-- C2S1 頁面：左下角按鈕組（選單在上、預告片在下）＋從按鈕旁展開的導航面板 -->
+<div class="c1-dock" id="c1Dock">
+<button type="button" class="c1-trailer c1-navbtn" id="c1NavBtn" aria-expanded="false" aria-controls="c1Nav"><i class="c1t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="m1" d="M6 8h12"/><path class="m2" d="M6 12h12"/><path class="m3" d="M6 16h12"/></svg></i><span>選單</span></button>
 <button type="button" class="c1-trailer" id="c1TrailerBtn" hidden><i class="c1t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></i><span>預告片</span></button>
+</div>
+<nav class="c1-nav" id="c1Nav" aria-label="C2S1 頁面導航" hidden><div class="c1n-in">
+  <div class="c1n-head">
+    <a class="c1n-logo" href="#home"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>暗區指南針</b><small>ARENA BREAKOUT HUB</small></span></a>
+    <button type="button" class="c1n-x" id="c1NavClose" aria-label="關閉選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="c1n-kick"><span>NAVIGATION</span><i aria-hidden="true"></i><span>GUNGNIR · C2S1</span></div>
+  <ol class="c1n-list">
+      <li><a href="#c2s1/update" data-c1sec="c2s1Upd"><em aria-hidden="true"></em><b>更新重點</b><small>UPDATE</small></a></li>
+      <li><a href="#c2s1/mode" data-c1sec="c2s1ModeBand"><em aria-hidden="true"></em><b>模式輪轉</b><small>MODE SCHEDULE</small></a></li>
+      <li><a href="#c2s1/support" data-c1sec="c2s1HelpBand"><em aria-hidden="true"></em><b>協助</b><small>SUPPORT</small></a></li>
+      <li><a href="#c2s1/timeline" data-c1sec="c2s1TlBand"><em aria-hidden="true"></em><b>時程</b><small>TIMELINE</small></a></li>
+      <li><a href="#c2s1/briefing" data-c1sec="c2s1BriefBand"><em aria-hidden="true"></em><b>情報</b><small>BRIEFING</small></a></li>
+  </ol>
+  <div class="c1n-foot">
+    <a class="c1n-home" href="#home"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span><b>回首頁</b><small>暗區指南針首頁</small></span></a>
+    <a class="c1n-ext" href="https://arenabreakout.com/" target="_blank" rel="noopener noreferrer"><span>官方網站</span><svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+  </div>
+</div></nav>
 <dialog id="c1Trailer" aria-label="預告片"><button type="button" class="c1t-x" id="c1TrailerClose" aria-label="關閉">✕</button><video id="c1TrailerVid" controls playsinline preload="none"></video></dialog>
 <section data-page="c2s1">
   <!-- 特設網頁主視覺：背景影片（或圖片）＋ 標題 ＋ 按鈕 -->
@@ -2115,7 +2193,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     $$('[data-page]').forEach(s=>s.classList.toggle('on',s.dataset.page===p));
     $$('nav a').forEach(a=>{ const cur=a.getAttribute('href')==='#'+p && !a.dataset.scroll; cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'); });
     if(top && !inDb) window.scrollTo(0,0);
-    closeDrawer();
+    closeDrawer(); if(window.c1NavClose) c1NavClose();
     if(routed && !REDUCED && !inDb){ const sb=$('#scanbar'); sb.classList.remove('run'); void sb.offsetWidth; sb.classList.add('run'); }
     routed=true; moveInd(); setHalf(); foldHL();
     if(p==='db' && window.DBPage) DBPage.show();
@@ -2138,6 +2216,30 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     if(p==='c2s1' && window.openC1Feat){ const fi=['supply','events','ranked'].indexOf(location.hash.split('/')[1]); if(fi>=0) openC1Feat(fi); }
   }
   window.addEventListener('hashchange',()=>route());
+  // C2S1 左下角選單：從按鈕旁展開導航面板（電腦版往右展開；手機按鈕在右側，往左或往上展開）
+  {
+    const nb=$('#c1NavBtn'), nav=$('#c1Nav'); let hideT=0;
+    $$('#c1Nav .c1n-list li').forEach((li,i)=>li.style.setProperty('--n',i)); $('#c1Nav .c1n-foot').style.setProperty('--n',6);
+    const place=()=>{
+      const r=nb.getBoundingClientRect(), W=innerWidth, H=innerHeight, pw=Math.min(340,W-28), gap=10, st=nav.style;
+      st.setProperty('--c1nw',pw+'px'); st.left=st.right=st.top=st.bottom='';
+      const right=r.left>W/2;
+      if(!right && W-r.right-gap-pw>=14){ st.left=(r.right+gap)+'px'; st.bottom=(H-r.bottom)+'px'; st.setProperty('--c1no','left bottom'); }
+      else if(right && r.left-gap-pw>=14){ st.left=(r.left-gap-pw)+'px'; st.bottom=(H-r.bottom)+'px'; st.setProperty('--c1no','right bottom'); }
+      else if(right){ st.right=(W-r.right)+'px'; st.bottom=(H-r.top+gap)+'px'; st.setProperty('--c1no','right bottom'); }
+      else { st.left=r.left+'px'; st.bottom=(H-r.top+gap)+'px'; st.setProperty('--c1no','left bottom'); }
+    };
+    const open=()=>{ clearTimeout(hideT); place(); nav.hidden=false; void nav.offsetWidth; nav.classList.add('open'); nb.setAttribute('aria-expanded','true'); c1Spy();
+      requestAnimationFrame(()=>(nav.querySelector('a[aria-current=true]')||nav.querySelector('.c1n-list a:not([hidden])'))?.focus({preventScroll:true})); };
+    const close=(focusBtn)=>{ if(nav.hidden) return; nav.classList.remove('open'); nb.setAttribute('aria-expanded','false'); hideT=setTimeout(()=>{ nav.hidden=true; },REDUCED?0:320); if(focusBtn) nb.focus({preventScroll:true}); };
+    window.c1NavClose=close;
+    nb.addEventListener('click',()=>nav.classList.contains('open')?close():open());
+    $('#c1NavClose').addEventListener('click',()=>close(true));
+    nav.addEventListener('click',e=>{ if(e.target.closest('a')) close(); });
+    document.addEventListener('click',e=>{ if(nav.classList.contains('open') && !e.target.closest('#c1Nav,#c1NavBtn')) close(); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape' && nav.classList.contains('open')) close(true); });
+    addEventListener('resize',()=>{ if(nav.classList.contains('open')) place(); });
+  }
   // C2S1 導覽列：點區段直接平滑捲動，不重新載入頁面；捲動時標示目前區段
   $$('a[data-c1sec]').forEach(a=>{ a.hidden=!!$('#'+a.dataset.c1sec).hidden; });
   document.addEventListener('click',e=>{
