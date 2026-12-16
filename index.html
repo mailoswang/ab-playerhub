@@ -1835,8 +1835,28 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     if(a.action==='soon') return `<button type="button" class="act-b ${st} soon" data-soon="${i}">${inner}<svg class="aa" aria-hidden="true"><use href="#i-lock"/></svg></button>`;
     if(a.action==='card') return `<button type="button" class="act-b ${st}" data-pop="${i}" aria-haspopup="dialog">${inner}<svg class="aa" aria-hidden="true"><use href="#i-arrow"/></svg></button>`;
     const ext=/^https?:/.test(a.url||'');
-    return `<a class="act-b ${st}" href="${safeHref(a.url||'#')}" ${ext?'target="_blank" rel="noopener noreferrer"':''}>${inner}<svg class="aa" aria-hidden="true"><use href="#i-${ext?'ext':'arrow'}"/></svg></a>`;
+    return `<a class="act-b ${st}" data-act="${i}" href="${safeHref(a.url||'#')}" ${ext?'target="_blank" rel="noopener noreferrer"':''}>${inner}<svg class="aa" aria-hidden="true"><use href="#i-${ext?'ext':'arrow'}"/></svg></a>`;
   }).join('');
+  // 下載連結試算表：後台填了 Google 試算表網址時，開頁就讀取 A 欄名稱／B 欄連結，名稱相同的按鈕改用試算表的連結
+  // （改試算表約 1 分鐘內生效，不用重新發佈；讀不到時維持原本的連結）
+  {
+    const m=String(C2S1.linkSheet||'').match(/docs\.google\.com\/spreadsheets\/d\/([\w-]{20,})/);
+    if(m){
+      const norm=t=>String(t||'').replace(/\s+/g,'').toLowerCase();
+      const csv=t=>{ const rows=[]; let row=[],cell='',q=false;
+        for(let k=0;k<t.length;k++){ const c=t[k];
+          if(q){ if(c==='"'){ if(t[k+1]==='"'){cell+='"';k++;} else q=false; } else cell+=c; }
+          else if(c==='"') q=true; else if(c===','){ row.push(cell); cell=''; } else if(c==='\n'){ row.push(cell); rows.push(row); row=[]; cell=''; } else if(c!=='\r') cell+=c; }
+        row.push(cell); rows.push(row); return rows; };
+      const ctl=new AbortController(); setTimeout(()=>ctl.abort(),6000);
+      fetch(`https://docs.google.com/spreadsheets/d/${m[1]}/gviz/tq?tqx=out:csv`,{cache:'no-store',signal:ctl.signal})
+        .then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+          const map=new Map(csv(t).filter(r=>r[0]&&/^https:\/\/[^\s"<>]+$/.test((r[1]||'').trim())).map(r=>[norm(r[0]),r[1].trim()]));
+          C1ACTS.forEach((a,i)=>{ const u=map.get(norm(a.label)); if(!u||a.action==='card'||a.action==='soon') return;
+            a.url=u; const el=$(`#c2s1Acts a[data-act="${i}"]`); if(el) el.href=u; });
+        }).catch(()=>{});
+    }
+  }
   const pop=$('#pop');
   $('#c2s1Acts').addEventListener('click',e=>{
     const s=e.target.closest('[data-soon]');
