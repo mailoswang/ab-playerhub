@@ -576,17 +576,17 @@ window.SITE_DATA = {
     },
     "help": [
       {
-        "url": "https://discord.com/channels/1018816353030901801/1467051493306667040/1582050818985562205",
+        "url": "https://discord.com/channels/1018816353030901801/1410843715819405342/1582042637157015685",
         "guideBtn": "Report Bug",
         "guideBox": "5.66,88.9,11.8,11.1"
       },
       {
-        "url": "https://discord.com/channels/1018816353030901801/1410843715819405342",
+        "url": "https://discord.com/channels/1018816353030901801/1410843715819405342/1582042637157015685",
         "guideBtn": "Report Hacker",
         "guideBox": "17.35,88.9,13.8,11.1"
       },
       {
-        "url": "https://discord.com/channels/1018816353030901801/1410843715819405342",
+        "url": "https://discord.com/channels/1018816353030901801/1410843715819405342/1582042637157015685",
         "title": "體驗服帳戶問題",
         "fields": [
           {
