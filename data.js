@@ -620,10 +620,10 @@ window.SITE_DATA = {
     "linkSheet": "https://docs.google.com/spreadsheets/d/1JVOTTKe9mmAzJRA0F3UN_QQTy7H4vVM3FamL7RArMB8/edit?usp=sharing",
     "notice": {
       "on": true,
-      "tag": "停服維修",
+      "tag": "體驗服更新",
       "btn": "查看詳情",
-      "text": "12/17 12:00-16:30 體驗服停服維修",
-      "md": "# C2S1 體驗服更新預告\n\n為了提升測試體驗並修正已知問題，體驗服將進行停機維護，維護期間將推出完整的用戶端更新。請留意以下時程：\n## 1. 維護時間：[12/17 12:00 - 12:45（台灣時間，UTC+8）]\n- Android 預計重新開服時間：[12/17 16:30（台灣時間，UTC+8）]\n- iOS：開服時間須經 Apple 審核，可能會延後，請留意後續公告。\n## 2. 更新方式\n- Android：前往特設網站下載最新安裝包（請先解除安裝舊版本，再安裝新版本）\n- iOS：透過 TestFlight 更新。收到更新通知後，開啟 TestFlight → 找到 Arena Breakout beta → 點擊「更新」\n## 3. 注意事項\n更新後舊版用戶端將無法再使用，登入遊戲前請務必完成更新。\n\n-Arena Breakout 團隊-"
+      "text": "12/17 請下載新版本安裝包！",
+      "md": "# C2S1 體驗服更新通知\n\n體驗服新版本現已登場，請上體驗服特設網頁下載更新！\niOS版本需等待審核之後寄送郵件通知\n請重新刷新網頁進入下載\n\n-Arena Breakout 團隊-"
     }
   },
   "contact": {
