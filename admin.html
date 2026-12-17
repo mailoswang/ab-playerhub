@@ -261,6 +261,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
                {k:'cardUrl',l:'卡片按鈕連結',t:'link',h:'選填；留空則卡片不顯示按鈕'}],
   };
   const BLANK = {
+    c2s1upx:{label:'新項目',en:'',slug:'',title:'',subtitle:'',video:'',cover:'',md:''},
     quick:{span:'1',wideImg:'',wideMode:'bg',icon:'globe',title:'新入口',short:'',sub:'',url:'',img:'',hot:false},
     tools:{icon:'map',title:'新工具',sub:'',url:'',badge:''},
     posts:{title:'新文章',sub:'',date:'',ratio:'16:9',img:'',action:'link',cta:'READ',url:'',zoom:''},
@@ -314,6 +315,9 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     if(id==='tp-hl') return data.toolsPage.highlights;
     if(id==='tp-tl') return data.toolsPage.timeline;
     if(id==='c2s1obj') return [data.c2s1];
+    if(id==='c2s1hg'){ const c=data.c2s1; if(!c.helpGuide||typeof c.helpGuide!=='object') c.helpGuide={}; return [c.helpGuide]; }
+    if(id==='c2s1fb'){ const c=data.c2s1; if(!c.feedback||typeof c.feedback!=='object') c.feedback={}; return [c.feedback]; }
+    if(id==='c2s1upx'){ const c=data.c2s1; if(!Array.isArray(c.updExtra)) c.updExtra=[]; return c.updExtra; }
     if(id==='c2s1notice'){ const c=data.c2s1; if(!c.notice||typeof c.notice!=='object') c.notice={on:true}; return [c.notice]; }
     if(id==='guides') return data.season.guides;
     if(id==='hl') return data.season.highlights;
@@ -571,7 +575,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   }
   // 「更新內容視窗」編輯區：Markdown 內容 + 工具列 + 即時預覽 + 專屬連結
   const MDBAR=[['h1','大標題'],['h2','小標題'],['h3','小小標題'],['b','粗體'],['ul','項目符號'],['ol','編號'],['quote','引言'],['link','連結'],['hr','分隔線'],['img','插入圖片']];
-  const C1FEAT=[{label:'軍需補給',en:'SUPPLY',icon:'box',slug:'supply'},{label:'精選活動',en:'EVENTS',icon:'gift',slug:'events'},{label:'排位模式',en:'RANKED',icon:'trophy',slug:'ranked'}];
+  const C1FEAT=[{label:'新地圖 岡格尼爾',en:'NEW MAP',icon:'map',slug:'gungnir'},{label:'新賽季 新模式',en:'NEW MODES',icon:'swords',slug:'newmode'},{label:'全新排位模式',en:'RANKED',icon:'trophy',slug:'ranked'}];
   // 預覽：剛上傳、網站還沒部署好的圖片，先用本機的檔案顯示
   function mdPreview(el,src){ if(!el||!window.MD) return; el.innerHTML=MD.render(src||''); el.querySelectorAll('img').forEach(im=>{ const s=im.getAttribute('src'); if(localThumbs.has(s)) im.src=localThumbs.get(s); }); }
   function mdEditor(list,i,v,prevLabel='網站上視窗內的樣子'){
@@ -689,13 +693,28 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
           ${field('c2s1notice',0,{k:'title',l:'卡片標題',h:'留空沿用標籤'},n.title)}${field('c2s1notice',0,{k:'subtitle',l:'卡片副標題',h:'選填，例如 維修時間 12/18 10:00–14:00（UTC+8）'},n.subtitle)}
           ${field('c2s1notice',0,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},n.cover)}
           ${mdEditor('c2s1notice',0,n.md,'網站上卡片內的樣子')}</div>`;})()}
+        <h2 style="font-size:17px;margin:28px 0 4px">意見回饋區段（協助上方）</h2><p class="desc" style="margin:0 0 10px">一顆大按鈕，點了開新分頁前往回饋區。網址留空時整個區段（含導航項目）會隱藏。直達連結 #c2s1/feedback。</p>
+        ${(()=>{const f=listOf('c2s1fb')[0];return `<div class="fields">
+          ${field('c2s1fb',0,{k:'url',l:'回饋區網址',h:'https 開頭，例如 Discord 頻道連結',full:1},f.url)}
+          ${field('c2s1fb',0,{k:'btn',l:'按鈕文字',h:'留空顯示「前往 Discord 回饋區」'},f.btn)}${field('c2s1fb',0,{k:'text',l:'按鈕說明',h:'選填，顯示在按鈕文字下方'},f.text)}</div>`;})()}
         <h2 style="font-size:17px;margin:28px 0 4px">重點按鈕（UPDATE 區塊內）</h2><p class="desc" style="margin:0 0 10px">更新重點上方的三顆大按鈕，點了跳出卡片。內容沒填時按鈕顯示「即將公布」。每顆都有專屬連結，例如 #c2s1/supply。</p>
         <div class="list">${C1FEAT.map((d,i)=>{const f=listOf('c2s1feat')[i];return `<details class="item" ${openSet.has(f)?'open':''} data-feat="${i}"><summary><span class="no">${String(i+1).padStart(2,'0')}</span><span class="ttl">${esc(f.label||d.label)}<small>${esc(f.en||d.en)} · #c2s1/${d.slug}</small></span></summary><div class="ibody"><div class="fields">
           ${field('c2s1feat',i,{k:'label',l:'按鈕名稱',h:'留空用預設：'+d.label},f.label)}${field('c2s1feat',i,{k:'en',l:'按鈕英文',h:'留空用預設：'+d.en},f.en)}
           ${field('c2s1feat',i,{k:'icon',l:'圖示',t:'icon'},f.icon||d.icon)}
           ${field('c2s1feat',i,{k:'title',l:'卡片標題',h:'留空沿用按鈕名稱'},f.title)}${field('c2s1feat',i,{k:'subtitle',l:'卡片副標題',h:'選填，例如 活動期間 12/14–12/28'},f.subtitle)}
+          ${field('c2s1feat',i,{k:'video',l:'卡片影片',t:'video',h:'選填，顯示在卡片最上方，點了才播放（有影片時封面圖會當作影片預覽畫面）',full:1},f.video)}
           ${field('c2s1feat',i,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},f.cover)}
           ${mdEditor('c2s1feat',i,f.md,'網站上卡片內的樣子')}</div></div></details>`;}).join('')}</div>
+        <h2 style="font-size:17px;margin:28px 0 4px">更新重點清單（01–08）</h2><p class="desc" style="margin:0 0 10px">清單會自動列出「體驗服更新內容」裡的段落標題，點了開到那一段；最多顯示 8 項。下面可以隱藏已經移到大按鈕的段落，並在清單最前面加上自己的卡片項目。</p>
+        <div class="fields">${field('c2s1obj',0,{k:'updHide',l:'清單中隱藏的段落',t:'area',h:'一行一個，填段落標題裡的文字即可（例如 新地圖），標題包含這段文字就不列出；完整更新內容視窗裡仍會保留',full:1},data.c2s1.updHide)}</div>
+        <p class="desc" style="margin:14px 0 10px">清單最前面的卡片項目（點了跳出卡片，內容用 Markdown 撰寫）：</p>
+        ${(()=>{const arr=listOf('c2s1upx');return (arr.length?`<div class="list" data-listbox="c2s1upx">${arr.map((x,j)=>`<details class="item" data-obj="${j}" ${openSet.has(x)?'open':''}><summary><span class="no">${String(j+1).padStart(2,'0')}</span><span class="ttl">${esc(x.label||'（未命名）')}${x.slug?`<small>#c2s1/${esc(x.slug)}</small>`:''}</span>${itemOps('c2s1upx',j,arr.length)}</summary><div class="ibody"><div class="fields">
+          ${field('c2s1upx',j,{k:'label',l:'清單上的名稱'},x.label)}${field('c2s1upx',j,{k:'slug',l:'專屬連結代號',h:'選填，英文小寫，例如 supply → #c2s1/supply 直接打開卡片'},x.slug)}
+          ${field('c2s1upx',j,{k:'title',l:'卡片標題',h:'留空沿用清單上的名稱'},x.title)}${field('c2s1upx',j,{k:'subtitle',l:'卡片副標題',h:'選填'},x.subtitle)}
+          ${field('c2s1upx',j,{k:'en',l:'卡片英文小標',h:'選填，例如 SUPPLY'},x.en)}
+          ${field('c2s1upx',j,{k:'video',l:'卡片影片',t:'video',h:'選填，顯示在卡片最上方',full:1},x.video)}
+          ${field('c2s1upx',j,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},x.cover)}
+          ${mdEditor('c2s1upx',j,x.md,'網站上卡片內的樣子')}</div></div></details>`).join('')}</div>`:'<div class="empty">目前沒有項目</div>')+`<div class="add-row"><button class="btn" data-act="add" data-list="c2s1upx">＋ 新增卡片項目</button></div>`;})()}
         <h2 style="font-size:17px;margin:28px 0 4px">Mode Schedule 模式輪轉</h2><p class="desc" style="margin:0 0 10px">更新重點下方的區塊。圖片和內容都沒填時，網站上顯示「即將公布」。</p>
         <div class="fields" style="margin-bottom:8px">
           ${field('c2s1modes',0,{k:'img',l:'主圖',t:'img',h:'選填；例如模式輪轉表，會完整顯示不裁切',full:1},listOf('c2s1modes')[0].img)}
@@ -703,7 +722,8 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
           ${mdEditor('c2s1modes',0,listOf('c2s1modes')[0].md,'網站上區塊內的樣子')}
         </div>
         <h2 style="font-size:17px;margin:28px 0 4px">協助按鈕</h2><p class="desc" style="margin:0 0 10px">更新重點下方的「協助」區塊，固定三顆。連結留空時按鈕顯示「即將開放」，點了只會跳出提示；名稱留空則用預設名稱。</p>
-        <div class="fields" style="margin-bottom:8px">${[['Bug 回報','BUG REPORT'],['外掛檢舉','CHEAT REPORT'],['帳戶協助','ACCOUNT SUPPORT']].map(([l,en],i)=>{const h=(data.c2s1.help||[])[i]||{};return `<label class="f">按鈕 ${i+1} 名稱<input type="text" data-c2s1help="${i}.label" value="${esc(h.label||'')}" placeholder="${l}"></label><label class="f">按鈕 ${i+1} 連結 <em>網址、表單或 mailto:；留空＝即將開放。已設定站內表單欄位的按鈕（目前：帳戶協助）請勿改網址，換表單時欄位代號需一併更新</em><input type="text" data-c2s1help="${i}.url" value="${esc(h.url||'')}" placeholder="https://…" spellcheck="false"></label>`;}).join('')}</div>
+        <div class="fields" style="margin-bottom:8px">${[['Bug 回報','BUG REPORT'],['外掛檢舉','CHEAT REPORT'],['帳戶協助','ACCOUNT SUPPORT']].map(([l,en],i)=>{const h=(data.c2s1.help||[])[i]||{};return `<label class="f">按鈕 ${i+1} 名稱<input type="text" data-c2s1help="${i}.label" value="${esc(h.label||'')}" placeholder="${l}"></label><label class="f">按鈕 ${i+1} 連結 <em>網址、表單或 mailto:；留空＝即將開放。填 Google 表單網址且有站內表單欄位設定時，會在網站內填寫表單（不會跳引導卡片）</em><input type="text" data-c2s1help="${i}.url" value="${esc(h.url||'')}" placeholder="https://…" spellcheck="false"></label><label class="f">按鈕 ${i+1} 引導：截圖上的按鈕名稱 <em>選填，例如 Report Bug；有填時點按鈕會先跳出引導卡片（站內表單按鈕不適用）</em><input type="text" data-c2s1help="${i}.guideBtn" value="${esc(h.guideBtn||'')}"></label><label class="f">按鈕 ${i+1} 引導：框選位置 <em>左,上,寬,高（佔截圖的百分比），例如 5.66,88.9,11.8,11.1</em><input type="text" data-c2s1help="${i}.guideBox" value="${esc(h.guideBox||'')}" spellcheck="false"></label>`;}).join('')}</div>
+        <div class="fields" style="margin-bottom:8px">${field('c2s1hg',0,{k:'img',l:'引導卡片截圖',t:'img',h:'Discord 協助訊息的截圖；換圖後框選位置要跟著調整',full:1},listOf('c2s1hg')[0].img)}${field('c2s1hg',0,{k:'text',l:'引導步驟',t:'area',h:'一行一個步驟；{btn} 會換成各按鈕的「截圖上的按鈕名稱」',full:1},listOf('c2s1hg')[0].text)}</div>
         <h2 style="font-size:17px;margin:28px 0 10px">體驗服時程</h2>${renderList('c2s1tl',{addLabel:'新增時程',titleKey:'label',subKey:'date'})}
         <h2 style="font-size:17px;margin:28px 0 10px">體驗服情報卡片</h2>${renderList('c2s1posts',{collapsible:true,addLabel:'新增卡片',addTop:true,subKey:'date'})}`;
     }

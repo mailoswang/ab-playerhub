@@ -358,6 +358,7 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 .sp-feat-list .fg svg{width:100%;height:100%;stroke-width:1.1}
 .sp-feat-list .fe{position:relative;margin-top:14px;font-family:var(--fd);font-weight:700;font-size:clamp(28px,3.6vw,52px);line-height:.9;letter-spacing:.02em}
 .sp-feat-list .fl{position:relative;display:flex;align-items:center;gap:8px;font-weight:900;font-size:clamp(14px,1.4vw,19px);letter-spacing:.06em;color:var(--or2);transition:color .25s}
+.sp-feat-list .fw{white-space:nowrap}
 .sp-feat-list .fl em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;padding:1px 6px;border:1px solid currentColor;opacity:.75}
 .sp-feat-list .fa{position:absolute;right:clamp(12px,1.6vw,22px);top:clamp(12px,1.4vw,20px);width:20px;height:20px;color:var(--txt3);transition:transform .25s,color .25s}
 .sp-feat-list button:hover{background:#000;transform:translateY(-3px)}
@@ -365,6 +366,7 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 .sp-feat-list button:hover .fa{color:var(--or2);transform:translate(3px,-3px)}
 .sp-feat-list button:hover .fg{color:var(--or);opacity:.16;transform:translateY(-50%) rotate(0deg)}
 /* 卡片視窗的封面與英文小標 */
+#pop .pop-video{display:block;width:100%;aspect-ratio:16/9;max-height:46vh;background:#000;flex:none;border-bottom:3px solid var(--or)}
 #pop .pop-cover{display:block;width:100%;height:auto;max-height:34vh;object-fit:cover;flex:none;border-bottom:3px solid var(--or)}
 #pop .pop-kick{font-family:var(--fd);font-size:13px;letter-spacing:.3em;color:var(--or2);margin:0 80px 4px 0}
 /* 模式輪轉：主圖加四角定位框，內容沿用 Markdown 樣式 */
@@ -378,16 +380,12 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 .c1-drift span:first-child{top:-.12em}
 .c1-drift span:last-child{bottom:-.18em;-webkit-text-stroke-color:rgba(226,97,3,.14)}
 .sp-upd-bg{transform:translate3d(var(--dx,0px),0,0);will-change:transform}
-/* 2) 區段大標題：橫條掃過後露出文字 */
+/* 2) 區段大標題：由下往上淡入滑入，副標稍後跟上 */
 .sp-big b{position:relative}
-html.c1fx [data-page=c2s1] .band .sp-big b .c1t{opacity:0}
-html.c1fx [data-page=c2s1] .band .sp-big b::after{content:"";position:absolute;left:0;top:.04em;bottom:.02em;width:100%;background:var(--or);transform:scaleX(0);transform-origin:left;pointer-events:none}
-html.c1fx [data-page=c2s1] .band .sp-big>span{opacity:0;transform:translateX(-12px)}
-html.c1fx [data-page=c2s1] .band .sp-big.c1in b::after{animation:c1Bar .9s cubic-bezier(.7,0,.2,1) both}
-html.c1fx [data-page=c2s1] .band .sp-big.c1in b .c1t{animation:c1Show .9s steps(1,end) both}
-html.c1fx [data-page=c2s1] .band .sp-big.c1in>span{opacity:1;transform:none;transition:opacity .6s var(--ease) .6s,transform .6s var(--ease) .6s}
-@keyframes c1Bar{0%{transform:scaleX(0);transform-origin:left}48%{transform:scaleX(1);transform-origin:left}52%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
-@keyframes c1Show{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
+html.c1fx [data-page=c2s1] .band .sp-big b .c1t{display:inline-block;opacity:0;transform:translateY(32px)}
+html.c1fx [data-page=c2s1] .band .sp-big>span{opacity:0;transform:translateY(16px)}
+html.c1fx [data-page=c2s1] .band .sp-big.c1in b .c1t{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+html.c1fx [data-page=c2s1] .band .sp-big.c1in>span{opacity:1;transform:none;transition:opacity .6s var(--ease) .18s,transform .6s var(--ease) .18s}
 /* 卡片與按鈕進場：由下往上淡入滑入，依序出現 */
 html.c1fx [data-page=c2s1] .c1rv:not(.c1in){opacity:0;transform:translateY(28px)}
 html.c1fx #c2s1Cards.cards-in .card.c1rv{animation:none}
@@ -413,6 +411,45 @@ html.c1fx [data-page=c2s1] .c1rv.c1in{animation:c1Up .7s cubic-bezier(.2,.7,.3,1
 .sp-mode-empty b{display:block;font-size:18px;font-weight:900;letter-spacing:.04em}
 .sp-mode-empty small{display:block;margin-top:2px;font-family:var(--fd);font-size:12px;letter-spacing:.28em;color:var(--txt3)}
 /* 協助：三顆大按鈕，切角黑底、橘色編號，懸停整塊翻成橘色 */
+/* 協助引導卡片：Discord 訊息截圖＋框出要點的按鈕 */
+#pop.doc .hg-body{overflow:auto;overscroll-behavior:contain;min-height:0;padding:12px 32px 32px 0}
+@media(max-width:700px){#pop.doc .hg-body{padding:8px 18px 24px 0}}
+.hg-shot{position:relative;overflow:hidden;background:#0f1013;border:1px solid var(--line2);margin:0 0 20px}
+.hg-in{position:relative}
+.hg-in img{display:block;width:100%;height:auto}
+.hg-box{position:absolute;border:3px solid var(--or2);border-radius:6px;box-shadow:0 0 0 9999px rgba(0,0,0,.5),0 0 18px rgba(255,140,40,.7);animation:hgPulse 1.6s ease-in-out infinite}
+.hg-box i{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;padding:3px 9px;background:var(--or);color:#121210;font-style:normal;font-weight:900;font-size:13px;letter-spacing:.04em}
+.hg-box i::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--or)}
+@keyframes hgPulse{50%{box-shadow:0 0 0 9999px rgba(0,0,0,.5),0 0 4px rgba(255,140,40,.3)}}
+@media(prefers-reduced-motion:reduce){.hg-box{animation:none}}
+@media(max-width:640px){
+  /* 手機：只顯示截圖左下角（按鈕那一列），字才看得清楚 */
+  .hg-shot{aspect-ratio:678/247}
+  .hg-in{position:absolute;left:0;bottom:0;width:153.85%}
+}
+.hg-steps{margin:0 0 20px;padding:0;list-style:none;counter-reset:g;display:grid;gap:10px}
+.hg-steps li{counter-increment:g;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding-top:0;font-size:15px;line-height:1.6;color:var(--txt)}
+.hg-steps li::before{content:counter(g);display:grid;place-items:center;width:28px;height:28px;background:var(--or);color:#121210;font-family:var(--fd);font-weight:700;font-size:15px}
+.hg-steps li>span{padding-top:2px}
+.hg-steps b{color:var(--or2)}
+.hg-act{display:flex;gap:10px}
+#pop .hg-act .btn{flex:1;width:auto;margin:0;min-height:52px;display:flex;align-items:center;justify-content:center}
+#pop .hg-act .btn.pri{flex:2}
+/* 意見回饋：一顆大按鈕直達 Discord 回饋區 */
+.sp-fb{background:var(--bg)}
+.sp-fb-cta{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:clamp(14px,2vw,24px);min-height:clamp(104px,11vw,136px);padding:clamp(18px,2.2vw,28px) clamp(18px,2.6vw,36px);background:var(--or);color:#121210;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%);transition:background .25s,transform .25s}
+.sp-fb-cta::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(0,0,0,.07) 0 2px,transparent 2px 14px);pointer-events:none}
+.sp-fb-cta .fbi{position:relative;display:grid;place-items:center;width:clamp(48px,5vw,64px);height:clamp(48px,5vw,64px);background:#121210;color:var(--or2)}
+.sp-fb-cta .fbi svg{width:52%;height:52%}
+.sp-fb-cta .fbt{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sp-fb-cta .fbt b{font-weight:900;font-size:clamp(19px,2vw,26px);letter-spacing:.04em}
+.sp-fb-cta .fbt small{font-size:clamp(13px,1.2vw,15px);font-weight:600;line-height:1.5;color:rgba(18,18,16,.78)}
+.sp-fb-cta .fba{position:relative;width:24px;height:24px;transition:transform .25s}
+.sp-fb-cta .fbg{position:absolute;right:clamp(56px,7vw,110px);top:50%;width:clamp(110px,13vw,180px);height:clamp(110px,13vw,180px);transform:translateY(-50%) rotate(-8deg);color:#121210;opacity:.08;pointer-events:none;transition:transform .4s var(--ease)}
+.sp-fb-cta .fbg svg{width:100%;height:100%;stroke-width:1.1}
+.sp-fb-cta:hover{background:var(--or2);transform:translateY(-3px)}
+.sp-fb-cta:hover .fba{transform:translate(3px,-3px)}
+.sp-fb-cta:hover .fbg{transform:translateY(-50%) rotate(0deg)}
 .sp-help{position:relative;overflow:hidden;background:radial-gradient(55% 70% at 0% 60%,rgba(226,97,3,.08),transparent 70%),var(--bg)}
 /* 協助背景：左側淡淡的橘光、右側等高線地形 */
 .sp-help::after{content:"";position:absolute;right:-4%;top:0;bottom:0;width:min(900px,80%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 640' fill='none' stroke='%23fff' stroke-width='1'%3E%3Cpath d='M589 300L591 303L590 306L586 309L583 310L581 313L579 315L576 316L573 317L569 317L566 318L563 319L560 319L557 318L554 317L551 317L547 318L542 318L538 317L536 314L534 312L533 309L533 306L534 303L537 300L539 298L539 296L538 293L538 290L540 288L542 286L544 284L547 282L549 280L553 279L556 279L560 278L564 278L568 278L571 279L573 282L574 286L575 288L577 290L579 291L581 293L583 295L586 297ZM621 300L623 306L619 312L612 317L606 321L601 324L596 328L590 331L584 332L578 334L572 336L567 339L560 339L554 337L548 335L541 335L533 337L524 337L517 334L512 329L509 323L507 317L507 311L511 305L517 300L520 296L519 291L516 286L516 280L518 275L523 271L527 267L532 262L538 259L546 258L553 258L560 258L567 256L575 257L581 260L585 267L587 273L590 276L595 279L599 282L603 286L608 290L614 294ZM654 300L655 310L648 318L636 325L626 330L619 335L612 341L603 344L594 346L586 350L579 355L570 360L560 360L550 357L541 355L531 356L518 357L505 356L496 350L490 342L486 333L483 325L484 316L490 307L498 300L501 294L497 287L492 278L491 269L495 261L502 255L508 248L516 241L527 237L539 238L550 239L560 238L571 237L582 237L590 243L596 252L600 259L606 264L614 268L621 273L627 278L635 284L645 291ZM687 300L687 313L675 324L658 332L645 338L636 345L626 352L616 356L605 360L595 367L586 376L574 382L560 383L547 379L534 376L519 377L502 378L487 374L476 365L470 354L464 343L461 332L463 320L471 309L479 300L480 292L474 282L466 270L465 257L471 247L479 237L489 228L501 220L516 217L532 219L547 221L560 221L574 218L588 220L599 227L606 237L614 246L623 251L635 255L644 262L653 270L664 278L677 288ZM720 300L716 316L698 329L678 338L662 346L651 355L640 362L627 369L616 375L605 386L594 398L578 407L560 408L543 403L526 399L508 398L488 398L470 391L459 379L451 365L445 352L440 339L443 324L452 311L460 300L458 290L447 276L437 260L437 245L445 231L456 219L469 208L486 200L506 198L527 202L544 206L560 205L577 202L593 203L607 211L618 222L629 230L643 235L658 242L670 250L681 261L694 272L710 285ZM750 300L741 319L719 333L695 343L678 353L666 363L654 373L640 381L628 391L617 407L603 424L583 434L560 434L539 426L518 421L497 419L474 416L456 406L444 390L435 375L427 360L420 345L423 329L432 313L438 300L432 287L417 270L406 250L407 231L418 215L433 201L450 188L472 181L497 182L522 189L542 193L560 190L579 185L599 186L616 194L630 205L646 213L665 218L683 226L697 238L709 252L724 266L741 281ZM777 300L763 321L736 337L710 348L693 360L681 373L668 385L654 396L641 410L629 431L612 452L587 463L560 460L535 450L511 442L487 438L462 432L444 418L431 400L421 383L409 368L400 352L401 333L409 315L413 300L402 284L384 263L374 240L378 218L393 200L411 184L432 170L459 164L490 168L518 177L540 181L560 176L582 168L605 168L626 176L644 186L665 193L689 200L709 211L724 226L736 243L753 260L770 278ZM799 300L781 323L751 340L725 353L709 367L698 383L685 397L670 412L657 431L643 457L622 481L592 491L560 485L531 472L505 461L478 455L453 445L434 428L420 409L406 392L390 377L377 359L377 338L384 318L383 300L369 280L349 256L341 229L349 205L368 185L391 168L417 154L449 150L484 157L515 168L538 170L560 160L585 150L612 148L637 155L661 164L687 171L715 179L736 194L750 215L762 235L779 254L796 276ZM819 300L797 324L765 343L741 359L728 376L718 394L704 412L688 430L675 455L658 485L632 511L597 519L560 508L528 491L499 478L470 469L444 456L425 437L410 417L391 401L368 386L352 367L350 344L354 321L351 300L333 277L313 248L309 219L323 193L347 172L373 154L403 141L441 139L479 148L511 158L536 157L560 143L589 129L620 125L649 132L678 140L710 147L741 159L762 179L773 204L784 228L802 249L818 273ZM835 300L811 326L781 346L760 365L750 386L741 408L725 429L709 451L693 480L674 515L642 540L601 544L560 528L525 507L494 492L464 481L438 465L418 445L398 426L373 412L343 398L323 377L319 350L322 324L315 300L296 273L279 241L280 210L300 183L328 161L358 142L392 129L433 129L475 140L508 148L533 142L560 122L593 105L629 100L663 106L698 114L734 123L766 139L785 165L794 195L803 221L821 245L837 272ZM850 300L826 327L799 350L784 372L777 398L767 424L749 448L730 473L713 507L689 543L652 567L605 565L560 544L523 520L490 503L459 490L432 473L409 453L385 436L351 425L314 411L290 387L285 358L287 328L278 300L259 269L247 235L255 202L282 175L313 152L345 132L382 119L427 120L470 131L504 136L530 123L560 98L598 77L638 72L678 78L718 87L758 99L789 121L805 153L810 188L818 217L837 242L854 270ZM164 520L162 522L160 524L158 526L156 527L156 529L155 532L153 533L151 534L148 535L145 536L143 537L140 538L137 539L134 538L131 538L127 537L125 536L124 533L124 529L125 527L124 525L122 524L121 522L120 520L119 518L117 515L117 513L118 510L121 508L124 507L126 506L129 505L131 503L134 503L137 503L140 504L143 505L145 505L147 506L149 507L151 508L155 508L159 509L163 510L164 512L165 515L164 518ZM186 520L183 524L178 528L173 531L171 534L171 539L170 544L167 548L162 549L156 551L151 553L146 556L140 557L134 557L128 556L121 555L115 553L111 550L109 544L110 538L110 534L107 531L103 528L100 524L98 520L95 515L93 510L92 504L95 500L101 497L108 495L113 493L118 490L123 488L129 487L135 488L140 489L145 489L150 490L155 492L159 494L164 495L171 496L180 496L186 499L189 504L188 510L187 515ZM206 520L201 526L194 531L188 536L187 541L188 549L187 557L182 563L174 566L166 569L158 572L149 576L140 576L131 575L122 572L113 571L104 569L98 563L96 555L96 546L95 540L90 536L83 532L78 526L74 520L70 513L66 505L66 496L72 490L83 486L94 484L102 481L108 477L115 473L124 473L132 474L140 473L148 472L156 473L164 476L170 479L178 481L189 482L201 484L209 489L212 497L211 505L209 513ZM225 520L218 528L209 534L203 540L203 549L206 560L205 571L198 579L187 583L176 587L165 592L153 595L140 594L128 591L117 587L105 585L94 582L86 575L83 564L82 554L79 547L71 542L61 536L54 529L49 520L43 510L39 499L41 488L51 480L67 476L81 474L91 470L99 465L108 460L119 459L130 459L140 457L151 454L162 455L173 459L182 464L193 466L207 467L222 471L231 479L233 490L231 501L229 511ZM242 520L234 530L224 538L219 546L222 557L226 572L225 586L215 596L201 602L186 607L171 611L156 613L140 610L126 604L112 600L98 599L84 596L74 587L70 574L68 563L61 556L49 549L37 542L29 531L22 520L16 507L12 493L16 480L32 471L52 467L69 465L81 460L91 453L102 448L114 446L127 443L140 439L154 434L169 435L182 440L194 447L208 451L226 453L242 459L251 470L252 484L250 497L247 509ZM260 520L250 531L241 541L238 552L243 567L249 585L246 602L232 614L214 620L196 626L178 630L159 630L140 624L124 616L108 612L91 612L75 608L63 599L57 585L51 573L40 565L25 557L11 547L2 534L-4 520L-11 504L-14 488L-6 473L15 464L39 460L59 457L72 450L82 442L95 435L109 431L124 426L140 418L158 412L177 413L192 421L207 430L223 435L243 439L261 448L269 462L269 478L266 494L264 507Z'/%3E%3C/svg%3E") right center/cover no-repeat;opacity:.07;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);pointer-events:none}
@@ -1157,6 +1194,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       <a class="brk c1nav" href="#home">回首頁</a>
       <a class="brk c1nav" href="#c2s1/update" data-c1sec="c2s1Upd">更新重點</a>
       <a class="brk c1nav" href="#c2s1/mode" data-c1sec="c2s1ModeBand">模式輪轉</a>
+      <a class="brk c1nav" href="#c2s1/feedback" data-c1sec="c2s1FbBand">意見回饋</a>
       <a class="brk c1nav" href="#c2s1/support" data-c1sec="c2s1HelpBand">協助</a>
       <a class="brk c1nav" href="#c2s1/timeline" data-c1sec="c2s1TlBand">時程</a>
       <a class="brk c1nav" href="#c2s1/briefing" data-c1sec="c2s1BriefBand">情報</a>
@@ -1180,6 +1218,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   <a class="c1nav" href="#home">回首頁 <span>›</span></a>
   <a class="c1nav" href="#c2s1/update" data-c1sec="c2s1Upd">更新重點 <span>›</span></a>
   <a class="c1nav" href="#c2s1/mode" data-c1sec="c2s1ModeBand">模式輪轉 <span>›</span></a>
+  <a class="c1nav" href="#c2s1/feedback" data-c1sec="c2s1FbBand">意見回饋 <span>›</span></a>
   <a class="c1nav" href="#c2s1/support" data-c1sec="c2s1HelpBand">協助 <span>›</span></a>
   <a class="c1nav" href="#c2s1/timeline" data-c1sec="c2s1TlBand">時程 <span>›</span></a>
   <a class="c1nav" href="#c2s1/briefing" data-c1sec="c2s1BriefBand">情報 <span>›</span></a>
@@ -1384,6 +1423,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   <ol class="c1n-list">
       <li><a href="#c2s1/update" data-c1sec="c2s1Upd"><em aria-hidden="true"></em><b>更新重點</b><small>UPDATE</small></a></li>
       <li><a href="#c2s1/mode" data-c1sec="c2s1ModeBand"><em aria-hidden="true"></em><b>模式輪轉</b><small>MODE SCHEDULE</small></a></li>
+      <li><a href="#c2s1/feedback" data-c1sec="c2s1FbBand"><em aria-hidden="true"></em><b>意見回饋</b><small>FEEDBACK</small></a></li>
       <li><a href="#c2s1/support" data-c1sec="c2s1HelpBand"><em aria-hidden="true"></em><b>協助</b><small>SUPPORT</small></a></li>
       <li><a href="#c2s1/timeline" data-c1sec="c2s1TlBand"><em aria-hidden="true"></em><b>時程</b><small>TIMELINE</small></a></li>
       <li><a href="#c2s1/briefing" data-c1sec="c2s1BriefBand"><em aria-hidden="true"></em><b>情報</b><small>BRIEFING</small></a></li>
@@ -1428,6 +1468,11 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   <div class="band sp-mode" id="c2s1ModeBand"><div class="c1-drift" aria-hidden="true"><span data-drift="-1">GUNGNIR PROJECT ／ CHAPTER 2 SEASON 1 ／ GUNGNIR PROJECT ／ CHAPTER 2 SEASON 1 ／</span><span data-drift="1">STAR CITY ／ LAUNCH ZONE ／ STAR CITY ／ LAUNCH ZONE ／ STAR CITY ／</span></div><div class="wrap">
     <div class="sp-big dark"><b>MODE SCHEDULE</b><span><em>模式輪轉</em><small>GUNGNIR · C2S1</small></span></div>
     <div id="c2s1Mode"></div>
+  </div></div>
+  <!-- 意見回饋：直達 Discord 回饋區（網址與文字在後台設定） -->
+  <div class="band sp-fb" id="c2s1FbBand"><div class="wrap">
+    <div class="sp-big dark"><b>FEEDBACK</b><span><em>意見回饋</em><small>GUNGNIR · C2S1</small></span></div>
+    <div id="c2s1Fb"></div>
   </div></div>
   <!-- 協助：Bug 回報、外掛檢舉、帳戶協助（連結留空時顯示「即將開放」） -->
   <div class="band sp-help" id="c2s1HelpBand"><div class="wrap">
@@ -1753,15 +1798,17 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     m.classList.toggle('has', !!(vid||img));
   }
   // 重點按鈕：軍需補給／精選活動／排位模式，點了跳出卡片；專屬連結 #c2s1/supply 等
-  const C1FEAT_DEF=[{label:'軍需補給',en:'SUPPLY',icon:'box',slug:'supply'},{label:'精選活動',en:'EVENTS',icon:'gift',slug:'events'},{label:'排位模式',en:'RANKED',icon:'trophy',slug:'ranked'}];
+  const C1FEAT_DEF=[{label:'新地圖 岡格尼爾',en:'NEW MAP',icon:'map',slug:'gungnir'},{label:'新賽季 新模式',en:'NEW MODES',icon:'swords',slug:'newmode'},{label:'全新排位模式',en:'RANKED',icon:'trophy',slug:'ranked'}];
   const C1FEAT=C1FEAT_DEF.map((d,i)=>({...d,...Object.fromEntries(Object.entries((C2S1.features||[])[i]||{}).filter(([k,v])=>v&&k!=='slug'))}));
-  const featReady=f=>!!((f.md||'').trim()||f.cover);
-  $('#c2s1Feat').innerHTML=C1FEAT.map((f,i)=>`<li><button type="button" data-feat="${i}" ${featReady(f)?'aria-haspopup="dialog"':''}><span class="fg" aria-hidden="true">${ico(f.icon)}</span><span class="fi">${ico(f.icon)}</span><span class="fe">${esc(f.en)}</span><span class="fl">${esc(f.label)}${featReady(f)?'':'<em>即將公布</em>'}</span><svg class="fa" aria-hidden="true"><use href="#i-arrow"/></svg></button></li>`).join('');
+  const featReady=f=>!!((f.md||'').trim()||f.cover||f.video);
+  // 卡片最上方：有影片放影片（點了才播放），否則放封面圖
+  const popTop=f=>f.video?`<video class="pop-video" src="${esc(f.video)}" controls playsinline preload="metadata"${f.cover?` poster="${esc(f.cover)}"`:''}></video>`:f.cover?`<img class="pop-cover" src="${esc(f.cover)}" alt="">`:'';
+  $('#c2s1Feat').innerHTML=C1FEAT.map((f,i)=>`<li><button type="button" data-feat="${i}" ${featReady(f)?'aria-haspopup="dialog"':''}><span class="fg" aria-hidden="true">${ico(f.icon)}</span><span class="fi">${ico(f.icon)}</span><span class="fe">${esc(f.en)}</span><span class="fl"><span class="fn">${esc(f.label).split(' ').map(w=>`<span class="fw">${w}</span>`).join(' ')}</span>${featReady(f)?'':'<em>即將公布</em>'}</span><svg class="fa" aria-hidden="true"><use href="#i-arrow"/></svg></button></li>`).join('');
   function openC1Feat(i){
     const f=C1FEAT[i]; if(!f || pop.open) return;
     if(!featReady(f) || !window.MD){ const tip=$('#soonTip'); $('#soonTipText').textContent=`${f.label}：即將公布，敬請期待`; tip.classList.add('show'); clearTimeout(tip._t); tip._t=setTimeout(()=>tip.classList.remove('show'),2600); return; }
     pop.classList.add('doc');
-    $('#popBody').innerHTML = `${f.cover?`<img class="pop-cover" src="${esc(f.cover)}" alt="">`:''}<div class="pop-in"><div class="pop-kick">${esc(f.en)}</div><h3 id="popTitle">${esc(f.title||f.label)}</h3>${f.subtitle?`<div class="pop-sub">${esc(f.subtitle)}</div>`:''}<div class="md">${MD.render(f.md||'')}</div></div>`;
+    $('#popBody').innerHTML = `${popTop(f)}<div class="pop-in"><div class="pop-kick">${esc(f.en)}</div><h3 id="popTitle">${esc(f.title||f.label)}</h3>${f.subtitle?`<div class="pop-sub">${esc(f.subtitle)}</div>`:''}<div class="md">${MD.render(f.md||'')}</div></div>`;
     pop.showModal(); document.body.style.overflow='hidden';
     if(location.hash!=='#c2s1/'+f.slug) history.replaceState(null,'','#c2s1/'+f.slug);
   }
@@ -1781,21 +1828,48 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       $('#c2s1Mode .sp-mode-img img').src=M[b.dataset.tz];
       $('#c2s1Mode').querySelectorAll('[data-tz]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
   }
+  // 意見回饋：一顆大按鈕，連到 Discord 回饋區；後台沒填網址時整個區段隱藏（導航也一起隱藏）
+  {
+    const F=C2S1.feedback||{}, url=/^https:\/\//.test(F.url||'')?F.url:'';
+    if(url){
+      $('#c2s1Fb').innerHTML=`<a class="sp-fb-cta" href="${safeHref(url)}" target="_blank" rel="noopener noreferrer"><span class="fbg" aria-hidden="true">${ico('chat')}</span><span class="fbi">${ico('chat')}</span><span class="fbt"><b>${esc(F.btn||'前往 Discord 回饋區')}</b>${F.text?`<small>${esc(F.text)}</small>`:''}</span><svg class="fba" aria-hidden="true"><use href="#i-ext"/></svg></a>`;
+    } else {
+      $('#c2s1FbBand').hidden=true; $$('[data-c1sec="c2s1FbBand"]').forEach(a=>(a.closest('li')||a).hidden=true);
+    }
+  }
   // 協助按鈕：預設三顆，後台可填連結；連結留空時點了提示「即將開放」
   // 站內表單：按鈕有 Google 表單網址＋欄位設定（fields）時，點了在網站內填寫，送出後轉交 Google 表單
   const gfBase=u=>{ const m=String(u||'').match(/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\//); return m?m[0]:''; };
   const hasForm=h=>!!(gfBase(h.url)&&Array.isArray(h.fields)&&h.fields.length);
   const C1HELP_DEF=[{label:'Bug 回報',en:'BUG REPORT',icon:'warning'},{label:'外掛檢舉',en:'CHEAT REPORT',icon:'shield'},{label:'帳戶協助',en:'ACCOUNT SUPPORT',icon:'user'}];
   const C1HELP=C1HELP_DEF.map((d,i)=>({...d,...Object.fromEntries(Object.entries((C2S1.help||[])[i]||{}).filter(([,v])=>v))}));
+  // 引導卡片：按鈕有連結、有填「截圖上的按鈕名稱」且後台有放截圖時，點了先跳卡片教用戶要點哪顆
+  const HG=C2S1.helpGuide||{};
+  const hasGuide=h=>!!(HG.img && h.guideBtn && /^https?:/.test(h.url||'') && !isTodo(h.url));
+  function openHelpGuide(h){
+    if(pop.open) return;
+    pop.classList.add('doc');
+    const b=String(h.guideBox||'').split(',').map(Number), box=b.length===4&&b.every(n=>isFinite(n))?b:null;
+    const steps=String(HG.text||'請確認已安裝 Discord，並已加入 Arena Breakout 伺服器\n點擊下方「前往 Discord」，會開啟 Discord 的協助頁面\n在協助頁面點擊「{btn}」按鈕，依照指示完成操作').split('\n').map(x=>x.trim()).filter(Boolean);
+    const fill=t=>esc(t).replace(/\{btn\}/g,`<b>${esc(h.guideBtn)}</b>`);
+    $('#popBody').innerHTML=`<div class="pop-in"><div class="pop-kick">${esc(h.en)}</div><h3 id="popTitle">${esc(h.label)}</h3><div class="hg-body">
+      <div class="hg-shot"><div class="hg-in"><img src="${esc(HG.img)}" alt="Discord 協助頁面截圖，${esc(h.guideBtn)} 按鈕已框起">${box?`<span class="hg-box" style="left:${box[0]}%;top:${box[1]}%;width:${box[2]}%;height:${box[3]}%"><i>點這裡</i></span>`:''}</div></div>
+      <ol class="hg-steps">${steps.map(t=>`<li><span>${fill(t)}</span></li>`).join('')}</ol>
+      <div class="hg-act"><a class="btn pri" href="${safeHref(h.url)}" target="_blank" rel="noopener noreferrer" data-hg-go>前往 Discord ›</a><button type="button" class="btn" data-hg-x>取消</button></div></div></div>`;
+    pop.showModal(); document.body.style.overflow='hidden';
+    $('#popBody [data-hg-go]').addEventListener('click',()=>setTimeout(()=>pop.close(),50));
+    $('#popBody [data-hg-x]').addEventListener('click',()=>pop.close());
+  }
   $('#c2s1Help').innerHTML=C1HELP.map((h,i)=>{
-    const ext=/^https?:/.test(h.url||''), todo=isTodo(h.url), form=!todo&&hasForm(h);
+    const ext=/^https?:/.test(h.url||''), todo=isTodo(h.url), form=!todo&&hasForm(h), guide=!todo&&!form&&hasGuide(h);
     const inner=`<span class="hi">${ico(h.icon)}</span><b>${esc(h.label)}${todo?'<em class="soon-l">即將開放</em>':''}</b><small>${esc(h.en)}</small><svg class="ha" aria-hidden="true"><use href="#i-${todo?'lock':form?'arrow':ext?'ext':'arrow'}"/></svg><span class="hg" aria-hidden="true">${ico(h.icon)}</span><span class="ht" aria-hidden="true"></span>`;
-    return `<li>${todo||form?`<button type="button"${todo?' class="soon"':''} data-help="${i}">${inner}</button>`:`<a href="${safeHref(h.url)}" ${ext?'target="_blank" rel="noopener noreferrer"':''}>${inner}</a>`}</li>`;
+    return `<li>${todo||form||guide?`<button type="button"${todo?' class="soon"':''} data-help="${i}"${guide||form?' aria-haspopup="dialog"':''}>${inner}</button>`:`<a href="${safeHref(h.url)}" ${ext?'target="_blank" rel="noopener noreferrer"':''}>${inner}</a>`}</li>`;
   }).join('');
   $('#c2s1Help').addEventListener('click',e=>{
     const b=e.target.closest('[data-help]'); if(!b) return;
     const h=C1HELP[+b.dataset.help];
     if(hasForm(h)){ openHelpForm(h); return; }
+    if(hasGuide(h)){ openHelpGuide(h); return; }
     const tip=$('#soonTip'); $('#soonTipText').textContent=`${C1HELP[+b.dataset.help].label}：即將開放，敬請期待`; tip.classList.add('show'); clearTimeout(tip._t); tip._t=setTimeout(()=>tip.classList.remove('show'),2600);
   });
   function openHelpForm(h){
@@ -1914,19 +1988,32 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   }
   window.openC1Notice=openC1Notice;
   $('#c2s1NoticeBtn').addEventListener('click',openC1Notice);
+  // 更新重點清單裡的獨立卡片項目（例如 體驗服軍需補給）；有填代號時可用 #c2s1/代號 直達
+  const C1UPX=(C2S1.updExtra||[]).filter(x=>x&&x.label&&((x.md||'').trim()||x.cover||x.video));
+  function openC1Upx(j){
+    const f=C1UPX[j]; if(!f || !window.MD || pop.open) return;
+    pop.classList.add('doc');
+    $('#popBody').innerHTML = `${popTop(f)}<div class="pop-in">${f.en?`<div class="pop-kick">${esc(f.en)}</div>`:''}<h3 id="popTitle">${esc(f.title||f.label)}</h3>${f.subtitle?`<div class="pop-sub">${esc(f.subtitle)}</div>`:''}<div class="md">${MD.render(f.md||'')}</div></div>`;
+    pop.showModal(); document.body.style.overflow='hidden';
+    if(f.slug && location.hash!=='#c2s1/'+f.slug) history.replaceState(null,'','#c2s1/'+f.slug);
+  }
+  window.openC1Upx=openC1Upx; window.C1UPX=C1UPX;
   // 更新重點：從更新內容的標題抓出條列，點了直接開到那一段
   {
     const list=$('#c2s1UpdList'); let n=0;
     if(hasNotes && window.MD){
       const tmp=document.createElement('div'); tmp.innerHTML=MD.render(C1NOTES.md);
       let hs=[...tmp.querySelectorAll('h3')]; if(hs.length<2) hs=[...tmp.querySelectorAll('h2')];
-      const items=hs.map((h,i)=>({i,t:h.textContent.replace(/[☆★]/g,'').trim()})).filter(x=>x.t).slice(0,8);
-      n=items.length;
-      list.innerHTML=items.map(x=>`<li><button type="button" data-c1notes="${x.i}"><span>${esc(x.t)}</span></button></li>`).join('');
+      const hide=String(C2S1.updHide||'').split('\n').map(x=>x.replace(/\s+/g,'')).filter(Boolean);
+      const items=hs.map((h,i)=>({i,t:h.textContent.replace(/[☆★]/g,'').trim()})).filter(x=>x.t && !hide.some(k=>x.t.replace(/\s+/g,'').includes(k)));
+      const all=[...C1UPX.map((x,j)=>({x:j,t:x.label})),...items].slice(0,8);
+      n=all.length;
+      list.innerHTML=all.map(x=>x.x!=null?`<li><button type="button" data-c1x="${x.x}" aria-haspopup="dialog"><span>${esc(x.t)}</span></button></li>`:`<li><button type="button" data-c1notes="${x.i}"><span>${esc(x.t)}</span></button></li>`).join('');
       if(C1NOTES.subtitle) $('#c2s1UpdSub').textContent=C1NOTES.subtitle;
     }
     $('#c2s1Upd').hidden=!n;
     $('#c2s1Upd').addEventListener('click',e=>{
+      const x=e.target.closest('[data-c1x]'); if(x){ openC1Upx(+x.dataset.c1x); return; }
       const b=e.target.closest('[data-c1notes]'); if(!b) return;
       openC1Notes(); const i=+b.dataset.c1notes; if(i<0) return;
       const md=$('#popBody .md'); if(!md) return;
@@ -1976,7 +2063,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       addEventListener('hashchange',()=>{ if(dlg.open && location.hash.split('/')[0]!=='#c2s1') dlg.close(); });
     }
   }
-  pop.addEventListener('close',()=>{ document.body.style.overflow=''; pop.classList.remove('form'); if(pop.querySelector('.hf')) $('#popBody').innerHTML=''; if(/^#c2s1\/(notes|supply|events|ranked)$/.test(location.hash)) history.replaceState(null,'','#c2s1'); });
+  pop.addEventListener('close',()=>{ pop.querySelectorAll('video').forEach(v=>v.pause()); document.body.style.overflow=''; pop.classList.remove('form'); if(pop.querySelector('.hf')) $('#popBody').innerHTML=''; if(/^#c2s1\/(notes|notice|gungnir|newmode|ranked|[\w-]+)$/.test(location.hash) && !/^#c2s1\/(update|mode|feedback|support|timeline|briefing)$/.test(location.hash)) history.replaceState(null,'','#c2s1'); });
   $('#popClose').addEventListener('click',()=>pop.close());
   pop.addEventListener('click',e=>{ if(e.target===pop) pop.close(); });   // 點卡片外面關閉
 
@@ -2243,7 +2330,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   // 資料庫先隱藏：要恢復就在 PAGES 加回 'db'，並還原標示「資料庫先隱藏」的各處和網站描述
   // 暗區指揮官先隱藏：要恢復就在 PAGES 加回 'commander'，並還原導覽列、手機選單、頁尾的連結和網站描述
   const PAGES=['home','c2s1','c2s0','tools','join','contact'];
-  const C1SEC={update:'c2s1Upd',mode:'c2s1ModeBand',support:'c2s1HelpBand',timeline:'c2s1TlBand',briefing:'c2s1BriefBand'};
+  const C1SEC={update:'c2s1Upd',mode:'c2s1ModeBand',feedback:'c2s1FbBand',support:'c2s1HelpBand',timeline:'c2s1TlBand',briefing:'c2s1BriefBand'};
   let routed=false, lastRouteP='';
   function route(top=true){
     const h=location.hash.slice(1).split('/')[0], p=PAGES.includes(h)?h:'home';
@@ -2274,7 +2361,8 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
         go(); requestAnimationFrame(go); setTimeout(go,350); setTimeout(go,900); document.fonts?.ready.then(go);
       }
     }
-    if(p==='c2s1' && window.openC1Feat){ const fi=['supply','events','ranked'].indexOf(location.hash.split('/')[1]); if(fi>=0) openC1Feat(fi); }
+    if(p==='c2s1' && window.openC1Feat){ const sl=location.hash.split('/')[1]; const fi=['gungnir','newmode','ranked'].indexOf(sl); if(fi>=0) openC1Feat(fi);
+      else if(sl && window.C1UPX){ const xi=C1UPX.findIndex(x=>x.slug===sl); if(xi>=0) openC1Upx(xi); } }
   }
   window.addEventListener('hashchange',()=>route());
   // C2S1 左下角選單：從按鈕旁展開導航面板（電腦版往右展開；手機按鈕在右側，往左或往上展開）
@@ -2487,7 +2575,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     $$('[data-page=c2s1] .sp-big').forEach(el=>{ if(!el.closest('.sp-upd')) fxIo.observe(el); });   // UPDATE 標題一開始就顯示，不做動畫
     // 更新重點 8 顆、協助按鈕、情報卡片：進場時由下往上滑入；同一批進入畫面的依序出現
     // 用捲動位置判斷是否進入畫面
-    let rvPend=$$('#c2s1UpdList > li, #c2s1Help > li, #c2s1Cards > .card'), rvRaf=0;
+    let rvPend=$$('#c2s1UpdList > li, #c2s1Fb > a, #c2s1Help > li, #c2s1Cards > .card'), rvRaf=0;
     rvPend.forEach(el=>el.classList.add('c1rv'));
     const rvCheck=()=>{ rvRaf=0; if(!rvPend.length || !document.documentElement.classList.contains('on-c2s1')) return;
       let d=0; const line=innerHeight*.9;
