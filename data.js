@@ -578,7 +578,7 @@ window.SITE_DATA = {
         "url": "https://discord.com/channels/1018816353030901801/1410843715819405342"
       },
       {
-        "url": "https://docs.google.com/forms/d/e/1FAIpQLSceWQARmUeHrpIbip2dUHBjW9Xw_91nWRTS3Wdzj2EN2QB58A/viewform",
+        "url": "https://discord.com/channels/1018816353030901801/1410843715819405342",
         "title": "體驗服帳戶問題",
         "fields": [
           {
