@@ -434,7 +434,7 @@ window.SITE_DATA = {
   },
   "c2s1": {
     "chip": "C2S1 // GUNGNIR PROJECT",
-    "title": "C2S1：岡格尼爾 體驗服特設網頁",
+    "title": "C2S1：岡格尼爾 特設網頁",
     "titleEn": "GUNGNIR",
     "titleImg": "images/c2s1-title-gungnir.webp",
     "tag": "新賽季情報",
@@ -635,7 +635,7 @@ window.SITE_DATA = {
       "text": "12/17 請下載新版本安裝包！",
       "md": "# C2S1 體驗服更新通知\n\n體驗服新版本現已登場，請上體驗服特設網頁下載更新！\niOS版本需等待審核之後寄送郵件通知\n請重新刷新網頁進入下載\n\n-Arena Breakout 團隊-"
     },
-    "updHide": "全新模式\n新地圖\n限時模式",
+    "updHide": "全新模式【Arena Breakout｜求生】\n新地圖：岡格尼爾\n全新模式【暗區：封鎖線】\n限時模式【發射區禁區】\n限時模式【灣區：夜幕突擊】\n限時模式【要塞風暴】",
     "updExtra": [
       {
         "label": "(體驗服)軍需補給",
@@ -666,7 +666,8 @@ window.SITE_DATA = {
     "helpGuide": {
       "img": "images/c2s1-report-guide.png",
       "text": "請確認已安裝 Discord，並已加入 Arena Breakout 伺服器\n點擊下方「前往 Discord」，會開啟 Discord 的協助頁面\n在協助頁面點擊「{btn}」按鈕，依照指示完成操作"
-    }
+    },
+    "titleTag": "SPECIAL SITE"
   },
   "contact": {
     "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSczbpmJ03l9WbpqO6GHf3Fbnf4A5d8nh0b5OY9k8K2cQj__DA/viewform",
