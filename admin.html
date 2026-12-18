@@ -273,6 +273,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
                {k:'cardUrl',l:'卡片按鈕連結',t:'link',h:'選填；留空則卡片不顯示按鈕'}],
   };
   const BLANK = {
+    c2s1nt:{title:'新通知',date:'',tag:'',subtitle:'',cover:'',md:'',show:true,banner:true},
     c2s1upx:{label:'新項目',en:'',slug:'',title:'',subtitle:'',video:'',cover:'',md:''},
     quick:{span:'1',wideImg:'',wideMode:'bg',icon:'globe',title:'新入口',short:'',sub:'',url:'',img:'',hot:false},
     tools:{icon:'map',title:'新工具',sub:'',url:'',badge:''},
@@ -329,6 +330,10 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     if(id==='tp-hl') return data.toolsPage.highlights;
     if(id==='tp-tl') return data.toolsPage.timeline;
     if(id==='c2s1obj') return [data.c2s1];
+    if(id==='c2s1nt'){ const c=data.c2s1, n=c.notice||{}, seen=new Set();
+      if(!Array.isArray(c.notices)) c.notices=n.text?[{title:n.text,date:'',tag:n.tag||'',subtitle:n.subtitle||'',cover:n.cover||'',md:n.md||'',show:true,banner:true}]:[];   // 舊版橫幅內容轉成第一則通知
+      c.notices.forEach(x=>{ if(!x.id||seen.has(x.id)) x.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6); seen.add(x.id); });
+      return c.notices; }
     if(id==='c2s1help'){ const c=data.c2s1; if(!Array.isArray(c.help)) c.help=[]; while(c.help.length<3) c.help.push({}); return c.help; }
     if(id==='c2s1hg'){ const c=data.c2s1; if(!c.helpGuide||typeof c.helpGuide!=='object') c.helpGuide={}; return [c.helpGuide]; }
     if(id==='c2s1fb'){ const c=data.c2s1; if(!c.feedback||typeof c.feedback!=='object') c.feedback={}; return [c.feedback]; }
@@ -707,9 +712,9 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       P.innerHTML = `<h2>社群頻道</h2><p class="desc">首頁「社群營地」、聯絡我們頁與頁尾共用。</p>`+renderList('channels',{addLabel:'新增頻道',titleKey:'name',subKey:'sub'});
     }
     else if(tab==='c2s1'){
-      const c=data.c2s1, nt=listOf('c2s1notice')[0], noticeOn=nt.on!==false&&!!(nt.text||'').trim();
+      const c=data.c2s1, nt=listOf('c2s1notice')[0], ntl=listOf('c2s1nt'), noticeOn=nt.on!==false&&ntl.some(x=>x.show!==false&&x.banner!==false&&(x.title||'').trim());
       // 依網頁由上到下的順序分成小分頁，一次只顯示一區
-      const SUB=[['hero','主視覺'],['dl','下載按鈕'],['notice','橫幅通知',noticeOn?'顯示中':'隱藏'],['upd','UPDATE'],['mode','模式輪轉'],['fb','意見回饋'],['help','協助'],['tl','時程',c.timeline.length],['brief','情報卡片',c.posts.length]];
+      const SUB=[['hero','主視覺'],['dl','下載按鈕'],['notice','橫幅通知',noticeOn?'顯示中':'隱藏'],['upd','UPDATE'],['nt','體驗服通知',ntl.length],['mode','模式輪轉'],['fb','意見回饋'],['help','協助'],['tl','時程',c.timeline.length],['brief','情報卡片',c.posts.length]];
       if(!SUB.some(x=>x[0]===c2Sub)) c2Sub='hero';
       const head=(t,desc,hash)=>`<h2 style="font-size:19px;margin:0 0 4px">${t}</h2><p class="desc" style="margin:0 0 14px">${desc}${hash?` <button type="button" class="btn sm" data-act="copynotes" data-v="${esc(new URL('./#c2s1/'+hash,location.href).href)}" style="margin-left:4px">複製直達連結</button>`:''}</p>`;
       const sub=t=>`<h3 class="c2-h">${t}</h3>`;
@@ -728,13 +733,21 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
           ${field('c2s1obj',0,{k:'heroImg',l:'主視覺背景圖',t:'img',h:'沒有影片時顯示這張圖；有影片時當作影片載入前的畫面（建議用影片的第一格）',full:1,pos:{def:'50% 50%',r:[['電腦版',1.9],['手機版（直式）',0.56]]}},c.heroImg)}
           </div>`)}</div>`,
         dl:()=>head('下載按鈕','標題下方的按鈕，最多 3 顆。只是要換下載連結的話，直接改試算表就好，不用發佈。')+`<div class="fields" style="margin-bottom:14px">${field('c2s1obj',0,{k:'linkSheet',l:'下載連結試算表（快速換連結）',h:'選填；Google 試算表網址，共用設為「知道連結的任何人都能檢視」。A 欄填按鈕名稱（和下方按鈕名稱相同）、B 欄填 https 連結，網站會改用試算表的連結，改了約 1 分鐘內生效、不用發佈。試算表只能放連結，不要放任何個人資料',full:1},data.c2s1.linkSheet)}</div>${data.c2s1.actions.length>=3?renderList('c2s1acts',{collapsible:true,titleKey:'label',subKey:'sub'}).replace(/<div class="add-row">[\s\S]*?<\/div>$/,''):renderList('c2s1acts',{collapsible:true,addLabel:'新增按鈕',titleKey:'label',subKey:'sub'})}`,
-        notice:()=>head('橫幅通知','UPDATE 上方的通知列，適合停服維修、緊急公告。有填「通知文字」並勾選顯示才會出現；有填卡片內容時，右邊會出現按鈕。','notice')+`${(()=>{const n=listOf('c2s1notice')[0];return `<div class="fields">
-          ${field('c2s1notice',0,{k:'on',l:'顯示橫幅通知',t:'bool',full:1},n.on!==false)}
-          ${field('c2s1notice',0,{k:'tag',l:'標籤',h:'左邊橘色小標，例如 停服維修；留空顯示「公告」'},n.tag)}${field('c2s1notice',0,{k:'btn',l:'按鈕文字',h:'留空顯示「查看詳情」'},n.btn)}
-          ${field('c2s1notice',0,{k:'text',l:'通知文字',h:'一句話就好，例如 12/18 10:00–14:00 體驗服停服維修；電腦版超過一行會截斷，手機最多兩行',full:1},n.text)}
-          ${field('c2s1notice',0,{k:'title',l:'卡片標題',h:'留空沿用標籤'},n.title)}${field('c2s1notice',0,{k:'subtitle',l:'卡片副標題',h:'選填，例如 維修時間 12/18 10:00–14:00（UTC+8）'},n.subtitle)}
-          ${field('c2s1notice',0,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},n.cover)}
-          ${mdEditor('c2s1notice',0,n.md,'網站上卡片內的樣子')}</div>`;})()}`,
+        notice:()=>head('橫幅通知','UPDATE 上方的通知列，會輪播「體驗服通知」裡勾選的項目。內容在「體驗服通知」分頁編輯。')+`<div class="fields">
+          ${field('c2s1notice',0,{k:'on',l:'顯示橫幅通知',t:'bool',full:1},nt.on!==false)}
+          ${field('c2s1notice',0,{k:'btn',l:'按鈕文字',h:'留空顯示「查看詳情」'},nt.btn)}${field('c2s1notice',0,{k:'sec',l:'每則停留秒數',h:'留空為 6 秒，最短 3 秒'},nt.sec)}</div>`
+          +sub('要輪播的通知')+(ntl.length?`<ul class="upd-pick">${ntl.map((x,j)=>`<li><span class="upd-t">${esc(x.title||'（未命名）')}${x.show===false?'（已隱藏，不會輪播）':''}</span><label class="check"><input type="checkbox" data-list="c2s1nt" data-i="${j}" data-k="banner" ${x.banner!==false?'checked':''}> 放上橫幅</label></li>`).join('')}</ul>`:'<div class="empty">還沒有通知</div>')
+          +`<div class="add-row"><button type="button" class="btn" data-c2sub="nt">前往編輯體驗服通知</button></div>`,
+        nt:()=>head('體驗服通知','UPDATE 和模式輪轉之間的區段，網站依這裡的順序顯示：先列 3 則，其餘按「查看更多」展開。沒有通知時整段隱藏。','notices')
+          +`<div class="add-row" style="margin:0 0 12px"><button class="btn" data-act="add" data-list="c2s1nt" data-top="1">＋ 新增通知</button></div>`
+          +(ntl.length?`<div class="list" data-listbox="c2s1nt">${ntl.map((x,j)=>`<details class="item" data-obj="${j}" ${openSet.has(x)?'open':''}><summary><span class="no">${String(j+1).padStart(2,'0')}</span><span class="ttl">${esc(x.title||'（未命名）')}<small>${[x.date,x.tag].filter(Boolean).map(esc).join(' · ')}${x.show===false?' · 已隱藏':''}</small></span>${itemOps('c2s1nt',j,ntl.length)}</summary><div class="ibody"><div class="fields">
+          ${field('c2s1nt',j,{k:'show',l:'在網站上顯示',t:'bool'},x.show!==false)}${field('c2s1nt',j,{k:'banner',l:'放上橫幅輪播',t:'bool'},x.banner!==false)}
+          ${field('c2s1nt',j,{k:'title',l:'通知標題',h:'一句話，也是橫幅上的文字，例如 12/18 10:00–14:00 體驗服停服維修',full:1},x.title)}
+          ${field('c2s1nt',j,{k:'date',l:'日期',h:'例如 2026.12.18'},x.date)}${field('c2s1nt',j,{k:'tag',l:'標籤',h:'例如 停服維修、版本更新；留空顯示「公告」'},x.tag)}
+          ${field('c2s1nt',j,{k:'subtitle',l:'卡片副標題',h:'選填，顯示在日期後面',full:1},x.subtitle)}
+          ${field('c2s1nt',j,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},x.cover)}
+          ${mdEditor('c2s1nt',j,x.md||'','網站上卡片內的樣子；內容和封面圖都沒填時，這一則不能點開')}
+          <div class="f full"><button type="button" class="btn sm" data-act="copynotes" data-v="${esc(new URL('./#c2s1/notice-'+x.id,location.href).href)}" style="justify-self:start">複製這則的直達連結</button></div></div></div></details>`).join('')}</div>`:'<div class="empty">還沒有通知</div>'),
         upd:()=>head('UPDATE 更新重點','由上到下：三顆大按鈕、更新清單、完整更新公告。每個按鈕點開都是獨立卡片。','update')
           +sub('1. 三顆大按鈕')+`<div class="list">${C1FEAT.map((d,i)=>{const f=listOf('c2s1feat')[i];return `<details class="item" ${openSet.has(f)?'open':''} data-feat="${i}"><summary><span class="no">${String(i+1).padStart(2,'0')}</span><span class="ttl">${esc(f.label||d.label)}<small>${esc(f.en||d.en)} · #c2s1/${d.slug}</small></span></summary><div class="ibody"><div class="fields">
           ${field('c2s1feat',i,{k:'label',l:'按鈕名稱',h:'留空用預設：'+d.label},f.label)}${field('c2s1feat',i,{k:'en',l:'按鈕英文',h:'留空用預設：'+d.en},f.en)}
@@ -902,7 +915,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     if(act==='addcat'){ data.categories.push({name:'新分類',posts:[]}); catIdx=data.categories.length-1; }
     else if(act==='add'){
       const n=clone(BLANK[kindOf(list)]);
-      if(kindOf(list)==='posts'){ const d=new Date(); n.date=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`; }
+      if(kindOf(list)==='posts'||list==='c2s1nt'){ const d=new Date(); n.date=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`; }
       b.dataset.top ? arr.unshift(n) : arr.push(n); openSet.add(n);
     }
     else if(act==='del'){

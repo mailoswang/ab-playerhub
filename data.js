@@ -663,10 +663,7 @@ window.SITE_DATA = {
     "linkSheet": "https://docs.google.com/spreadsheets/d/1JVOTTKe9mmAzJRA0F3UN_QQTy7H4vVM3FamL7RArMB8/edit?usp=sharing",
     "notice": {
       "on": true,
-      "tag": "體驗服更新",
-      "btn": "查看詳情",
-      "text": "12/17 請下載新版本安裝包！",
-      "md": "# C2S1 體驗服更新通知\n\n體驗服新版本現已登場，請上體驗服特設網頁下載更新！\niOS版本需等待審核之後寄送郵件通知\n請重新刷新網頁進入下載\n\n-Arena Breakout 團隊-"
+      "btn": "查看詳情"
     },
     "updHide": "全新模式【Arena Breakout｜求生】\n新地圖：岡格尼爾\n全新模式【暗區：封鎖線】\n限時模式【發射區禁區】\n限時模式【灣區：夜幕突擊】\n限時模式【要塞風暴】",
     "updExtra": [
@@ -720,6 +717,19 @@ window.SITE_DATA = {
       "s:限時模式【發射區禁區】",
       "s:限時模式【灣區：夜幕突擊】",
       "s:限時模式【要塞風暴】"
+    ],
+    "notices": [
+      {
+        "id": "1217",
+        "title": "12/17 請下載新版本安裝包！",
+        "date": "2026.12.17",
+        "tag": "體驗服更新",
+        "subtitle": "",
+        "cover": "",
+        "md": "# C2S1 體驗服更新通知\n\n體驗服新版本現已登場，請上體驗服特設網頁下載更新！\niOS版本需等待審核之後寄送郵件通知\n請重新刷新網頁進入下載\n\n-Arena Breakout 團隊-",
+        "show": true,
+        "banner": true
+      }
     ]
   },
   "contact": {

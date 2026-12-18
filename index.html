@@ -331,12 +331,44 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 .sn-text{flex:1;min-width:0;margin:0;font-size:15px;font-weight:600;line-height:1.45;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sn-btn{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;background:transparent;border:1px solid var(--or);color:var(--or2);font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:background .2s,color .2s}
 .sn-btn svg{width:16px;height:16px;transition:transform .2s}
+/* 輪播：換則時淡入滑入；右側頁碼與左右鍵 */
+.sn-slide{flex:1;min-width:0;display:flex;align-items:center;gap:clamp(10px,1.6vw,18px)}
+.sn-slide.in{animation:snIn .45s cubic-bezier(.2,.7,.3,1) both}
+.sn-slide.back{--sx:-18px}
+@keyframes snIn{from{opacity:0;transform:translateX(var(--sx,18px))}to{opacity:1;transform:none}}
+.sn-nav{flex:none;display:flex;align-items:center;gap:2px;font-family:var(--fd);font-size:14px;letter-spacing:.06em;color:var(--txt3)}
+.sn-nav button{display:grid;place-items:center;width:32px;height:40px;background:none;border:0;color:var(--txt2);cursor:pointer;transition:color .2s}
+.sn-nav button:hover{color:var(--or2)}.sn-nav svg{width:16px;height:16px}.sn-nav [data-sn="-1"] svg{transform:rotate(180deg)}
+.sn-nav span{min-width:3.2ch;text-align:center}
+@media(prefers-reduced-motion:reduce){.sn-slide.in{animation:none}}
+/* 體驗服通知區段 */
+.sp-nt{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.sp-nt-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sp-nt-row{position:relative;width:100%;display:grid;grid-template-columns:112px minmax(96px,max-content) 1fr 20px;align-items:center;gap:clamp(14px,2vw,26px);min-height:76px;padding:14px clamp(16px,2vw,26px);background:var(--panel);border:1px solid var(--line2);border-left:4px solid var(--or);color:var(--txt);font:inherit;text-align:left}
+button.sp-nt-row{cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.sp-nt-row time{font-family:var(--fd);font-size:18px;letter-spacing:.06em;color:var(--txt2)}
+.sp-nt-row .nt-tag{justify-self:start;padding:3px 10px;border:1px solid var(--or);color:var(--or2);font-size:13px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.sp-nt-row b{min-width:0;font-size:18px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.sp-nt-row svg{width:20px;height:20px;color:var(--txt3);transition:transform .2s}
+button.sp-nt-row:hover{background:var(--or);color:#121210;transform:translateY(-2px)}
+button.sp-nt-row:hover :is(time,svg){color:#121210}button.sp-nt-row:hover .nt-tag{background:#121210;border-color:#121210}
+button.sp-nt-row:hover svg{transform:translateX(3px)}
+.sp-nt-more{margin-top:16px;min-height:48px;padding:0 22px;background:transparent;border:1px solid var(--line3);color:var(--txt);font:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:border-color .2s,color .2s}
+.sp-nt-more:hover{border-color:var(--or);color:var(--or2)}
+@media(max-width:700px){
+  .sp-nt-list{gap:8px}
+  .sp-nt-row{grid-template-columns:auto 1fr 18px;gap:6px 10px;min-height:0;padding:13px 14px}
+  .sp-nt-row time{font-size:14px;order:1}.sp-nt-row .nt-tag{order:2;font-size:11px;padding:1px 7px}
+  .sp-nt-row b{order:4;grid-column:1/3;font-size:15px}
+  .sp-nt-row svg{order:3;grid-column:3;grid-row:1/3;width:18px;height:18px}
+}
 .sn-btn:hover{background:var(--or);color:#121210}.sn-btn:hover svg{transform:translateX(3px)}
 @media(max-width:560px){
   .sp-notice .wrap{height:63px;gap:10px}
   .sn-tag{height:28px;font-size:12px;padding:0 11px 0 8px}.sn-tag svg{display:none}
   .sn-text{font-size:13px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .sn-btn{height:36px;padding:0 10px;font-size:13px}.sn-btn span{display:none}
+  .sn-nav button{display:none}.sn-nav span{font-size:12px;min-width:0}
 }
 .sp-upd{position:relative;overflow:hidden;background:var(--or);color:#121210;padding:clamp(44px,6vw,84px) 0}
 .sp-upd::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 2px,transparent 2px 14px);pointer-events:none}
@@ -1194,6 +1226,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       <!-- C2S1 頁面專用：回首頁＋頁內各區段（其他連結在 C2S1 頁面時隱藏） -->
       <a class="brk c1nav" href="#home">回首頁</a>
       <a class="brk c1nav" href="#c2s1/update" data-c1sec="c2s1Upd">更新重點</a>
+      <a class="brk c1nav" href="#c2s1/notices" data-c1sec="c2s1NtBand">體驗服通知</a>
       <a class="brk c1nav" href="#c2s1/mode" data-c1sec="c2s1ModeBand">模式輪轉</a>
       <a class="brk c1nav" href="#c2s1/feedback" data-c1sec="c2s1FbBand">意見回饋</a>
       <a class="brk c1nav" href="#c2s1/support" data-c1sec="c2s1HelpBand">協助</a>
@@ -1218,6 +1251,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   <a href="#contact">聯絡我們 <span>›</span></a>
   <a class="c1nav" href="#home">回首頁 <span>›</span></a>
   <a class="c1nav" href="#c2s1/update" data-c1sec="c2s1Upd">更新重點 <span>›</span></a>
+  <a class="c1nav" href="#c2s1/notices" data-c1sec="c2s1NtBand">體驗服通知 <span>›</span></a>
   <a class="c1nav" href="#c2s1/mode" data-c1sec="c2s1ModeBand">模式輪轉 <span>›</span></a>
   <a class="c1nav" href="#c2s1/feedback" data-c1sec="c2s1FbBand">意見回饋 <span>›</span></a>
   <a class="c1nav" href="#c2s1/support" data-c1sec="c2s1HelpBand">協助 <span>›</span></a>
@@ -1423,6 +1457,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   <div class="c1n-kick"><span>NAVIGATION</span><i aria-hidden="true"></i><span>GUNGNIR · C2S1</span></div>
   <ol class="c1n-list">
       <li><a href="#c2s1/update" data-c1sec="c2s1Upd"><em aria-hidden="true"></em><b>更新重點</b><small>UPDATE</small></a></li>
+      <li><a href="#c2s1/notices" data-c1sec="c2s1NtBand"><em aria-hidden="true"></em><b>體驗服通知</b><small>NOTICE</small></a></li>
       <li><a href="#c2s1/mode" data-c1sec="c2s1ModeBand"><em aria-hidden="true"></em><b>模式輪轉</b><small>MODE SCHEDULE</small></a></li>
       <li><a href="#c2s1/feedback" data-c1sec="c2s1FbBand"><em aria-hidden="true"></em><b>意見回饋</b><small>FEEDBACK</small></a></li>
       <li><a href="#c2s1/support" data-c1sec="c2s1HelpBand"><em aria-hidden="true"></em><b>協助</b><small>SUPPORT</small></a></li>
@@ -1450,9 +1485,11 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       <div class="acts-band" id="c2s1ActBand" hidden><div class="acts" id="c2s1Acts"></div><div class="acts-wide" id="c2s1Wide"></div></div>
     </div>
   </div>
-  <!-- 橫幅通知：停服維修等公告，按鈕打開詳細內容卡片（後台填寫；沒填文字時隱藏） -->
+  <!-- 橫幅通知：輪播「體驗服通知」區段裡勾選要放上橫幅的通知 -->
   <div class="sp-notice" id="c2s1Notice" hidden role="region" aria-label="通知">
-    <div class="wrap"><span class="sn-tag" id="c2s1NoticeTag"></span><p class="sn-text" id="c2s1NoticeText"></p><button type="button" class="sn-btn" id="c2s1NoticeBtn" aria-haspopup="dialog" hidden></button></div>
+    <div class="wrap"><div class="sn-slide" id="c2s1NoticeSlide"><span class="sn-tag" id="c2s1NoticeTag"></span><p class="sn-text" id="c2s1NoticeText"></p></div>
+      <div class="sn-nav" id="c2s1NoticeNav" hidden><button type="button" data-sn="-1" aria-label="上一則通知"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><span></span><button type="button" data-sn="1" aria-label="下一則通知"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      <button type="button" class="sn-btn" id="c2s1NoticeBtn" aria-haspopup="dialog" hidden></button></div>
   </div>
   <!-- 整面橘底：更新重點（取自「體驗服更新內容」的小標題，點了直接跳到那一段） -->
   <div class="sp-upd" id="c2s1Upd" hidden>
@@ -1465,6 +1502,12 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       <button type="button" class="sp-upd-btn" data-c1notes="-1">查看完整更新內容 <span aria-hidden="true">→</span></button>
     </div>
   </div>
+  <!-- 體驗服通知：一則一列，點開是獨立卡片（沒有通知時整段隱藏） -->
+  <div class="band sp-nt" id="c2s1NtBand" hidden><div class="wrap">
+    <div class="sp-big dark"><b>NOTICE</b><span><em>體驗服通知</em><small>GUNGNIR · C2S1</small></span></div>
+    <ul class="sp-nt-list" id="c2s1Nt"></ul>
+    <button type="button" class="sp-nt-more" id="c2s1NtMore" hidden></button>
+  </div></div>
   <!-- 模式輪轉：主圖＋Markdown 內容（都沒填時顯示即將公布） -->
   <div class="band sp-mode" id="c2s1ModeBand"><div class="c1-drift" aria-hidden="true"><span data-drift="-1">GUNGNIR PROJECT ／ CHAPTER 2 SEASON 1 ／ GUNGNIR PROJECT ／ CHAPTER 2 SEASON 1 ／</span><span data-drift="1">STAR CITY ／ LAUNCH ZONE ／ STAR CITY ／ LAUNCH ZONE ／ STAR CITY ／</span></div><div class="wrap">
     <div class="sp-big dark"><b>MODE SCHEDULE</b><span><em>模式輪轉</em><small>GUNGNIR · C2S1</small></span></div>
@@ -1970,25 +2013,59 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   }
   $('#c2s1Wide').addEventListener('click',e=>{ if(e.target.closest('#c2s1NotesBtn')) openC1Notes(); });
   // 橫幅通知：#c2s1/notice 直達卡片
-  const C1NOTICE=C2S1.notice||{};
-  const noticeOn=!!(C1NOTICE.on!==false && (C1NOTICE.text||'').trim());
-  const noticeCard=!!((C1NOTICE.md||'').trim()||C1NOTICE.cover);
-  if(noticeOn){
-    $('#c2s1Notice').hidden=false;
-    $('#c2s1NoticeTag').innerHTML=`${ico('warning')}<b>${esc(C1NOTICE.tag||'公告')}</b>`;
-    $('#c2s1NoticeText').textContent=C1NOTICE.text.trim();
-    $('#c2s1NoticeText').title=C1NOTICE.text.trim();
-    if(noticeCard){ const b=$('#c2s1NoticeBtn'); b.hidden=false; b.innerHTML=`<span>${esc(C1NOTICE.btn||'查看詳情')}</span><svg aria-hidden="true"><use href="#i-arrow"/></svg>`; b.setAttribute('aria-label',C1NOTICE.btn||'查看詳情'); }
-  }
-  function openC1Notice(){
-    if(!noticeOn || !noticeCard || !window.MD || pop.open) return;
+  // 通知內容在 C2S1.notices；C2S1.notice 是橫幅的設定（on 顯示、btn 按鈕文字、sec 每則秒數）
+  const C1NB=C2S1.notice||{};
+  const C1NT=(Array.isArray(C2S1.notices)?C2S1.notices:(C1NB.text?[{...C1NB,id:'0',title:C1NB.text}]:[])).filter(x=>x && x.show!==false && (x.title||'').trim());
+  const ntCard=x=>!!((x.md||'').trim()||x.cover);
+  // id 留空時（#c2s1/notice）打開最上面那一則
+  function openC1Notice(id){
+    const x=id?C1NT.find(n=>n.id===id):C1NT.find(ntCard);
+    if(!x || !ntCard(x) || !window.MD || pop.open) return;
     pop.classList.add('doc');
-    $('#popBody').innerHTML = `${C1NOTICE.cover?`<img class="pop-cover" src="${esc(C1NOTICE.cover)}" alt="">`:''}<div class="pop-in"><div class="pop-kick">NOTICE</div><h3 id="popTitle">${esc(C1NOTICE.title||C1NOTICE.tag||'公告')}</h3>${C1NOTICE.subtitle?`<div class="pop-sub">${esc(C1NOTICE.subtitle)}</div>`:''}<div class="md">${MD.render(C1NOTICE.md||'')}</div></div>`;
+    const sub=[x.date,x.subtitle].filter(Boolean).join(' · ');
+    $('#popBody').innerHTML = `${x.cover?`<img class="pop-cover" src="${esc(x.cover)}" alt="">`:''}<div class="pop-in"><div class="pop-kick">${esc(x.tag||'NOTICE')}</div><h3 id="popTitle">${esc(x.title)}</h3>${sub?`<div class="pop-sub">${esc(sub)}</div>`:''}<div class="md">${MD.render(x.md||'')}</div></div>`;
     pop.showModal(); document.body.style.overflow='hidden';
-    if(location.hash!=='#c2s1/notice') history.replaceState(null,'','#c2s1/notice');
+    const h='#c2s1/notice-'+x.id; if(location.hash!==h) history.replaceState(null,'',h);
   }
   window.openC1Notice=openC1Notice;
-  $('#c2s1NoticeBtn').addEventListener('click',openC1Notice);
+  // 體驗服通知區段：先顯示 3 則，其餘按「查看更多」展開
+  if(C1NT.length){
+    $('#c2s1NtBand').hidden=false;
+    $('#c2s1Nt').innerHTML=C1NT.map((x,i)=>{ const c=ntCard(x), t=c?'button':'div';
+      return `<li${i>2?' hidden':''}><${t} class="sp-nt-row"${c?` type="button" data-nt="${esc(x.id)}" aria-haspopup="dialog"`:''}><time>${esc(x.date||'')}</time><span class="nt-tag">${esc(x.tag||'公告')}</span><b>${esc(x.title)}</b>${c?'<svg aria-hidden="true"><use href="#i-arrow"/></svg>':''}</${t}></li>`; }).join('');
+    $('#c2s1Nt').addEventListener('click',e=>{ const b=e.target.closest('[data-nt]'); if(b) openC1Notice(b.dataset.nt); });
+    const more=$('#c2s1NtMore'), rest=C1NT.length-3;
+    if(rest>0){ more.hidden=false; more.textContent=`查看更多通知（${rest}）`;
+      more.addEventListener('click',()=>{ const li=$$('#c2s1Nt > li[hidden]'); li.forEach(x=>x.hidden=false); more.hidden=true; const f=li[0].firstElementChild; if(f.matches('button')) f.focus({preventScroll:true}); dispatchEvent(new Event('scroll')); }); }
+  } else $$('[data-c1sec="c2s1NtBand"]').forEach(a=>(a.closest('li')||a).hidden=true);
+  // 橫幅：輪播勾選「放上橫幅」的通知
+  {
+    const L=C1NT.filter(x=>x.banner!==false), bar=$('#c2s1Notice'), slide=$('#c2s1NoticeSlide'), btn=$('#c2s1NoticeBtn'), nav=$('#c2s1NoticeNav');
+    if(L.length && C1NB.on!==false){
+      let cur=0, timer=0, hold=false;
+      const label=C1NB.btn||'查看詳情', sec=Math.min(60,Math.max(3,+C1NB.sec||6));
+      btn.innerHTML=`<span>${esc(label)}</span><svg aria-hidden="true"><use href="#i-arrow"/></svg>`;
+      const show=(i,dir)=>{ cur=(i+L.length)%L.length; const x=L[cur];
+        $('#c2s1NoticeTag').innerHTML=`${ico('warning')}<b>${esc(x.tag||'公告')}</b>`;
+        const t=$('#c2s1NoticeText'); t.textContent=t.title=x.title.trim();
+        btn.style.visibility=ntCard(x)?'':'hidden'; btn.setAttribute('aria-label',`${label}：${x.title.trim()}`);
+        nav.querySelector('span').textContent=`${cur+1}/${L.length}`;
+        if(dir){ slide.classList.remove('in','back'); void slide.offsetWidth; slide.classList.toggle('back',dir<0); slide.classList.add('in'); } };
+      btn.hidden=!L.some(ntCard); bar.hidden=false; show(0,0);
+      btn.addEventListener('click',()=>openC1Notice(L[cur].id));
+      if(L.length>1){
+        nav.hidden=false;
+        // 自動換則；滑鼠停留、鍵盤聚焦、卡片開啟或分頁在背景時暫停，使用者自己切換過就不再自動換
+        const stop=()=>{ clearInterval(timer); timer=0; };
+        if(!REDUCED) timer=setInterval(()=>{ if(!hold && !document.hidden && !pop.open && !bar.contains(document.activeElement)) show(cur+1,1); },sec*1000);
+        bar.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') hold=true; }); bar.addEventListener('pointerleave',()=>hold=false);
+        nav.addEventListener('click',e=>{ const b=e.target.closest('[data-sn]'); if(b){ stop(); show(cur+ +b.dataset.sn,+b.dataset.sn); } });
+        let x0=null,y0=0;
+        bar.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+        bar.addEventListener('touchend',e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null; if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ stop(); show(cur+(dx<0?1:-1),dx<0?1:-1); } },{passive:true});
+      }
+    }
+  }
   // 更新重點清單裡的獨立卡片項目（例如 體驗服軍需補給）；有填代號時可用 #c2s1/代號 直達
   const C1UPX=(C2S1.updExtra||[]).filter(x=>x&&x.label&&((x.md||'').trim()||x.cover||x.video));
   function openC1Upx(j){
@@ -2064,7 +2141,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       addEventListener('hashchange',()=>{ if(dlg.open && location.hash.split('/')[0]!=='#c2s1') dlg.close(); });
     }
   }
-  pop.addEventListener('close',()=>{ pop.querySelectorAll('video').forEach(v=>v.pause()); document.body.style.overflow=''; pop.classList.remove('form'); if(pop.querySelector('.hf')) $('#popBody').innerHTML=''; if(/^#c2s1\/(notes|notice|gungnir|newmode|ranked|[\w-]+)$/.test(location.hash) && !/^#c2s1\/(update|mode|feedback|support|timeline|briefing)$/.test(location.hash)) history.replaceState(null,'','#c2s1'); });
+  pop.addEventListener('close',()=>{ pop.querySelectorAll('video').forEach(v=>v.pause()); document.body.style.overflow=''; pop.classList.remove('form'); if(pop.querySelector('.hf')) $('#popBody').innerHTML=''; if(/^#c2s1\/(notes|notice|gungnir|newmode|ranked|[\w-]+)$/.test(location.hash) && !/^#c2s1\/(update|notices|mode|feedback|support|timeline|briefing)$/.test(location.hash)) history.replaceState(null,'','#c2s1'); });
   $('#popClose').addEventListener('click',()=>pop.close());
   pop.addEventListener('click',e=>{ if(e.target===pop) pop.close(); });   // 點卡片外面關閉
 
@@ -2331,7 +2408,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   // 資料庫先隱藏：要恢復就在 PAGES 加回 'db'，並還原標示「資料庫先隱藏」的各處和網站描述
   // 暗區指揮官先隱藏：要恢復就在 PAGES 加回 'commander'，並還原導覽列、手機選單、頁尾的連結和網站描述
   const PAGES=['home','c2s1','c2s0','tools','join','contact'];
-  const C1SEC={update:'c2s1Upd',mode:'c2s1ModeBand',feedback:'c2s1FbBand',support:'c2s1HelpBand',timeline:'c2s1TlBand',briefing:'c2s1BriefBand'};
+  const C1SEC={update:'c2s1Upd',notices:'c2s1NtBand',mode:'c2s1ModeBand',feedback:'c2s1FbBand',support:'c2s1HelpBand',timeline:'c2s1TlBand',briefing:'c2s1BriefBand'};
   let routed=false, lastRouteP='';
   function route(top=true){
     const h=location.hash.slice(1).split('/')[0], p=PAGES.includes(h)?h:'home';
@@ -2353,7 +2430,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     if(p==='c2s1' && window.c1ProgUpd) c1ProgUpd();
     p==='c2s1' ? Embers.start() : Embers.stop();
     if(p==='c2s1' && location.hash.split('/')[1]==='notes') openC1Notes();
-    if(p==='c2s1' && location.hash.split('/')[1]==='notice' && window.openC1Notice) openC1Notice();
+    if(p==='c2s1' && /^notice(-|$)/.test(location.hash.split('/')[1]||'') && window.openC1Notice) openC1Notice(location.hash.split('/')[1].slice(7));
     // 直達連結 #c2s1/update、/mode、/support、/timeline、/briefing：捲到該區段（等字型、標題排好後再對準一次）
     if(p==='c2s1' && C1SEC[location.hash.split('/')[1]]){
       const el=$('#'+C1SEC[location.hash.split('/')[1]]);
@@ -2576,7 +2653,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     $$('[data-page=c2s1] .sp-big').forEach(el=>{ if(!el.closest('.sp-upd')) fxIo.observe(el); });   // UPDATE 標題一開始就顯示，不做動畫
     // 更新重點 8 顆、協助按鈕、情報卡片：進場時由下往上滑入；同一批進入畫面的依序出現
     // 用捲動位置判斷是否進入畫面
-    let rvPend=$$('#c2s1UpdList > li, #c2s1Fb > a, #c2s1Help > li, #c2s1Cards > .card'), rvRaf=0;
+    let rvPend=$$('#c2s1UpdList > li, #c2s1Nt > li, #c2s1Fb > a, #c2s1Help > li, #c2s1Cards > .card'), rvRaf=0;
     rvPend.forEach(el=>el.classList.add('c1rv'));
     const rvCheck=()=>{ rvRaf=0; if(!rvPend.length || !document.documentElement.classList.contains('on-c2s1')) return;
       let d=0; const line=innerHeight*.9;
