@@ -361,12 +361,21 @@ button.sp-nt-row:hover .nt-bar>svg{transform:translateX(5px)}
 .sp-nt{position:relative;overflow:hidden;background:#d3d2ce}
 .sp-help{position:relative;overflow:hidden;background:radial-gradient(60% 90% at 0% 70%,rgba(226,97,3,.16),transparent 70%),#15181b}
 .sp-nt>.wrap,.sp-fb>.wrap{position:relative;z-index:1}
-.sp-nt::before{content:"";position:absolute;inset:0;background:url("images/c2s1-bg-notice.webp") right 30%/cover no-repeat;filter:grayscale(1) contrast(1.1);opacity:.3;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 70%);mask-image:linear-gradient(90deg,transparent 8%,#000 70%);pointer-events:none}
+/* 場景背景：.sp-scene > i 是圖片，::after 壓暗讓文字清楚。意見回饋加掃描線（色差做在圖檔裡）、協助加瞄準線、情報加光暈，通知不加 */
+.sp-scene{position:absolute;inset:0;overflow:hidden;isolation:isolate;pointer-events:none}
+.sp-scene i{position:absolute;inset:0;background:center/cover no-repeat}
+.sp-scene::after{content:"";position:absolute;z-index:2;inset:0;background:var(--shade)}
+.sp-nt .sp-scene{--shade:linear-gradient(90deg,#d3d2ce 8%,rgba(211,210,206,0) 70%)}
+.sp-nt .sp-scene i{background-image:url("images/c2s1-bg-notice.webp");background-position:right 30%}
+.sp-fb .sp-scene{--shade:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 4px),linear-gradient(90deg,rgba(11,12,14,.86),rgba(11,12,14,.35) 55%,rgba(11,12,14,.1)),linear-gradient(0deg,rgba(11,12,14,.75),transparent 45%)}
+.sp-fb .sp-scene i{background-image:url("images/c2s1-bg-feedback.webp")}
+.sp-help .sp-scene{--shade:linear-gradient(90deg,rgba(21,24,27,.92),rgba(21,24,27,.45) 50%,rgba(21,24,27,.1)),linear-gradient(0deg,#15181b,transparent 40%)}
+.sp-help .sp-scene i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 700' width='1600' height='700' fill='none'%3E%3Cpath d='M1060 216h170M1426 216h174M1328 0v118M1328 314v386' stroke='%23fff' stroke-opacity='.38'/%3E%3Cpath d='M1100 210v12M1140 210v12M1180 210v12M1476 210v12M1516 210v12M1556 210v12' stroke='%23fff' stroke-opacity='.5'/%3E%3Cpath d='M1248 160v-24h24M1384 136h24v24M1408 272v24h-24M1272 296h-24v-24' stroke='%23ff733a' stroke-width='2.5'/%3E%3C/svg%3E"),url("images/c2s1-bg-support.webp");background-position:center 30%}
+.sp-brief .sp-scene{bottom:auto;height:min(760px,62vw);--shade:radial-gradient(620px 340px at 82% 0%,rgba(255,150,70,.5),rgba(255,110,40,.16) 50%,transparent),linear-gradient(90deg,var(--bg2),rgba(18,20,23,.2) 75%);opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
+.sp-brief .sp-scene i{background-image:url("images/c2s1-bg-briefing.webp")}
 .sp-big.lite{border-bottom:1px solid rgba(18,18,16,.4);padding-bottom:16px}
 .sp-big.lite::after{content:"";position:absolute;left:0;bottom:-1px;width:72px;height:4px;background:var(--or)}
 .sp-big.lite small{color:rgba(18,18,16,.78)}
-.c1-drift.solid span{font-size:clamp(150px,25vw,400px);letter-spacing:0;color:rgba(255,255,255,.055);-webkit-text-stroke:0}
-.c1-drift.solid span:last-child{top:-.22em;bottom:auto;left:24%}
 @media(max-width:700px){
   .sp-nt-list>li{padding:10px 0}
   .sp-nt-row{grid-template-columns:52px 1fr;min-height:0;row-gap:6px}
@@ -375,7 +384,6 @@ button.sp-nt-row:hover .nt-bar>svg{transform:translateX(5px)}
   .sp-nt-row .nt-bar{display:grid;grid-template-columns:1fr 18px;gap:6px 10px;padding:12px 14px}
   .sp-nt-row .nt-tag{justify-self:start;font-size:11px;padding:1px 7px}
   .sp-nt-row b{grid-column:1;font-size:15px}.sp-nt-row .nt-bar>svg{grid-column:2;grid-row:1/3;width:18px;height:18px}
-  .c1-drift.solid span:last-child{left:10%;top:-.1em}
 }
 .sn-btn:hover{background:var(--or);color:#121210}.sn-btn:hover svg{transform:translateX(3px)}
 @media(max-width:560px){
@@ -485,7 +493,6 @@ html.c1fx [data-page=c2s1] .c1rv.c1in{animation:c1Up .7s cubic-bezier(.2,.7,.3,1
 /* 意見回饋：一顆大按鈕直達 Discord 回饋區 */
 .sp-fb{position:relative;overflow:hidden;display:flex;align-items:stretch;min-height:clamp(480px,48vw,760px);background:#0b0c0e}
 .sp-fb[hidden]{display:none}
-.sp-fb::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,12,14,.86),rgba(11,12,14,.35) 55%,rgba(11,12,14,.1)),linear-gradient(0deg,rgba(11,12,14,.75),transparent 45%),url("images/c2s1-bg-feedback.webp") center/cover no-repeat;pointer-events:none}
 .sp-fb>.wrap{display:flex;flex-direction:column;justify-content:space-between}
 .sp-fb .sp-big.dark{border-bottom-color:rgba(255,255,255,.3)}.sp-fb .sp-big.dark small{color:rgba(255,255,255,.75)}
 #c2s1Fb{width:min(680px,100%)}
@@ -502,11 +509,10 @@ html.c1fx [data-page=c2s1] .c1rv.c1in{animation:c1Up .7s cubic-bezier(.2,.7,.3,1
 .sp-fb-cta:hover{background:var(--or2);transform:translateY(-3px)}
 .sp-fb-cta:hover .fba{transform:translate(3px,-3px)}
 .sp-fb-cta:hover .fbg{transform:translateY(-50%) rotate(0deg)}
-/* 協助背景：左側淡淡的橘光、右側等高線地形 */
-.sp-help::after{content:"";position:absolute;right:-4%;top:0;bottom:0;width:min(900px,80%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 640' fill='none' stroke='%23fff' stroke-width='1'%3E%3Cpath d='M589 300L591 303L590 306L586 309L583 310L581 313L579 315L576 316L573 317L569 317L566 318L563 319L560 319L557 318L554 317L551 317L547 318L542 318L538 317L536 314L534 312L533 309L533 306L534 303L537 300L539 298L539 296L538 293L538 290L540 288L542 286L544 284L547 282L549 280L553 279L556 279L560 278L564 278L568 278L571 279L573 282L574 286L575 288L577 290L579 291L581 293L583 295L586 297ZM621 300L623 306L619 312L612 317L606 321L601 324L596 328L590 331L584 332L578 334L572 336L567 339L560 339L554 337L548 335L541 335L533 337L524 337L517 334L512 329L509 323L507 317L507 311L511 305L517 300L520 296L519 291L516 286L516 280L518 275L523 271L527 267L532 262L538 259L546 258L553 258L560 258L567 256L575 257L581 260L585 267L587 273L590 276L595 279L599 282L603 286L608 290L614 294ZM654 300L655 310L648 318L636 325L626 330L619 335L612 341L603 344L594 346L586 350L579 355L570 360L560 360L550 357L541 355L531 356L518 357L505 356L496 350L490 342L486 333L483 325L484 316L490 307L498 300L501 294L497 287L492 278L491 269L495 261L502 255L508 248L516 241L527 237L539 238L550 239L560 238L571 237L582 237L590 243L596 252L600 259L606 264L614 268L621 273L627 278L635 284L645 291ZM687 300L687 313L675 324L658 332L645 338L636 345L626 352L616 356L605 360L595 367L586 376L574 382L560 383L547 379L534 376L519 377L502 378L487 374L476 365L470 354L464 343L461 332L463 320L471 309L479 300L480 292L474 282L466 270L465 257L471 247L479 237L489 228L501 220L516 217L532 219L547 221L560 221L574 218L588 220L599 227L606 237L614 246L623 251L635 255L644 262L653 270L664 278L677 288ZM720 300L716 316L698 329L678 338L662 346L651 355L640 362L627 369L616 375L605 386L594 398L578 407L560 408L543 403L526 399L508 398L488 398L470 391L459 379L451 365L445 352L440 339L443 324L452 311L460 300L458 290L447 276L437 260L437 245L445 231L456 219L469 208L486 200L506 198L527 202L544 206L560 205L577 202L593 203L607 211L618 222L629 230L643 235L658 242L670 250L681 261L694 272L710 285ZM750 300L741 319L719 333L695 343L678 353L666 363L654 373L640 381L628 391L617 407L603 424L583 434L560 434L539 426L518 421L497 419L474 416L456 406L444 390L435 375L427 360L420 345L423 329L432 313L438 300L432 287L417 270L406 250L407 231L418 215L433 201L450 188L472 181L497 182L522 189L542 193L560 190L579 185L599 186L616 194L630 205L646 213L665 218L683 226L697 238L709 252L724 266L741 281ZM777 300L763 321L736 337L710 348L693 360L681 373L668 385L654 396L641 410L629 431L612 452L587 463L560 460L535 450L511 442L487 438L462 432L444 418L431 400L421 383L409 368L400 352L401 333L409 315L413 300L402 284L384 263L374 240L378 218L393 200L411 184L432 170L459 164L490 168L518 177L540 181L560 176L582 168L605 168L626 176L644 186L665 193L689 200L709 211L724 226L736 243L753 260L770 278ZM799 300L781 323L751 340L725 353L709 367L698 383L685 397L670 412L657 431L643 457L622 481L592 491L560 485L531 472L505 461L478 455L453 445L434 428L420 409L406 392L390 377L377 359L377 338L384 318L383 300L369 280L349 256L341 229L349 205L368 185L391 168L417 154L449 150L484 157L515 168L538 170L560 160L585 150L612 148L637 155L661 164L687 171L715 179L736 194L750 215L762 235L779 254L796 276ZM819 300L797 324L765 343L741 359L728 376L718 394L704 412L688 430L675 455L658 485L632 511L597 519L560 508L528 491L499 478L470 469L444 456L425 437L410 417L391 401L368 386L352 367L350 344L354 321L351 300L333 277L313 248L309 219L323 193L347 172L373 154L403 141L441 139L479 148L511 158L536 157L560 143L589 129L620 125L649 132L678 140L710 147L741 159L762 179L773 204L784 228L802 249L818 273ZM835 300L811 326L781 346L760 365L750 386L741 408L725 429L709 451L693 480L674 515L642 540L601 544L560 528L525 507L494 492L464 481L438 465L418 445L398 426L373 412L343 398L323 377L319 350L322 324L315 300L296 273L279 241L280 210L300 183L328 161L358 142L392 129L433 129L475 140L508 148L533 142L560 122L593 105L629 100L663 106L698 114L734 123L766 139L785 165L794 195L803 221L821 245L837 272ZM850 300L826 327L799 350L784 372L777 398L767 424L749 448L730 473L713 507L689 543L652 567L605 565L560 544L523 520L490 503L459 490L432 473L409 453L385 436L351 425L314 411L290 387L285 358L287 328L278 300L259 269L247 235L255 202L282 175L313 152L345 132L382 119L427 120L470 131L504 136L530 123L560 98L598 77L638 72L678 78L718 87L758 99L789 121L805 153L810 188L818 217L837 242L854 270ZM164 520L162 522L160 524L158 526L156 527L156 529L155 532L153 533L151 534L148 535L145 536L143 537L140 538L137 539L134 538L131 538L127 537L125 536L124 533L124 529L125 527L124 525L122 524L121 522L120 520L119 518L117 515L117 513L118 510L121 508L124 507L126 506L129 505L131 503L134 503L137 503L140 504L143 505L145 505L147 506L149 507L151 508L155 508L159 509L163 510L164 512L165 515L164 518ZM186 520L183 524L178 528L173 531L171 534L171 539L170 544L167 548L162 549L156 551L151 553L146 556L140 557L134 557L128 556L121 555L115 553L111 550L109 544L110 538L110 534L107 531L103 528L100 524L98 520L95 515L93 510L92 504L95 500L101 497L108 495L113 493L118 490L123 488L129 487L135 488L140 489L145 489L150 490L155 492L159 494L164 495L171 496L180 496L186 499L189 504L188 510L187 515ZM206 520L201 526L194 531L188 536L187 541L188 549L187 557L182 563L174 566L166 569L158 572L149 576L140 576L131 575L122 572L113 571L104 569L98 563L96 555L96 546L95 540L90 536L83 532L78 526L74 520L70 513L66 505L66 496L72 490L83 486L94 484L102 481L108 477L115 473L124 473L132 474L140 473L148 472L156 473L164 476L170 479L178 481L189 482L201 484L209 489L212 497L211 505L209 513ZM225 520L218 528L209 534L203 540L203 549L206 560L205 571L198 579L187 583L176 587L165 592L153 595L140 594L128 591L117 587L105 585L94 582L86 575L83 564L82 554L79 547L71 542L61 536L54 529L49 520L43 510L39 499L41 488L51 480L67 476L81 474L91 470L99 465L108 460L119 459L130 459L140 457L151 454L162 455L173 459L182 464L193 466L207 467L222 471L231 479L233 490L231 501L229 511ZM242 520L234 530L224 538L219 546L222 557L226 572L225 586L215 596L201 602L186 607L171 611L156 613L140 610L126 604L112 600L98 599L84 596L74 587L70 574L68 563L61 556L49 549L37 542L29 531L22 520L16 507L12 493L16 480L32 471L52 467L69 465L81 460L91 453L102 448L114 446L127 443L140 439L154 434L169 435L182 440L194 447L208 451L226 453L242 459L251 470L252 484L250 497L247 509ZM260 520L250 531L241 541L238 552L243 567L249 585L246 602L232 614L214 620L196 626L178 630L159 630L140 624L124 616L108 612L91 612L75 608L63 599L57 585L51 573L40 565L25 557L11 547L2 534L-4 520L-11 504L-14 488L-6 473L15 464L39 460L59 457L72 450L82 442L95 435L109 431L124 426L140 418L158 412L177 413L192 421L207 430L223 435L243 439L261 448L269 462L269 478L266 494L264 507Z'/%3E%3C/svg%3E") right center/cover no-repeat;opacity:.1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);pointer-events:none}
 .sp-help>.wrap{position:relative;z-index:1}
 
-.sp-help::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,var(--or) 0 10px,transparent 10px 20px);opacity:.85}
+.sp-help .sp-big.dark small{color:rgba(255,255,255,.78)}.sp-help .sp-big.dark{border-bottom-color:rgba(255,255,255,.25)}
+.sp-help::before{content:"";z-index:1;position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,var(--or) 0 10px,transparent 10px 20px);opacity:.85}
 .sp-help-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:h}
 .sp-help-list a,.sp-help-list button{counter-increment:h;position:relative;width:100%;height:100%;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:16px;row-gap:2px;min-height:112px;padding:20px 22px;background:var(--panel);border:1px solid var(--line2);border-left:4px solid var(--or);color:#fff;font:inherit;text-align:left;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);transition:background .2s,color .2s,transform .2s}
 /* 右側單色裝飾：放大的淡色圖示（被按鈕邊緣裁掉一部分）＋刻度線 */
@@ -535,7 +541,7 @@ html.c1fx [data-page=c2s1] .c1rv.c1in{animation:c1Up .7s cubic-bezier(.2,.7,.3,1
 .sp-brief{position:relative;overflow:hidden}.sp-brief>.wrap{position:relative;z-index:1}
 /* 情報背景：網格交點的橘色定位角、右上角橘光、左側斜紋條 */
 .sp-brief::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' fill='none' stroke='%23ff733a' stroke-width='1'%3E%3Cpath d='M0 6V0h6M186 0h6v6M192 186v6h-6M6 192H0v-6'/%3E%3C/svg%3E") -6px -6px/192px 192px,radial-gradient(50% 60% at 100% 0%,rgba(226,97,3,.13),transparent 70%);opacity:.9;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.25) 60%,transparent);mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.25) 60%,transparent);pointer-events:none}
-.sp-brief-bg{position:absolute;left:0;right:0;top:0;height:min(760px,62vw);background:linear-gradient(90deg,var(--bg2),rgba(18,20,23,.2) 75%),url("images/c2s1-bg-briefing.webp") center/cover no-repeat;opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent);pointer-events:none}
+
 .sp-brief-mark{position:absolute;left:0;top:clamp(48px,6vw,88px);width:6px;height:220px;background:repeating-linear-gradient(-45deg,var(--or) 0 4px,transparent 4px 9px);opacity:.6;pointer-events:none}
 [data-page=c2s1] .card .meta span:not(:empty){background:var(--or);color:#121210;padding:2px 8px;font-weight:600}
 .sp-view{margin-left:auto;align-self:flex-end;display:flex;margin-bottom:.4em}
@@ -699,7 +705,7 @@ html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;bor
   .sp-feat-list .fa{top:12px;right:9px;width:15px;height:15px}
   .sp-feat-list .fg{width:80px;height:80px;right:-18px}
   .sp-mode-empty{min-height:110px}
-  .sp-help::after{width:130%;opacity:.08}.sp-brief-mark{height:140px;width:4px}
+  .sp-brief-mark{height:140px;width:4px}
   .sp-help-list{grid-template-columns:1fr;gap:8px}.sp-help-list :is(a,button){min-height:76px;padding:12px 16px;column-gap:14px}.sp-help-list .hi{width:44px;height:44px}.sp-help-list .hi svg{width:22px;height:22px}.sp-help-list b{font-size:17px}.sp-help-list .hg{width:96px;height:96px;right:40px}.sp-help-list .ht{width:72px;bottom:8px}.sp-help-list small{letter-spacing:.14em;white-space:nowrap}
   .sp-upd{padding-top:16px}
   .c1-dock{left:auto;right:14px;align-items:flex-end}
@@ -1523,7 +1529,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     </div>
   </div>
   <!-- 體驗服通知：一則一列，點開是獨立卡片（沒有通知時整段隱藏） -->
-  <div class="band sp-nt" id="c2s1NtBand" hidden><div class="wrap">
+  <div class="band sp-nt" id="c2s1NtBand" hidden><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">
     <div class="sp-big lite"><b>NOTICE</b><span><em>體驗服通知</em><small>GUNGNIR · C2S1</small></span></div>
     <ul class="sp-nt-list" id="c2s1Nt"></ul>
     <button type="button" class="sp-nt-more" id="c2s1NtMore" hidden></button>
@@ -1534,12 +1540,12 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     <div id="c2s1Mode"></div>
   </div></div>
   <!-- 意見回饋：直達 Discord 回饋區（網址與文字在後台設定） -->
-  <div class="band sp-fb" id="c2s1FbBand"><div class="wrap">
+  <div class="band sp-fb" id="c2s1FbBand"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">
     <div class="sp-big dark"><b>FEEDBACK</b><span><em>意見回饋</em><small>GUNGNIR · C2S1</small></span></div>
     <div id="c2s1Fb"></div>
   </div></div>
   <!-- 協助：Bug 回報、外掛檢舉、帳戶協助（連結留空時顯示「即將開放」） -->
-  <div class="band sp-help" id="c2s1HelpBand"><div class="c1-drift solid" aria-hidden="true"><span data-drift="-.8">SUPPORT</span></div><div class="wrap">
+  <div class="band sp-help" id="c2s1HelpBand"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">
     <div class="sp-big dark"><b>SUPPORT</b><span><em>協助</em><small>GUNGNIR · C2S1</small></span></div>
     <ol class="sp-help-list" id="c2s1Help"></ol>
   </div></div>
@@ -1547,7 +1553,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     <div class="sp-big dark"><b>TIMELINE</b><span><em>體驗服時程</em><small>GUNGNIR · C2S1</small></span></div>
     <div class="timeline" id="c2s1Timeline" style="max-width:760px"></div>
   </div></div>
-  <div class="band alt sp-brief" id="c2s1BriefBand"><span class="sp-brief-bg" aria-hidden="true"></span><span class="sp-brief-mark" aria-hidden="true"></span><div class="wrap">
+  <div class="band alt sp-brief" id="c2s1BriefBand"><span class="sp-scene" aria-hidden="true"><i></i></span><span class="sp-brief-mark" aria-hidden="true"></span><div class="wrap">
     <div class="sp-big dark"><b>BRIEFING</b><span><em>體驗服情報</em><small>GUNGNIR · C2S1</small></span>
       <div class="sp-view" role="group" aria-label="顯示方式"><button type="button" data-c1view="grid" aria-pressed="true">卡片</button><button type="button" data-c1view="list" aria-pressed="false">列表</button></div></div>
     <div class="cards cards-in" id="c2s1Cards"></div>
