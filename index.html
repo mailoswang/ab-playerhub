@@ -2006,7 +2006,8 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       secs=MD.sections(C1NOTES.md);
       const hide=String(C2S1.updHide||'').split('\n').map(x=>x.replace(/\s+/g,'')).filter(Boolean);
       const items=secs.map((x,i)=>({i,t:x.title})).filter(x=>x.t && !hide.some(k=>x.t.replace(/\s+/g,'').includes(k)));
-      const all=[...C1UPX.map((x,j)=>({x:j,t:x.label})),...items].slice(0,8);
+      const ord=Array.isArray(C2S1.updOrder)?C2S1.updOrder:[], pos=x=>{ const k=ord.indexOf(x.k); return k<0?1e9:k; };   // 後台排的順序；沒排過的放最後
+      const all=[...C1UPX.map((x,j)=>({x:j,t:x.label,k:'x:'+x.id})),...items.map(x=>({...x,k:'s:'+x.t}))].sort((a,b)=>pos(a)-pos(b));
       n=all.length;
       list.innerHTML=all.map(x=>x.x!=null?`<li><button type="button" data-c1x="${x.x}" aria-haspopup="dialog"><span>${esc(x.t)}</span></button></li>`:`<li><button type="button" data-c1notes="${x.i}" aria-haspopup="dialog"><span>${esc(x.t)}</span></button></li>`).join('');
       if(C1NOTES.subtitle) $('#c2s1UpdSub').textContent=C1NOTES.subtitle;

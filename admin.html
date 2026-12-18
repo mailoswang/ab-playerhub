@@ -98,9 +98,16 @@ input.bad{border-color:var(--red)}
 .cats button[aria-pressed=true]{background:var(--or);border-color:var(--or-edge);color:#fff}
 .c2-sub{margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line2)}
 .c2-h{font-size:16px;margin:28px 0 10px;padding-left:10px;border-left:3px solid var(--or)}
-.upd-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding:6px 12px;background:var(--bg2);border:1px solid var(--line2)}
-.upd-pick b{font-family:var(--fd);color:var(--or2);width:22px;flex:none}.upd-pick em{font-style:normal;color:var(--txt3);font-size:12px}
-@media(max-width:700px){.upd-pick{grid-template-columns:minmax(0,1fr)}}
+.upd-pick{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.upd-pick li{display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 10px;background:var(--bg2);border:1px solid var(--line2)}
+.upd-pick li[draggable]{cursor:grab}.upd-pick li.drag{opacity:.4}.upd-pick li.over{border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
+.upd-pick.off li{opacity:.7}
+.upd-grip{color:var(--txt3);flex:none}.upd-pick b{font-family:var(--fd);color:var(--or2);width:22px;flex:none}
+.upd-t{flex:1;min-width:0;font-weight:700;font-size:14px}
+.upd-pick .check{flex:none;min-height:36px;font-size:13px;cursor:pointer}
+.upd-tag{flex:none;font-style:normal;font-size:12px;color:var(--txt3)}
+.upd-mv{display:flex;gap:4px;flex:none}
+@media(max-width:700px){.upd-grip{display:none}.upd-pick li{gap:8px;padding:4px 8px}}
 .cats button sup{font-family:var(--fd);font-weight:400;margin-left:3px}
 .catbar{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;padding:12px;background:var(--bg2);border:1px solid var(--line);margin-bottom:16px}
 .catbar label{flex:1;min-width:160px}
@@ -597,14 +604,31 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   }
   // 編輯器畫好之後補上預覽內容
   function fillPreviews(){ document.querySelectorAll('#panel .md-src[data-prev]').forEach(ta=>mdPreview($(`#panel .md-prev[data-for="${CSS.escape(ta.dataset.prev)}"]`),ta.value)); }
-  // 清單 01–08：列出公告段落，可勾選是否放進清單，並標出實際的編號
-  function updPrevHTML(){
+  // 更新清單：自訂卡片＋公告段落，依網站上的順序排列（updOrder 存順序、updHide 存隱藏的段落）
+  function updItems(){
     const c=data.c2s1, sq=t=>String(t).replace(/\s+/g,''), hide=String(c.updHide||'').split('\n').map(sq).filter(Boolean);
-    let n=listOf('c2s1upx').filter(x=>x.label&&((x.md||'').trim()||x.cover||x.video)).length;
-    const secs=window.MD?MD.sections(c.notes.md||'').filter(x=>x.title):[];
-    if(!secs.length) return '<div class="empty">公告裡還沒有段落標題（## 標題）</div>';
-    return `<div class="upd-pick">${secs.map(x=>{ const on=!hide.some(k=>sq(x.title).includes(k)), no=on?++n:0;
-      return `<label class="check"><input type="checkbox" data-updsec="${esc(x.title)}" ${on?'checked':''}><b>${on&&no<=8?String(no).padStart(2,'0'):'–'}</b><span>${esc(x.title)}${on&&no>8?' <em>超過 8 項，不會顯示</em>':''}</span></label>`; }).join('')}</div>`;
+    const ids=new Set(), ord=Array.isArray(c.updOrder)?c.updOrder:[], pos=x=>{ const k=ord.indexOf(x.k); return k<0?1e9:k; };
+    const cards=listOf('c2s1upx').map(x=>{
+      if(!x.id||ids.has(x.id)) x.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      ids.add(x.id);
+      return {k:'x:'+x.id,t:x.label||'（未命名）',card:true,on:!!(x.label&&((x.md||'').trim()||x.cover||x.video))};
+    });
+    const secs=(window.MD?MD.sections(c.notes.md||''):[]).filter(x=>x.title).map(x=>({k:'s:'+x.title,t:x.title,on:!hide.some(k=>sq(x.title).includes(k))}));
+    const all=[...cards,...secs].sort((a,b)=>pos(a)-pos(b));
+    return {on:all.filter(x=>x.on), off:all.filter(x=>!x.on)};
+  }
+  function updPrevHTML(){
+    const {on,off}=updItems();
+    if(!on.length&&!off.length) return '<div class="empty">還沒有項目：在公告裡加上段落標題（## 標題），或新增自訂卡片</div>';
+    const box=x=>x.card?'<i class="upd-tag">自訂卡片</i>':`<label class="check"><input type="checkbox" data-updsec="${esc(x.t)}" ${x.on?'checked':''}> 顯示</label>`;
+    return (on.length?`<ol class="upd-pick">${on.map((x,i)=>`<li draggable="true" data-updi="${i}"><span class="upd-grip" aria-hidden="true">⠿</span><b>${String(i+1).padStart(2,'0')}</b><span class="upd-t">${esc(x.t)}</span>${box(x)}
+        <span class="upd-mv"><button type="button" class="btn icon sm" data-updmv="-1" ${i?'':'disabled'} aria-label="${esc(x.t)} 上移">↑</button><button type="button" class="btn icon sm" data-updmv="1" ${i<on.length-1?'':'disabled'} aria-label="${esc(x.t)} 下移">↓</button></span></li>`).join('')}</ol>`:'')
+      +(off.length?`<p class="desc" style="margin:14px 0 8px">未顯示</p><ul class="upd-pick off">${off.map(x=>`<li><span class="upd-t">${esc(x.t)}${x.card?'（還沒有內容）':''}</span>${box(x)}</li>`).join('')}</ul>`:'');
+  }
+  function updMove(from,to){
+    const {on,off}=updItems(); if(from===to||to<0||to>=on.length||!on[from]) return;
+    on.splice(to,0,on.splice(from,1)[0]);
+    data.c2s1.updOrder=[...on,...off].map(x=>x.k); setDirty(true); $('#updPrev').innerHTML=updPrevHTML();
   }
   function notesEditor(){
     const n=data.c2s1.notes, F=[{k:'label',l:'按鈕名稱'},{k:'sub',l:'按鈕說明',h:'選填，顯示在名稱下方'},{k:'icon',l:'圖示',t:'icon'},
@@ -711,7 +735,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
           ${field('c2s1notice',0,{k:'title',l:'卡片標題',h:'留空沿用標籤'},n.title)}${field('c2s1notice',0,{k:'subtitle',l:'卡片副標題',h:'選填，例如 維修時間 12/18 10:00–14:00（UTC+8）'},n.subtitle)}
           ${field('c2s1notice',0,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},n.cover)}
           ${mdEditor('c2s1notice',0,n.md,'網站上卡片內的樣子')}</div>`;})()}`,
-        upd:()=>head('UPDATE 更新重點','由上到下：三顆大按鈕、01–08 清單、完整更新公告。每個按鈕點開都是獨立卡片。','update')
+        upd:()=>head('UPDATE 更新重點','由上到下：三顆大按鈕、更新清單、完整更新公告。每個按鈕點開都是獨立卡片。','update')
           +sub('1. 三顆大按鈕')+`<div class="list">${C1FEAT.map((d,i)=>{const f=listOf('c2s1feat')[i];return `<details class="item" ${openSet.has(f)?'open':''} data-feat="${i}"><summary><span class="no">${String(i+1).padStart(2,'0')}</span><span class="ttl">${esc(f.label||d.label)}<small>${esc(f.en||d.en)} · #c2s1/${d.slug}</small></span></summary><div class="ibody"><div class="fields">
           ${field('c2s1feat',i,{k:'label',l:'按鈕名稱',h:'留空用預設：'+d.label},f.label)}${field('c2s1feat',i,{k:'en',l:'按鈕英文',h:'留空用預設：'+d.en},f.en)}
           ${field('c2s1feat',i,{k:'icon',l:'圖示',t:'icon'},f.icon||d.icon)}
@@ -719,8 +743,8 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
           ${field('c2s1feat',i,{k:'video',l:'卡片影片',t:'video',h:'選填，顯示在卡片最上方，點了才播放（有影片時封面圖會當作影片預覽畫面）',full:1},f.video)}
           ${field('c2s1feat',i,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},f.cover)}
           ${mdEditor('c2s1feat',i,f.md,'網站上卡片內的樣子')}</div></div></details>`;}).join('')}</div>`
-          +sub('2. 清單 01–08')+`<p class="desc" style="margin:0 0 10px">勾選要放進清單的公告段落，最多顯示 8 項。段落文字在下方「完整更新公告」修改。</p><div id="updPrev">${updPrevHTML()}</div>
-          <p class="desc" style="margin:16px 0 10px">自訂卡片：內容不在公告裡的項目，會排在清單最前面。</p>${(()=>{const arr=listOf('c2s1upx');return (arr.length?`<div class="list" data-listbox="c2s1upx">${arr.map((x,j)=>`<details class="item" data-obj="${j}" ${openSet.has(x)?'open':''}><summary><span class="no">${String(j+1).padStart(2,'0')}</span><span class="ttl">${esc(x.label||'（未命名）')}${x.slug?`<small>#c2s1/${esc(x.slug)}</small>`:''}</span>${itemOps('c2s1upx',j,arr.length)}</summary><div class="ibody"><div class="fields">
+          +sub('2. 更新清單')+`<p class="desc" style="margin:0 0 10px">拖曳或按箭頭調整順序，取消勾選就不顯示。公告段落的文字在下方「完整更新公告」修改。</p><div id="updPrev">${updPrevHTML()}</div>
+          <p class="desc" style="margin:16px 0 10px">自訂卡片的內容（不在公告裡的項目），順序在上面的清單調整：</p>${(()=>{const arr=listOf('c2s1upx');return (arr.length?`<div class="list" data-listbox="c2s1upx">${arr.map((x,j)=>`<details class="item" data-obj="${j}" ${openSet.has(x)?'open':''}><summary><span class="no">${String(j+1).padStart(2,'0')}</span><span class="ttl">${esc(x.label||'（未命名）')}${x.slug?`<small>#c2s1/${esc(x.slug)}</small>`:''}</span>${itemOps('c2s1upx',j,arr.length).replace(/<button[^>]*data-act="(?:up|down)"[\s\S]*?<\/button>/g,'')}</summary><div class="ibody"><div class="fields">
           ${field('c2s1upx',j,{k:'label',l:'清單上的名稱'},x.label)}${field('c2s1upx',j,{k:'slug',l:'專屬連結代號',h:'選填，英文小寫，例如 supply → #c2s1/supply 直接打開卡片'},x.slug)}
           ${field('c2s1upx',j,{k:'title',l:'卡片標題',h:'留空沿用清單上的名稱'},x.title)}${field('c2s1upx',j,{k:'subtitle',l:'卡片副標題',h:'選填'},x.subtitle)}
           ${field('c2s1upx',j,{k:'en',l:'卡片英文小標',h:'選填，例如 SUPPLY'},x.en)}
@@ -834,12 +858,19 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     setDirty(true);
     if(el.dataset.prev) mdPreview($(`#panel .md-prev[data-for="${CSS.escape(el.dataset.prev)}"]`),el.value);
     // 即時更新標題列
-    if(el.dataset.list==='c2s1notes'&&el.dataset.k==='md'&&$('#updPrev')) $('#updPrev').innerHTML=updPrevHTML();
+    if((el.dataset.list==='c2s1notes'&&el.dataset.k==='md'||el.dataset.list==='c2s1upx')&&$('#updPrev')) $('#updPrev').innerHTML=updPrevHTML();
     const item=el.closest('.item'); if(item&&!item.dataset.sec){ const t=item.querySelector('.ttl'); const keys=['c2s1upx','c2s1feat','c2s1acts'].includes(el.dataset.list)?['label']:['title','name','label']; const tk=keys.find(k=>k in obj); if(t && tk){ t.firstChild.textContent = obj[tk]||'（未命名）'; } }
     if(el.dataset.list==='cats'){ const b=panel.querySelector(`[data-cat="${el.dataset.i}"]`); if(b) b.firstChild.textContent=el.value||'（未命名）'; }
     if(el.dataset.k==='url'){ el.classList.toggle('bad', !!el.value && !/^(https?:\/\/|#|scroll:|mailto:)/.test(el.value)); }
   });
   panel.addEventListener('change',e=>{ if(e.target.closest('.img-field')) render(); });
+  // 更新清單拖曳排序
+  let updDrag=-1;
+  const updRow=e=>e.target.closest?.('#updPrev [data-updi]');
+  panel.addEventListener('dragstart',e=>{ const r=updRow(e); if(!r) return; updDrag=+r.dataset.updi; e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',''); r.classList.add('drag'); });
+  panel.addEventListener('dragover',e=>{ if(updDrag<0) return; const r=updRow(e); panel.querySelectorAll('.upd-pick .over').forEach(x=>x!==r&&x.classList.remove('over')); if(r){ e.preventDefault(); r.classList.add('over'); } });
+  panel.addEventListener('drop',e=>{ const r=updRow(e); if(updDrag<0||!r) return; e.preventDefault(); updMove(updDrag,+r.dataset.updi); });
+  panel.addEventListener('dragend',()=>{ updDrag=-1; panel.querySelectorAll('.upd-pick .drag,.upd-pick .over').forEach(x=>x.classList.remove('drag','over')); });
   let fpDrag=null;
   const fpAt=(pick,e)=>{ const r=pick.querySelector('img').getBoundingClientRect(); setPos(pick.closest('.fp'),(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100); };
   panel.addEventListener('pointerdown',e=>{ const pick=e.target.closest('.fp-pick'); if(!pick||e.button>0) return; e.preventDefault(); fpDrag=pick; pick.setPointerCapture(e.pointerId); pick.focus(); fpAt(pick,e); });
@@ -860,6 +891,9 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     d.open?openSet.add(obj):openSet.delete(obj);
   },true);
   panel.addEventListener('click',e=>{
+    const mv=e.target.closest('[data-updmv]');
+    if(mv){ const i=+mv.closest('[data-updi]').dataset.updi, d=+mv.dataset.updmv; updMove(i,i+d);
+      const row=$(`#updPrev [data-updi="${i+d}"]`); (row?.querySelector(`[data-updmv="${d}"]:not(:disabled)`)||row?.querySelector('[data-updmv]:not(:disabled)'))?.focus(); return; }
     const sb=e.target.closest('[data-c2sub]'); if(sb){ c2Sub=sb.dataset.c2sub; return render(); }
     const cb=e.target.closest('[data-cat]'); if(cb){ catIdx=+cb.dataset.cat; return render(); }
     const b=e.target.closest('[data-act]'); if(!b) return;
