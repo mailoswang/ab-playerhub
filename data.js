@@ -228,6 +228,17 @@ window.SITE_DATA = {
       "name": "活動",
       "posts": [
         {
+          "title": " 「急襲·戰術手套」「冬日·特種手套」和「蒼白之觸」現已限時回歸！",
+          "sub": " 「急襲·戰術手套」「冬日·特種手套」和「蒼白之觸」現已限時回歸！\n\n下一場行動，你想戴哪雙手套？\n從配裝畫面到每一次換彈，替你最常用的那把槍配雙新手套吧。\n回歸期間，前往 BUFFBUFF，直接選購喜歡的手套外觀吧！\n購買連結：\nhttps://buffbuff.com/top-up/arena-breakout?utm_source=abmoft020tw&utm_content=abmoft020tw",
+          "date": "2026.12.18",
+          "ratio": "16:9",
+          "img": "images/20261218-184130-TW.webp",
+          "action": "link",
+          "cta": "BUY NOW",
+          "url": "https://buffbuff.com/top-up/arena-breakout?utm_source=abmoft020tw&utm_content=abmoft020tw",
+          "zoom": ""
+        },
+        {
           "title": "審判日 12 月 15 日降臨｜Arena Breakout ×《魔鬼終結者2》聯動預告",
           "sub": "ArenaBreakout ×《#魔鬼終結者2：審判日》聯動將於 12 月 15 日登場，推出專屬軍需補給抽獎！\n登入並參賽對局，即可獲得免費60抽！\n熟悉的面孔，傳奇的台詞，令你難忘的回歸。\n『我會回來的』",
           "date": "2026.12.11",
