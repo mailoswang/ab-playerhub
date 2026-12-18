@@ -14,7 +14,7 @@
 <meta property="og:title" content="暗區指南針｜暗區突圍玩家社群入口">
 <meta property="og:description" content="社群工具、體驗服情報、新賽季導覽、夥伴招募，一站直達。撤離之前，先找方向。">
 <meta property="og:url" content="https://ab-playerhub.online/">
-<meta property="og:image" content="https://ab-playerhub.online/og-image.jpg?v=2">
+<meta property="og:image" content="https://ab-playerhub.online/og-image.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
@@ -78,7 +78,15 @@ header{position:sticky;top:0;z-index:50;height:var(--top);background:linear-grad
 .logo{display:flex;align-items:center;gap:12px;flex:none}
 .logo svg{width:40px;height:40px;flex:none}
 .logo b{display:block;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:21px;line-height:1.1;letter-spacing:.06em}
-.logo small{display:block;font-family:var(--fd);font-size:11px;letter-spacing:.22em;color:var(--txt3)}
+/* 標準字（#wordmark，原稿在 images/logo-wordmark.svg）：跟著文字顏色；.wm-t 給讀屏與搜尋引擎 */
+svg.wm,.logo svg.wm,.c1n-logo svg.wm{display:block;width:auto;aspect-ratio:1999/512;height:24px;flex:none}
+.wm-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.logo b,.c1n-logo b{position:relative}
+.c1n-logo svg.wm{height:20px}
+/* 完整 logo（#logofull，原稿 images/logo-full.svg）：只用在空間夠的大標題與開場；其他地方用純標準字 */
+svg.lf,.bt svg.lf{display:block;width:100%;height:auto;aspect-ratio:1999/1012;overflow:visible}
+.hero>#embers,.hero>.hero-in{grid-area:1/1} /* 同一格，標題才會跟後面的羅盤同圓心 */
+.hero .hero-in h1{width:min(clamp(300px,30vw,430px),max(250px,calc((34svh - 72px)*1.975)),100%);margin-block:0}
 .logo .div{width:1px;height:32px;background:var(--line3);margin:0 2px}
 .logo .game-logo{height:36px;width:auto;flex:none}
 @media(max-width:560px){.logo{gap:9px}.logo .game-logo{height:26px}}
@@ -124,7 +132,7 @@ header .bar{gap:18px}nav.top{gap:2px}nav.top a{padding:0 12px;white-space:nowrap
 .role .act .btn{width:100%}
 .role .act .tbd{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px dashed var(--line3);color:var(--txt3);font-size:15px}
 .roles-empty{padding:48px;text-align:center;color:var(--txt3);border:1px dashed var(--line2)}
-@media(max-width:560px){:root{--wrap:calc(100% - 32px);--top:64px}.logo .div,.logo small{display:none}.logo svg{width:34px;height:34px}}
+@media(max-width:560px){:root{--wrap:calc(100% - 32px);--top:64px}.logo .div{display:none}.logo svg{width:34px;height:34px}}
 
 /* ===== 主視覺 ===== */
 /* 首屏：主視覺 2/3 + 快速入口 1/3 */
@@ -141,9 +149,6 @@ header .bar{gap:18px}nav.top{gap:2px}nav.top a{padding:0 12px;white-space:nowrap
 .hero-in{padding:12px 0;width:min(880px,calc(100% - 32px))}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;background:var(--or-d);border:1px solid var(--or-edge);color:#fff;font-weight:700;font-size:15px;letter-spacing:.04em}
 .hero h1{margin:18px 0 6px;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(34px,5.6vw,68px);line-height:1;letter-spacing:.08em;text-shadow:0 6px 30px rgba(0,0,0,.6)}
-.hero .slogan{display:inline-flex;align-items:center;gap:12px;margin:10px 0 0;font-family:var(--fd);font-size:clamp(15px,1.8vw,20px);letter-spacing:.2em;color:#e9ecee}
-.hero .slogan::before,.hero .slogan::after{content:"";width:8px;height:30px;border:1.5px solid var(--txt2)}
-.hero .slogan::before{border-right:0}.hero .slogan::after{border-left:0}
 .hero p.lead{margin:0 auto;max-width:34em;color:#cfd4d8;font-size:17px;text-wrap:balance}
 
 /* 快速入口（首屏下方 1/3） */
@@ -603,7 +608,6 @@ html.on-c2s1 header,html.on-c2s1 .drawer{display:none}
 .c1n-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
 .c1n-logo svg{width:32px;height:32px;flex:none}
 .c1n-logo b{display:block;font-weight:900;font-size:16px;letter-spacing:.06em}
-.c1n-logo small{display:block;font-family:var(--fd);font-size:10px;letter-spacing:.2em;color:var(--txt3)}
 .c1n-x{display:grid;place-items:center;width:34px;height:34px;background:none;border:1px solid var(--line2);color:var(--txt2);cursor:pointer;transition:border-color .2s,color .2s}
 .c1n-x:hover{border-color:var(--or);color:#fff}
 .c1n-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
@@ -968,11 +972,8 @@ footer ul a:hover{color:var(--or2)}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes scanX{0%{left:0;opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
 @keyframes flick{0%{opacity:0;transform:scaleY(0)}12%{opacity:1;transform:scaleY(1)}22%{opacity:.1}34%{opacity:.9}46%{opacity:.2}60%,100%{opacity:.55;transform:scaleY(1)}}
-@keyframes dialIn{from{opacity:0;transform:scale(.82) rotate(-28deg)}to{opacity:1;transform:none}}
+@keyframes dialIn{0%{opacity:0;transform:scale(0)}25%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(4.5);opacity:0}}
-@keyframes slOpen{0%,35%{clip-path:inset(0 50% 0 50%)}100%{clip-path:inset(0 0 0 0)}}
-@keyframes brkOpenL{0%{opacity:0;transform:translateX(var(--half,0px)) scaleY(0)}15%{opacity:1}35%{transform:translateX(var(--half,0px)) scaleY(1)}100%{opacity:1;transform:none}}
-@keyframes brkOpenR{0%{opacity:0;transform:translateX(calc(var(--half,0px) * -1)) scaleY(0)}15%{opacity:1}35%{transform:translateX(calc(var(--half,0px) * -1)) scaleY(1)}100%{opacity:1;transform:none}}
 @keyframes spaceIn{from{opacity:0;letter-spacing:.7em}to{opacity:1;letter-spacing:.2em}}
 @keyframes breath{0%{transform:scale(1)}30%{transform:scale(.9)}65%{transform:scale(1.08)}100%{transform:scale(1)}}
 @keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -984,8 +985,11 @@ footer ul a:hover{color:var(--or2)}
 #boot::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px}
 #boot.out{clip-path:inset(0 0 100% 0)}
 .bt{position:relative;display:grid;justify-items:center;gap:14px;text-align:center}
-.bt svg{width:96px;height:96px}
-.bt .needle{transform-box:view-box;transform-origin:50% 50%;animation:needle 1.25s cubic-bezier(.2,.7,.3,1) both}
+.bt svg.lf{width:min(320px,74vw);margin-bottom:14px}
+.bt .needle{transform-origin:1000px 256px;animation:needle 1.25s cubic-bezier(.2,.7,.3,1) both}
+/* 外圈的缺口跟指針同一組一起轉；指針停下的位置，底下的刻度淡出 */
+.bt .tk{opacity:0;animation:tkOut 1.25s linear both}
+@keyframes tkOut{0%,80%{opacity:1}100%{opacity:0}}
 @keyframes needle{0%{transform:rotate(-220deg)}70%{transform:rotate(380deg)}85%{transform:rotate(348deg)}100%{transform:rotate(360deg)}}
 .bt b{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:26px;letter-spacing:.2em;animation:spaceIn .9s var(--ease) both}
 .bt small{font-family:var(--fd);font-size:12px;letter-spacing:.3em;color:var(--txt3)}
@@ -1026,14 +1030,12 @@ footer ul a:hover{color:var(--or2)}
 @keyframes kvIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
 .hero.has-media .kv{opacity:.35}
 .hero-in{position:relative}
-.hero .dial{transform-box:view-box;transform-origin:50% 50%;animation:dialIn 1.8s var(--ease) both}
+/* 從圓心打開：用 fill-box（外圈 r=360 左右上下對稱，中心就是圓心）；view-box 的 50% 會落在右下角 */
+.hero .dial{transform-box:fill-box;transform-origin:50% 50%;animation:dialIn 1.3s var(--ease) .4s both}
 .hero .ping{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out infinite}
 .hero .chip{animation:clipIn .6s cubic-bezier(.7,0,.2,1) .15s both}
 .hero h1{position:relative;width:fit-content;margin-inline:auto;animation:clipIn 1s cubic-bezier(.7,0,.2,1) .35s both}
 .hero h1::after{content:"";position:absolute;top:-6%;bottom:-6%;left:0;width:3px;background:var(--or2);box-shadow:0 0 14px 2px var(--or2);opacity:0;animation:scanX 1s cubic-bezier(.7,0,.2,1) .35s both}
-.hero .slogan .sl-t{animation:slOpen 1.1s cubic-bezier(.7,0,.2,1) .9s both}
-.hero .slogan::before{animation:brkOpenL 1.1s cubic-bezier(.7,0,.2,1) .9s both}
-.hero .slogan::after{animation:brkOpenR 1.1s cubic-bezier(.7,0,.2,1) .9s both}
 .hero p.lead{animation:fadeUp .8s var(--ease) 1.2s both}
 .hl{position:absolute;top:8%;bottom:8%;width:1px;background:linear-gradient(180deg,transparent,var(--or2) 30%,var(--or2) 70%,transparent);transform-origin:top;animation:flick 1.6s linear .5s both;pointer-events:none}
 .hl::before,.hl::after{content:"";position:absolute;left:-3px;width:7px;height:1px;background:var(--or2)}
@@ -1215,8 +1217,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 <body>
 <script src="icons.js"></script>
 <div id="boot" aria-hidden="true"><div class="bt">
-  <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17.5" fill="none" stroke="#f5f5f5" stroke-width="1.2"/><circle cx="20" cy="20" r="13.5" fill="none" stroke="#f5f5f5" stroke-opacity=".3" stroke-dasharray="1.5 2.5"/><g class="needle"><path d="M20 5.5 24.5 20 20 34.5 15.5 20Z" fill="#2a2e35" stroke="#f5f5f5" stroke-width=".6"/><path d="M20 5.5 24.5 20h-9Z" fill="#e26103"/></g><circle cx="20" cy="20" r="2" fill="#0b0c0e" stroke="#f5f5f5" stroke-width=".8"/></svg>
-  <b>暗區指南針</b>
+  <svg class="lf" viewBox="0 -250 1999 1012"><clipPath id="btClip"><path d="M-200 -400H2200V-36H-200ZM-200 548H2200V900H-200Z"/></clipPath><path fill="currentColor" d="M1054.2 -186.7L1062.2 -185.7L1059 -161.9L1051.1 -162.9ZM1111.6 -175.8L1119.3 -173.8L1113.1 -150.6L1105.4 -152.7ZM1167 -157.6L1174.4 -154.5L1165.2 -132.3L1157.8 -135.4ZM1312.5 -62.2L1318.2 -56.5L1301.2 -39.6L1295.6 -45.2ZM1318.2 568.5L1312.5 574.2L1295.6 557.2L1301.2 551.6ZM1274.7 607.4L1268.3 612.3L1253.7 593.2L1260.1 588.4ZM1229.9 638.2L1216.1 646.2L1193.1 606.4L1206.9 598.4ZM1174.4 666.5L1167 669.6L1157.8 647.4L1165.2 644.3ZM1119.3 685.8L1111.6 687.8L1105.4 664.7L1113.1 662.6ZM1062.2 697.7L1054.2 698.7L1051.1 674.9L1059 673.9ZM1008 702L992 702L992 656L1008 656ZM945.8 698.7L937.8 697.7L941 673.9L948.9 674.9ZM888.4 687.8L880.7 685.8L886.9 662.6L894.6 664.7ZM833 669.6L825.6 666.5L834.8 644.3L842.2 647.4ZM687.5 574.2L681.8 568.5L698.8 551.6L704.4 557.2ZM681.8 -56.5L687.5 -62.2L704.4 -45.2L698.8 -39.6ZM725.3 -95.4L731.7 -100.3L746.3 -81.2L739.9 -76.4ZM770.1 -126.2L783.9 -134.2L806.9 -94.4L793.1 -86.4ZM825.6 -154.5L833 -157.6L842.2 -135.4L834.8 -132.3ZM880.7 -173.8L888.4 -175.8L894.6 -152.7L886.9 -150.6ZM937.8 -185.7L945.8 -186.7L948.9 -162.9L941 -161.9Z"/><path class="tk" fill="currentColor" d="M1216.1 -134.2L1229.9 -126.2L1206.9 -86.4L1193.1 -94.4ZM1268.3 -100.3L1274.7 -95.4L1260.1 -76.4L1253.7 -81.2ZM783.9 646.2L770.1 638.2L793.1 598.4L806.9 606.4ZM731.7 612.3L725.3 607.4L739.9 588.4L746.3 593.2Z"/><path fill="#f26a0a" d="M1000 -196L1030 -136H970Z"/><g clip-path="url(#btClip)"><g class="needle"><path fill="currentColor" d="M1294 -152.1A503 503 0 0 1 762.1 699.2L785.6 673.1A469 469 0 0 0 1280.9 -119.6ZM706 664.1A503 503 0 0 1 1237.9 -187.2L1214.4 -161.1A469 469 0 0 0 719.1 631.6Z"/><path fill="#f26a0a" d="M1310 -240.1L911.8 200.9L1000 256Z"/><path fill="#b1500f" d="M1310 -240.1L1088.2 311.1L1000 256Z"/><path fill="currentColor" d="M690 752.1L1088.2 311.1L1000 256Z"/><path fill="#9b9b9b" d="M690 752.1L911.8 200.9L1000 256Z"/></g></g><use href="#wordmark" width="1999" height="512"/></svg>
   <div class="bar"><i id="btBar"></i></div>
   <small>CALIBRATING <span id="btPct">000</span>%</small>
 </div></div>
@@ -1225,6 +1226,8 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 <!-- 共用圖示 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <symbol id="logofull" viewBox="0 -250 1999 1012"><path fill="currentColor" d="M590.4 -36A503 503 0 0 1 1237.9 -187.2L1214.4 -161.1A469 469 0 0 0 633 -36ZM1409.6 548A503 503 0 0 1 762.1 699.2L785.6 673.1A469 469 0 0 0 1367 548ZM1294 -152.1A503 503 0 0 1 1409.6 -36L1367 -36A469 469 0 0 0 1280.9 -119.6ZM706 664.1A503 503 0 0 1 590.4 548L633 548A469 469 0 0 0 719.1 631.6ZM1054.2 -186.7L1062.2 -185.7L1059 -161.9L1051.1 -162.9ZM1111.6 -175.8L1119.3 -173.8L1113.1 -150.6L1105.4 -152.7ZM1167 -157.6L1174.4 -154.5L1165.2 -132.3L1157.8 -135.4ZM1312.5 -62.2L1318.2 -56.5L1301.2 -39.6L1295.6 -45.2ZM1318.2 568.5L1312.5 574.2L1295.6 557.2L1301.2 551.6ZM1274.7 607.4L1268.3 612.3L1253.7 593.2L1260.1 588.4ZM1229.9 638.2L1216.1 646.2L1193.1 606.4L1206.9 598.4ZM1174.4 666.5L1167 669.6L1157.8 647.4L1165.2 644.3ZM1119.3 685.8L1111.6 687.8L1105.4 664.7L1113.1 662.6ZM1062.2 697.7L1054.2 698.7L1051.1 674.9L1059 673.9ZM1008 702L992 702L992 656L1008 656ZM945.8 698.7L937.8 697.7L941 673.9L948.9 674.9ZM888.4 687.8L880.7 685.8L886.9 662.6L894.6 664.7ZM833 669.6L825.6 666.5L834.8 644.3L842.2 647.4ZM687.5 574.2L681.8 568.5L698.8 551.6L704.4 557.2ZM681.8 -56.5L687.5 -62.2L704.4 -45.2L698.8 -39.6ZM725.3 -95.4L731.7 -100.3L746.3 -81.2L739.9 -76.4ZM770.1 -126.2L783.9 -134.2L806.9 -94.4L793.1 -86.4ZM825.6 -154.5L833 -157.6L842.2 -135.4L834.8 -132.3ZM880.7 -173.8L888.4 -175.8L894.6 -152.7L886.9 -150.6ZM937.8 -185.7L945.8 -186.7L948.9 -162.9L941 -161.9Z"/><path fill="#f26a0a" d="M1000 -196L1030 -136H970Z"/><path fill="#f26a0a" d="M1182.5 -36L1310 -240.1L1125.7 -36Z"/><path fill="#b1500f" d="M1182.5 -36L1310 -240.1L1227.9 -36Z"/><path fill="currentColor" d="M817.5 548L690 752.1L874.3 548Z"/><path fill="currentColor" fill-opacity=".62" d="M817.5 548L690 752.1L772.1 548Z"/><use href="#wordmark" width="1999" height="512"/></symbol>
+    <symbol id="wordmark" viewBox="0 0 1999 512"><path fill="currentColor" fill-rule="evenodd" d="M146 21H219L214 0H281L287 21H358V87H146ZM0 0H129V512H0ZM412 0H774V76H476V438H774V512H412ZM852 0H919V67H944V143H919V235L944 231V312L919 316V512H821V436H852V328L821 332V251L852 247V143H821V67H852ZM960 0H1026V29L1176 5V75L1026 98V143H1182V212H960ZM1228 24H1375V0H1445V24H1590V85H1445V116H1586V512H1484V442H1518V186H1302V512H1234V116H1375V85H1228ZM1693 0H1756Q1779 46 1821 85L1796 154L1787 147V194H1750V229H1801V296H1750V423L1808 415V484L1638 512L1632 440L1694 431V296H1639V229H1694V194H1658V159L1641 173L1629 92Q1669 56 1693 0ZM1869 0H1935V163H1999V243H1935V512H1869V243H1809V163H1869ZM1726 66Q1708 101 1686 128H1771Q1744 99 1726 66ZM51 71V223L77 215V71ZM518 97H737V234H518ZM169 102H224L236 161H270L282 102H338L327 161H363V226H141V161H179ZM577 146V186H678V146ZM1327 197H1387L1400 252H1423L1437 197H1496L1485 252H1500V318H1443V353H1504V421H1443V512H1379V421H1312V353H1379V318H1316V252H1338ZM962 233H1179V512H962ZM150 251H356V512H150ZM495 257H618V416H495ZM637 257H761V416H637ZM51 293V443H77V286ZM1025 301V344L1113 335V301ZM541 309V365H572V309ZM684 309V365H714V309ZM1770 314L1808 324Q1801 366 1792 405L1754 395ZM207 315V355L298 347V315ZM1634 325L1674 316Q1683 360 1687 406L1648 417Q1644 369 1634 325ZM1025 407V446H1113V399ZM207 414V451H298V407Z"/></symbol>
     <symbol id="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17.5" fill="none" stroke="#f5f5f5" stroke-width="1.5"/><circle cx="20" cy="20" r="13.5" fill="none" stroke="#f5f5f5" stroke-opacity=".3" stroke-dasharray="1.5 2.5"/><path d="M20 5.5 24.5 20 20 34.5 15.5 20Z" fill="#2a2e35" stroke="#f5f5f5" stroke-width=".8"/><path d="M20 5.5 24.5 20h-9Z" fill="#e26103"/><circle cx="20" cy="20" r="2.2" fill="#0b0c0e" stroke="#f5f5f5" stroke-width="1"/></symbol>
   </defs>
 </svg>
@@ -1235,7 +1238,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     <a class="logo" href="#home" aria-label="暗區指南針 首頁">
       <svg aria-hidden="true"><use href="#logo"/></svg>
       <span class="div" aria-hidden="true"></span>
-      <span><b>暗區指南針</b><small>ARENA BREAKOUT HUB</small></span>
+      <span><b><svg class="wm" viewBox="0 0 1999 512" aria-hidden="true"><use href="#wordmark"/></svg><span class="wm-t">暗區指南針</span></b></span>
       <span class="div" aria-hidden="true"></span>
       <img class="game-logo" src="images/logo-ab-c2s0.png" width="380" height="100" alt="Arena Breakout Chapter 2 Season 0">
     </a>
@@ -1318,15 +1321,11 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
         <circle r="360" fill="none" stroke="#f5f5f5" stroke-opacity=".08"/>
         <circle r="300" fill="none" stroke="#f5f5f5" stroke-opacity=".28" stroke-width="1.5"/>
         <circle r="225" fill="none" stroke="#ff733a" stroke-opacity=".4" stroke-dasharray="3 9"/>
-        <circle r="150" fill="none" stroke="#f5f5f5" stroke-opacity=".18"/>
-        <circle r="75" fill="none" stroke="#f5f5f5" stroke-opacity=".18"/>
         <g id="ticks" stroke="#f5f5f5" stroke-opacity=".45"></g>
-        <path d="M0 -300 0 300M-300 0 300 0M-212 -212 212 212M-212 212 212 -212" stroke="#f5f5f5" stroke-opacity=".06"/>
-        <g font-family="Oswald" font-size="24" fill="#f5f5f5" fill-opacity=".4" text-anchor="middle"><text y="-322">N</text><text y="340">S</text><text x="332" y="8">E</text><text x="-332" y="8">W</text></g>
+        <g font-family="Oswald" font-size="24" fill="#f5f5f5" fill-opacity=".4" text-anchor="middle"><text y="-322">N</text><text y="340">S</text></g>
         <g class="spin">
           <circle r="300" fill="none" stroke="none"/>
           <path d="M0 0 L300 0 A300 300 0 0 0 150 -259.8Z" fill="url(#sweep2)"/>
-          <path d="M0 0 L300 0" stroke="#ff8a4f" stroke-opacity=".95" stroke-width="2.5" style="filter:drop-shadow(0 0 6px #ff733a)"/>
         </g>
         <g fill="#ff733a">
           <circle class="blip" cx="170" cy="-120" r="5" style="--d:.4s"/>
@@ -1334,17 +1333,13 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
           <circle class="blip" cx="60" cy="190" r="3.5" style="--d:3.6s"/>
           <circle class="blip" cx="-200" cy="-150" r="3.5" style="--d:4.8s"/>
         </g>
-        <circle class="ping" cx="170" cy="-120" r="5" fill="none" stroke="#ff733a"/>
-        <path d="M160 -130h20v20h-20z" fill="none" stroke="#ff733a" stroke-opacity=".75"/>
-        <text x="190" y="-134" font-family="Oswald" font-size="15" fill="#ff733a" fill-opacity=".85" letter-spacing="2">EXTRACT</text>
       </g>
     </svg>
     <div id="embers" aria-hidden="true"></div>
 
     <div class="hero-in">
       <span class="hl l" aria-hidden="true"></span><span class="hl r" aria-hidden="true"></span>
-      <h1>暗區指南針</h1>
-      <div class="slogan"><span class="sl-t">撤離之前，先找方向</span></div>
+      <h1><svg class="lf" viewBox="0 0 1999 1012" aria-hidden="true"><use href="#logofull"/></svg><span class="wm-t">暗區指南針</span></h1>
     </div>
   </div>
 
@@ -1477,7 +1472,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 </div>
 <nav class="c1-nav" id="c1Nav" aria-label="C2S1 頁面導航" hidden><div class="c1n-in">
   <div class="c1n-head">
-    <a class="c1n-logo" href="#home"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>暗區指南針</b><small>ARENA BREAKOUT HUB</small></span></a>
+    <a class="c1n-logo" href="#home"><svg aria-hidden="true"><use href="#logo"/></svg><span><b><svg class="wm" viewBox="0 0 1999 512" aria-hidden="true"><use href="#wordmark"/></svg><span class="wm-t">暗區指南針</span></b></span></a>
     <button type="button" class="c1n-x" id="c1NavClose" aria-label="關閉選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="c1n-kick"><span>NAVIGATION</span><i aria-hidden="true"></i><span>GUNGNIR · C2S1</span></div>
@@ -1644,7 +1639,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <a class="logo" href="#home"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>暗區指南針</b><small>ARENA BREAKOUT HUB</small></span></a>
+        <a class="logo" href="#home"><svg aria-hidden="true"><use href="#logo"/></svg><span><b><svg class="wm" viewBox="0 0 1999 512" aria-hidden="true"><use href="#wordmark"/></svg><span class="wm-t">暗區指南針</span></b></span></a>
         <p style="color:var(--txt3);font-size:15px;margin:14px 0 0;max-width:24em">由玩家維護的暗區突圍社群入口網站，收錄攻略、工具與社群內容。</p>
       </div>
       <div><h2>SITE</h2><ul><li><a href="#home">首頁</a></li><li><a href="#c2s1">C2S1 體驗服專區</a></li><li><a href="#c2s0">C2S0 新賽季</a></li><!-- 資料庫先隱藏 <li><a href="#db">暗區資料庫</a></li> --><li><a href="#tools">工具</a></li><!-- 暗區指揮官先隱藏 <li><a href="#commander">暗區指揮官</a></li> --><li><a href="#join">加入我們</a></li><li><a href="#contact">聯絡我們</a></li></ul></div>
@@ -2446,7 +2441,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     if(top && !inDb) window.scrollTo(0,0);
     closeDrawer(); if(window.c1NavClose) c1NavClose();
     if(routed && !REDUCED && !inDb){ const sb=$('#scanbar'); sb.classList.remove('run'); void sb.offsetWidth; sb.classList.add('run'); }
-    routed=true; moveInd(); setHalf(); foldHL();
+    routed=true; moveInd(); foldHL();
     if(p==='db' && window.DBPage) DBPage.show();
     if(p==='c2s1' && lastRouteP!=='c2s1') playC1Intro();
     if(p==='c2s1'){ fitC1Title(); c1Font().then(fitC1Title); }
@@ -2588,16 +2583,6 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   }
 
   // ================= 動畫 =================
-  // 標語括號：起點設在文字正中央（括號中心到文字中心的距離）
-  function setHalf(){
-    const slg=$('.hero .slogan'), t=slg && slg.querySelector('.sl-t');
-    if(!t || !t.offsetWidth) return;
-    const gap=parseFloat(getComputedStyle(slg).columnGap)||14;
-    slg.style.setProperty('--half', (t.offsetWidth/2 + gap + 4).toFixed(1)+'px');
-  }
-  setHalf();
-  if(document.fonts) document.fonts.ready.then(setHalf);
-  addEventListener('resize',setHalf);
   addEventListener('resize',foldHL);
   if(document.fonts) document.fonts.ready.then(foldHL);
   // 導覽括號：滑到哪個項目就移過去，離開時回到目前頁面
