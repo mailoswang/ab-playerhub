@@ -96,6 +96,11 @@ input.bad{border-color:var(--red)}
 .cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .cats button{min-height:38px;padding:0 14px;background:var(--panel2);border:1px solid var(--line2);cursor:pointer;font-weight:700;color:var(--txt2)}
 .cats button[aria-pressed=true]{background:var(--or);border-color:var(--or-edge);color:#fff}
+.c2-sub{margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line2)}
+.c2-h{font-size:16px;margin:28px 0 10px;padding-left:10px;border-left:3px solid var(--or)}
+.upd-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding:6px 12px;background:var(--bg2);border:1px solid var(--line2)}
+.upd-pick b{font-family:var(--fd);color:var(--or2);width:22px;flex:none}.upd-pick em{font-style:normal;color:var(--txt3);font-size:12px}
+@media(max-width:700px){.upd-pick{grid-template-columns:minmax(0,1fr)}}
 .cats button sup{font-family:var(--fd);font-weight:400;margin-left:3px}
 .catbar{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;padding:12px;background:var(--bg2);border:1px solid var(--line);margin-bottom:16px}
 .catbar label{flex:1;min-width:160px}
@@ -230,7 +235,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
 <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 
 <script src="data.js"></script>
-<script src="md.js"></script>
+<script src="md.js?v=2"></script>
 <script>
 {
   // ================= 設定 =================
@@ -282,6 +287,8 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   let data = normalize(clone(window.SITE_DATA || {}));
   let sha = null, dirty = false, tab = 'content', catIdx = 0;
   const openSet = new WeakSet();
+  const openSecs = new Set();   // C2S1 分頁裡展開中的區塊
+  let c2Sub = 'hero';           // C2S1 目前的小分頁
   let cfg = {owner:'',repo:'',branch:'main',path:'data.js',preview:'',remember:false};
   let token = '';
 
@@ -315,6 +322,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     if(id==='tp-hl') return data.toolsPage.highlights;
     if(id==='tp-tl') return data.toolsPage.timeline;
     if(id==='c2s1obj') return [data.c2s1];
+    if(id==='c2s1help'){ const c=data.c2s1; if(!Array.isArray(c.help)) c.help=[]; while(c.help.length<3) c.help.push({}); return c.help; }
     if(id==='c2s1hg'){ const c=data.c2s1; if(!c.helpGuide||typeof c.helpGuide!=='object') c.helpGuide={}; return [c.helpGuide]; }
     if(id==='c2s1fb'){ const c=data.c2s1; if(!c.feedback||typeof c.feedback!=='object') c.feedback={}; return [c.feedback]; }
     if(id==='c2s1upx'){ const c=data.c2s1; if(!Array.isArray(c.updExtra)) c.updExtra=[]; return c.updExtra; }
@@ -589,6 +597,15 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   }
   // 編輯器畫好之後補上預覽內容
   function fillPreviews(){ document.querySelectorAll('#panel .md-src[data-prev]').forEach(ta=>mdPreview($(`#panel .md-prev[data-for="${CSS.escape(ta.dataset.prev)}"]`),ta.value)); }
+  // 清單 01–08：列出公告段落，可勾選是否放進清單，並標出實際的編號
+  function updPrevHTML(){
+    const c=data.c2s1, sq=t=>String(t).replace(/\s+/g,''), hide=String(c.updHide||'').split('\n').map(sq).filter(Boolean);
+    let n=listOf('c2s1upx').filter(x=>x.label&&((x.md||'').trim()||x.cover||x.video)).length;
+    const secs=window.MD?MD.sections(c.notes.md||'').filter(x=>x.title):[];
+    if(!secs.length) return '<div class="empty">公告裡還沒有段落標題（## 標題）</div>';
+    return `<div class="upd-pick">${secs.map(x=>{ const on=!hide.some(k=>sq(x.title).includes(k)), no=on?++n:0;
+      return `<label class="check"><input type="checkbox" data-updsec="${esc(x.title)}" ${on?'checked':''}><b>${on&&no<=8?String(no).padStart(2,'0'):'–'}</b><span>${esc(x.title)}${on&&no>8?' <em>超過 8 項，不會顯示</em>':''}</span></label>`; }).join('')}</div>`;
+  }
   function notesEditor(){
     const n=data.c2s1.notes, F=[{k:'label',l:'按鈕名稱'},{k:'sub',l:'按鈕說明',h:'選填，顯示在名稱下方'},{k:'icon',l:'圖示',t:'icon'},
       {k:'style',l:'按鈕樣式',t:'select',opts:{dark:'深色（預設）',pri:'橘色（醒目）',line:'橘色外框'}},
@@ -666,66 +683,69 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       P.innerHTML = `<h2>社群頻道</h2><p class="desc">首頁「社群營地」、聯絡我們頁與頁尾共用。</p>`+renderList('channels',{addLabel:'新增頻道',titleKey:'name',subKey:'sub'});
     }
     else if(tab==='c2s1'){
-      const c=data.c2s1;
-      P.innerHTML = `<h2>C2S1 體驗服專區</h2><p class="desc">「C2S1 體驗服專區」特設頁面：最上方是全螢幕主視覺（背景影片＋標題＋按鈕）、標題下方的按鈕、體驗服時程、情報卡片（卡片欄位與內容中心相同）。時程沒有項目時整個區塊會隱藏。</p>
-        <div class="fields" style="margin-bottom:24px">
+      const c=data.c2s1, nt=listOf('c2s1notice')[0], noticeOn=nt.on!==false&&!!(nt.text||'').trim();
+      // 依網頁由上到下的順序分成小分頁，一次只顯示一區
+      const SUB=[['hero','主視覺'],['dl','下載按鈕'],['notice','橫幅通知',noticeOn?'顯示中':'隱藏'],['upd','UPDATE'],['mode','模式輪轉'],['fb','意見回饋'],['help','協助'],['tl','時程',c.timeline.length],['brief','情報卡片',c.posts.length]];
+      if(!SUB.some(x=>x[0]===c2Sub)) c2Sub='hero';
+      const head=(t,desc,hash)=>`<h2 style="font-size:19px;margin:0 0 4px">${t}</h2><p class="desc" style="margin:0 0 14px">${desc}${hash?` <button type="button" class="btn sm" data-act="copynotes" data-v="${esc(new URL('./#c2s1/'+hash,location.href).href)}" style="margin-left:4px">複製直達連結</button>`:''}</p>`;
+      const sub=t=>`<h3 class="c2-h">${t}</h3>`;
+      const fold=(key,t,small,body)=>`<details class="item" data-sec="${key}" ${openSecs.has(key)?'open':''}><summary><span class="ttl">${t}<small>${small}</small></span></summary><div class="ibody">${body}</div></details>`;
+      const VIEW={
+        hero:()=>head('主視覺','頁面最上方的全螢幕畫面：標題、背景影片與預告片。')+`<div class="fields" style="margin-bottom:14px">
           <label class="f">頁面標題<input type="text" data-c2s1="title" value="${esc(c.title)}" placeholder="C2S1 體驗服專區"></label>
           <label class="f">標題上方小字 <em>例如 C2S1 // GUNGNIR PROJECT</em><input type="text" data-c2s1="chip" value="${esc(c.chip)}" placeholder="C2S1 · 體驗服"></label>
           <label class="f">橘條右側英文 <em>標題下方橘條右邊的小字，清空就不顯示</em><input type="text" data-c2s1="titleTag" value="${esc(c.titleTag??'TEST SERVER')}" placeholder="TEST SERVER"></label>
-          <label class="f">卡片左上角標籤<input type="text" data-c2s1="tag" value="${esc(c.tag)}" placeholder="體驗服"></label>
           <label class="f full">頁面簡介<textarea data-c2s1="intro">${esc(c.intro)}</textarea></label>
+          </div><div class="list">${fold('media','背景影片與圖片','標題藝術字、背景影片、預告片',`<div class="fields">
           ${field('c2s1obj',0,{k:'titleImg',l:'標題主名稱藝術字',t:'img',h:'選填；透明背景的 PNG／WebP，會取代標題裡的主名稱文字（例如「岡格尼爾」），留空則用文字',full:1},c.titleImg)}
           ${field('c2s1obj',0,{k:'heroVideo',l:'主視覺背景影片',t:'video',h:'選填，靜音循環播放；建議 1920×1080 的 MP4、10 MB 以內。手機會自動裁成直式（依下方背景圖的裁切重點）',full:1},c.heroVideo)}
           ${field('c2s1obj',0,{k:'heroVideoMobile',l:'手機版背景影片',t:'video',h:'選填；想讓手機播另一支直式影片（例如 1080×1920）時才需要，留空則使用上面的影片',full:1},c.heroVideoMobile)}
           ${field('c2s1obj',0,{k:'trailerVideo',l:'完整預告片（有聲）',t:'video',h:'選填；頁面左下角「預告片」按鈕播放的影片，留空則播放背景影片（有聲音）',full:1},c.trailerVideo)}
           ${field('c2s1obj',0,{k:'heroImg',l:'主視覺背景圖',t:'img',h:'沒有影片時顯示這張圖；有影片時當作影片載入前的畫面（建議用影片的第一格）',full:1,pos:{def:'50% 50%',r:[['電腦版',1.9],['手機版（直式）',0.56]]}},c.heroImg)}
-        </div>
-        <h2 style="font-size:17px;margin:0 0 4px">標題下方按鈕</h2><p class="desc" style="margin:0 0 10px">最多 3 顆，排成一列（手機也是）；超過 3 顆只顯示前 3 顆，沒有按鈕時這一列會隱藏。</p><div class="fields" style="margin-bottom:12px">${field('c2s1obj',0,{k:'linkSheet',l:'下載連結試算表（快速換連結）',h:'選填；Google 試算表網址，共用設為「知道連結的任何人都能檢視」。A 欄填按鈕名稱（和下方按鈕名稱相同）、B 欄填 https 連結，網站會改用試算表的連結，改了約 1 分鐘內生效、不用發佈。試算表只能放連結，不要放任何個人資料',full:1},data.c2s1.linkSheet)}</div>${data.c2s1.actions.length>=3?renderList('c2s1acts',{collapsible:true,titleKey:'label',subKey:'sub'}).replace(/<div class="add-row">[\s\S]*?<\/div>$/,''):renderList('c2s1acts',{collapsible:true,addLabel:'新增按鈕',titleKey:'label',subKey:'sub'})}
-        <h2 style="font-size:17px;margin:28px 0 4px">整排按鈕：更新內容視窗</h2><p class="desc" style="margin:0 0 10px">排在上面按鈕下方的整排按鈕，點擊後打開可以捲動的視窗。「按鈕名稱」和「視窗內容」都有填寫才會顯示。</p>
-        ${notesEditor()}
-        <div class="fields" style="margin:24px 0 0"><label class="f full">UPDATE 區塊直達連結 <em>打開 C2S1 頁面後直接捲到「更新重點」區塊；站內連結填 #c2s1/update 即可</em>
-          <span style="display:flex;gap:6px"><input type="text" readonly value="${esc(new URL('./#c2s1/update',location.href).href)}" spellcheck="false"><button type="button" class="btn sm" data-act="copynotes" data-v="${esc(new URL('./#c2s1/update',location.href).href)}">複製</button></span></label></div>
-        <h2 style="font-size:17px;margin:28px 0 4px">橫幅通知（UPDATE 區塊上方）</h2><p class="desc" style="margin:0 0 10px">一整條通知列，適合放停服維修、緊急公告。「通知文字」有填且勾選顯示才會出現；卡片內容或圖片有填時，右邊會出現按鈕，點了打開卡片。直達連結 #c2s1/notice 會直接打開卡片。</p>
-        ${(()=>{const n=listOf('c2s1notice')[0];return `<div class="fields">
+          </div>`)}</div>`,
+        dl:()=>head('下載按鈕','標題下方的按鈕，最多 3 顆。只是要換下載連結的話，直接改試算表就好，不用發佈。')+`<div class="fields" style="margin-bottom:14px">${field('c2s1obj',0,{k:'linkSheet',l:'下載連結試算表（快速換連結）',h:'選填；Google 試算表網址，共用設為「知道連結的任何人都能檢視」。A 欄填按鈕名稱（和下方按鈕名稱相同）、B 欄填 https 連結，網站會改用試算表的連結，改了約 1 分鐘內生效、不用發佈。試算表只能放連結，不要放任何個人資料',full:1},data.c2s1.linkSheet)}</div>${data.c2s1.actions.length>=3?renderList('c2s1acts',{collapsible:true,titleKey:'label',subKey:'sub'}).replace(/<div class="add-row">[\s\S]*?<\/div>$/,''):renderList('c2s1acts',{collapsible:true,addLabel:'新增按鈕',titleKey:'label',subKey:'sub'})}`,
+        notice:()=>head('橫幅通知','UPDATE 上方的通知列，適合停服維修、緊急公告。有填「通知文字」並勾選顯示才會出現；有填卡片內容時，右邊會出現按鈕。','notice')+`${(()=>{const n=listOf('c2s1notice')[0];return `<div class="fields">
           ${field('c2s1notice',0,{k:'on',l:'顯示橫幅通知',t:'bool',full:1},n.on!==false)}
           ${field('c2s1notice',0,{k:'tag',l:'標籤',h:'左邊橘色小標，例如 停服維修；留空顯示「公告」'},n.tag)}${field('c2s1notice',0,{k:'btn',l:'按鈕文字',h:'留空顯示「查看詳情」'},n.btn)}
           ${field('c2s1notice',0,{k:'text',l:'通知文字',h:'一句話就好，例如 12/18 10:00–14:00 體驗服停服維修；電腦版超過一行會截斷，手機最多兩行',full:1},n.text)}
           ${field('c2s1notice',0,{k:'title',l:'卡片標題',h:'留空沿用標籤'},n.title)}${field('c2s1notice',0,{k:'subtitle',l:'卡片副標題',h:'選填，例如 維修時間 12/18 10:00–14:00（UTC+8）'},n.subtitle)}
           ${field('c2s1notice',0,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},n.cover)}
-          ${mdEditor('c2s1notice',0,n.md,'網站上卡片內的樣子')}</div>`;})()}
-        <h2 style="font-size:17px;margin:28px 0 4px">意見回饋區段（協助上方）</h2><p class="desc" style="margin:0 0 10px">一顆大按鈕，點了開新分頁前往回饋區。網址留空時整個區段（含導航項目）會隱藏。直達連結 #c2s1/feedback。</p>
-        ${(()=>{const f=listOf('c2s1fb')[0];return `<div class="fields">
-          ${field('c2s1fb',0,{k:'url',l:'回饋區網址',h:'https 開頭，例如 Discord 頻道連結',full:1},f.url)}
-          ${field('c2s1fb',0,{k:'btn',l:'按鈕文字',h:'留空顯示「前往 Discord 回饋區」'},f.btn)}${field('c2s1fb',0,{k:'text',l:'按鈕說明',h:'選填，顯示在按鈕文字下方'},f.text)}</div>`;})()}
-        <h2 style="font-size:17px;margin:28px 0 4px">重點按鈕（UPDATE 區塊內）</h2><p class="desc" style="margin:0 0 10px">更新重點上方的三顆大按鈕，點了跳出卡片。內容沒填時按鈕顯示「即將公布」。每顆都有專屬連結，例如 #c2s1/supply。</p>
-        <div class="list">${C1FEAT.map((d,i)=>{const f=listOf('c2s1feat')[i];return `<details class="item" ${openSet.has(f)?'open':''} data-feat="${i}"><summary><span class="no">${String(i+1).padStart(2,'0')}</span><span class="ttl">${esc(f.label||d.label)}<small>${esc(f.en||d.en)} · #c2s1/${d.slug}</small></span></summary><div class="ibody"><div class="fields">
+          ${mdEditor('c2s1notice',0,n.md,'網站上卡片內的樣子')}</div>`;})()}`,
+        upd:()=>head('UPDATE 更新重點','由上到下：三顆大按鈕、01–08 清單、完整更新公告。每個按鈕點開都是獨立卡片。','update')
+          +sub('1. 三顆大按鈕')+`<div class="list">${C1FEAT.map((d,i)=>{const f=listOf('c2s1feat')[i];return `<details class="item" ${openSet.has(f)?'open':''} data-feat="${i}"><summary><span class="no">${String(i+1).padStart(2,'0')}</span><span class="ttl">${esc(f.label||d.label)}<small>${esc(f.en||d.en)} · #c2s1/${d.slug}</small></span></summary><div class="ibody"><div class="fields">
           ${field('c2s1feat',i,{k:'label',l:'按鈕名稱',h:'留空用預設：'+d.label},f.label)}${field('c2s1feat',i,{k:'en',l:'按鈕英文',h:'留空用預設：'+d.en},f.en)}
           ${field('c2s1feat',i,{k:'icon',l:'圖示',t:'icon'},f.icon||d.icon)}
           ${field('c2s1feat',i,{k:'title',l:'卡片標題',h:'留空沿用按鈕名稱'},f.title)}${field('c2s1feat',i,{k:'subtitle',l:'卡片副標題',h:'選填，例如 活動期間 12/14–12/28'},f.subtitle)}
           ${field('c2s1feat',i,{k:'video',l:'卡片影片',t:'video',h:'選填，顯示在卡片最上方，點了才播放（有影片時封面圖會當作影片預覽畫面）',full:1},f.video)}
           ${field('c2s1feat',i,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},f.cover)}
-          ${mdEditor('c2s1feat',i,f.md,'網站上卡片內的樣子')}</div></div></details>`;}).join('')}</div>
-        <h2 style="font-size:17px;margin:28px 0 4px">更新重點清單（01–08）</h2><p class="desc" style="margin:0 0 10px">清單會自動列出「體驗服更新內容」裡的段落標題，點了開到那一段；最多顯示 8 項。下面可以隱藏已經移到大按鈕的段落，並在清單最前面加上自己的卡片項目。</p>
-        <div class="fields">${field('c2s1obj',0,{k:'updHide',l:'清單中隱藏的段落',t:'area',h:'一行一個，填段落標題裡的文字即可（例如 新地圖），標題包含這段文字就不列出；完整更新內容視窗裡仍會保留',full:1},data.c2s1.updHide)}</div>
-        <p class="desc" style="margin:14px 0 10px">清單最前面的卡片項目（點了跳出卡片，內容用 Markdown 撰寫）：</p>
-        ${(()=>{const arr=listOf('c2s1upx');return (arr.length?`<div class="list" data-listbox="c2s1upx">${arr.map((x,j)=>`<details class="item" data-obj="${j}" ${openSet.has(x)?'open':''}><summary><span class="no">${String(j+1).padStart(2,'0')}</span><span class="ttl">${esc(x.label||'（未命名）')}${x.slug?`<small>#c2s1/${esc(x.slug)}</small>`:''}</span>${itemOps('c2s1upx',j,arr.length)}</summary><div class="ibody"><div class="fields">
+          ${mdEditor('c2s1feat',i,f.md,'網站上卡片內的樣子')}</div></div></details>`;}).join('')}</div>`
+          +sub('2. 清單 01–08')+`<p class="desc" style="margin:0 0 10px">勾選要放進清單的公告段落，最多顯示 8 項。段落文字在下方「完整更新公告」修改。</p><div id="updPrev">${updPrevHTML()}</div>
+          <p class="desc" style="margin:16px 0 10px">自訂卡片：內容不在公告裡的項目，會排在清單最前面。</p>${(()=>{const arr=listOf('c2s1upx');return (arr.length?`<div class="list" data-listbox="c2s1upx">${arr.map((x,j)=>`<details class="item" data-obj="${j}" ${openSet.has(x)?'open':''}><summary><span class="no">${String(j+1).padStart(2,'0')}</span><span class="ttl">${esc(x.label||'（未命名）')}${x.slug?`<small>#c2s1/${esc(x.slug)}</small>`:''}</span>${itemOps('c2s1upx',j,arr.length)}</summary><div class="ibody"><div class="fields">
           ${field('c2s1upx',j,{k:'label',l:'清單上的名稱'},x.label)}${field('c2s1upx',j,{k:'slug',l:'專屬連結代號',h:'選填，英文小寫，例如 supply → #c2s1/supply 直接打開卡片'},x.slug)}
           ${field('c2s1upx',j,{k:'title',l:'卡片標題',h:'留空沿用清單上的名稱'},x.title)}${field('c2s1upx',j,{k:'subtitle',l:'卡片副標題',h:'選填'},x.subtitle)}
           ${field('c2s1upx',j,{k:'en',l:'卡片英文小標',h:'選填，例如 SUPPLY'},x.en)}
           ${field('c2s1upx',j,{k:'video',l:'卡片影片',t:'video',h:'選填，顯示在卡片最上方',full:1},x.video)}
           ${field('c2s1upx',j,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},x.cover)}
-          ${mdEditor('c2s1upx',j,x.md,'網站上卡片內的樣子')}</div></div></details>`).join('')}</div>`:'<div class="empty">目前沒有項目</div>')+`<div class="add-row"><button class="btn" data-act="add" data-list="c2s1upx">＋ 新增卡片項目</button></div>`;})()}
-        <h2 style="font-size:17px;margin:28px 0 4px">Mode Schedule 模式輪轉</h2><p class="desc" style="margin:0 0 10px">更新重點下方的區塊。圖片和內容都沒填時，網站上顯示「即將公布」。</p>
-        <div class="fields" style="margin-bottom:8px">
+          ${mdEditor('c2s1upx',j,x.md,'網站上卡片內的樣子')}</div></div></details>`).join('')}</div>`:'<div class="empty">目前沒有項目</div>')+`<div class="add-row"><button class="btn" data-act="add" data-list="c2s1upx">＋ 新增卡片項目</button></div>`;})()}`
+          +sub('3. 完整更新公告')+`<div class="list">${fold('notes','公告內容','清單卡片的文字來源，也是「查看完整更新內容」的視窗',notesEditor())}</div>`,
+        mode:()=>head('模式輪轉','圖片和內容都沒填時，網站上顯示「即將公布」。','mode')+`<div class="fields" style="margin-bottom:8px">
           ${field('c2s1modes',0,{k:'img',l:'主圖',t:'img',h:'選填；例如模式輪轉表，會完整顯示不裁切',full:1},listOf('c2s1modes')[0].img)}
           ${field('c2s1modes',0,{k:'img8',l:'UTC+8 版主圖',t:'img',h:'選填；裝置時區為 UTC+8 的使用者預設看到這張，兩張都有時網頁會出現 UTC+0／UTC+8 切換鈕',full:1},listOf('c2s1modes')[0].img8)}
           ${mdEditor('c2s1modes',0,listOf('c2s1modes')[0].md,'網站上區塊內的樣子')}
-        </div>
-        <h2 style="font-size:17px;margin:28px 0 4px">協助按鈕</h2><p class="desc" style="margin:0 0 10px">更新重點下方的「協助」區塊，固定三顆。連結留空時按鈕顯示「即將開放」，點了只會跳出提示；名稱留空則用預設名稱。</p>
-        <div class="fields" style="margin-bottom:8px">${[['Bug 回報','BUG REPORT'],['外掛檢舉','CHEAT REPORT'],['帳戶協助','ACCOUNT SUPPORT']].map(([l,en],i)=>{const h=(data.c2s1.help||[])[i]||{};return `<label class="f">按鈕 ${i+1} 名稱<input type="text" data-c2s1help="${i}.label" value="${esc(h.label||'')}" placeholder="${l}"></label><label class="f">按鈕 ${i+1} 連結 <em>網址、表單或 mailto:；留空＝即將開放。填 Google 表單網址且有站內表單欄位設定時，會在網站內填寫表單（不會跳引導卡片）</em><input type="text" data-c2s1help="${i}.url" value="${esc(h.url||'')}" placeholder="https://…" spellcheck="false"></label><label class="f">按鈕 ${i+1} 引導：截圖上的按鈕名稱 <em>選填，例如 Report Bug；有填時點按鈕會先跳出引導卡片（站內表單按鈕不適用）</em><input type="text" data-c2s1help="${i}.guideBtn" value="${esc(h.guideBtn||'')}"></label><label class="f">按鈕 ${i+1} 引導：框選位置 <em>左,上,寬,高（佔截圖的百分比），例如 5.66,88.9,11.8,11.1</em><input type="text" data-c2s1help="${i}.guideBox" value="${esc(h.guideBox||'')}" spellcheck="false"></label>`;}).join('')}</div>
-        <div class="fields" style="margin-bottom:8px">${field('c2s1hg',0,{k:'img',l:'引導卡片截圖',t:'img',h:'Discord 協助訊息的截圖；換圖後框選位置要跟著調整',full:1},listOf('c2s1hg')[0].img)}${field('c2s1hg',0,{k:'text',l:'引導步驟',t:'area',h:'一行一個步驟；{btn} 會換成各按鈕的「截圖上的按鈕名稱」',full:1},listOf('c2s1hg')[0].text)}</div>
-        <h2 style="font-size:17px;margin:28px 0 10px">體驗服時程</h2>${renderList('c2s1tl',{addLabel:'新增時程',titleKey:'label',subKey:'date'})}
-        <h2 style="font-size:17px;margin:28px 0 10px">體驗服情報卡片</h2>${renderList('c2s1posts',{collapsible:true,addLabel:'新增卡片',addTop:true,subKey:'date'})}`;
+        </div>`,
+        fb:()=>head('意見回饋','一顆大按鈕，點了開新分頁前往回饋區。網址留空時整個區段會隱藏。','feedback')+`${(()=>{const f=listOf('c2s1fb')[0];return `<div class="fields">
+          ${field('c2s1fb',0,{k:'url',l:'回饋區網址',h:'https 開頭，例如 Discord 頻道連結',full:1},f.url)}
+          ${field('c2s1fb',0,{k:'btn',l:'按鈕文字',h:'留空顯示「前往 Discord 回饋區」'},f.btn)}${field('c2s1fb',0,{k:'text',l:'按鈕說明',h:'選填，顯示在按鈕文字下方'},f.text)}</div>`;})()}`,
+        help:()=>head('協助','固定三顆按鈕。連結留空時顯示「即將開放」。','support')+`<div class="list" data-listbox="c2s1help">${[['Bug 回報','BUG REPORT'],['外掛檢舉','CHEAT REPORT'],['帳戶協助','ACCOUNT SUPPORT']].map(([l,en],i)=>{const h=listOf('c2s1help')[i], t=(k,n,hint,ph='')=>`<label class="f">${n}${hint?` <em>${hint}</em>`:''}<input type="text" data-c2s1help="${i}.${k}" value="${esc(h[k]||'')}" placeholder="${ph}" spellcheck="false"></label>`;
+          return `<details class="item" data-obj="${i}" ${openSet.has(h)?'open':''}><summary><span class="no">${String(i+1).padStart(2,'0')}</span><span class="ttl">${esc(h.label||l)}<small>${h.url?(h.guideBtn?'引導卡片：'+esc(h.guideBtn):'直接開啟連結'):'即將開放'}</small></span></summary><div class="ibody"><div class="fields">
+            ${t('label','按鈕名稱','留空用預設',l)}${t('url','連結','網址或 mailto:；留空＝即將開放','https://…')}
+            ${t('guideBtn','截圖上的按鈕名稱','選填，例如 Report Bug；有填時會先跳出引導卡片')}${t('guideBox','框選位置','左,上,寬,高（佔截圖的百分比），例如 5.66,88.9,11.8,11.1')}</div></div></details>`;}).join('')}</div>`
+          +sub('引導卡片（三顆共用）')+`<div class="fields">${field('c2s1hg',0,{k:'img',l:'引導卡片截圖',t:'img',h:'Discord 協助訊息的截圖；換圖後框選位置要跟著調整',full:1},listOf('c2s1hg')[0].img)}${field('c2s1hg',0,{k:'text',l:'引導步驟',t:'area',h:'一行一個步驟；{btn} 會換成各按鈕的「截圖上的按鈕名稱」',full:1},listOf('c2s1hg')[0].text)}</div>`,
+        tl:()=>head('體驗服時程','沒有項目時，整個區段會隱藏。','timeline')+`${renderList('c2s1tl',{addLabel:'新增時程',titleKey:'label',subKey:'date'})}`,
+        brief:()=>head('體驗服情報卡片','欄位與內容中心的文章相同，新卡片會加在最上面。','briefing')+`<div class="fields" style="margin-bottom:14px"><label class="f">卡片左上角標籤<input type="text" data-c2s1="tag" value="${esc(c.tag)}" placeholder="體驗服"></label></div>${renderList('c2s1posts',{collapsible:true,addLabel:'新增卡片',addTop:true,subKey:'date'})}`,
+      };
+      P.innerHTML = `<h2>C2S1 體驗服專區</h2><p class="desc">分頁順序和網頁由上到下的順序相同。</p>
+        <div class="cats c2-sub">${SUB.map(([k,n,x])=>`<button type="button" aria-pressed="${k===c2Sub}" data-c2sub="${k}">${n}${x!==undefined?`<sup>${x}</sup>`:''}</button>`).join('')}</div>${VIEW[c2Sub]()}`;
     }
     else if(tab==='contact'){
       const c=data.contact, en=c.entries;
@@ -793,6 +813,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   panel.addEventListener('input',e=>{
     const el=e.target;
     if(el.dataset.c2s1){ data.c2s1[el.dataset.c2s1]=el.value; return setDirty(true); }
+    if(el.dataset.updsec!==undefined){ data.c2s1.updHide=[...panel.querySelectorAll('[data-updsec]')].filter(x=>!x.checked).map(x=>x.dataset.updsec).join('\n'); setDirty(true); $('#updPrev').innerHTML=updPrevHTML(); return; }
     if(el.dataset.c2s1help){ const [i,k]=el.dataset.c2s1help.split('.'); const h=data.c2s1.help||(data.c2s1.help=[{},{},{}]); while(h.length<3) h.push({}); h[+i][k]=el.value.trim(); return setDirty(true); }
     if(el.dataset.contact){
       const k=el.dataset.contact;
@@ -813,7 +834,8 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     setDirty(true);
     if(el.dataset.prev) mdPreview($(`#panel .md-prev[data-for="${CSS.escape(el.dataset.prev)}"]`),el.value);
     // 即時更新標題列
-    const item=el.closest('.item'); if(item){ const t=item.querySelector('.ttl'); const keys=['title','name','label']; const tk=keys.find(k=>k in obj); if(t && tk){ t.firstChild.textContent = obj[tk]||'（未命名）'; } }
+    if(el.dataset.list==='c2s1notes'&&el.dataset.k==='md'&&$('#updPrev')) $('#updPrev').innerHTML=updPrevHTML();
+    const item=el.closest('.item'); if(item&&!item.dataset.sec){ const t=item.querySelector('.ttl'); const keys=['c2s1upx','c2s1feat','c2s1acts'].includes(el.dataset.list)?['label']:['title','name','label']; const tk=keys.find(k=>k in obj); if(t && tk){ t.firstChild.textContent = obj[tk]||'（未命名）'; } }
     if(el.dataset.list==='cats'){ const b=panel.querySelector(`[data-cat="${el.dataset.i}"]`); if(b) b.firstChild.textContent=el.value||'（未命名）'; }
     if(el.dataset.k==='url'){ el.classList.toggle('bad', !!el.value && !/^(https?:\/\/|#|scroll:|mailto:)/.test(el.value)); }
   });
@@ -832,11 +854,13 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   });
   panel.addEventListener('toggle',e=>{
     const d=e.target; if(!d.matches?.('details.item')) return;
+    if(d.dataset.sec){ d.open?openSecs.add(d.dataset.sec):openSecs.delete(d.dataset.sec); return; }
     if(d.dataset.feat){ const obj=listOf('c2s1feat')[+d.dataset.feat]; d.open?openSet.add(obj):openSet.delete(obj); return; }
     const list=d.closest('[data-listbox]').dataset.listbox, obj=listOf(list)[+d.dataset.obj];
     d.open?openSet.add(obj):openSet.delete(obj);
   },true);
   panel.addEventListener('click',e=>{
+    const sb=e.target.closest('[data-c2sub]'); if(sb){ c2Sub=sb.dataset.c2sub; return render(); }
     const cb=e.target.closest('[data-cat]'); if(cb){ catIdx=+cb.dataset.cat; return render(); }
     const b=e.target.closest('[data-act]'); if(!b) return;
     e.preventDefault();

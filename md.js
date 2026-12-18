@@ -78,5 +78,21 @@
     }
     return out.join('\n');
   }
-  window.MD={render:render};
+  // 依段落標題（## ，不足兩個時用 # ）切成一段一段：[{title, sub, html}]
+  // 標題寫在引言區塊（> ## 標題）時，同一區塊的其他文字當作副標
+  function sections(src){
+    var t=document.createElement('template'); t.innerHTML=render(src);
+    var root=t.content, hs=[].slice.call(root.querySelectorAll('h3'));
+    if(hs.length<2) hs=[].slice.call(root.querySelectorAll('h2'));
+    var top=function(n){ while(n.parentNode!==root) n=n.parentNode; return n; };
+    var tops=hs.map(top);
+    return hs.map(function(h,i){
+      var sub='', html='', n;
+      if(tops[i]!==h){ var q=tops[i].cloneNode(true); q.querySelectorAll('h2,h3').forEach(function(x){ x.remove(); }); sub=q.textContent.trim(); }
+      for(n=tops[i].nextSibling; n && tops.indexOf(n)<0 && n.nodeName!=='H2'; n=n.nextSibling) html+=n.outerHTML||'';
+      return {title:h.textContent.replace(/[☆★]/g,'').trim(), sub:sub, html:html};
+    });
+  }
+
+  window.MD={render:render, sections:sections};
 })();

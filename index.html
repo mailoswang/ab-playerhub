@@ -1590,7 +1590,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 </footer>
 
 <script src="data.js"></script>
-<script src="md.js"></script>
+<script src="md.js?v=2"></script>
 <!-- 資料庫先隱藏 <script src="db.js"></script> -->
 <script>
 {
@@ -1999,29 +1999,28 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     if(f.slug && location.hash!=='#c2s1/'+f.slug) history.replaceState(null,'','#c2s1/'+f.slug);
   }
   window.openC1Upx=openC1Upx; window.C1UPX=C1UPX;
-  // 更新重點：從更新內容的標題抓出條列，點了直接開到那一段
+  // 更新重點：從更新內容的標題抓出條列，每一段點開是獨立卡片
   {
-    const list=$('#c2s1UpdList'); let n=0;
+    const list=$('#c2s1UpdList'); let n=0, secs=[];
     if(hasNotes && window.MD){
-      const tmp=document.createElement('div'); tmp.innerHTML=MD.render(C1NOTES.md);
-      let hs=[...tmp.querySelectorAll('h3')]; if(hs.length<2) hs=[...tmp.querySelectorAll('h2')];
+      secs=MD.sections(C1NOTES.md);
       const hide=String(C2S1.updHide||'').split('\n').map(x=>x.replace(/\s+/g,'')).filter(Boolean);
-      const items=hs.map((h,i)=>({i,t:h.textContent.replace(/[☆★]/g,'').trim()})).filter(x=>x.t && !hide.some(k=>x.t.replace(/\s+/g,'').includes(k)));
+      const items=secs.map((x,i)=>({i,t:x.title})).filter(x=>x.t && !hide.some(k=>x.t.replace(/\s+/g,'').includes(k)));
       const all=[...C1UPX.map((x,j)=>({x:j,t:x.label})),...items].slice(0,8);
       n=all.length;
-      list.innerHTML=all.map(x=>x.x!=null?`<li><button type="button" data-c1x="${x.x}" aria-haspopup="dialog"><span>${esc(x.t)}</span></button></li>`:`<li><button type="button" data-c1notes="${x.i}"><span>${esc(x.t)}</span></button></li>`).join('');
+      list.innerHTML=all.map(x=>x.x!=null?`<li><button type="button" data-c1x="${x.x}" aria-haspopup="dialog"><span>${esc(x.t)}</span></button></li>`:`<li><button type="button" data-c1notes="${x.i}" aria-haspopup="dialog"><span>${esc(x.t)}</span></button></li>`).join('');
       if(C1NOTES.subtitle) $('#c2s1UpdSub').textContent=C1NOTES.subtitle;
     }
     $('#c2s1Upd').hidden=!n;
     $('#c2s1Upd').addEventListener('click',e=>{
       const x=e.target.closest('[data-c1x]'); if(x){ openC1Upx(+x.dataset.c1x); return; }
       const b=e.target.closest('[data-c1notes]'); if(!b) return;
-      openC1Notes(); const i=+b.dataset.c1notes; if(i<0) return;
-      const md=$('#popBody .md'); if(!md) return;
-      let hs=[...md.querySelectorAll('h3')]; if(hs.length<2) hs=[...md.querySelectorAll('h2')];
-      const h=hs[i]; if(!h) return;
-      const box=h.closest('blockquote')||h;
-      requestAnimationFrame(()=>box.scrollIntoView({block:'start'}));
+      const i=+b.dataset.c1notes; if(i<0){ openC1Notes(); return; }
+      // 每一段是獨立卡片，只放該段內容
+      const f=secs[i]; if(!f || pop.open) return;
+      pop.classList.add('doc');
+      $('#popBody').innerHTML=`<div class="pop-in"><div class="pop-kick">UPDATE</div><h3 id="popTitle">${esc(f.title)}</h3>${f.sub?`<div class="pop-sub">${esc(f.sub)}</div>`:''}<div class="md">${f.html}</div></div>`;
+      pop.showModal(); document.body.style.overflow='hidden';
     });
   }
   // 情報：卡片／列表切換
