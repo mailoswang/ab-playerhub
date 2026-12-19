@@ -253,15 +253,15 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   const SCHEMA = {
     quick:    [{k:'span',l:'寬度',t:'select',h:'首頁一排 4 格',opts:{'1':'1 格','2':'2 格','3':'3 格','4':'整排'}},{k:'title',l:'名稱'},{k:'short',l:'手機短名稱',h:'建議 4 字內'},{k:'sub',l:'說明',t:'area'},{k:'icon',l:'圖示',t:'icon'},{k:'url',l:'連結',t:'link',full:1},{k:'img',l:'自訂圖示圖片',t:'img',h:'有圖片時會取代上方的圖示，建議正方形',full:1,pos:{r:[['方塊圖示',1]]}},{k:'wideImg',l:'寬圖片（寬度 2 格以上才會顯示）',t:'img',h:'建議橫圖，例如 1200×400',full:1,pos:{r:o=>o.wideMode==='icon'?[['取代圖示時',2.4]]:[[`電腦版（${{2:'2 格',3:'3 格'}[o.span]||'整排'}）`,{2:5.7,3:8.8}[o.span]||11.8],['手機版',3.5]]}},{k:'wideMode',l:'寬圖片顯示方式',t:'select',opts:{bg:'漸變融入背景（保留圖示與文字）',icon:'取代原本的圖示'}},{k:'hot',l:'橘色強調',t:'bool'}],
     tools:    [{k:'title',l:'名稱'},{k:'sub',l:'說明',t:'area'},{k:'icon',l:'圖示',t:'icon'},{k:'badge',l:'角標',h:'例如 NEW，可留空'},{k:'url',l:'連結',t:'link',full:1}],
-    posts:    [{k:'title',l:'標題',full:1},{k:'sub',l:'小標題 / 摘要',t:'area',full:1},{k:'date',l:'日期',h:'例如 2026.11.23'},{k:'ratio',l:'封面圖比例',t:'select',h:'圖片會完整顯示不裁切',opts:{'16:9':'橫式 16:9（1920×1080）','4:5':'直式 4:5（1440×1800）'}},{k:'img',l:'封面圖',t:'img',h:'請依上方選擇的比例上傳',full:1},{k:'more',l:'更多圖片',t:'imgs',full:1},
+    posts:    [{k:'title',l:'標題',full:1},{k:'sub',l:'小標題 / 摘要',t:'area',full:1},{k:'date',l:'日期',h:'例如 2026.11.23'},{k:'end',l:'結束日期',t:'dt',h:'選填，台灣時間；要勾選下面的「到期後標示「已結束」」才會生效'},{k:'endMark',l:'到期後標示「已結束」，並排到最後（活動會延續就不要勾）',t:'bool',full:1},{k:'ratio',l:'封面圖比例',t:'select',h:'圖片會完整顯示不裁切',opts:{'16:9':'橫式 16:9（1920×1080）','4:5':'直式 4:5（1440×1800）'}},{k:'img',l:'封面圖',t:'img',h:'請依上方選擇的比例上傳',full:1},{k:'more',l:'更多圖片',t:'imgs',full:1},
                {k:'action',l:'點擊卡片時',t:'select',opts:{link:'開啟連結',image:'放大顯示圖片',none:'不動作（卡片不可點擊）'}},{k:'cta',l:'按鈕文字',h:'例如 閱讀全文、查看大圖；留空不顯示箭頭'},
-               {k:'url',l:'連結',t:'link',h:'「開啟連結」時使用；外部網址會開新分頁',full:1},{k:'zoom',l:'放大圖片',t:'img',h:'選填；「放大顯示圖片」時使用，留空則放大封面圖',full:1}],
+               {k:'url',l:'連結',t:'link',h:'「開啟連結」時使用；外部網址會開新分頁。留空則卡片不能點，也不顯示按鈕文字',full:1},{k:'zoom',l:'放大圖片',t:'img',h:'選填；「放大顯示圖片」時使用，留空則放大封面圖',full:1}],
     channels: [{k:'name',l:'名稱'},{k:'k',l:'圖示文字',h:'1 個字，例如 D'},{k:'sub',l:'說明',t:'area'},{k:'url',l:'連結',t:'link',h:'網址或 mailto:信箱'}],
     guides:   [{k:'img',l:'圖片',t:'img',h:'長圖也可以，會依原比例完整顯示',full:1},{k:'caption',l:'說明文字',t:'area',h:'選填，顯示在圖片下方',full:1}],
     roles:    [{k:'title',l:'職缺類型',h:'例如 導師、創作者、社群版主'},{k:'open',l:'招募中（取消勾選會顯示「暫停招募」）',t:'bool'},{k:'desc',l:'簡介',t:'area',h:'這個職缺在做什麼',full:1},{k:'how',l:'加入方式',t:'area',h:'條件、流程、需要準備的資料等',full:1},{k:'url',l:'加入連結',t:'link',h:'報名表單、Discord 邀請連結等；留空顯示「即將公布」'},{k:'btn',l:'按鈕文字',h:'留空顯示「立即加入」'}],
     hl:       [{k:'title',l:'標題'},{k:'desc',l:'說明',t:'area',h:'按 Enter 換行；超過 6 行會自動折疊',full:1},{k:'img',l:'圖片',t:'img',h:'選填，顯示在說明下方，點擊可放大',full:1}],
     tl:       [{k:'date',l:'日期'},{k:'label',l:'事件',t:'area'}],
-    acts:     [{k:'label',l:'按鈕名稱',h:'手機上建議 5 字內'},{k:'sub',l:'說明',h:'選填，顯示在名稱下方；手機不顯示'},{k:'icon',l:'圖示',t:'icon'},
+    acts:     [{k:'label',l:'按鈕名稱',h:'手機上建議 5 字內'},{k:'sub',l:'說明',h:'選填，顯示在名稱下方；建議 10 字內。APK 的日期和版本號會自動顯示，不用填'},{k:'icon',l:'圖示',t:'icon'},
                {k:'style',l:'按鈕樣式',t:'select',opts:{dark:'深色（預設）',pri:'橘色（醒目）',line:'橘色外框'}},
                {k:'action',l:'點擊按鈕時',t:'select',opts:{link:'開啟連結',card:'彈出卡片',soon:'提示尚未開放'}},
                {k:'soonText',l:'尚未開放的提示文字',h:'「提示尚未開放」時使用；留空顯示「尚未開放，敬請期待」',full:1},
@@ -270,14 +270,14 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
                {k:'cardText',l:'卡片內文',t:'area',h:'按 Enter 換行',full:1},
                {k:'cardImg',l:'卡片圖片',t:'img',h:'選填，顯示在卡片最上方',full:1},
                {k:'cardBtn',l:'卡片按鈕文字',h:'留空顯示「前往」'},
-               {k:'cardUrl',l:'卡片按鈕連結',t:'link',h:'選填；留空則卡片不顯示按鈕'}],
+               {k:'cardUrl',l:'卡片按鈕連結',t:'link',h:'選填；留空則卡片不顯示按鈕。填 #c2s1/account 會打開「帳戶協助」'}],
   };
   const BLANK = {
-    c2s1nt:{title:'新通知',date:'',tag:'',subtitle:'',cover:'',md:'',show:true,banner:true},
+    c2s1nt:{title:'新通知',date:'',end:'',endMark:false,tag:'',subtitle:'',cover:'',md:'',show:true,banner:true},
     c2s1upx:{label:'新項目',en:'',slug:'',title:'',subtitle:'',video:'',cover:'',md:''},
     quick:{span:'1',wideImg:'',wideMode:'bg',icon:'globe',title:'新入口',short:'',sub:'',url:'',img:'',hot:false},
     tools:{icon:'map',title:'新工具',sub:'',url:'',badge:''},
-    posts:{title:'新文章',sub:'',date:'',ratio:'16:9',img:'',action:'link',cta:'READ',url:'',zoom:''},
+    posts:{title:'新文章',sub:'',date:'',end:'',endMark:false,ratio:'16:9',img:'',action:'link',cta:'READ',url:'',zoom:''},
     channels:{k:'?',name:'新頻道',sub:'',url:''},
     guides:{img:'',caption:''},
     hl:{title:'新重點',desc:'',img:''},
@@ -551,6 +551,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       return `<div class="f full" style="border-top:1px dashed var(--line);padding-top:12px"><span style="font-size:13px;color:var(--txt2);font-weight:500">更多圖片 <em>選填；和封面圖同一比例，最多 8 張（含封面），網站上可以左右滑動切換</em></span></div>`
         + Array.from({length:n-1},(_,j)=>field(list,i,{k:'img'+(j+2),l:`第 ${j+2} 張圖片`,t:'img',full:1},o['img'+(j+2)])).join('');
     }
+    if(f.t==='dt') return `<label class="${cls}">${lab}<input type="datetime-local" ${a} value="${esc(/^\d{4}-\d\d-\d\d$/.test(v||'')?v+'T23:59':v)}"></label>`;
     if(f.t==='area') return `<label class="${cls}">${lab}<textarea ${a}>${esc(v)}</textarea></label>`;
     if(f.t==='img') return `<div class="${cls}"><span style="font-size:13px;color:var(--txt2);font-weight:500">${lab}</span>
       <div class="img-field" style="margin-top:4px">
@@ -744,6 +745,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
           ${field('c2s1nt',j,{k:'show',l:'在網站上顯示',t:'bool'},x.show!==false)}${field('c2s1nt',j,{k:'banner',l:'放上橫幅輪播',t:'bool'},x.banner!==false)}
           ${field('c2s1nt',j,{k:'title',l:'通知標題',h:'一句話，也是橫幅上的文字，例如 12/18 10:00–14:00 體驗服停服維修',full:1},x.title)}
           ${field('c2s1nt',j,{k:'date',l:'日期',h:'例如 2026.12.18'},x.date)}${field('c2s1nt',j,{k:'tag',l:'標籤',h:'例如 停服維修、版本更新；留空顯示「公告」'},x.tag)}
+          ${field('c2s1nt',j,{k:'end',l:'結束日期',t:'dt',h:'選填，台灣時間；要勾選「到期後標示「已結束」」才會生效'},x.end)}${field('c2s1nt',j,{k:'endMark',l:'到期後標示「已結束」，排到最後並移出橫幅（活動會延續就不要勾）',t:'bool',full:1},x.endMark===true)}
           ${field('c2s1nt',j,{k:'subtitle',l:'卡片副標題',h:'選填，顯示在日期後面',full:1},x.subtitle)}
           ${field('c2s1nt',j,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},x.cover)}
           ${mdEditor('c2s1nt',j,x.md||'','網站上卡片內的樣子；內容和封面圖都沒填時，這一則不能點開')}
@@ -753,6 +755,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
           ${field('c2s1feat',i,{k:'label',l:'按鈕名稱',h:'留空用預設：'+d.label},f.label)}${field('c2s1feat',i,{k:'en',l:'按鈕英文',h:'留空用預設：'+d.en},f.en)}
           ${field('c2s1feat',i,{k:'icon',l:'圖示',t:'icon'},f.icon||d.icon)}
           ${field('c2s1feat',i,{k:'title',l:'卡片標題',h:'留空沿用按鈕名稱'},f.title)}${field('c2s1feat',i,{k:'subtitle',l:'卡片副標題',h:'選填，例如 活動期間 12/14–12/28'},f.subtitle)}
+          ${field('c2s1feat',i,{k:'end',l:'結束日期',t:'dt',h:'選填，台灣時間；要勾選「到期後標示「已結束」」才會生效'},f.end)}${field('c2s1feat',i,{k:'endMark',l:'到期後標示「已結束」（活動會延續就不要勾）',t:'bool',full:1},f.endMark===true)}
           ${field('c2s1feat',i,{k:'video',l:'卡片影片',t:'video',h:'選填，顯示在卡片最上方，點了才播放（有影片時封面圖會當作影片預覽畫面）',full:1},f.video)}
           ${field('c2s1feat',i,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},f.cover)}
           ${mdEditor('c2s1feat',i,f.md,'網站上卡片內的樣子')}</div></div></details>`;}).join('')}</div>`
