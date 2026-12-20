@@ -872,6 +872,13 @@ html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;bor
 #soonTip svg{width:18px;height:18px;color:var(--or2);flex:none}
 .act-b.soon .aa{opacity:.7}
 .acts-wide{margin-top:14px}.acts-wide .act-b{width:100%}
+/* 手機版：說明與版本集中在按鈕下方一行，三顆按鈕等高不留白 */
+.acts-ver{display:none}
+@media(max-width:700px){
+  #c2s1Acts .act-b small{display:none}
+  .page-hero.sp .acts-ver:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;max-width:none;margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--txt2);font-variant-numeric:tabular-nums}
+  .acts-ver span{white-space:nowrap}
+}
 .acts-wide[hidden],.acts[hidden]{display:none}
 @media(max-width:700px){.acts-wide{margin-top:8px}.acts-wide .act-b{flex-direction:row;justify-content:flex-start;min-height:68px;padding:12px 14px;text-align:left;gap:12px}.acts-wide .act-b small,.acts-wide .act-b .aa{display:block}}
 #pop{width:min(560px,calc(100% - 32px));max-height:calc(100% - 48px);padding:0;border:0;background:transparent;color:var(--txt);overflow:visible}
@@ -1515,7 +1522,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       <span class="chip" id="c2s1Chip"></span>
       <h1 id="c2s1Title"></h1>
       <p id="c2s1Intro" style="white-space:pre-line"></p>
-      <div class="acts-band" id="c2s1ActBand" hidden><div class="acts" id="c2s1Acts"></div><div class="acts-wide" id="c2s1Wide"></div></div>
+      <div class="acts-band" id="c2s1ActBand" hidden><div class="acts" id="c2s1Acts"></div><p class="acts-ver" id="c2s1Ver" hidden></p><div class="acts-wide" id="c2s1Wide"></div></div>
     </div>
   </div>
   <!-- 橫幅通知：輪播「體驗服通知」區段裡勾選要放上橫幅的通知 -->
@@ -2052,6 +2059,12 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     const ext=/^https?:/.test(a.url||'');
     return `<a class="act-b ${st}" data-act="${i}" href="${safeHref(a.url||'#')}" ${ext?'target="_blank" rel="noopener noreferrer"':''}>${inner}<svg class="aa" aria-hidden="true"><use href="#i-${ext?'ext':'arrow'}"/></svg></a>`;
   }).join('');
+  const drawVer=()=>{   // 手機版按鈕下方那一行：版本相同只寫一次，不同就分開寫
+    const nm=a=>String(a.label||'').replace(/^Android\s*/i,''), L=C1ACTS.map(a=>({a,v:!a.action||a.action==='link'?apkVer(a.url).replace(/<\/span><span>/g,' ').replace(/<[^>]+>/g,''):''})), V=L.filter(x=>x.v);
+    const out=(V.length>1&&V.every(x=>x.v===V[0].v)?['Android '+V[0].v]:V.map(x=>nm(x.a)+' '+x.v)).concat(C1ACTS.filter(a=>a.sub).map(a=>nm(a)+' '+a.sub));
+    const el=$('#c2s1Ver'); el.innerHTML=out.map(t=>`<span>${esc(t)}</span>`).join(''); el.hidden=!out.length;
+  };
+  drawVer();
   // 下載連結試算表：後台填了 Google 試算表網址時，開頁就讀取 A 欄名稱／B 欄連結，名稱相同的按鈕改用試算表的連結
   // （改試算表約 1 分鐘內生效，不用重新發佈；讀不到時維持原本的連結）
   {
@@ -2068,7 +2081,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
         .then(r=>r.ok?r.text():Promise.reject()).then(t=>{
           const map=new Map(csv(t).filter(r=>r[0]&&/^https:\/\/[^\s"<>]+$/.test((r[1]||'').trim())).map(r=>[norm(r[0]),r[1].trim()]));
           C1ACTS.forEach((a,i)=>{ const u=map.get(norm(a.label)); if(!u||a.action==='card'||a.action==='soon') return;
-            a.url=u; const el=$(`#c2s1Acts a[data-act="${i}"]`); if(el){ el.href=u; el.querySelector('.av').innerHTML=apkVer(u); } });
+            a.url=u; const el=$(`#c2s1Acts a[data-act="${i}"]`); if(el){ el.href=u; el.querySelector('.av').innerHTML=apkVer(u); } }); drawVer();
         }).catch(()=>{});
     }
   }
