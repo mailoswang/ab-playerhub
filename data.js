@@ -572,7 +572,7 @@ window.SITE_DATA = {
       },
       {
         "label": "Android Lite版",
-        "sub": "適合效能較低的手機",
+        "sub": "適合低階設備",
         "icon": "dl",
         "style": "dark",
         "action": "link",
