@@ -746,6 +746,19 @@ window.SITE_DATA = {
     ],
     "notices": [
       {
+        "title": "12/21 請下載新版本安裝包！",
+        "date": "2026.12.21",
+        "end": "",
+        "endMark": false,
+        "tag": "",
+        "subtitle": "",
+        "cover": "",
+        "md": "# C2S1 體驗服更新現已登場\n體驗服新版本現已登場，請上體驗服特設網頁下載更新！\niOS版本需等待審核之後寄送郵件通知",
+        "show": true,
+        "banner": true,
+        "id": "mxxby6ly6sue"
+      },
+      {
         "title": "12/21 12:00-16:30停服維護",
         "date": "2026.12.21",
         "end": "2026-12-21T16:30",
