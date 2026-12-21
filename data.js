@@ -777,7 +777,7 @@ window.SITE_DATA = {
         "cover": "",
         "md": "# C2S1 體驗服更新通知\n\n體驗服新版本現已登場，請上體驗服特設網頁下載更新！\niOS版本需等待審核之後寄送郵件通知\n請重新刷新網頁進入下載\n\n-Arena Breakout 團隊-",
         "show": true,
-        "banner": true
+        "banner": false
       }
     ]
   },
