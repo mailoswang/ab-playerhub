@@ -703,7 +703,7 @@ html.on-c2s1 nav.top a.c1nav[aria-current=true]{color:#fff}
 html.on-c2s1 .drawer a.c1nav[aria-current=true]{background:#121210;color:var(--or2)}
 html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;border-color:#121210;margin-top:10px}
 @media(max-width:700px){
-  .sp-vert{font-size:10px;letter-spacing:.26em;right:auto;left:3px;top:clamp(90px,11vw,150px)}
+  .sp-vert{font-size:10px;letter-spacing:.14em;right:auto;left:3px;top:46px}
   .sp-upd-list{gap:6px}.sp-upd-list button{min-height:46px;padding:8px 14px;font-size:14px;gap:12px}.sp-upd-list button::before{font-size:18px}
   .sp-scroll{right:3px;font-size:10px}.sp-scroll i{height:44px}
   .sp-big b{font-size:clamp(48px,15vw,72px)}
@@ -724,7 +724,7 @@ html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;bor
   .c1-dock{left:auto;right:14px;align-items:flex-end}
   .c1-trailer{min-height:46px;width:46px;padding:0;justify-content:center}.c1-trailer span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
-@media(max-width:340px){.sp-vert{display:none}}
+@media(max-width:340px),(max-width:700px) and (max-height:690px){.sp-vert{display:none}}
 /* ===== C2S1 特設網頁主視覺 ===== */
 /* C2S1 大標題：英數字 Oswald、中文 LINE Seed TW Eb（SIL OFL，見 fonts/LINESeedTW-OFL.txt），中文字寬 75% */
 @font-face{font-family:"LINE Seed TW";src:url(fonts/LINESeedTW_OTF_Eb.woff2) format("woff2");font-weight:800;font-display:swap}
@@ -746,6 +746,13 @@ html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;bor
 .page-hero.sp #c2s1Chip{padding:0;background:none;border:0;font-family:"Oswald","Noto Sans TC",sans-serif;font-weight:600;font-size:calc(var(--c1t)*.135);letter-spacing:.32em;color:rgba(255,255,255,.72);text-shadow:0 1px 8px rgba(0,0,0,.6)}
 /* 標題進場：標籤打字、大標題解碼（由 JS 控制，取代原本的 clipIn） */
 .page-hero.sp.intro .chip,.page-hero.sp.intro h1{animation:none}
+/* logo 靠左、約標題寬的 3/4，不搶標題；上下兩段間距用同一個比例 */
+.page-hero.sp #c2s1Chip:has(.chip-img){display:block;line-height:0;letter-spacing:0;margin:0}
+.page-hero.sp #c2s1Chip:has(.chip-img)+h1{margin-top:calc(var(--c1t)*.18)}
+.page-hero.sp #c2s1Chip:has(.chip-img)+h1 .tl-bar{margin-top:.17em}
+#c2s1Chip .chip-img{display:block;width:calc(var(--c1t)*var(--ci,3.1));height:auto;max-width:100%;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.page-hero.sp.pre .chip-img{opacity:0}
+.page-hero.sp.go .chip-img{animation:fadeUp .6s var(--ease) .1s both}
 .page-hero.sp.pre p,.page-hero.sp.pre .acts-band{animation:none;opacity:0}
 .page-hero.sp.pre #c2s1Title{visibility:hidden}
 .page-hero.sp.go #c2s1Title.decoding .tl-img{animation:tlImg .8s steps(1) .15s both,tlImgW .7s var(--ease) .15s both}
@@ -1800,7 +1807,9 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 
   // C2S1 體驗服專區
   const C2S1 = D.c2s1 || {};
-  $('#c2s1Chip').textContent = C2S1.chip || 'C2S1 · 體驗服';
+  // 標題上方：後台填了 logo 圖就顯示圖片（文字當替代文字），沒填則顯示文字
+  if(C2S1.chipImg) $('#c2s1Chip').innerHTML = `<img class="chip-img" src="${esc(C2S1.chipImg)}" alt="${esc(C2S1.chip||'')}" decoding="async">`;
+  else $('#c2s1Chip').textContent = C2S1.chip || 'C2S1 · 體驗服';
   // 中文字（含全形標點）包成 .cjk 以套用 75% 字寬；整個標題用 aria-label 提供給螢幕閱讀器
   const isCJK = c=>/[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFF60\u3000-\u303F]/.test(c);
   // 標題：「C2S1：岡格尼爾 體驗服專區」拆成 主名稱（可換成藝術字圖片）＋下方橘條的副標；dc=true 時每個字包成解碼動畫用的格子
@@ -1825,12 +1834,13 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     const hero=$('#c2s1Hero'), chip=$('#c2s1Chip'), h=$('#c2s1Title');
     const chipT=C2S1.chip||'C2S1 · 體驗服', ttl=C2S1.title||'C2S1 體驗服專區', run=++introRun;
     hero.classList.remove('go'); hero.classList.add('intro','pre');
-    chip.setAttribute('aria-label',chipT); h.setAttribute('aria-label',ttl);
-    chip.innerHTML='<span aria-hidden="true"></span><i class="caret" aria-hidden="true"></i>';
+    const cimg=!!C2S1.chipImg;
+    if(!cimg) chip.setAttribute('aria-label',chipT); h.setAttribute('aria-label',ttl);
+    if(!cimg) chip.innerHTML='<span aria-hidden="true"></span><i class="caret" aria-hidden="true"></i>';
     h.innerHTML=titleHTML(ttl,true); h.classList.add('decoding');
     fitC1Title();
     const tw=chip.firstChild, cells=[...h.querySelectorAll('.dc')];
-    const finish=()=>{ chip.textContent=chipT; h.innerHTML=titleHTML(ttl); h.classList.remove('decoding'); chip.removeAttribute('aria-label'); fitC1Title(); };
+    const finish=()=>{ if(!cimg) chip.textContent=chipT; h.innerHTML=titleHTML(ttl); h.classList.remove('decoding'); chip.removeAttribute('aria-label'); fitC1Title(); };
     const begin=()=>{
       if(run!==introRun) return;
       if(document.documentElement.classList.contains('booting')) return setTimeout(begin,100);   // 等開機畫面結束
@@ -1841,7 +1851,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       const tick=t=>{
         if(run!==introRun) return;
         const e=t-t0;
-        tw.textContent=chipT.slice(0,Math.max(0,Math.floor((e-120)/32)));
+        if(!cimg) tw.textContent=chipT.slice(0,Math.max(0,Math.floor((e-120)/32)));
         const swap=t-lastG>50; if(swap) lastG=t;
         cells.forEach((c,i)=>{
           const st=TS+i*STEP;

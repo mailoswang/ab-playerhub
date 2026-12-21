@@ -723,10 +723,11 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       const VIEW={
         hero:()=>head('主視覺','頁面最上方的全螢幕畫面：標題、背景影片與預告片。')+`<div class="fields" style="margin-bottom:14px">
           <label class="f">頁面標題<input type="text" data-c2s1="title" value="${esc(c.title)}" placeholder="C2S1 體驗服專區"></label>
-          <label class="f">標題上方小字 <em>例如 C2S1 // GUNGNIR PROJECT</em><input type="text" data-c2s1="chip" value="${esc(c.chip)}" placeholder="C2S1 · 體驗服"></label>
+          <label class="f">標題上方小字 <em>有放下方的 logo 圖時改顯示圖片，這行當替代文字</em><input type="text" data-c2s1="chip" value="${esc(c.chip)}" placeholder="C2S1 · 體驗服"></label>
           <label class="f">橘條右側英文 <em>標題下方橘條右邊的小字，清空就不顯示</em><input type="text" data-c2s1="titleTag" value="${esc(c.titleTag??'TEST SERVER')}" placeholder="TEST SERVER"></label>
           <label class="f full">頁面簡介<textarea data-c2s1="intro">${esc(c.intro)}</textarea></label>
           </div><div class="list">${fold('media','背景影片與圖片','標題藝術字、背景影片、預告片',`<div class="fields">
+          ${field('c2s1obj',0,{k:'chipImg',l:'標題上方 logo',t:'img',h:'選填；透明背景的 PNG／WebP，會取代標題上方小字，留空則用文字',full:1},c.chipImg)}
           ${field('c2s1obj',0,{k:'titleImg',l:'標題主名稱藝術字',t:'img',h:'選填；透明背景的 PNG／WebP，會取代標題裡的主名稱文字（例如「岡格尼爾」），留空則用文字',full:1},c.titleImg)}
           ${field('c2s1obj',0,{k:'heroVideo',l:'主視覺背景影片',t:'video',h:'選填，靜音循環播放；建議 1920×1080 的 MP4、10 MB 以內。手機會自動裁成直式（依下方背景圖的裁切重點）',full:1},c.heroVideo)}
           ${field('c2s1obj',0,{k:'heroVideoMobile',l:'手機版背景影片',t:'video',h:'選填；想讓手機播另一支直式影片（例如 1080×1920）時才需要，留空則使用上面的影片',full:1},c.heroVideoMobile)}

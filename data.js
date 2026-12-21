@@ -485,7 +485,8 @@ window.SITE_DATA = {
     ]
   },
   "c2s1": {
-    "chip": "C2S1 // GUNGNIR PROJECT",
+    "chip": "ARENA BREAKOUT CHAPTER 2 SEASON 1",
+    "chipImg": "images/c2s1-logo-ab-white.webp",
     "title": "C2S1：岡格尼爾 特設網頁",
     "titleEn": "GUNGNIR",
     "titleImg": "images/c2s1-title-gungnir-white.svg",
@@ -562,7 +563,7 @@ window.SITE_DATA = {
         "icon": "dl",
         "style": "dark",
         "action": "link",
-        "url": "https://gcloud.arenabreakout.com/Public/1230/Beta/6044793_20261217143222_UAGame-Android-Shipping_signed_v3.107.199.199.0_2741443.shell.signed.apk",
+        "url": "https://gcloud.arenabreakout.com/Public/1230/Beta/6062309_20261221070801_UAGame-Android-Shipping_signed_v3.107.201.201.0_2750136.shell.signed.apk",
         "cardTitle": "",
         "cardText": "",
         "cardImg": "",
@@ -576,7 +577,7 @@ window.SITE_DATA = {
         "icon": "dl",
         "style": "dark",
         "action": "link",
-        "url": "https://gcloud.arenabreakout.com/Public/1230/Beta/6044821_20261217143845_UAGame-Android-Shipping_signed_lite_v3.107.199.199.0_2741443.shell.signed.apk",
+        "url": "https://gcloud.arenabreakout.com/Public/1230/Beta/6062360_20261221072058_UAGame-Android-Shipping_signed_lite_v3.107.201.201.0_2750136.shell.signed.apk",
         "cardTitle": "",
         "cardText": "",
         "cardImg": "",
