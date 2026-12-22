@@ -32,6 +32,8 @@ maps.f=maps.b;
 const tabs=l=>`<div data-tabs><div class="v-tabs" role="tablist" style="--n:${l.length}">${l.map((s,i)=>`<button type="button" role="tab" class="${i?'':'on'}" aria-selected="${!i}">${s.t}</button>`).join('')}</div><div class="v-screen v-cut">${bgs(l.map(s=>s.i))}${steps(l)}</div></div>`;
 
 /* 定案版的圖片：收到檔案後把路徑填進來，版位會自動換成圖片 */
+const GUN_IMG={'QJY201':'/c2s1/assets/guns/qjy201-line.svg','LSG-12':'/c2s1/assets/guns/lsg-12-line.svg','AA12':'/c2s1/assets/guns/aa12.webp','P50A':'/c2s1/assets/guns/p50a.webp'};
+const GUN_PAGE={"AA12":"/c2s1/guns/aa12/","P50A":"/c2s1/guns/p50a/"};
 const MODE_IMG={'發射區禁區':'/c2s1/assets/liftoff.jpg','Arena Breakout｜求生':'/c2s1/assets/mode-survival.webp','暗區：封鎖線':'/c2s1/assets/mode-blockade.webp','灣區：夜幕突擊':'/c2s1/assets/mode-night.webp','排位賽':'/c2s1/assets/mode-ranked.webp'};
 
 /* 新模式 */
@@ -40,15 +42,29 @@ const mcards=`<div class="v-cards">${M.map((m,i)=>`<article class="card static c
 const drift='<div class="c1-drift" aria-hidden="true"><span data-drift="-1">GUNGNIR PROJECT ／ CHAPTER 2 SEASON 1 ／ GUNGNIR PROJECT ／ CHAPTER 2 SEASON 1 ／</span><span data-drift="1">STAR CITY ／ LAUNCH ZONE ／ STAR CITY ／ LAUNCH ZONE ／ STAR CITY ／</span></div>';
 const modes=`<div class="band sp-mode" id="modes" data-st="rocket">${drift}<div class="wrap">${big('NEW MODES','新賽季 新模式')}${{a:mcards,b:panels,c:mcards,d:tabs(M),e:panels,f:panels}[V]}${V==='f'?`<div class="n-modes c1rv"><h3>${NOTES.modes.t}</h3><div class="md">${MD.render(NOTES.modes.md)}</div></div>`:''}</div></div>`;
 
+/* 子彈、配件、槍械更名：接在新槍枝後面 */
+const arms=()=>`<div class="n-arms"><div><section class="c1rv"><h3>子彈</h3><dl>${NOTES.ammo.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
+  <section class="c1rv"><h3>配件</h3><ul>${NOTES.parts.map(x=>`<li>${x}</li>`).join('')}</ul></section></div>
+  <section class="c1rv"><h3>槍械更名</h3><ul class="n-ren">${NOTES.rename.map(([a,b])=>`<li><span>${a}</span>${ic('arrow')}<b>${b}</b></li>`).join('')}</ul></section></div>
+  <section class="n-mat c1rv"><h3>註</h3><dl>${NOTES.mat.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>`;
+/* 新槍枝：沿用淺灰通知列 */
+const GUN_W={'P50A':'78%'};
+const gunImg=n=>GUN_IMG[n]?`<div class="w-img"><img src="${GUN_IMG[n]}" alt="${n}" loading="lazy"></div>`:`<div class="w-img wait">${n} 去背圖待補</div>`;
+const gunTx=g=>`<div class="w-tx"><b>${g[0]}</b><span class="w-tag">${g[1]}</span><p>${g[2]}</p></div>`;
+const gunBg=g=>`<span class="w-bg" aria-hidden="true">${g[0]}</span>`;
+const guns=V==='f'?`<div class="band sp-nt w-band" id="guns"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('NEW WEAPONS','新槍枝','lite')}
+  ${D.guns.slice(0,2).map((g,i)=>{ const u=GUN_PAGE[g[0]], t=u?'a':'article'; return `<${t} ${u?`href="${u}"`:''} class="w-row ${i?'flip':''} c1rv">${gunBg(g)}${u?gunTx(g).replace(/<\/div>$/,`<span class="w-go">查看槍枝資料 ${ic('arrow')}</span></div>`):gunTx(g)}${gunImg(g[0])}</${t}>`; }).join('')}
+  <div class="w-pair">${D.guns.slice(2).map((g,i)=>{ const u=GUN_PAGE[g[0]], t=u?'a':'article'; return `<${t} ${u?`href="${u}"`:''} class="c1rv" style="--d:${i};--w:${GUN_W[g[0]]||'100%'}"><div class="w-fig">${gunBg(g)}${gunImg(g[0])}</div>${u?gunTx(g).replace(/<\/div>$/,`<span class="w-go">查看槍枝資料 ${ic('arrow')}</span></div>`):gunTx(g)}</${t}>`; }).join('')}</div>${arms()}</div></div>`:`<div class="band sp-nt" id="guns"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('NEW WEAPONS','新槍枝','lite')}<ul class="sp-nt-list">${D.guns.map(g=>`<li class="c1rv"><div class="sp-nt-row"><time>${g[0]}</time><span class="nt-ic">${ic('gun')}</span><span class="nt-bar"><span class="nt-tag">${g[1]}</span><p>${g[2]}</p></span></div></li>`).join('')}</ul></div></div>`;
+
 /* 左下選單（沿用）；獨立頁面只列出已公開的頁面 */
-const PARTS=[['map','新地圖','NEW MAP'],['modes','新模式','NEW MODES']];
+const PARTS=[['map','新地圖','NEW MAP'],['modes','新模式','NEW MODES'],['guns','新槍枝','NEW WEAPONS']];
 let NAV=PARTS;
 const dock=`<div class="c1-prog" aria-hidden="true"><i></i></div><div class="c1-dock"><button type="button" class="c1-trailer c1-navbtn" id="nb" aria-expanded="false" aria-controls="nv"><i class="c1t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="m1" d="M6 8h12"/><path class="m2" d="M6 12h12"/><path class="m3" d="M6 16h12"/></svg></i><span>選單</span></button></div>
 <nav class="c1-nav" id="nv" aria-label="頁面導航" hidden style="left:clamp(14px,2vw,28px);bottom:80px"><div class="c1n-in"><div class="c1n-kick"><span>NAVIGATION</span><i></i><span>GUNGNIR · C2S1</span></div><ol class="c1n-list">${NAV.map((n,i)=>`<li style="--n:${i}"><a href="${PAGE?`/c2s1/${n[0]}/`:'#'+n[0]}"${PAGE===n[0]?' aria-current="page"':''}><em></em><b>${n[1]}</b><small>${n[2]}</small></a></li>`).join('')}</ol>${V==='f'?`<div class="c1n-foot" style="--n:${NAV.length}"><a class="c1n-home" href="${PAGE?'/c2s1/beta/':'/'}">${ic('arrow')}<span><b>${PAGE?'回體驗服專區':'回首頁'}</b><small>${PAGE?'C2S1 體驗服':'暗區指南針首頁'}</small></span></a></div>`:''}</div></nav>
 <dialog id="pop" aria-labelledby="popTitle"><div class="pop-card"><button type="button" class="pop-x" aria-label="關閉">✕</button><div class="pop-in"><h3 id="popTitle"></h3><p></p><div class="md" hidden></div></div></div></dialog>`;
 const st=V==='e'?`<div class="v-stage" aria-hidden="true">${['pad','ignition','liftoff','rocket'].map((n,i)=>`<img data-n="${n}" src="${A(n)}" alt="" class="${i?'':'on'}">`).join('')}</div>`:'';
 const partEnd=()=>`<nav class="v-end" aria-label="相關頁面"><div class="wrap"><a href="/c2s1/beta/" class="back">${ic('arrow')}回體驗服專區</a>${PARTS.filter(n=>n[0]!==PAGE).map(n=>`<a href="/c2s1/${n[0]}/"><small>${n[2]}</small>${n[1]}${ic('arrow')}</a>`).join('')}</div></nav>`;
-let body=PAGE&&`<h1 class="sr">${PAGE==='map'?'C2S1 新地圖 岡格尼爾－星城':'C2S1 新賽季 新模式'}</h1>${PAGE==='map'?maps[V]():modes}${partEnd()}`;
+let body=PAGE&&`<h1 class="sr">${{map:'C2S1 新地圖 岡格尼爾－星城',modes:'C2S1 新賽季 新模式',guns:'C2S1 新槍枝'}[PAGE]}</h1>${{map:maps[V],modes:()=>modes,guns:()=>guns}[PAGE]()}${partEnd()}`;
 document.body.insertAdjacentHTML('beforeend',`${st}${dock}<main data-page="c2s1" class="on">${body}</main>`);
 
 /* 行為 */

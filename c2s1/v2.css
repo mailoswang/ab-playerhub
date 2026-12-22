@@ -278,3 +278,8 @@
 @media(max-width:860px){.v-pin .v-row{margin-top:16px}}
 @media(max-width:860px) and (max-height:720px){.v-note .en,.v-note h3{display:none}}
 @media(max-width:359px){.v-dots{grid-template-columns:44px minmax(0,1fr) 44px}.v-dots div{gap:5px}.v-dots b{font-size:14px;line-height:1.2;text-align:center;white-space:normal;text-wrap:balance}}
+/* 新槍枝頁最後的物資註解 */
+.n-mat{margin-top:clamp(28px,3vw,44px);padding-top:clamp(20px,2vw,28px);border-top:1px solid rgba(18,18,16,.4);color:#121210}.n-mat h3{margin:0 0 10px;font-weight:900;font-size:clamp(20px,1.7vw,24px)}
+.n-mat dl{margin:0;font-size:16px;font-weight:500;line-height:1.65}.n-mat dl div{display:grid;grid-template-columns:8em 1fr;gap:2px 16px;padding:8px 0}.n-mat dt{font-weight:900}.n-mat dd{margin:0}
+@media(max-width:700px){.n-mat dl div{grid-template-columns:1fr}}
+.v-end .wrap{flex-wrap:wrap}@media(min-width:701px){.v-end .back{margin-right:auto}}
