@@ -596,7 +596,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   }
   // 「更新內容視窗」編輯區：Markdown 內容 + 工具列 + 即時預覽 + 專屬連結
   const MDBAR=[['h1','大標題'],['h2','小標題'],['h3','小小標題'],['b','粗體'],['ul','項目符號'],['ol','編號'],['quote','引言'],['link','連結'],['hr','分隔線'],['img','插入圖片']];
-  const C1FEAT=[{label:'新地圖 岡格尼爾',en:'NEW MAP',icon:'map',slug:'gungnir'},{label:'新賽季 新模式',en:'NEW MODES',icon:'swords',slug:'newmode'},{label:'全新排位模式',en:'RANKED',icon:'trophy',slug:'ranked'}];
+  const C1FEAT=[{label:'新地圖 岡格尼爾',en:'NEW MAP',icon:'map',slug:'gungnir',to:'/c2s1/map/'},{label:'新賽季 新模式',en:'NEW MODES',icon:'swords',slug:'newmode',to:'/c2s1/modes/'},{label:'全新排位模式',en:'RANKED',icon:'trophy',slug:'ranked'}];
   // 預覽：剛上傳、網站還沒部署好的圖片，先用本機的檔案顯示
   function mdPreview(el,src){ if(!el||!window.MD) return; el.innerHTML=MD.render(src||''); el.querySelectorAll('img').forEach(im=>{ const s=im.getAttribute('src'); if(localThumbs.has(s)) im.src=localThumbs.get(s); }); }
   function mdEditor(list,i,v,prevLabel='網站上視窗內的樣子'){
@@ -640,7 +640,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     const n=data.c2s1.notes, F=[{k:'label',l:'按鈕名稱'},{k:'sub',l:'按鈕說明',h:'選填，顯示在名稱下方'},{k:'icon',l:'圖示',t:'icon'},
       {k:'style',l:'按鈕樣式',t:'select',opts:{dark:'深色（預設）',pri:'橘色（醒目）',line:'橘色外框'}},
       {k:'title',l:'視窗標題',h:'留空沿用按鈕名稱'},{k:'subtitle',l:'視窗副標題',h:'選填，例如 更新日期 2026.12.12'}];
-    const link=new URL('./#c2s1/notes',location.href).href;
+    const link=new URL('/c2s1/beta/#notes',location.href).href;
     return `<div class="fields">${F.map(f=>field('c2s1notes',0,f,n[f.k])).join('')}
       ${mdEditor('c2s1notes',0,n.md)}
       <label class="f full">專屬連結 <em>在其他地方（快速入口、文章、社群貼文）使用這個連結，會直接打開 C2S1 頁面並顯示這個視窗；站內連結填 #c2s1/notes 即可</em>
@@ -717,7 +717,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       // 依網頁由上到下的順序分成小分頁，一次只顯示一區
       const SUB=[['hero','主視覺'],['dl','下載按鈕'],['notice','橫幅通知',noticeOn?'顯示中':'隱藏'],['upd','UPDATE'],['nt','體驗服通知',ntl.length],['mode','模式輪轉'],['fb','意見回饋'],['help','協助'],['tl','時程',c.timeline.length],['brief','情報卡片',c.posts.length]];
       if(!SUB.some(x=>x[0]===c2Sub)) c2Sub='hero';
-      const head=(t,desc,hash)=>`<h2 style="font-size:19px;margin:0 0 4px">${t}</h2><p class="desc" style="margin:0 0 14px">${desc}${hash?` <button type="button" class="btn sm" data-act="copynotes" data-v="${esc(new URL('./#c2s1/'+hash,location.href).href)}" style="margin-left:4px">複製直達連結</button>`:''}</p>`;
+      const head=(t,desc,hash)=>`<h2 style="font-size:19px;margin:0 0 4px">${t}</h2><p class="desc" style="margin:0 0 14px">${desc}${hash?` <button type="button" class="btn sm" data-act="copynotes" data-v="${esc(new URL('/c2s1/beta/#'+hash,location.href).href)}" style="margin-left:4px">複製直達連結</button>`:''}</p>`;
       const sub=t=>`<h3 class="c2-h">${t}</h3>`;
       const fold=(key,t,small,body)=>`<details class="item" data-sec="${key}" ${openSecs.has(key)?'open':''}><summary><span class="ttl">${t}<small>${small}</small></span></summary><div class="ibody">${body}</div></details>`;
       const VIEW={
@@ -750,9 +750,9 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
           ${field('c2s1nt',j,{k:'subtitle',l:'卡片副標題',h:'選填，顯示在日期後面',full:1},x.subtitle)}
           ${field('c2s1nt',j,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},x.cover)}
           ${mdEditor('c2s1nt',j,x.md||'','網站上卡片內的樣子；內容和封面圖都沒填時，這一則不能點開')}
-          <div class="f full"><button type="button" class="btn sm" data-act="copynotes" data-v="${esc(new URL('./#c2s1/notice-'+x.id,location.href).href)}" style="justify-self:start">複製這則的直達連結</button></div></div></div></details>`).join('')}</div>`:'<div class="empty">還沒有通知</div>'),
+          <div class="f full"><button type="button" class="btn sm" data-act="copynotes" data-v="${esc(new URL('/c2s1/beta/#notice-'+x.id,location.href).href)}" style="justify-self:start">複製這則的直達連結</button></div></div></div></details>`).join('')}</div>`:'<div class="empty">還沒有通知</div>'),
         upd:()=>head('UPDATE 更新重點','由上到下：三顆大按鈕、更新清單、完整更新公告。每個按鈕點開都是獨立卡片。','update')
-          +sub('1. 三顆大按鈕')+`<div class="list">${C1FEAT.map((d,i)=>{const f=listOf('c2s1feat')[i];return `<details class="item" ${openSet.has(f)?'open':''} data-feat="${i}"><summary><span class="no">${String(i+1).padStart(2,'0')}</span><span class="ttl">${esc(f.label||d.label)}<small>${esc(f.en||d.en)} · #c2s1/${d.slug}</small></span></summary><div class="ibody"><div class="fields">
+          +sub('1. 三顆大按鈕')+`<div class="list">${C1FEAT.map((d,i)=>{const f=listOf('c2s1feat')[i];return `<details class="item" ${openSet.has(f)?'open':''} data-feat="${i}"><summary><span class="no">${String(i+1).padStart(2,'0')}</span><span class="ttl">${esc(f.label||d.label)}<small>${esc(f.en||d.en)} · ${d.to?'前往 '+d.to:'#c2s1/'+d.slug}</small></span></summary><div class="ibody">${d.to?`<p class="help">這顆按鈕會直接前往正式服頁面 ${d.to}。只有按鈕名稱、英文和圖示會顯示在網站上，下面的卡片內容會保留但不顯示。</p>`:''}<div class="fields">
           ${field('c2s1feat',i,{k:'label',l:'按鈕名稱',h:'留空用預設：'+d.label},f.label)}${field('c2s1feat',i,{k:'en',l:'按鈕英文',h:'留空用預設：'+d.en},f.en)}
           ${field('c2s1feat',i,{k:'icon',l:'圖示',t:'icon'},f.icon||d.icon)}
           ${field('c2s1feat',i,{k:'title',l:'卡片標題',h:'留空沿用按鈕名稱'},f.title)}${field('c2s1feat',i,{k:'subtitle',l:'卡片副標題',h:'選填，例如 活動期間 12/14–12/28'},f.subtitle)}

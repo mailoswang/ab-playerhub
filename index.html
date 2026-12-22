@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>暗區指南針</title>
 <meta name="description" content="暗區突圍玩家社群入口：社群工具、體驗服情報、新賽季導覽、夥伴招募，一站直達。">
@@ -415,7 +416,7 @@ button.sp-nt-row:hover .nt-bar>svg{transform:translateX(5px)}
 .sp-upd-btn:hover{background:#121210;color:var(--or2)}
 /* 重點按鈕：橘色更新區塊裡、條列上方，三顆並排的黑色大按鈕（手機也並排） */
 .sp-feat-list{list-style:none;margin:0 0 clamp(14px,2vw,22px);padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1vw,14px)}
-.sp-feat-list button{position:relative;overflow:hidden;width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-height:clamp(84px,12vw,176px);padding:clamp(10px,1.6vw,22px) clamp(10px,1.8vw,26px);background:#121210;border:0;color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.08);font:inherit;text-align:left;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%);transition:background .25s,color .25s,transform .25s}
+.sp-feat-list :is(button,a){position:relative;overflow:hidden;width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-height:clamp(84px,12vw,176px);padding:clamp(10px,1.6vw,22px) clamp(10px,1.8vw,26px);background:#121210;border:0;color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.08);font:inherit;text-align:left;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%);transition:background .25s,color .25s,transform .25s}
 .sp-feat-list .fi{position:relative;margin-bottom:auto;flex:none;display:grid;place-items:center;width:clamp(30px,3.2vw,44px);height:clamp(30px,3.2vw,44px);border:1px solid var(--or);color:var(--or2);transition:all .25s}
 .sp-feat-list .fi svg{width:55%;height:55%}
 .sp-feat-list .fg{position:absolute;right:-6%;top:50%;width:clamp(90px,12vw,170px);height:clamp(90px,12vw,170px);transform:translateY(-50%) rotate(-10deg);color:#fff;opacity:.05;pointer-events:none;transition:color .25s,opacity .25s,transform .4s var(--ease)}
@@ -425,10 +426,10 @@ button.sp-nt-row:hover .nt-bar>svg{transform:translateX(5px)}
 .sp-feat-list .fw{white-space:nowrap}
 .sp-feat-list .fl em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;padding:1px 6px;border:1px solid currentColor;opacity:.75}
 .sp-feat-list .fa{position:absolute;right:clamp(12px,1.6vw,22px);top:clamp(12px,1.4vw,20px);width:20px;height:20px;color:var(--txt3);transition:transform .25s,color .25s}
-.sp-feat-list button:hover{background:#000;transform:translateY(-3px)}
-.sp-feat-list button:hover .fi{background:var(--or);color:#121210}
-.sp-feat-list button:hover .fa{color:var(--or2);transform:translate(3px,-3px)}
-.sp-feat-list button:hover .fg{color:var(--or);opacity:.16;transform:translateY(-50%) rotate(0deg)}
+.sp-feat-list :is(button,a):hover{background:#000;transform:translateY(-3px)}
+.sp-feat-list :is(button,a):hover .fi{background:var(--or);color:#121210}
+.sp-feat-list :is(button,a):hover .fa{color:var(--or2);transform:translate(3px,-3px)}
+.sp-feat-list :is(button,a):hover .fg{color:var(--or);opacity:.16;transform:translateY(-50%) rotate(0deg)}
 /* 卡片視窗的封面與英文小標 */
 #pop .pop-video{display:block;width:100%;aspect-ratio:var(--va,16/9);max-height:60vh;object-fit:cover;background:#000;flex:none;border-bottom:3px solid var(--or)}
 #pop .pop-cover{display:block;width:100%;height:auto;max-height:34vh;object-fit:cover;flex:none;border-bottom:3px solid var(--or)}
@@ -672,10 +673,10 @@ html.on-c2s1 header,html.on-c2s1 .drawer{display:none}
   .sp-upd-list button span{background:linear-gradient(var(--or2),var(--or2)) right bottom/0 1px no-repeat;transition:background-size .6s var(--ease);padding-bottom:2px}
   .sp-upd-list button:hover span{background-size:100% 1px;background-position:left bottom}
   /* 軍需補給／精選活動／排位模式：底部橘線由左掃過、英文字距微微拉開 */
-  .sp-feat-list button::after{content:"";position:absolute;left:clamp(10px,1.8vw,26px);right:clamp(28px,3vw,44px);bottom:clamp(10px,1.2vw,16px);height:2px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
-  .sp-feat-list button:hover::after{transform:scaleX(1)}
+  .sp-feat-list :is(button,a)::after{content:"";position:absolute;left:clamp(10px,1.8vw,26px);right:clamp(28px,3vw,44px);bottom:clamp(10px,1.2vw,16px);height:2px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+  .sp-feat-list :is(button,a):hover::after{transform:scaleX(1)}
   .sp-feat-list .fe{transition:letter-spacing .45s var(--ease)}
-  .sp-feat-list button:hover .fe{letter-spacing:.05em}
+  .sp-feat-list :is(button,a):hover .fe{letter-spacing:.05em}
   /* 查看完整更新內容：黑色由左填滿、箭頭往右推 */
   .sp-upd-btn{background:linear-gradient(#121210,#121210) left/0 100% no-repeat;transition:background-size .4s var(--ease),color .3s}
   .sp-upd-btn:hover{background:linear-gradient(#121210,#121210) left/100% 100% no-repeat}
@@ -710,7 +711,7 @@ html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;bor
   .sp-view{margin-left:0}
   /* 手機：維持三欄、和寬螢幕一樣左對齊；英文與中文都不換行，字級隨螢幕寬度縮放 */
   .sp-feat-list{gap:6px;margin-bottom:6px}
-  .sp-feat-list button{min-height:118px;padding:12px 9px 14px;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+  .sp-feat-list :is(button,a){min-height:118px;padding:12px 9px 14px;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
   .sp-feat-list .fi{width:28px;height:28px}.sp-feat-list .fi svg{width:15px;height:15px}
   .sp-feat-list .fe{font-size:min(4.8vw,24px);margin-top:10px;letter-spacing:.01em;white-space:nowrap}
   .sp-feat-list .fl{font-size:min(3.1vw,14px);letter-spacing:0;white-space:nowrap;gap:4px}
@@ -1687,6 +1688,26 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 <!-- 資料庫先隱藏 <script src="db.js"></script> -->
 <script>
 {
+  // ===== 網址 =====
+  // 體驗服頁的網址是 /c2s1/beta/（區段與卡片接在 # 後面，例如 /c2s1/beta/#update），其他頁面維持 /#home、/#tools…
+  // 程式內部一律用 #c2s1/update 這種寫法：vh() 讀目前位置，vu() 換成實際網址；舊的 /#c2s1/… 會自動換成新網址
+  // /c2s1/beta/index.html 是本檔的副本，改了 index.html 要重新產生（C2S1正式服提案/publish.js）
+  const isBeta=()=>/^\/c2s1\/beta\/?$/.test(location.pathname);
+  const vh=()=>isBeta() ? '#c2s1'+(location.hash.length>1?'/'+location.hash.slice(1):'') : location.hash;
+  const vu=h=>/^#c2s1(\/|$)/.test(h) ? '/c2s1/beta/'+location.search+(h.length>6?'#'+h.slice(6):'') : '/'+location.search+h;
+  const vnorm=()=>{ if(!isBeta() && /^#c2s1(\/|$)/.test(location.hash)) history.replaceState(history.state,'',vu(location.hash)); };
+  vnorm();
+  let vLast=vh();
+  ['pushState','replaceState'].forEach(k=>{ const f=history[k]; history[k]=function(){ f.apply(history,arguments); vLast=vh(); }; });
+  // 位置改變時發出 vnav（取代 hashchange：換到不同路徑時瀏覽器不一定會發 hashchange）
+  const vsync=()=>{ const v=vh(), moved=v!==vLast; vnorm(); vLast=v; if(moved) dispatchEvent(new Event('vnav')); };
+  const vgo=h=>{ if(h===vh()) return; history.pushState(null,'',vu(h)); dispatchEvent(new PopStateEvent('popstate',{state:null})); dispatchEvent(new Event('vnav')); };   // popstate：換頁時一併關閉開著的彈窗
+  addEventListener('hashchange',vsync);
+  // 站內 # 連結：不重新載入頁面（別的處理已經接手的、要開新分頁的不管）
+  addEventListener('click',e=>{ if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    const a=e.target.closest?.('a[href^="#"]'); if(!a||a.target==='_blank') return;
+    e.preventDefault(); const h=a.getAttribute('href'); if(h!=='#') vgo(h); });
+
   // ===== 內容來自 data.js（用後台 admin.html 編輯）=====
   // 後台按「預覽」時，會帶 ?preview 開啟本頁並改用尚未發佈的草稿
   let D = window.SITE_DATA || {};
@@ -1731,26 +1752,27 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   let skipRoute=null;       // 關閉彈窗造成的網址變化，不用重新載入頁面
   const dlgLock=()=>{ document.body.style.overflow=dlgs.length?'hidden':''; };
   function openDlg(d){
-    const h=location.hash, card=isCardHash(h), id=Date.now()+dlgs.length;
+    const h=vh(), card=isCardHash(h), id=Date.now()+dlgs.length;
     skipRoute=null;
-    history.replaceState(history.state||{base:1},'',card?'#c2s1':location.href);   // 從卡片的直達連結進來：底下那一層是 C2S1 頁面
-    history.pushState({dlg:id},'',card?h:location.href);
+    history.replaceState(history.state||{base:1},'',card?vu('#c2s1'):location.href);   // 從卡片的直達連結進來：底下那一層是 C2S1 頁面
+    history.pushState({dlg:id},'',card?vu(h):location.href);
     if(!d._dlgBound){ d._dlgBound=true;
       d.addEventListener('close',()=>{                                   // 使用者自己關閉（✕、Esc、點外面）：把多記的那一步收回
         const k=dlgs.findIndex(x=>x.d===d); if(k<0 || d.open) return;
         dlgs.splice(k,1); dlgLock();
-        if(isCardHash(location.hash)) history.replaceState(history.state,'','#c2s1');
+        if(isCardHash(vh())) history.replaceState(history.state,'',vu('#c2s1'));
         history.back();
       }); }
-    dlgs.push({d,id,hash:location.hash}); d.showModal(); dlgLock();
+    dlgs.push({d,id,hash:vh()}); d.showModal(); dlgLock();
   }
   // 卡片的專屬連結顯示在網址列
-  function dlgHash(h){ if(location.hash!==h) history.replaceState(history.state,'',h); if(dlgs.length) dlgs[dlgs.length-1].hash=h; }
+  function dlgHash(h){ if(vh()!==h) history.replaceState(history.state,'',vu(h)); if(dlgs.length) dlgs[dlgs.length-1].hash=h; }
   addEventListener('popstate',()=>{
     const keep=history.state?.dlg||0, back=!!dlgs.length && history.state!==null; let last=null;
     while(dlgs.length && dlgs[dlgs.length-1].id>keep){ last=dlgs.pop(); last.d.close(); }
     dlgLock();
-    skipRoute=last && back && last.hash!==location.hash ? location.hash : null;
+    skipRoute=last && back && last.hash!==vh() ? vh() : null;
+    vsync();
   });
 
   // ===== 結束日期（後台選填，台灣時間）=====：到期後標「已結束」並排到最後；只填日期時算到當天結束
@@ -1924,21 +1946,23 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       btn.addEventListener('click',()=>{ v.paused?v.play().catch(()=>{}):v.pause(); });
       // 離開這一頁時暫停，回來再播（使用者自己按暫停的話就不自動播）
       let userPaused=REDUCED; btn.addEventListener('click',()=>userPaused=!v.paused);
-      addEventListener('hashchange',()=>{ const here=location.hash.split('/')[0]==='#c2s1'; if(!here) v.pause(); else if(!userPaused) v.play().catch(()=>{}); });
+      addEventListener('vnav',()=>{ const here=vh().split('/')[0]==='#c2s1'; if(!here) v.pause(); else if(!userPaused) v.play().catch(()=>{}); });
     } else if(img){
       m.innerHTML=`<img src="${esc(img)}" alt="" decoding="async"${pos}>`;
     }
     m.classList.toggle('has', !!(vid||img));
   }
   // 重點按鈕：軍需補給／精選活動／排位模式，點了跳出卡片；專屬連結 #c2s1/supply 等
-  const C1FEAT_DEF=[{label:'新地圖 岡格尼爾',en:'NEW MAP',icon:'map',slug:'gungnir'},{label:'新賽季 新模式',en:'NEW MODES',icon:'swords',slug:'newmode'},{label:'全新排位模式',en:'RANKED',icon:'trophy',slug:'ranked'}];
-  const C1FEAT=C1FEAT_DEF.map((d,i)=>({...d,...Object.fromEntries(Object.entries((C2S1.features||[])[i]||{}).filter(([k,v])=>v&&k!=='slug'))}));
-  const featReady=f=>!!((f.md||'').trim()||f.cover||f.video);
+  // 有 to 的按鈕直接前往正式服頁面，不開卡片（後台填的卡片內容保留但不顯示；拿掉 to 就恢復卡片）
+  const C1FEAT_DEF=[{label:'新地圖 岡格尼爾',en:'NEW MAP',icon:'map',slug:'gungnir',to:'/c2s1/map/'},{label:'新賽季 新模式',en:'NEW MODES',icon:'swords',slug:'newmode',to:'/c2s1/modes/'},{label:'全新排位模式',en:'RANKED',icon:'trophy',slug:'ranked'}];
+  const C1FEAT=C1FEAT_DEF.map((d,i)=>({...d,...Object.fromEntries(Object.entries((C2S1.features||[])[i]||{}).filter(([k,v])=>v&&k!=='slug'&&k!=='to'))}));
+  const featReady=f=>!!f.to||!!((f.md||'').trim()||f.cover||f.video);
   // 卡片最上方：有影片放影片（點了才播放），否則放封面圖
   const popTop=f=>f.video?`<video class="pop-video" src="${esc(f.video)}" controls playsinline preload="metadata" onloadedmetadata="this.videoWidth&&this.style.setProperty('--va',this.videoWidth+'/'+this.videoHeight)"${f.cover?` poster="${esc(f.cover)}"`:''}></video>`:f.cover?`<img class="pop-cover" src="${esc(f.cover)}" alt="">`:'';
-  $('#c2s1Feat').innerHTML=C1FEAT.map((f,i)=>`<li><button type="button" data-feat="${i}" ${featReady(f)?'aria-haspopup="dialog"':''}><span class="fg" aria-hidden="true">${ico(f.icon)}</span><span class="fi">${ico(f.icon)}</span><span class="fe">${esc(f.en)}</span><span class="fl"><span class="fn">${esc(f.label).split(' ').map(w=>`<span class="fw">${w}</span>`).join(' ')}</span>${!featReady(f)?'<em>即將公布</em>':isEnded(f)?'<em>已結束</em>':''}</span><svg class="fa" aria-hidden="true"><use href="#i-arrow"/></svg></button></li>`).join('');
+  $('#c2s1Feat').innerHTML=C1FEAT.map((f,i)=>`<li><${f.to?`a href="${f.to}"`:`button type="button" data-feat="${i}" ${featReady(f)?'aria-haspopup="dialog"':''}`}><span class="fg" aria-hidden="true">${ico(f.icon)}</span><span class="fi">${ico(f.icon)}</span><span class="fe">${esc(f.en)}</span><span class="fl"><span class="fn">${esc(f.label).split(' ').map(w=>`<span class="fw">${w}</span>`).join(' ')}</span>${!featReady(f)?'<em>即將公布</em>':isEnded(f)?'<em>已結束</em>':''}</span><svg class="fa" aria-hidden="true"><use href="#i-arrow"/></svg></${f.to?'a':'button'}></li>`).join('');
   function openC1Feat(i){
     const f=C1FEAT[i]; if(!f || pop.open) return;
+    if(f.to){ location.replace(f.to); return; }
     if(!featReady(f) || !window.MD){ const tip=$('#soonTip'); $('#soonTipText').textContent=`${f.label}：即將公布，敬請期待`; tip.classList.add('show'); clearTimeout(tip._t); tip._t=setTimeout(()=>tip.classList.remove('show'),2600); return; }
     pop.classList.add('doc');
     $('#popBody').innerHTML = `${popTop(f)}<div class="pop-in"><div class="pop-kick">${esc(f.en)}${isEnded(f)?'<em class="pop-end">已結束</em>':''}</div><h3 id="popTitle">${esc(f.title||f.label)}</h3>${f.subtitle?`<div class="pop-sub">${esc(f.subtitle)}</div>`:''}<div class="md">${MD.render(f.md||'')}</div></div>`;
@@ -2503,7 +2527,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     e.preventDefault();
     if(j) setCat(j.dataset.jump);
     const id = s ? s.dataset.scroll : 'feed';
-    if(location.hash!=='#home' && location.hash!=='') { history.pushState(null,'','#home'); route(false); }
+    if(vh()!=='#home' && vh()!=='') { history.pushState(null,'',vu('#home')); route(false); }
     closeDrawer();
     requestAnimationFrame(()=>document.getElementById(id).scrollIntoView());
   });
@@ -2515,7 +2539,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   const C1SEC={update:'c2s1Upd',notices:'c2s1NtBand',mode:'c2s1ModeBand',feedback:'c2s1FbBand',support:'c2s1HelpBand',timeline:'c2s1TlBand',briefing:'c2s1BriefBand'};
   let routed=false, lastRouteP='';
   function route(top=true){
-    const h=location.hash.slice(1).split('/')[0], p=PAGES.includes(h)?h:'home';
+    const h=vh().slice(1).split('/')[0], p=PAGES.includes(h)?h:'home';
     const inDb=p==='db'&&routed&&$('[data-page=db]').classList.contains('on');   // 資料庫內切換分類：不捲回頂端、不播掃描線
     const PT={c2s1:(D.c2s1&&D.c2s1.title)||'C2S1 體驗服專區', c2s0:'C2S0 新賽季', db:'暗區資料庫', tools:(D.toolsPage&&D.toolsPage.title)||'工具', commander:'暗區指揮官', join:'加入我們', contact:'聯絡我們'};
     document.title = p==='home' ? '暗區指南針｜暗區突圍玩家社群入口' : `${PT[p]}｜暗區指南針`;
@@ -2533,21 +2557,21 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     requestAnimationFrame(()=>{ c1Spy(); moveInd(); });   // 切換頁面後，導覽括號對準目前頁面／區段
     if(p==='c2s1' && window.c1ProgUpd) c1ProgUpd();
     p==='c2s1' ? Embers.start() : Embers.stop();
-    if(p==='c2s1' && location.hash.split('/')[1]==='notes') openC1Notes();
-    if(p==='c2s1' && /^notice(-|$)/.test(location.hash.split('/')[1]||'') && window.openC1Notice) openC1Notice(location.hash.split('/')[1].slice(7));
+    if(p==='c2s1' && vh().split('/')[1]==='notes') openC1Notes();
+    if(p==='c2s1' && /^notice(-|$)/.test(vh().split('/')[1]||'') && window.openC1Notice) openC1Notice(vh().split('/')[1].slice(7));
     // 直達連結 #c2s1/update、/mode、/support、/timeline、/briefing：捲到該區段（等字型、標題排好後再對準一次）
-    if(p==='c2s1' && C1SEC[location.hash.split('/')[1]]){
-      const el=$('#'+C1SEC[location.hash.split('/')[1]]);
+    if(p==='c2s1' && C1SEC[vh().split('/')[1]]){
+      const el=$('#'+C1SEC[vh().split('/')[1]]);
       if(el && !el.hidden){
         const go=()=>{ const off=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||0; scrollTo(0,Math.round(el.getBoundingClientRect().top+scrollY-off)); };
         go(); requestAnimationFrame(go); setTimeout(go,350); setTimeout(go,900); document.fonts?.ready.then(go);
       }
     }
-    if(p==='c2s1' && window.openC1Feat){ const sl=location.hash.split('/')[1]; const fi=['gungnir','newmode','ranked'].indexOf(sl); if(fi>=0) openC1Feat(fi);
+    if(p==='c2s1' && window.openC1Feat){ const sl=vh().split('/')[1]; const fi=['gungnir','newmode','ranked'].indexOf(sl); if(fi>=0) openC1Feat(fi);
       else if(sl && openC1Help(sl)){}
       else if(sl && window.C1UPX){ const xi=C1UPX.findIndex(x=>x.slug===sl); if(xi>=0) openC1Upx(xi); } }
   }
-  window.addEventListener('hashchange',()=>{ const skip=skipRoute===location.hash; skipRoute=null; if(!skip) route(); });
+  window.addEventListener('vnav',()=>{ const skip=skipRoute===vh(); skipRoute=null; if(!skip) route(); });
   // C2S1 左下角選單：從按鈕旁展開導航面板（電腦版往右展開；手機按鈕在右側，往左或往上展開）
   {
     const nb=$('#c1NavBtn'), nav=$('#c1Nav'); let hideT=0;
@@ -2579,7 +2603,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     e.preventDefault(); closeDrawer();
     const el=$('#'+a.dataset.c1sec), off=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||0;
     scrollTo({top:Math.round(el.getBoundingClientRect().top+scrollY-off),behavior:REDUCED?'auto':'smooth'});
-    history.replaceState(null,'',a.getAttribute('href'));
+    history.replaceState(null,'',vu(a.getAttribute('href')));
   });
   // 左下／右下角的浮動按鈕碰到通知橫幅時先收起來，免得蓋住「查看詳情」
   const c1Dock=$('#c1Dock'), c1Bar=$('#c2s1Notice');
@@ -2766,7 +2790,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
         return false; });
     };
     addEventListener('scroll',()=>{ if(!rvRaf) rvRaf=requestAnimationFrame(rvCheck); },{passive:true});
-    addEventListener('resize',rvCheck); addEventListener('hashchange',()=>requestAnimationFrame(rvCheck));
+    addEventListener('resize',rvCheck); addEventListener('vnav',()=>requestAnimationFrame(rvCheck));
     $$('[data-c1view]').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(rvCheck)));
     requestAnimationFrame(rvCheck);
     const drifts=$$('[data-drift]'); let dRaf=0;
@@ -2779,7 +2803,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     };
     const vw=()=>innerWidth;
     addEventListener('scroll',()=>{ if(!dRaf) dRaf=requestAnimationFrame(drift); },{passive:true});
-    addEventListener('resize',drift); addEventListener('hashchange',()=>requestAnimationFrame(drift)); drift();
+    addEventListener('resize',drift); addEventListener('vnav',()=>requestAnimationFrame(drift)); drift();
   }
 }
 </script>

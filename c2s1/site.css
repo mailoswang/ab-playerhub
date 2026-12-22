@@ -349,13 +349,13 @@ button.sp-nt-row:hover .nt-bar>svg{transform:translateX(5px)}
 .sp-scene i{position:absolute;inset:0;background:center/cover no-repeat}
 .sp-scene::after{content:"";position:absolute;z-index:2;inset:0;background:var(--shade)}
 .sp-nt .sp-scene{--shade:linear-gradient(90deg,#d3d2ce 8%,rgba(211,210,206,0) 70%)}
-.sp-nt .sp-scene i{background-image:url("../images/c2s1-bg-notice.webp?v=2");background-position:right 30%}
+.sp-nt .sp-scene i{background-image:url("/images/c2s1-bg-notice.webp?v=2");background-position:right 30%}
 .sp-fb .sp-scene{--shade:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 4px),linear-gradient(90deg,rgba(11,12,14,.86),rgba(11,12,14,.35) 55%,rgba(11,12,14,.1)),linear-gradient(0deg,rgba(11,12,14,.75),transparent 45%)}
-.sp-fb .sp-scene i{background-image:url("../images/c2s1-bg-feedback.webp?v=2")}
+.sp-fb .sp-scene i{background-image:url("/images/c2s1-bg-feedback.webp?v=2")}
 .sp-help .sp-scene{--shade:linear-gradient(90deg,rgba(21,24,27,.92),rgba(21,24,27,.45) 50%,rgba(21,24,27,.1)),linear-gradient(0deg,#15181b,transparent 40%)}
-.sp-help .sp-scene i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 700' width='1600' height='700' fill='none'%3E%3Cpath d='M1060 216h170M1426 216h174M1328 0v118M1328 314v386' stroke='%23fff' stroke-opacity='.38'/%3E%3Cpath d='M1100 210v12M1140 210v12M1180 210v12M1476 210v12M1516 210v12M1556 210v12' stroke='%23fff' stroke-opacity='.5'/%3E%3Cpath d='M1248 160v-24h24M1384 136h24v24M1408 272v24h-24M1272 296h-24v-24' stroke='%23ff733a' stroke-width='2.5'/%3E%3C/svg%3E"),url("../images/c2s1-bg-support.webp?v=2");background-position:center 30%}
+.sp-help .sp-scene i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 700' width='1600' height='700' fill='none'%3E%3Cpath d='M1060 216h170M1426 216h174M1328 0v118M1328 314v386' stroke='%23fff' stroke-opacity='.38'/%3E%3Cpath d='M1100 210v12M1140 210v12M1180 210v12M1476 210v12M1516 210v12M1556 210v12' stroke='%23fff' stroke-opacity='.5'/%3E%3Cpath d='M1248 160v-24h24M1384 136h24v24M1408 272v24h-24M1272 296h-24v-24' stroke='%23ff733a' stroke-width='2.5'/%3E%3C/svg%3E"),url("/images/c2s1-bg-support.webp?v=2");background-position:center 30%}
 .sp-brief .sp-scene{bottom:auto;height:min(760px,62vw);--shade:radial-gradient(620px 340px at 82% 0%,rgba(255,150,70,.5),rgba(255,110,40,.16) 50%,transparent),linear-gradient(90deg,var(--bg2),rgba(18,20,23,.2) 75%);opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
-.sp-brief .sp-scene i{background-image:url("../images/c2s1-bg-briefing.webp?v=2")}
+.sp-brief .sp-scene i{background-image:url("/images/c2s1-bg-briefing.webp?v=2")}
 .sp-big.lite{border-bottom:1px solid rgba(18,18,16,.4);padding-bottom:16px}
 .sp-big.lite::after{content:"";position:absolute;left:0;bottom:-1px;width:72px;height:4px;background:var(--or)}
 .sp-big.lite small{color:rgba(18,18,16,.78)}
@@ -701,7 +701,7 @@ html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;bor
 @media(max-width:340px),(max-width:700px) and (max-height:690px){.sp-vert{display:none}}
 /* ===== C2S1 特設網頁主視覺 ===== */
 /* C2S1 大標題：英數字 Oswald、中文 LINE Seed TW Eb（SIL OFL，見 fonts/LINESeedTW-OFL.txt），中文字寬 75% */
-@font-face{font-family:"LINE Seed TW";src:url(../fonts/LINESeedTW_OTF_Eb.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"LINE Seed TW";src:url(/fonts/LINESeedTW_OTF_Eb.woff2) format("woff2");font-weight:800;font-display:swap}
 #c2s1Title{font-family:"Oswald","LINE Seed TW","Noto Sans TC",sans-serif;font-weight:800}
 #c2s1Title .cjk{display:inline-block;width:.78em;transform:scaleX(.75);transform-origin:0 50%;letter-spacing:0;white-space:nowrap}
 #c2s1Title .dc.cjk{display:inline-grid}

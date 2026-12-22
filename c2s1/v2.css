@@ -242,3 +242,14 @@
 @media(max-width:860px){.v-tour .en{display:block;margin:0 0 4px}.v-tour button svg{width:64px;height:64px;padding:17px 15px 17px 19px}}
 /* 描邊線稿不加陰影 */
 .w-img img[src$="-line.svg"]{filter:none}
+/* 獨立頁面（新地圖、新模式）的結尾連結 */
+.v-end{border-top:1px solid var(--line2);background:var(--bg,#07080a)}
+.v-end .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:clamp(24px,3vw,44px);padding-bottom:clamp(96px,9vw,120px)}
+.v-end a{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 24px;border:1px solid var(--or);color:var(--or2);font-weight:900;font-size:18px;transition:background .2s,color .2s}
+.v-end small{font-family:var(--fd);font-weight:600;font-size:15px;letter-spacing:.06em;opacity:.8}
+.v-end svg{width:18px;height:18px}.v-end .back{border-color:var(--line3);color:#fff}.v-end .back svg{transform:scaleX(-1)}
+.c1n-list a[aria-current] b{color:var(--or2)}
+@media(hover:hover){.v-end a:hover{background:var(--or);color:#121210}}
+@media(max-width:700px){.v-end .wrap{flex-direction:column-reverse}.v-end a:not(.back) svg{margin-left:auto}}
+/* 新地圖右側清單：亮背景時墊一層暗角，字才清楚 */
+@media(min-width:861px){.v-pin .in>.v-bg::before{content:"";position:absolute;z-index:1;right:0;bottom:0;width:46%;height:76%;background:radial-gradient(ellipse at 100% 68%,rgba(7,8,10,.82),rgba(7,8,10,.6) 42%,transparent 72%)}}
