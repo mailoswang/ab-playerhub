@@ -55,7 +55,7 @@ const tabs=l=>`<div data-tabs><div class="v-tabs" role="tablist" style="--n:${l.
 /* 定案版的圖片：收到檔案後把路徑填進來，版位會自動換成圖片 */
 const GUN_IMG={'QJY201':'assets/guns/qjy201.webp','LSG-12':'assets/guns/lsg-12.webp','AA12':'assets/guns/aa12.webp','P50A':'assets/guns/p50a.webp'};   // 去背 PNG／WebP，槍口朝同一方向
 const GUN_PAGE={'QJY201':'gun.html?id=qjy201','LSG-12':'gun.html?id=lsg-12','AA12':'gun.html?id=aa12','P50A':'gun.html?id=p50a'};   // 有資料頁的槍才會變成可點的卡片
-const MODE_IMG={'發射區禁區':'','Arena Breakout｜求生':'assets/mode-survival.webp','暗區：封鎖線':'','灣區：夜幕突擊':'','要塞風暴':'','排位賽':''};
+const MODE_IMG={'發射區禁區':'','Arena Breakout｜求生':'assets/mode-survival.webp','暗區：封鎖線':'assets/mode-blockade.webp','灣區：夜幕突擊':'','要塞風暴':'','排位賽':''};
 
 /* 新模式 */
 const panels=`<div class="v-pan">${M.map((m,i)=>`<button type="button" class="${i?'':'on'}" aria-expanded="${!i}">${V==='f'?(MODE_IMG[m.t]?`<div class="v-bg"><img src="${MODE_IMG[m.t]}" alt=""></div>`:'<div class="v-bg v-ph"><span>模式圖片待補</span></div>'):bgs([m.i])}<span class="nm">${m.t}</span>${tx(m)}</button>`).join('')}</div>`;

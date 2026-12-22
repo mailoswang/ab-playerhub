@@ -213,5 +213,10 @@
 @media(hover:hover){.w-row:hover .w-img img{transform:scale(1.02)}.w-row:hover .w-go{background:#121210;color:#fff}}
 /* 模式標準字 */
 .v-logo{display:block;width:min(300px,72%);height:auto;margin:4px 0 16px}
-.v-pan button:has(.v-logo) .v-bg img{object-position:50% 0}
-@media(max-width:860px){.v-pan button.on:has(.v-logo){height:420px}}
+.v-pan .v-bg img{object-position:50% 0}
+@media(max-width:860px){.v-pan button.on:has(.v-bg img){height:420px}}
+/* 展開的模式卡片佔一半寬，文字寬度跟著算，窄螢幕才不會超出卡片 */
+@media(min-width:861px){.v-pan .v-tx{width:min(560px,calc(50vw - 46px - 2*clamp(18px,2.4vw,36px)))}}
+
+/* 完整介紹裡的表格：第一欄是名稱，不換行 */
+#pop .md td:first-child,#pop .md th:first-child{white-space:nowrap;color:var(--txt);font-weight:700}
