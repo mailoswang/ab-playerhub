@@ -192,8 +192,13 @@
 
 /* 手機：新地圖的段落進度，可點 */
 .v-dots{display:none}
-@media(max-width:860px){.v-dots{display:flex;align-items:center;gap:6px;margin-top:-8px}.v-dots span{flex:none;margin-right:8px;font-family:var(--fd);font-size:14px;letter-spacing:.06em;color:var(--txt2)}.v-dots b{color:#fff;font-weight:600}
-  .v-dots button{position:relative;flex:1;height:44px;padding:0;border:0;background:none;cursor:pointer}.v-dots button::before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;background:rgba(255,255,255,.24);transition:background .3s}.v-dots button.on::before{background:var(--or)}}
+/* 手機版新地圖的換段列：左右三角形，中間是目前段落名稱與進度，都不加外框 */
+@media(max-width:860px){.v-dots{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;margin:-8px -14px 0}
+  .v-dots button{display:grid;place-items:center;height:52px;padding:0;border:0;background:none;color:var(--or2);cursor:pointer;transition:color .15s,opacity .2s,transform .15s}.v-dots svg{width:26px;height:26px;fill:currentColor;stroke:none}.v-dots .pv svg{transform:scaleX(-1)}
+  .v-dots button:active{color:#fff;transform:scale(.88)}.v-dots button:disabled{color:#fff;opacity:.2;cursor:default;transform:none}
+  .v-dots div{display:grid;align-content:center;justify-items:center;gap:8px}
+  .v-dots b{max-width:100%;color:#fff;font-weight:900;font-size:clamp(14px,4.6vw,20px);line-height:1.25;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+  .v-dots span{display:flex;gap:4px;width:min(100%,150px)}.v-dots i{flex:1;height:3px;background:rgba(255,255,255,.28);transition:background .3s}.v-dots i.on{background:var(--or)}}
 /* 模式卡片上的進場條件 */
 .v-cond{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.v-cond>span{display:grid;gap:3px;padding:8px 14px 9px;border-left:3px solid var(--or);background:rgba(7,8,10,.6);color:#fff}.v-cond i{font-style:normal;font-size:14px;color:var(--txt2)}.v-cond b{font-size:16px;font-weight:700}
 @media(max-width:860px){.v-pan button.on:has(.v-cond){height:410px}}
@@ -253,3 +258,23 @@
 @media(max-width:700px){.v-end .wrap{flex-direction:column-reverse}.v-end a:not(.back) svg{margin-left:auto}}
 /* 新地圖右側清單：亮背景時墊一層暗角，字才清楚 */
 @media(min-width:861px){.v-pin .in>.v-bg::before{content:"";position:absolute;z-index:1;right:0;bottom:0;width:46%;height:76%;background:radial-gradient(ellipse at 100% 68%,rgba(7,8,10,.82),rgba(7,8,10,.6) 42%,transparent 72%)}}
+/* 手機版新模式：圖片維持展開時的大小，收合的橫條用 --y 移到主體（人物、火箭、夜視鏡），--x 讓主體避開左邊的名稱；展開時滑回原構圖 */
+@media(max-width:860px){
+  .v-pan button{height:84px;--ih:420px}.v-pan button:has(.v-cond){--ih:520px}
+  .v-pan .v-bg img{bottom:auto;height:var(--ih);transition:transform .5s var(--ease),object-position .5s var(--ease),filter .4s}
+  .v-pan button:not(.on) .v-bg img{transform:translateY(calc(-1*var(--y,0px)));object-position:var(--x,50%) 0;filter:grayscale(.35) brightness(.92)}
+  .v-pan button:not(.on) .v-bg:has(img)::after{background:linear-gradient(90deg,rgba(7,8,10,.88),rgba(7,8,10,.55) 40%,rgba(7,8,10,.05) 72%)!important}
+  .v-pan .v-bg:has(img[src*="liftoff"]) img{--y:14px;--x:47%}
+  .v-pan .v-bg:has(img[src*="mode-survival"]) img{--y:34px;--x:14%}
+  .v-pan .v-bg:has(img[src*="mode-blockade"]) img{--y:52px;--x:22%}
+  .v-pan .v-bg:has(img[src*="mode-night"]) img{--y:86px;--x:0%}
+  .v-pan .v-bg:has(img[src*="mode-ranked"]) img{--y:122px;--x:8%}
+}
+/* 大手機橫放、直立平板：圖片改由寬度決定大小，位置跟著寬度算 */
+@media(min-width:568px) and (max-width:860px){
+  .v-pan .v-bg:has(img[src*="mode-survival"]) img{--y:9vw}.v-pan .v-bg:has(img[src*="mode-blockade"]) img{--y:14vw}
+  .v-pan .v-bg:has(img[src*="mode-night"]) img{--y:15.4vw}.v-pan .v-bg:has(img[src*="mode-ranked"]) img{--y:27vw}
+}
+@media(max-width:860px){.v-pin .v-row{margin-top:16px}}
+@media(max-width:860px) and (max-height:720px){.v-note .en,.v-note h3{display:none}}
+@media(max-width:359px){.v-dots{grid-template-columns:44px minmax(0,1fr) 44px}.v-dots div{gap:5px}.v-dots b{font-size:14px;line-height:1.2;text-align:center;white-space:normal;text-wrap:balance}}

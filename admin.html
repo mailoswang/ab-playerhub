@@ -143,6 +143,8 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
 .md h2{font-size:21px;padding-bottom:8px;border-bottom:1px solid var(--line2)}.md h3{font-size:18px;padding-left:12px;border-left:3px solid var(--or)}.md h4{font-size:16px;color:var(--or2)}.md h5{font-size:15px}
 .md strong{color:var(--txt)}.md a{color:var(--or2)}.md ul,.md ol{margin:10px 0;padding-left:1.4em}.md li{margin:4px 0}
 .md ul>li{list-style:none;position:relative}.md ul>li::before{content:"";position:absolute;left:-1em;top:.72em;width:6px;height:6px;background:var(--or)}.md ul ul>li::before{background:transparent;border:1px solid var(--or2)}
+.md ul:has(>.bal){padding-left:0}.md .bal{position:relative;margin:0;padding:9px 0 9px 58px;border-bottom:1px solid var(--line)}.md ul>.bal::before{display:none}.bal b{color:#fff}
+.baltag{position:absolute;left:0;top:11px;width:44px;border:1px solid var(--line3);font-size:13px;font-weight:700;line-height:22px;text-align:center;color:var(--txt2)}.baltag.up{border-color:#e9ecee;background:#e9ecee;color:#121210}.baltag.dn{border-color:var(--or);color:var(--or2)}
 .md ol>li::marker{color:var(--or2);font-weight:700}.md code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:rgba(255,255,255,.06);padding:1px 5px}
 .md pre{background:#08090a;border:1px solid var(--line2);padding:12px;overflow:auto}.md blockquote{margin:14px 0;padding:8px 16px;border-left:3px solid var(--or);background:rgba(232,98,10,.06)}
 .md hr{border:0;border-top:1px solid var(--line2);margin:22px 0}.md img{max-width:100%;height:auto}.md-tw{overflow-x:auto}.md table{border-collapse:collapse;min-width:100%}.md th,.md td{border:1px solid var(--line2);padding:6px 10px;text-align:left}
@@ -242,7 +244,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
 <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 
 <script src="data.js"></script>
-<script src="md.js?v=2"></script>
+<script src="md.js?v=3"></script>
 <script>
 {
   // ================= 設定 =================

@@ -24,7 +24,7 @@ const keys=`<div class="v-two">${[1,2].map(i=>`<div class="act-b"><span class="a
 const duo=`<div class="v-duo">${S.slice(3).map(s=>`<article class="v-cut c1rv">${bgs([s.i])}${tx(s)}</article>`).join('')}</div>`;
 const maps={
   a:()=>`<div class="v-scene v-tall band" id="map">${bgs(['cg'])}<div class="wrap">${big('NEW MAP','新地圖 岡格尼爾')}${tx(S[0],'c1rv')}${keys}</div></div><div class="band"><div class="wrap">${duo}</div></div>`,
-  b:()=>`<div class="v-pin" id="map" style="height:${S.length*90+60}vh"><div class="in">${bgs(S.map(s=>s.i))}<div class="wrap">${big('NEW MAP','新地圖 岡格尼爾')}${V==='f'?`<div class="v-dots" role="group" aria-label="新地圖段落"><span aria-hidden="true"><b>1</b> / ${S.length}</span>${S.map((s,i)=>`<button type="button" aria-label="第 ${i+1} 段，共 ${S.length} 段：${s.t}"></button>`).join('')}</div>`:''}</div><div class="wrap v-row">${steps(S)}<div class="v-list">${S.map((s,i)=>`<button type="button" class="${i?'':'on'}">${s.t}</button>`).join('')}</div></div></div></div>`,
+  b:()=>`<div class="v-pin" id="map" style="height:${S.length*90+60}vh"><div class="in">${bgs(S.map(s=>s.i))}<div class="wrap">${big('NEW MAP','新地圖 岡格尼爾')}${V==='f'?`<div class="v-dots" role="group" aria-label="新地圖段落"><button type="button" class="pv" data-step="-1" aria-label="上一段" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l12-8z"/></svg></button><div aria-live="polite"><b>${S[0].t}</b><span aria-hidden="true">${S.map((s,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span></div><button type="button" data-step="1" aria-label="下一段"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l12-8z"/></svg></button></div>`:''}</div><div class="wrap v-row">${steps(S)}<div class="v-list">${S.map((s,i)=>`<button type="button" class="${i?'':'on'}">${s.t}</button>`).join('')}</div></div></div></div>`,
   c:()=>`<div class="v-strip" id="map"><div class="in"><div class="wrap">${big('NEW MAP','新地圖 岡格尼爾')}</div><div class="v-track">${S.map(s=>`<article class="v-cut">${bgs([s.i])}${tx(s)}</article>`).join('')}</div></div></div>`,
   d:()=>`<div class="band sp-mode" id="map"><div class="wrap">${big('NEW MAP','新地圖 岡格尼爾')}${tabs(S)}</div></div>`,
   e:()=>`<div id="map">${[['ignition',`${big('NEW MAP','新地圖 岡格尼爾')}${tx(S[0],'c1rv')}`],['cg',keys],['liftoff',tx(S[3],'c1rv')],['rocket',tx(S[4],'c1rv')]].map(([n,h])=>n==='cg'?`<div class="v-scene v-tall band">${bgs(['cg'])}<div class="wrap">${h}</div></div>`:`<div class="v-chap" data-st="${n}"><div class="wrap">${h}</div></div>`).join('')}</div>`};
@@ -55,7 +55,7 @@ document.body.insertAdjacentHTML('beforeend',`${st}${dock}<main data-page="c2s1"
 const go=id=>{ history.replaceState(null,'','#'+id); $('#'+id).scrollIntoView({behavior:REDUCED?'auto':'smooth'}); };
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 const pop=$('#pop'), show=m=>{ const doc=m.length>2; $('#popTitle').textContent=m[0]; pop.classList.toggle('doc',doc);
-  $('.pop-in>p',pop).textContent=doc?m[2]:m[1]; $('.pop-in>p',pop).hidden=doc&&!m[2]; $('.pop-in>.md',pop).innerHTML=doc?MD.render(m[1]):''; $('.pop-in>.md',pop).hidden=!doc; $$('.md a:has(img)',pop).forEach(a=>{ a.target='_blank'; a.rel='noopener'; }); if(m[0]==='平衡性調整') balTags($('.pop-in>.md',pop)); if(!pop.open){ history.pushState({pop:1},''); pop.showModal(); } $('.pop-in>.md',pop).scrollTop=0; };
+  $('.pop-in>p',pop).textContent=doc?m[2]:m[1]; $('.pop-in>p',pop).hidden=doc&&!m[2]; $('.pop-in>.md',pop).innerHTML=doc?MD.render(m[1]):''; $('.pop-in>.md',pop).hidden=!doc; $$('.md a:has(img)',pop).forEach(a=>{ a.target='_blank'; a.rel='noopener'; }); if(!pop.open){ history.pushState({pop:1},''); pop.showModal(); } $('.pop-in>.md',pop).scrollTop=0; };
 $$('[data-more]').forEach(b=>b.onclick=()=>show(D.more[b.dataset.more]));
 pop.onclick=e=>{ if(e.target===pop||e.target.closest('.pop-x')) pop.close(); };
 if(history.state?.pop) history.replaceState(null,'');
@@ -80,7 +80,9 @@ if(tv){ const b=$('.v-tour button'); b.onclick=()=>{ tv.controls=true; b.hidden=
   tv.onplay=()=>{ if(fv) fv.pause(); filmOn(); }; tv.onpause=filmOn; if(fv){ fv.onplay=()=>{ tv.pause(); filmOn(); }; fv.onpause=filmOn; } }
 const tourOff=()=>{ if(!tv||tv.paused||document.fullscreenElement||tv.webkitDisplayingFullscreen) return; const r=tv.getBoundingClientRect(); if(!tbox.classList.contains('on')||r.bottom<0||r.top>innerHeight) tv.pause(); };
 const pin=$('.v-pin'), strip=$('.v-strip'), track=$('.v-track'), wide=matchMedia('(min-width:861px)');
-if(pin) ['.v-list button','.v-dots button'].forEach(q=>$$(q,pin).forEach((b,i)=>b.onclick=()=>scrollTo({top:pin.offsetTop+(pin.offsetHeight-innerHeight)*(i+.4)/S.length,behavior:REDUCED?'auto':'smooth'})));
+let seg=-1, aim=-1, aimT=0;
+const toSeg=i=>{ i=clamp(i,0,S.length-1); aim=i; clearTimeout(aimT); aimT=setTimeout(()=>aim=-1,900); scrollTo({top:pin.offsetTop+(pin.offsetHeight-innerHeight)*(i+.4)/S.length,behavior:REDUCED?'auto':'smooth'}); };
+if(pin){ $$('.v-list button',pin).forEach((b,i)=>b.onclick=()=>toSeg(i)); $$('[data-step]',pin).forEach(b=>b.onclick=()=>toSeg((aim<0?seg:aim)+ +b.dataset.step)); }
 const dist=()=>track.scrollWidth-innerWidth, fit=()=>{ if(strip) strip.style.height=wide.matches?innerHeight+dist()*1.1+'px':''; }; fit(); addEventListener('resize',fit); addEventListener('load',fit);
 let cur=0,raf=0; const glide=()=>{ const t=wide.matches?prog(strip)*dist():0; cur+=(t-cur)*(REDUCED?1:.14); if(Math.abs(t-cur)<.4) cur=t; track.style.transform=`translate3d(${-cur}px,0,0)`; raf=cur===t?0:requestAnimationFrame(glide); };
 const drifts=$$('[data-drift]'), sts=$$('[data-st]');
@@ -88,7 +90,7 @@ onScroll(()=>{ const vh=innerHeight;
   if(!PAGE) $('.c1-dock').classList.toggle('tuck',$('.sp-notice').getBoundingClientRect().bottom>vh*.5);
   $('.c1-prog i').style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-vh)})`;
   if(!REDUCED) drifts.forEach(e=>{ const r=e.parentElement.getBoundingClientRect(); if(r.bottom>0&&r.top<vh) e.style.setProperty('--dx',((r.top+r.height/2-vh/2)/vh*e.dataset.drift*Math.min(innerWidth,1600)*.18).toFixed(1)+'px'); });
-  if(pin){ const k=Math.min(S.length-1,Math.floor(prog(pin)*S.length)); ['.v-bg>*','.v-tx','.v-list button','.v-dots button'].forEach(q=>$$(q,pin).forEach((e,i)=>e.classList.toggle('on',i===k))); $$('.v-dots b',pin).forEach(e=>e.textContent=k+1); tourOff(); }
+  if(pin){ const k=Math.min(S.length-1,Math.floor(prog(pin)*S.length)); if(k!==seg){ seg=k; ['.v-bg>*','.v-tx','.v-list button','.v-dots i'].forEach(q=>$$(q,pin).forEach((e,i)=>e.classList.toggle('on',i===k))); $$('.v-dots b',pin).forEach(e=>e.textContent=S[k].t); $$('[data-step]',pin).forEach(b=>b.disabled=!S[k+ +b.dataset.step]); } tourOff(); }
   if(strip&&!raf) raf=requestAnimationFrame(glide);
   if(V==='e'){ const s=sts.filter(e=>e.getBoundingClientRect().top<vh*.55).pop()||sts[0]; $$('.v-stage img').forEach(i=>i.classList.toggle('on',i.dataset.n===s.dataset.st)); }
 });

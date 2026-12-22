@@ -946,6 +946,9 @@ label.hf-f>span{margin-bottom:0}
 .md ul>li::before{content:"";position:absolute;left:-1em;top:.72em;width:6px;height:6px;background:var(--or)}
 .md ul ul>li::before{background:transparent;border:1px solid var(--or2)}
 .md ol>li::marker{color:var(--or2);font-weight:700}
+/* 平衡性調整的標籤：清單條目開頭寫 [加強]／[削弱]／[調整] */
+#pop .md ul:has(>.bal){padding-left:0}.md .bal{position:relative;margin:0;padding:9px 0 9px 58px;border-bottom:1px solid var(--line)}.md ul>.bal::before{display:none}.bal b{color:#fff}
+.baltag{position:absolute;left:0;top:11px;width:44px;border:1px solid var(--line3);font-size:13px;font-weight:700;line-height:22px;text-align:center;color:var(--txt2)}.baltag.up{border-color:#e9ecee;background:#e9ecee;color:#121210}.baltag.dn{border-color:var(--or);color:var(--or2)}
 .md code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:rgba(255,255,255,.06);border:1px solid var(--line2);padding:1px 5px}
 .md pre{background:#08090a;border:1px solid var(--line2);padding:12px 14px;overflow:auto}.md pre code{border:0;padding:0;background:none}
 .md blockquote{margin:14px 0;padding:8px 16px;border-left:3px solid var(--or);background:rgba(232,98,10,.06)}
@@ -1684,7 +1687,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 </footer>
 
 <script src="data.js"></script>
-<script src="md.js?v=2"></script>
+<script src="md.js?v=3"></script>
 <!-- 資料庫先隱藏 <script src="db.js"></script> -->
 <script>
 {

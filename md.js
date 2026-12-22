@@ -1,5 +1,6 @@
 // 簡易 Markdown 轉換（網站與後台共用）
 // 支援：# ～ #### 標題、**粗體**、*斜體*、~~刪除線~~、`程式碼`、- / 1. 清單（縮排可巢狀）、
+//       - [加強] 名稱：說明（也可用 增強／削弱／調整，會在條目前面顯示標籤）、
 //       > 引言、--- 分隔線、[文字](網址)、![說明](圖片網址)、| 表格 |、``` 程式碼區塊
 // 所有文字都會先跳脫，連結只接受 https://、http://、#、mailto: 或站內相對路徑
 (function(){
@@ -23,6 +24,12 @@
     }).join('').replace(/\n/g,'<br>');
   }
 
+  // 清單條目開頭的 [加強]／[增強]／[削弱]／[調整] 顯示成標籤，冒號前的名稱加粗
+  var TAG=/^\[(加強|增強|削弱|調整)\]\s*(?:([^：\n]+)(?=：))?/;
+  function item(t){
+    var m=t.match(TAG); if(!m) return '<li>'+inline(t);
+    return '<li class="bal"><span class="baltag'+(m[1]==='削弱'?' dn':m[1]==='調整'?'':' up')+'">'+m[1]+'</span>'+(m[2]?'<b>'+inline(m[2])+'</b>':'')+inline(t.slice(m[0].length));
+  }
   var LI=/^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
   function list(items){
     var html='', stack=[];
@@ -31,7 +38,7 @@
       while(stack.length && it.ind<stack[stack.length-1].ind) html+='</li></'+stack.pop().tag+'>';
       if(!stack.length || it.ind>stack[stack.length-1].ind){ stack.push({ind:it.ind,tag:tag}); html+='<'+tag+'>'; }
       else html+='</li>';
-      html+='<li>'+inline(it.text);
+      html+=item(it.text);
     });
     while(stack.length) html+='</li></'+stack.pop().tag+'>';
     return html;
