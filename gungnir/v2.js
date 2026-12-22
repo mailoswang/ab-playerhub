@@ -52,8 +52,8 @@ maps.f=maps.b; // 定案版（f）：新地圖與新模式都用 B
 const tabs=l=>`<div data-tabs><div class="v-tabs" role="tablist" style="--n:${l.length}">${l.map((s,i)=>`<button type="button" role="tab" class="${i?'':'on'}" aria-selected="${!i}">${s.t}</button>`).join('')}</div><div class="v-screen v-cut">${bgs(l.map(s=>s.i))}${steps(l)}</div></div>`;
 
 /* 定案版的圖片：收到檔案後把路徑填進來，版位會自動換成圖片 */
-const GUN_IMG={'QJY201':'','LSG-12':'','AA12':'assets/guns/aa12.webp','P50A':'assets/guns/p50a.webp'};   // 去背 PNG／WebP，槍口朝同一方向
-const GUN_PAGE={'AA12':'gun.html?id=aa12','P50A':'gun.html?id=p50a'};   // 有資料頁的槍才會變成可點的卡片
+const GUN_IMG={'QJY201':'assets/guns/qjy201.webp','LSG-12':'assets/guns/lsg-12.webp','AA12':'assets/guns/aa12.webp','P50A':'assets/guns/p50a.webp'};   // 去背 PNG／WebP，槍口朝同一方向
+const GUN_PAGE={'QJY201':'gun.html?id=qjy201','LSG-12':'gun.html?id=lsg-12','AA12':'gun.html?id=aa12','P50A':'gun.html?id=p50a'};   // 有資料頁的槍才會變成可點的卡片
 const MODE_IMG={'發射區禁區':'','Arena Breakout｜求生':'','暗區：封鎖線':'','灣區：夜幕突擊':'','要塞風暴':'','排位賽':''};
 
 /* 新模式 */
@@ -72,7 +72,7 @@ const gunImg=n=>GUN_IMG[n]?`<div class="w-img"><img src="${GUN_IMG[n]}" alt="${n
 const gunTx=g=>`<div class="w-tx"><b>${g[0]}</b><span class="w-tag">${g[1]}</span><p>${g[2]}</p></div>`;
 const gunBg=g=>`<span class="w-bg" aria-hidden="true">${g[0]}</span>`;
 const guns=V==='f'?`<div class="band sp-nt w-band" id="guns"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('NEW WEAPONS','新槍枝','lite')}
-  ${D.guns.slice(0,2).map((g,i)=>`<article class="w-row ${i?'flip':''} c1rv">${gunBg(g)}${gunTx(g)}${gunImg(g[0])}</article>`).join('')}
+  ${D.guns.slice(0,2).map((g,i)=>`<a href="${GUN_PAGE[g[0]]}" class="w-row ${i?'flip':''} c1rv">${gunBg(g)}${gunTx(g).replace(/<\/div>$/,`<span class="w-go">查看槍枝資料 ${ic('arrow')}</span></div>`)}${gunImg(g[0])}</a>`).join('')}
   <div class="w-pair">${D.guns.slice(2).map((g,i)=>{ const u=GUN_PAGE[g[0]], t=u?'a':'article'; return `<${t} ${u?`href="${u}"`:''} class="c1rv" style="--d:${i};--w:${GUN_W[g[0]]||'100%'}"><div class="w-fig">${gunBg(g)}${gunImg(g[0])}</div>${u?gunTx(g).replace(/<\/div>$/,`<span class="w-go">查看槍枝資料 ${ic('arrow')}</span></div>`):gunTx(g)}</${t}>`; }).join('')}</div>${arms()}</div></div>`:`<div class="band sp-nt" id="guns"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('NEW WEAPONS','新槍枝','lite')}<ul class="sp-nt-list">${D.guns.map(g=>`<li class="c1rv"><div class="sp-nt-row"><time>${g[0]}</time><span class="nt-ic">${ic('gun')}</span><span class="nt-bar"><span class="nt-tag">${g[1]}</span><p>${g[2]}</p></span></div></li>`).join('')}</ul></div></div>`;
 
 /* 待補：懶人包、影片、貼文 */

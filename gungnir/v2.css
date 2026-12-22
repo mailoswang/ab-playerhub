@@ -208,3 +208,6 @@
 .v-note{--ph:max(200px,calc(100vh - 480px))}.v-note p{max-width:44em}
 @media(max-width:860px) and (max-height:720px){.v-note{--ph:170px}.v-note p{margin-top:12px;font-size:16px;line-height:1.7}}
 @media(max-width:860px){.v-note .en{display:block;margin:0 0 4px}}
+/* QJY201、LSG-12 也有資料頁：整列可點 */
+.w-row .w-go{margin-top:20px}.w-row .w-img img{transition:transform .4s var(--ease)}
+@media(hover:hover){.w-row:hover .w-img img{transform:scale(1.02)}.w-row:hover .w-go{background:#121210;color:#fff}}
