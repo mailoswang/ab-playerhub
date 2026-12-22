@@ -19,8 +19,8 @@ if(V==='f') D.more=[...[NOTES.move,...NOTES.more].map(m=>[m.t,m.md,m.sub]),
   ['新賽季福利',[['20261215-230543-ZH-TW-01','鐵塔聯合銀行：每週可用 600,000 柯恩幣兌換 180 張裝扮券'],['20261215-230547-02-ZH-TW','賽季手冊回歸：進階手冊與豪華手冊獎勵'],['20261215-230552-03-ZH-TW','全新柯恩幣優惠：不限購、每週與每月禮包']].map(([f,a])=>`[![${a}](../images/${f}.webp)](../images/${f}.webp)`).join('\n\n'),'']];
 const DOC=V==='f'?NOTES.modeDoc:{};   // 有完整介紹的模式：面板放一句話，再點一下開全文
 if(V==='f') D.modes.push(['排位賽','排位模式','','']);
-const M=D.modes.map(m=>({en:m[1],t:m[0],p:DOC[m[0]]?DOC[m[0]].p||DOC[m[0]].sub:m[2],i:m[3],doc:!!DOC[m[0]]}));
-const tx=(s,c='')=>s.plan?`<div class="v-tx v-plan ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${PLAN_IMG?`<a class="v-plan-img" href="${PLAN_IMG}" target="_blank" rel="noopener"><img src="${PLAN_IMG}" alt="岡格尼爾地圖平面圖"></a>`:'<div class="v-plan-img wait">岡格尼爾平面圖待補</div>'}</div>`:s.pic?`<div class="v-tx v-plan v-boss ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3><div class="v-plan-img"><img src="${A(s.pic)}" alt="${s.t}"></div><p class="${s.w?'v-wait':''}">${s.p}</p></div>`:`<div class="v-tx ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3><p class="${s.w?'v-wait':''}">${s.p}</p>${s.doc?`<span class="v-go">查看完整介紹 ${ic('arrow')}</span>`:''}</div>`;
+const M=D.modes.map(m=>({en:m[1],t:m[0],p:DOC[m[0]]?DOC[m[0]].p||DOC[m[0]].sub:m[2],i:m[3],doc:!!DOC[m[0]],cond:(DOC[m[0]]?.md.match(/進場費用 (.+?)，且裝備總價值須達 (.+?)。/)||[]).slice(1)}));
+const tx=(s,c='')=>s.plan?`<div class="v-tx v-plan ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${PLAN_IMG?`<a class="v-plan-img" href="${PLAN_IMG}" target="_blank" rel="noopener"><img src="${PLAN_IMG}" alt="岡格尼爾地圖平面圖"></a>`:'<div class="v-plan-img wait">岡格尼爾平面圖待補</div>'}</div>`:s.pic?`<div class="v-tx v-plan v-boss ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3><div class="v-plan-img"><img src="${A(s.pic)}" alt="${s.t}"></div><p class="${s.w?'v-wait':''}">${s.p}</p></div>`:`<div class="v-tx ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3><p class="${s.w?'v-wait':''}">${s.p}</p>${s.cond?.length?`<span class="v-cond"><span><i>進場費用</i><b>${s.cond[0]}</b></span><span><i>裝備總價值</i><b>${s.cond[1]}</b></span></span>`:''}${s.doc?`<span class="v-go">查看完整介紹 ${ic('arrow')}</span>`:''}</div>`;
 const steps=l=>`<div class="v-steps">${l.map((s,i)=>tx(s,i?'':'on')).join('')}</div>`;
 
 /* 主視覺 */
@@ -44,7 +44,7 @@ const keys=`<div class="v-two">${[1,2].map(i=>`<div class="act-b"><span class="a
 const duo=`<div class="v-duo">${S.slice(3).map(s=>`<article class="v-cut c1rv">${bgs([s.i])}${tx(s)}</article>`).join('')}</div>`;
 const maps={
   a:()=>`<div class="v-scene v-tall band" id="map">${bgs(['cg'])}<div class="wrap">${big('NEW MAP','新地圖 岡格尼爾')}${tx(S[0],'c1rv')}${keys}</div></div><div class="band"><div class="wrap">${duo}</div></div>`,
-  b:()=>`<div class="v-pin" id="map" style="height:${S.length*90+60}vh"><div class="in">${bgs(S.map(s=>s.i))}<div class="wrap">${big('NEW MAP','新地圖 岡格尼爾')}</div><div class="wrap v-row">${steps(S)}<div class="v-list">${S.map((s,i)=>`<button type="button" class="${i?'':'on'}">${s.t}</button>`).join('')}</div></div></div></div>`,
+  b:()=>`<div class="v-pin" id="map" style="height:${S.length*90+60}vh"><div class="in">${bgs(S.map(s=>s.i))}<div class="wrap">${big('NEW MAP','新地圖 岡格尼爾')}${V==='f'?`<div class="v-dots" role="group" aria-label="新地圖段落"><span aria-hidden="true"><b>1</b> / ${S.length}</span>${S.map((s,i)=>`<button type="button" aria-label="第 ${i+1} 段，共 ${S.length} 段：${s.t}"></button>`).join('')}</div>`:''}</div><div class="wrap v-row">${steps(S)}<div class="v-list">${S.map((s,i)=>`<button type="button" class="${i?'':'on'}">${s.t}</button>`).join('')}</div></div></div></div>`,
   c:()=>`<div class="v-strip" id="map"><div class="in"><div class="wrap">${big('NEW MAP','新地圖 岡格尼爾')}</div><div class="v-track">${S.map(s=>`<article class="v-cut">${bgs([s.i])}${tx(s)}</article>`).join('')}</div></div></div>`,
   d:()=>`<div class="band sp-mode" id="map"><div class="wrap">${big('NEW MAP','新地圖 岡格尼爾')}${tabs(S)}</div></div>`,
   e:()=>`<div id="map">${[['ignition',`${big('NEW MAP','新地圖 岡格尼爾')}${tx(S[0],'c1rv')}`],['cg',keys],['liftoff',tx(S[3],'c1rv')],['rocket',tx(S[4],'c1rv')]].map(([n,h])=>n==='cg'?`<div class="v-scene v-tall band">${bgs(['cg'])}<div class="wrap">${h}</div></div>`:`<div class="v-chap" data-st="${n}"><div class="wrap">${h}</div></div>`).join('')}</div>`};
@@ -93,21 +93,29 @@ const rest=`<div class="band sp-help" id="guide"><span class="sp-scene" aria-hid
 /* 左下選單（沿用） */
 const NAV=[['update','更新重點','UPDATE'],['map','新地圖','NEW MAP'],['modes','新模式','NEW MODES'],['guns','新槍枝','NEW WEAPONS'],['guide','懶人包','SEASON GUIDE'],['video','影片','VIDEO'],['posts','貼文','BRIEFING']];
 const dock=`<div class="c1-prog" aria-hidden="true"><i></i></div><div class="c1-dock"><button type="button" class="c1-trailer c1-navbtn" id="nb" aria-expanded="false" aria-controls="nv"><i class="c1t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="m1" d="M6 8h12"/><path class="m2" d="M6 12h12"/><path class="m3" d="M6 16h12"/></svg></i><span>選單</span></button></div>
-<nav class="c1-nav" id="nv" aria-label="頁面導航" hidden style="left:clamp(14px,2vw,28px);bottom:80px"><div class="c1n-in"><div class="c1n-kick"><span>NAVIGATION</span><i></i><span>GUNGNIR · C2S1</span></div><ol class="c1n-list">${NAV.map((n,i)=>`<li style="--n:${i}"><a href="#${n[0]}"><em></em><b>${n[1]}</b><small>${n[2]}</small></a></li>`).join('')}</ol></div></nav>
+<nav class="c1-nav" id="nv" aria-label="頁面導航" hidden style="left:clamp(14px,2vw,28px);bottom:80px"><div class="c1n-in"><div class="c1n-kick"><span>NAVIGATION</span><i></i><span>GUNGNIR · C2S1</span></div><ol class="c1n-list">${NAV.map((n,i)=>`<li style="--n:${i}"><a href="#${n[0]}"><em></em><b>${n[1]}</b><small>${n[2]}</small></a></li>`).join('')}</ol>${V==='f'?`<div class="c1n-foot" style="--n:${NAV.length}"><a class="c1n-home" href="../">${ic('arrow')}<span><b>回首頁</b><small>暗區指南針首頁</small></span></a></div>`:''}</div></nav>
 <dialog id="pop" aria-labelledby="popTitle"><div class="pop-card"><button type="button" class="pop-x" aria-label="關閉">✕</button><div class="pop-in"><h3 id="popTitle"></h3><p></p><div class="md" hidden></div></div></div></dialog>`;
 const st=V==='e'?`<div class="v-stage" aria-hidden="true">${['pad','ignition','liftoff','rocket'].map((n,i)=>`<img data-n="${n}" src="${A(n)}" alt="" class="${i?'':'on'}">`).join('')}</div>`:'';
 document.body.insertAdjacentHTML('beforeend',`${st}${dock}<main data-page="c2s1" class="on">${hero}${upd}${maps[V]()}${modes}${guns}${rest}</main>`);
+
+/* 平衡性調整的標籤：1 加強、-1 削弱、0 調整。只加標籤，公告原文不動 */
+const BAL={'5.56×45mm AP45 子彈':1,'7.62×51mm M61 子彈':-1,'5.45×39mm HP 子彈':1,'9×39mm 7N12 子彈':1,'MK14 射手步槍':-1,'MPX 衝鋒槍':-1,'LR-DMR1 射手步槍':1,'P90 衝鋒槍':1,'AR57 突擊步槍':1,'AR15 突擊步槍':1,'SG550 突擊步槍':1,'AKS 74U 突擊步槍':1,'UZI 微型衝鋒槍':1,'UMP45 微型衝鋒槍':1,'AA12 霰彈槍':-1,'驗證原型 MPX 加長槍管':-1,'生命探測儀':-1,'特遣遺留箱偵測儀':0};
+const balTags=box=>$$('li,p',box).forEach(e=>{ const [n]=e.textContent.split('：'), v=BAL[n]; if(v===undefined) return; e.classList.add('bal'); e.innerHTML=`<span class="baltag ${v>0?'up':v<0?'dn':''}">${v>0?'加強':v<0?'削弱':'調整'}</span><b>${n}</b>${e.innerHTML.slice(e.innerHTML.indexOf('：'))}`; });
 
 /* 行為 */
 $$('[data-start]').forEach(e=>e.textContent=START_LABEL); tickCd(); setInterval(tickCd,1000);
 const go=id=>{ history.replaceState(null,'','#'+id); $('#'+id).scrollIntoView({behavior:REDUCED?'auto':'smooth'}); };
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 const pop=$('#pop'), show=m=>{ const doc=m.length>2; $('#popTitle').textContent=m[0]; pop.classList.toggle('doc',doc);
-  $('.pop-in>p',pop).textContent=doc?m[2]:m[1]; $('.pop-in>p',pop).hidden=doc&&!m[2]; $('.pop-in>.md',pop).innerHTML=doc?MD.render(m[1]):''; $('.pop-in>.md',pop).hidden=!doc; $$('.md a:has(img)',pop).forEach(a=>{ a.target='_blank'; a.rel='noopener'; }); pop.showModal(); $('.pop-in>.md',pop).scrollTop=0; };
+  $('.pop-in>p',pop).textContent=doc?m[2]:m[1]; $('.pop-in>p',pop).hidden=doc&&!m[2]; $('.pop-in>.md',pop).innerHTML=doc?MD.render(m[1]):''; $('.pop-in>.md',pop).hidden=!doc; $$('.md a:has(img)',pop).forEach(a=>{ a.target='_blank'; a.rel='noopener'; }); if(m[0]==='平衡性調整') balTags($('.pop-in>.md',pop)); if(!pop.open){ history.pushState({pop:1},''); pop.showModal(); } $('.pop-in>.md',pop).scrollTop=0; };
 $$('[data-more]').forEach(b=>b.onclick=()=>show(D.more[b.dataset.more]));
 pop.onclick=e=>{ if(e.target===pop||e.target.closest('.pop-x')) pop.close(); };
+// 打開彈窗時多記一筆瀏覽紀錄：按返回鍵只關彈窗；用 ✕ 或 Esc 關掉時把那筆收回
+if(history.state?.pop) history.replaceState(null,'');
+addEventListener('popstate',()=>{ if(pop.open&&!history.state?.pop) pop.close(); });
+pop.addEventListener('close',()=>{ if(history.state?.pop) history.back(); });
 const nb=$('#nb'),nv=$('#nv'), nav=o=>{ nb.setAttribute('aria-expanded',o); if(o){ nv.hidden=false; nv.offsetWidth; nv.classList.add('open'); } else { nv.classList.remove('open'); setTimeout(()=>{ if(!nv.classList.contains('open')) nv.hidden=true; },300); } };
-nb.onclick=()=>nav(nv.hidden); $$('a',nv).forEach(a=>a.onclick=e=>{ e.preventDefault(); nav(false); go(a.hash.slice(1)); });
+nb.onclick=()=>nav(nv.hidden); $$('.c1n-list a',nv).forEach(a=>a.onclick=e=>{ e.preventDefault(); nav(false); go(a.hash.slice(1)); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!nv.hidden){ nav(false); nb.focus(); } }); document.addEventListener('pointerdown',e=>{ if(!nv.hidden&&!e.target.closest('#nv,#nb')) nav(false); });
 $$('[data-tabs]').forEach(w=>{ const b=$$('.v-tabs button',w); b.forEach((x,i)=>x.onclick=()=>{ b.forEach((y,k)=>{ y.classList.toggle('on',k===i); y.setAttribute('aria-selected',k===i); }); $$('.v-bg>*',w).forEach((y,k)=>y.classList.toggle('on',k===i)); $$('.v-tx',w).forEach((y,k)=>y.classList.toggle('on',k===i)); }); });
 $$('.v-pan button').forEach((x,i,l)=>x.onclick=()=>{ const d=DOC[M[i].t]; if(d&&x.classList.contains('on')) return show([M[i].t,d.md,d.sub]); l.forEach(y=>{ y.classList.toggle('on',y===x); y.setAttribute('aria-expanded',y===x); }); });
@@ -132,7 +140,7 @@ if(fv){ const fl=$$('.n-flist button'), play=()=>{ fv.controls=true; fvb.hidden=
   new IntersectionObserver(l=>{ if(!l[0].isIntersecting) fv.pause(); }).observe(fv); }
 
 const pin=$('.v-pin'), strip=$('.v-strip'), track=$('.v-track'), wide=matchMedia('(min-width:861px)');
-if(pin) $$('.v-list button').forEach((b,i)=>b.onclick=()=>scrollTo({top:pin.offsetTop+(pin.offsetHeight-innerHeight)*(i+.4)/S.length,behavior:REDUCED?'auto':'smooth'}));
+if(pin) ['.v-list button','.v-dots button'].forEach(q=>$$(q,pin).forEach((b,i)=>b.onclick=()=>scrollTo({top:pin.offsetTop+(pin.offsetHeight-innerHeight)*(i+.4)/S.length,behavior:REDUCED?'auto':'smooth'})));
 const dist=()=>track.scrollWidth-innerWidth, fit=()=>{ if(strip) strip.style.height=wide.matches?innerHeight+dist()*1.1+'px':''; }; fit(); addEventListener('resize',fit); addEventListener('load',fit);
 let cur=0,raf=0; const glide=()=>{ const t=wide.matches?prog(strip)*dist():0; cur+=(t-cur)*(REDUCED?1:.14); if(Math.abs(t-cur)<.4) cur=t; track.style.transform=`translate3d(${-cur}px,0,0)`; raf=cur===t?0:requestAnimationFrame(glide); };
 const drifts=$$('[data-drift]'), sts=$$('[data-st]');
@@ -140,7 +148,7 @@ onScroll(()=>{ const vh=innerHeight;
   $('.c1-dock').classList.toggle('tuck',$('.sp-notice').getBoundingClientRect().bottom>vh*.5); // 首屏收起選單，不蓋住橫幅
   $('.c1-prog i').style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-vh)})`;
   if(!REDUCED) drifts.forEach(e=>{ const r=e.parentElement.getBoundingClientRect(); if(r.bottom>0&&r.top<vh) e.style.setProperty('--dx',((r.top+r.height/2-vh/2)/vh*e.dataset.drift*Math.min(innerWidth,1600)*.18).toFixed(1)+'px'); });
-  if(pin){ const k=Math.min(S.length-1,Math.floor(prog(pin)*S.length)); ['.v-bg>*','.v-tx','.v-list button'].forEach(q=>$$(q,pin).forEach((e,i)=>e.classList.toggle('on',i===k))); }
+  if(pin){ const k=Math.min(S.length-1,Math.floor(prog(pin)*S.length)); ['.v-bg>*','.v-tx','.v-list button','.v-dots button'].forEach(q=>$$(q,pin).forEach((e,i)=>e.classList.toggle('on',i===k))); $$('.v-dots b',pin).forEach(e=>e.textContent=k+1); }
   if(strip&&!raf) raf=requestAnimationFrame(glide);
   if(V==='e'){ const s=sts.filter(e=>e.getBoundingClientRect().top<vh*.55).pop()||sts[0]; $$('.v-stage img').forEach(i=>i.classList.toggle('on',i.dataset.n===s.dataset.st)); }
 });

@@ -189,3 +189,18 @@
 @media(min-width:861px){.n-film{min-height:clamp(520px,76vh,720px)}.n-film.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}.wide .n-play{height:auto;aspect-ratio:16/9;align-self:start}.wide .n-flist{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.n-film{grid-template-columns:minmax(0,1fr)}.n-play{order:0;height:auto;width:min(100%,420px);margin:0 auto}.wide .n-play{width:100%;aspect-ratio:16/9}}
 .film-on .c1-dock{opacity:0;visibility:hidden}
+
+/* 手機：新地圖的段落進度，可點 */
+.v-dots{display:none}
+@media(max-width:860px){.v-dots{display:flex;align-items:center;gap:6px;margin-top:-8px}.v-dots span{flex:none;margin-right:8px;font-family:var(--fd);font-size:14px;letter-spacing:.06em;color:var(--txt2)}.v-dots b{color:#fff;font-weight:600}
+  .v-dots button{position:relative;flex:1;height:44px;padding:0;border:0;background:none;cursor:pointer}.v-dots button::before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;background:rgba(255,255,255,.24);transition:background .3s}.v-dots button.on::before{background:var(--or)}}
+/* 模式卡片上的進場條件 */
+.v-cond{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.v-cond>span{display:grid;gap:3px;padding:8px 14px 9px;border-left:3px solid var(--or);background:rgba(7,8,10,.6);color:#fff}.v-cond i{font-style:normal;font-size:14px;color:var(--txt2)}.v-cond b{font-size:16px;font-weight:700}
+@media(max-width:860px){.v-pan button.on:has(.v-cond){height:410px}}
+/* 平衡性調整的標籤 */
+#pop .md ul:has(>.bal){padding-left:0}.md .bal{position:relative;margin:0;padding:9px 0 9px 58px;border-bottom:1px solid var(--line)}.md ul>.bal::before{display:none}.bal b{color:#fff}
+.baltag{position:absolute;left:0;top:11px;width:44px;border:1px solid var(--line3);font-size:13px;font-weight:700;line-height:22px;text-align:center;color:var(--txt2)}.baltag.up{border-color:#e9ecee;background:#e9ecee;color:#121210}.baltag.dn{border-color:var(--or);color:var(--or2)}
+/* 選單多了回首頁：螢幕矮時在選單裡捲動 */
+#nv .c1n-in{max-height:calc(100dvh - 96px)}
+/* 開場進度條：共用樣式的 .bar 是 flex，填色要指定寬度才看得到 */
+#btBar{flex:1}
