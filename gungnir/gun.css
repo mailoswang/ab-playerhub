@@ -1,0 +1,45 @@
+/* 槍枝資料頁：沿用 NEW WEAPONS 的淺灰區段、深色表格 */
+.g-top{color:#121210;padding-top:clamp(18px,2vw,28px)!important}
+.g-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(26px,3.4vw,48px)}
+.g-nav div{display:flex;gap:6px}
+.g-nav a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:2px solid #121210;font-weight:900;font-size:16px;transition:background .2s,color .2s}
+.g-nav div a{font-family:var(--fd);font-weight:600;font-size:18px;letter-spacing:.04em}
+.g-nav a:hover,.g-nav a[aria-current]{background:#121210;color:#fff}
+.g-back svg{width:18px;height:18px;transform:scaleX(-1)}
+.g-stage{position:relative;display:grid;grid-template-columns:250px minmax(0,1fr) 290px;gap:clamp(16px,2.4vw,40px);align-items:end;min-height:clamp(420px,42vw,600px);padding:24px 0 34px}
+.g-stage .w-bg{right:auto;left:50%;transform:translate(-50%,-50%);font-size:clamp(200px,36vw,560px)}
+.g-gun{position:relative;grid-column:2;grid-row:1;align-self:center;justify-self:center;width:100%;max-height:480px;object-fit:contain;filter:drop-shadow(0 26px 24px rgba(0,0,0,.34))}
+.g-stat{position:relative;grid-column:1;grid-row:1;margin:0;display:grid;gap:14px}
+.g-stat div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 10px}
+.g-stat dt{font-weight:700;font-size:16px}.g-stat dd{margin:0;font-family:var(--fd);font-weight:600;font-size:22px;line-height:1}
+.g-stat i{grid-column:1/-1;height:4px;background:linear-gradient(#121210,#121210) 0/calc(var(--v)*100%) 100% no-repeat,rgba(18,18,16,.2);clip-path:inset(0 100% 0 0);transition:clip-path 1s var(--ease)}
+.g-stat.c1in i{clip-path:inset(0)}
+.g-info{position:relative;grid-column:3;grid-row:1;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.g-out{position:relative;padding:20px 26px}
+.g-out::before,.g-out::after{content:"";position:absolute;width:22px;height:22px;border:0 solid var(--or)}
+.g-out::before{left:0;top:0;border-width:3px 0 0 3px}.g-out::after{right:0;bottom:0;border-width:0 3px 3px 0}
+.g-out img{width:100%}
+.g-info p{margin:0;font-size:16px;font-weight:500;line-height:1.85;text-wrap:pretty}
+.g-spec{margin:0;display:grid;grid-template-columns:repeat(6,1fr) 1.5fr;gap:4px}
+.g-spec div{padding:16px 18px 18px;background:#121210;color:#fff}
+.g-spec dt{font-size:14px;color:#b9c0c5}.g-spec dd{margin:6px 0 0;font-family:var(--fd);font-weight:600;font-size:clamp(20px,2vw,30px);line-height:1.15;white-space:nowrap}
+.g-ammo{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.g-ammo thead th{padding:12px 8px;font-size:14px;font-weight:700;color:var(--txt2);text-align:center;border-bottom:1px solid var(--line3)}
+.g-ammo thead th:first-child{text-align:left;padding-left:98px}
+.g-ammo tbody tr{border-bottom:1px solid var(--line);transition:background .2s}.g-ammo tbody tr:hover{background:rgba(226,97,3,.09)}
+.g-ammo tbody th{display:flex;align-items:center;gap:16px;padding:8px 8px 8px 10px;font-weight:700;font-size:17px;text-align:left}
+.g-ammo tbody img{width:72px;height:72px;object-fit:contain;flex:none}
+.g-ammo td{padding:8px;font-family:var(--fd);font-weight:500;font-size:22px;text-align:center;white-space:nowrap}
+.g-ammo td:nth-child(2){color:var(--or2)}
+@media(max-width:1100px){
+  .g-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0}.g-gun{grid-column:1/-1;grid-row:1;width:min(100%,760px)}.g-stat{grid-row:2}.g-info{grid-column:2;grid-row:2}.g-stage .w-bg{top:24%}
+  .g-spec{grid-template-columns:repeat(4,1fr)}.g-spec div:last-child{grid-column:span 2}
+  .g-ammo thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .g-ammo,.g-ammo tbody{display:block}.g-ammo tbody tr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 0;padding:10px 0 18px;border-bottom-color:var(--line3)}.g-ammo tbody th{grid-column:1/-1;padding-left:0}
+  .g-ammo td{padding:6px 0;font-size:20px}.g-ammo td::before{content:attr(data-l);display:block;font:500 12px/1.4 var(--fb);color:var(--txt2)}
+}
+@media(max-width:700px){
+  .g-nav a{min-height:44px;padding:0 13px;font-size:15px}.g-nav div a{font-size:16px}
+  .g-stage{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:10px}.g-stat,.g-info{grid-column:1}.g-info{grid-row:3}.g-out{width:240px}.g-stage .w-bg{top:110px;font-size:54vw}
+  .g-spec{grid-template-columns:1fr 1fr}.g-spec div:last-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.g-stat i{clip-path:none;transition:none}}
