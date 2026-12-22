@@ -233,3 +233,12 @@
 /* 排位賽圖偏亮：文字後方加深；手機往左取景 */
 .v-pan .on .v-bg:has(img[src*="mode-ranked"])::after{background:linear-gradient(0deg,rgba(7,8,10,.95),rgba(7,8,10,.7) 32%,rgba(7,8,10,.22) 55%,rgba(7,8,10,0) 75%)}
 @media(max-width:860px){.v-pan .v-bg img[src*="mode-ranked"]{object-position:32% 0}}
+/* 新地圖：導覽影片 */
+.v-tour .v-plan-img{width:min(100%,calc(var(--ph)*16/9));aspect-ratio:16/9;background:#000;border:1px solid var(--line3)}
+.v-tour video{display:block;width:100%;height:100%;object-fit:contain}
+.v-tour button{position:absolute;inset:0;width:100%;display:grid;place-items:center;border:0;background:rgba(7,8,10,.18);color:#121210;cursor:pointer;transition:background .2s}.v-tour button[hidden]{display:none}
+.v-tour button svg{width:76px;height:76px;padding:20px 18px 20px 22px;background:var(--or);fill:currentColor;stroke:none}
+@media(hover:hover){.v-tour button:hover{background:rgba(7,8,10,0)}}
+@media(max-width:860px){.v-tour .en{display:block;margin:0 0 4px}.v-tour button svg{width:64px;height:64px;padding:17px 15px 17px 19px}}
+/* 描邊線稿不加陰影 */
+.w-img img[src$="-line.svg"]{filter:none}

@@ -45,3 +45,4 @@
 @media(prefers-reduced-motion:reduce){.g-stat i{clip-path:none;transition:none}}
 /* 四把槍：手機上返回鈕一排、槍枝切換一排 */
 @media(max-width:700px){.g-nav{flex-direction:column;align-items:stretch;gap:8px}.g-back{align-self:flex-start}.g-nav div{display:grid;grid-template-columns:repeat(4,1fr)}.g-nav div a{justify-content:center;padding:0 4px;white-space:nowrap}}
+.g-gun[src$="-line.svg"]{filter:none}

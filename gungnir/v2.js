@@ -13,6 +13,8 @@ const S=[
   {en:'BOSS',t:D.boss.t,p:D.boss.p,i:'redroom',w:1}].filter(s=>V!=='f'||s.en!=='HISTORY');
 const PLAN_IMG='';   // 平面圖路徑，填進來後版位會自動換成圖片，點圖開原尺寸
 if(V==='f'){ S.splice(1,0,{en:'MAP LAYOUT',t:'地圖平面圖',i:'pad',plan:1}); Object.assign(S.at(-1),{t:'首領 維克多',p:'待補：出沒區域、小隊組成與信物',pic:'viktor'}); Object.assign(S.find(s=>s.en==='ACCESS CARD'),{pic:'access-notice',zoom:1,alt:'遊戲內「岡格尼爾・星城中心・行動須知」：入局自動獲得「黑色行動」平板、擊敗本地守軍並拾取權限卡提升權限等級、利用權限功能進入頂層 LCC 區域、更多權限能力可透過平板查看並使用'}); }
+// 導覽影片：t 是段落名稱，vt 是影片標題；點播放才載入
+if(V==='f') S.splice(1,0,{en:'MAP TOUR',t:'導覽影片',vt:'全新地圖岡格尼爾搶先看',i:'pad',film:'../images/20261217-gungnir-map-preview.mp4',poster:'assets/map-tour.webp'});
 // 定案版：公告內容依類別放進各段落（notes.js）；其他更新的同名卡片換成完整內容
 if(V==='f') D.more=[...[NOTES.move,...NOTES.more].map(m=>[m.t,m.md,m.sub]),
   // 圖片與體驗服頁面情報「第二章第一季 全新福利陣容登場！」共用
@@ -21,7 +23,7 @@ const DOC=V==='f'?NOTES.modeDoc:{};   // 有完整介紹的模式：面板放一
 if(V==='f') D.modes.push(['排位賽','排位模式','','']);
 const MODE_LOGO={'Arena Breakout｜求生':'assets/mode-survival-logo.webp'};   // 有標準字的模式：放在名稱上方
 const M=D.modes.map(m=>({logo:V==='f'&&MODE_LOGO[m[0]],en:m[1],t:m[0],p:DOC[m[0]]?DOC[m[0]].p||DOC[m[0]].sub:m[2],i:m[3],doc:!!DOC[m[0]],cond:(DOC[m[0]]?.md.match(/進場費用 (.+?)，且裝備總價值須達 (.+?)。/)||[]).slice(1)}));
-const tx=(s,c='')=>s.plan?`<div class="v-tx v-plan ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${PLAN_IMG?`<a class="v-plan-img" href="${PLAN_IMG}" target="_blank" rel="noopener"><img src="${PLAN_IMG}" alt="岡格尼爾地圖平面圖"></a>`:'<div class="v-plan-img wait">岡格尼爾平面圖待補</div>'}</div>`:s.pic?`<div class="v-tx v-plan v-boss ${s.zoom?'v-note':''} ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${s.zoom?`<a class="v-plan-img" href="${A(s.pic)}" target="_blank" rel="noopener">`:'<div class="v-plan-img">'}<img src="${A(s.pic)}" alt="${s.alt||s.t}">${s.zoom?'</a>':'</div>'}<p class="${s.w?'v-wait':''}">${s.p}</p></div>`:`<div class="v-tx ${c}"><span class="en">${s.en}</span>${s.logo?`<img class="v-logo" src="${s.logo}" alt="">`:''}<h3>${s.t}</h3><p class="${s.w?'v-wait':''}">${s.p}</p>${s.cond?.length?`<span class="v-cond"><span><i>進場費用</i><b>${s.cond[0]}</b></span><span><i>裝備總價值</i><b>${s.cond[1]}</b></span></span>`:''}${s.doc?`<span class="v-go">查看完整介紹 ${ic('arrow')}</span>`:''}</div>`;
+const tx=(s,c='')=>s.film?`<div class="v-tx v-plan v-tour ${c}"><span class="en">${s.en}</span><h3>${s.vt}</h3><div class="v-plan-img"><video src="${s.film}" poster="${s.poster}" preload="none" playsinline aria-label="${s.vt}"></video><button type="button" aria-label="播放影片：${s.vt}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div></div>`:s.plan?`<div class="v-tx v-plan ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${PLAN_IMG?`<a class="v-plan-img" href="${PLAN_IMG}" target="_blank" rel="noopener"><img src="${PLAN_IMG}" alt="岡格尼爾地圖平面圖"></a>`:'<div class="v-plan-img wait">岡格尼爾平面圖待補</div>'}</div>`:s.pic?`<div class="v-tx v-plan v-boss ${s.zoom?'v-note':''} ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${s.zoom?`<a class="v-plan-img" href="${A(s.pic)}" target="_blank" rel="noopener">`:'<div class="v-plan-img">'}<img src="${A(s.pic)}" alt="${s.alt||s.t}">${s.zoom?'</a>':'</div>'}<p class="${s.w?'v-wait':''}">${s.p}</p></div>`:`<div class="v-tx ${c}"><span class="en">${s.en}</span>${s.logo?`<img class="v-logo" src="${s.logo}" alt="">`:''}<h3>${s.t}</h3><p class="${s.w?'v-wait':''}">${s.p}</p>${s.cond?.length?`<span class="v-cond"><span><i>進場費用</i><b>${s.cond[0]}</b></span><span><i>裝備總價值</i><b>${s.cond[1]}</b></span></span>`:''}${s.doc?`<span class="v-go">查看完整介紹 ${ic('arrow')}</span>`:''}</div>`;
 const steps=l=>`<div class="v-steps">${l.map((s,i)=>tx(s,i?'':'on')).join('')}</div>`;
 
 /* 主視覺 */
@@ -53,7 +55,7 @@ maps.f=maps.b; // 定案版（f）：新地圖與新模式都用 B
 const tabs=l=>`<div data-tabs><div class="v-tabs" role="tablist" style="--n:${l.length}">${l.map((s,i)=>`<button type="button" role="tab" class="${i?'':'on'}" aria-selected="${!i}">${s.t}</button>`).join('')}</div><div class="v-screen v-cut">${bgs(l.map(s=>s.i))}${steps(l)}</div></div>`;
 
 /* 定案版的圖片：收到檔案後把路徑填進來，版位會自動換成圖片 */
-const GUN_IMG={'QJY201':'assets/guns/qjy201.webp','LSG-12':'assets/guns/lsg-12.webp','AA12':'assets/guns/aa12.webp','P50A':'assets/guns/p50a.webp'};   // 去背 PNG／WebP，槍口朝同一方向
+const GUN_IMG={'QJY201':'assets/guns/qjy201-line.svg','LSG-12':'assets/guns/lsg-12-line.svg','AA12':'assets/guns/aa12.webp','P50A':'assets/guns/p50a.webp'};   // 去背 PNG／WebP；兩把新槍暫用描邊線稿（-line.svg），有清楚的圖再換回 .webp
 const GUN_PAGE={'QJY201':'gun.html?id=qjy201','LSG-12':'gun.html?id=lsg-12','AA12':'gun.html?id=aa12','P50A':'gun.html?id=p50a'};   // 有資料頁的槍才會變成可點的卡片
 const MODE_IMG={'發射區禁區':'assets/liftoff.jpg','Arena Breakout｜求生':'assets/mode-survival.webp','暗區：封鎖線':'assets/mode-blockade.webp','灣區：夜幕突擊':'assets/mode-night.webp','排位賽':'assets/mode-ranked.webp'};
 
@@ -140,6 +142,11 @@ if(fv){ const fl=$$('.n-flist button'), play=()=>{ fv.controls=true; fvb.hidden=
   fl.forEach((b,i)=>b.onclick=()=>{ if(!b.classList.contains('on')) pick(i); play(); const r=fv.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) fv.scrollIntoView({block:'center',behavior:REDUCED?'auto':'smooth'}); });
   new IntersectionObserver(l=>{ if(!l[0].isIntersecting) fv.pause(); }).observe(fv); }
 
+// 導覽影片：捲到別段就暫停（全螢幕時不管捲動）；兩支影片不會同時出聲
+const tv=$('.v-tour video'), tbox=tv&&tv.closest('.v-tour'), filmOn=()=>document.documentElement.classList.toggle('film-on',[fv,tv].some(v=>v&&!v.paused));
+if(tv){ const b=$('.v-tour button'); b.onclick=()=>{ tv.controls=true; b.hidden=true; tv.play().catch(()=>{}); tv.focus({preventScroll:true}); };
+  tv.onplay=()=>{ if(fv) fv.pause(); filmOn(); }; tv.onpause=filmOn; if(fv){ fv.onplay=()=>{ tv.pause(); filmOn(); }; fv.onpause=filmOn; } }
+const tourOff=()=>{ if(!tv||tv.paused||document.fullscreenElement||tv.webkitDisplayingFullscreen) return; const r=tv.getBoundingClientRect(); if(!tbox.classList.contains('on')||r.bottom<0||r.top>innerHeight) tv.pause(); };
 const pin=$('.v-pin'), strip=$('.v-strip'), track=$('.v-track'), wide=matchMedia('(min-width:861px)');
 if(pin) ['.v-list button','.v-dots button'].forEach(q=>$$(q,pin).forEach((b,i)=>b.onclick=()=>scrollTo({top:pin.offsetTop+(pin.offsetHeight-innerHeight)*(i+.4)/S.length,behavior:REDUCED?'auto':'smooth'})));
 const dist=()=>track.scrollWidth-innerWidth, fit=()=>{ if(strip) strip.style.height=wide.matches?innerHeight+dist()*1.1+'px':''; }; fit(); addEventListener('resize',fit); addEventListener('load',fit);
@@ -149,7 +156,7 @@ onScroll(()=>{ const vh=innerHeight;
   $('.c1-dock').classList.toggle('tuck',$('.sp-notice').getBoundingClientRect().bottom>vh*.5); // 首屏收起選單，不蓋住橫幅
   $('.c1-prog i').style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-vh)})`;
   if(!REDUCED) drifts.forEach(e=>{ const r=e.parentElement.getBoundingClientRect(); if(r.bottom>0&&r.top<vh) e.style.setProperty('--dx',((r.top+r.height/2-vh/2)/vh*e.dataset.drift*Math.min(innerWidth,1600)*.18).toFixed(1)+'px'); });
-  if(pin){ const k=Math.min(S.length-1,Math.floor(prog(pin)*S.length)); ['.v-bg>*','.v-tx','.v-list button','.v-dots button'].forEach(q=>$$(q,pin).forEach((e,i)=>e.classList.toggle('on',i===k))); $$('.v-dots b',pin).forEach(e=>e.textContent=k+1); }
+  if(pin){ const k=Math.min(S.length-1,Math.floor(prog(pin)*S.length)); ['.v-bg>*','.v-tx','.v-list button','.v-dots button'].forEach(q=>$$(q,pin).forEach((e,i)=>e.classList.toggle('on',i===k))); $$('.v-dots b',pin).forEach(e=>e.textContent=k+1); tourOff(); }
   if(strip&&!raf) raf=requestAnimationFrame(glide);
   if(V==='e'){ const s=sts.filter(e=>e.getBoundingClientRect().top<vh*.55).pop()||sts[0]; $$('.v-stage img').forEach(i=>i.classList.toggle('on',i.dataset.n===s.dataset.st)); }
 });
