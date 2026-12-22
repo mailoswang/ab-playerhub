@@ -12,7 +12,7 @@ const S=[
   {en:'HISTORY',t:D.lore.t,p:D.lore.p,i:'relief',w:1},
   {en:'BOSS',t:D.boss.t,p:D.boss.p,i:'redroom',w:1}].filter(s=>V!=='f'||s.en!=='HISTORY');
 const PLAN_IMG='';   // 平面圖路徑，填進來後版位會自動換成圖片，點圖開原尺寸
-if(V==='f'){ S.splice(1,0,{en:'MAP LAYOUT',t:'地圖平面圖',i:'pad',plan:1}); Object.assign(S.at(-1),{t:'首領 維克多',p:'待補：出沒區域、小隊組成與信物',pic:'viktor'}); }
+if(V==='f'){ S.splice(1,0,{en:'MAP LAYOUT',t:'地圖平面圖',i:'pad',plan:1}); Object.assign(S.at(-1),{t:'首領 維克多',p:'待補：出沒區域、小隊組成與信物',pic:'viktor'}); Object.assign(S.find(s=>s.en==='ACCESS CARD'),{pic:'access-notice',zoom:1,alt:'遊戲內「岡格尼爾・星城中心・行動須知」：入局自動獲得「黑色行動」平板、擊敗本地守軍並拾取權限卡提升權限等級、利用權限功能進入頂層 LCC 區域、更多權限能力可透過平板查看並使用'}); }
 // 定案版：公告內容依類別放進各段落（notes.js）；其他更新的同名卡片換成完整內容
 if(V==='f') D.more=[...[NOTES.move,...NOTES.more].map(m=>[m.t,m.md,m.sub]),
   // 圖片與體驗服頁面情報「第二章第一季 全新福利陣容登場！」共用
@@ -20,7 +20,7 @@ if(V==='f') D.more=[...[NOTES.move,...NOTES.more].map(m=>[m.t,m.md,m.sub]),
 const DOC=V==='f'?NOTES.modeDoc:{};   // 有完整介紹的模式：面板放一句話，再點一下開全文
 if(V==='f') D.modes.push(['排位賽','排位模式','','']);
 const M=D.modes.map(m=>({en:m[1],t:m[0],p:DOC[m[0]]?DOC[m[0]].p||DOC[m[0]].sub:m[2],i:m[3],doc:!!DOC[m[0]],cond:(DOC[m[0]]?.md.match(/進場費用 (.+?)，且裝備總價值須達 (.+?)。/)||[]).slice(1)}));
-const tx=(s,c='')=>s.plan?`<div class="v-tx v-plan ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${PLAN_IMG?`<a class="v-plan-img" href="${PLAN_IMG}" target="_blank" rel="noopener"><img src="${PLAN_IMG}" alt="岡格尼爾地圖平面圖"></a>`:'<div class="v-plan-img wait">岡格尼爾平面圖待補</div>'}</div>`:s.pic?`<div class="v-tx v-plan v-boss ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3><div class="v-plan-img"><img src="${A(s.pic)}" alt="${s.t}"></div><p class="${s.w?'v-wait':''}">${s.p}</p></div>`:`<div class="v-tx ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3><p class="${s.w?'v-wait':''}">${s.p}</p>${s.cond?.length?`<span class="v-cond"><span><i>進場費用</i><b>${s.cond[0]}</b></span><span><i>裝備總價值</i><b>${s.cond[1]}</b></span></span>`:''}${s.doc?`<span class="v-go">查看完整介紹 ${ic('arrow')}</span>`:''}</div>`;
+const tx=(s,c='')=>s.plan?`<div class="v-tx v-plan ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${PLAN_IMG?`<a class="v-plan-img" href="${PLAN_IMG}" target="_blank" rel="noopener"><img src="${PLAN_IMG}" alt="岡格尼爾地圖平面圖"></a>`:'<div class="v-plan-img wait">岡格尼爾平面圖待補</div>'}</div>`:s.pic?`<div class="v-tx v-plan v-boss ${s.zoom?'v-note':''} ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${s.zoom?`<a class="v-plan-img" href="${A(s.pic)}" target="_blank" rel="noopener">`:'<div class="v-plan-img">'}<img src="${A(s.pic)}" alt="${s.alt||s.t}">${s.zoom?'</a>':'</div>'}<p class="${s.w?'v-wait':''}">${s.p}</p></div>`:`<div class="v-tx ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3><p class="${s.w?'v-wait':''}">${s.p}</p>${s.cond?.length?`<span class="v-cond"><span><i>進場費用</i><b>${s.cond[0]}</b></span><span><i>裝備總價值</i><b>${s.cond[1]}</b></span></span>`:''}${s.doc?`<span class="v-go">查看完整介紹 ${ic('arrow')}</span>`:''}</div>`;
 const steps=l=>`<div class="v-steps">${l.map((s,i)=>tx(s,i?'':'on')).join('')}</div>`;
 
 /* 主視覺 */
