@@ -14,7 +14,9 @@ const S=[
 const PLAN_IMG='';   // 平面圖路徑，填進來後版位會自動換成圖片，點圖開原尺寸
 if(V==='f'){ S.splice(1,0,{en:'MAP LAYOUT',t:'地圖平面圖',i:'pad',plan:1}); Object.assign(S.at(-1),{t:'首領 維克多',p:'待補：出沒區域、小隊組成與信物',pic:'viktor'}); }
 // 定案版：公告內容依類別放進各段落（notes.js）；其他更新的同名卡片換成完整內容
-if(V==='f') D.more=[NOTES.move,...NOTES.more].map(m=>[m.t,m.md,m.sub]);
+if(V==='f') D.more=[...[NOTES.move,...NOTES.more].map(m=>[m.t,m.md,m.sub]),
+  // 圖片與體驗服頁面情報「第二章第一季 全新福利陣容登場！」共用
+  ['新賽季福利',[['20261215-230543-ZH-TW-01','鐵塔聯合銀行：每週可用 600,000 柯恩幣兌換 180 張裝扮券'],['20261215-230547-02-ZH-TW','賽季手冊回歸：進階手冊與豪華手冊獎勵'],['20261215-230552-03-ZH-TW','全新柯恩幣優惠：不限購、每週與每月禮包']].map(([f,a])=>`[![${a}](../images/${f}.webp)](../images/${f}.webp)`).join('\n\n'),'']];
 const DOC=V==='f'?NOTES.modeDoc:{};   // 有完整介紹的模式：面板放一句話，再點一下開全文
 if(V==='f') D.modes.push(['排位賽','排位模式','','']);
 const M=D.modes.map(m=>({en:m[1],t:m[0],p:DOC[m[0]]?DOC[m[0]].p||DOC[m[0]].sub:m[2],i:m[3],doc:!!DOC[m[0]]}));
