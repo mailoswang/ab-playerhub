@@ -375,13 +375,13 @@ button.sp-nt-row:hover .nt-bar>svg{transform:translateX(5px)}
 .sp-scene i{position:absolute;inset:0;background:center/cover no-repeat}
 .sp-scene::after{content:"";position:absolute;z-index:2;inset:0;background:var(--shade)}
 .sp-nt .sp-scene{--shade:linear-gradient(90deg,#d3d2ce 8%,rgba(211,210,206,0) 70%)}
-.sp-nt .sp-scene i{background-image:url("images/c2s1-bg-notice.webp");background-position:right 30%}
+.sp-nt .sp-scene i{background-image:url("images/c2s1-bg-notice.webp?v=2");background-position:right 30%}
 .sp-fb .sp-scene{--shade:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 4px),linear-gradient(90deg,rgba(11,12,14,.86),rgba(11,12,14,.35) 55%,rgba(11,12,14,.1)),linear-gradient(0deg,rgba(11,12,14,.75),transparent 45%)}
-.sp-fb .sp-scene i{background-image:url("images/c2s1-bg-feedback.webp")}
+.sp-fb .sp-scene i{background-image:url("images/c2s1-bg-feedback.webp?v=2")}
 .sp-help .sp-scene{--shade:linear-gradient(90deg,rgba(21,24,27,.92),rgba(21,24,27,.45) 50%,rgba(21,24,27,.1)),linear-gradient(0deg,#15181b,transparent 40%)}
-.sp-help .sp-scene i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 700' width='1600' height='700' fill='none'%3E%3Cpath d='M1060 216h170M1426 216h174M1328 0v118M1328 314v386' stroke='%23fff' stroke-opacity='.38'/%3E%3Cpath d='M1100 210v12M1140 210v12M1180 210v12M1476 210v12M1516 210v12M1556 210v12' stroke='%23fff' stroke-opacity='.5'/%3E%3Cpath d='M1248 160v-24h24M1384 136h24v24M1408 272v24h-24M1272 296h-24v-24' stroke='%23ff733a' stroke-width='2.5'/%3E%3C/svg%3E"),url("images/c2s1-bg-support.webp");background-position:center 30%}
+.sp-help .sp-scene i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 700' width='1600' height='700' fill='none'%3E%3Cpath d='M1060 216h170M1426 216h174M1328 0v118M1328 314v386' stroke='%23fff' stroke-opacity='.38'/%3E%3Cpath d='M1100 210v12M1140 210v12M1180 210v12M1476 210v12M1516 210v12M1556 210v12' stroke='%23fff' stroke-opacity='.5'/%3E%3Cpath d='M1248 160v-24h24M1384 136h24v24M1408 272v24h-24M1272 296h-24v-24' stroke='%23ff733a' stroke-width='2.5'/%3E%3C/svg%3E"),url("images/c2s1-bg-support.webp?v=2");background-position:center 30%}
 .sp-brief .sp-scene{bottom:auto;height:min(760px,62vw);--shade:radial-gradient(620px 340px at 82% 0%,rgba(255,150,70,.5),rgba(255,110,40,.16) 50%,transparent),linear-gradient(90deg,var(--bg2),rgba(18,20,23,.2) 75%);opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
-.sp-brief .sp-scene i{background-image:url("images/c2s1-bg-briefing.webp")}
+.sp-brief .sp-scene i{background-image:url("images/c2s1-bg-briefing.webp?v=2")}
 .sp-big.lite{border-bottom:1px solid rgba(18,18,16,.4);padding-bottom:16px}
 .sp-big.lite::after{content:"";position:absolute;left:0;bottom:-1px;width:72px;height:4px;background:var(--or)}
 .sp-big.lite small{color:rgba(18,18,16,.78)}
@@ -430,7 +430,7 @@ button.sp-nt-row:hover .nt-bar>svg{transform:translateX(5px)}
 .sp-feat-list button:hover .fa{color:var(--or2);transform:translate(3px,-3px)}
 .sp-feat-list button:hover .fg{color:var(--or);opacity:.16;transform:translateY(-50%) rotate(0deg)}
 /* 卡片視窗的封面與英文小標 */
-#pop .pop-video{display:block;width:100%;aspect-ratio:16/9;max-height:60vh;object-fit:cover;background:#000;flex:none;border-bottom:3px solid var(--or)}
+#pop .pop-video{display:block;width:100%;aspect-ratio:var(--va,16/9);max-height:60vh;object-fit:cover;background:#000;flex:none;border-bottom:3px solid var(--or)}
 #pop .pop-cover{display:block;width:100%;height:auto;max-height:34vh;object-fit:cover;flex:none;border-bottom:3px solid var(--or)}
 #pop .pop-kick{font-family:var(--fd);font-size:13px;letter-spacing:.3em;color:var(--or2);margin:0 80px 4px 0}
 /* 模式輪轉：主圖加四角定位框，內容沿用 Markdown 樣式 */
@@ -735,7 +735,7 @@ html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;bor
 #c2s1Title{display:block}
 #c2s1Title .tl-lock{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:top}
 #c2s1Title .tl-main{display:block;color:#fff;text-shadow:.03em .03em 0 #000}
-#c2s1Title .tl-img{display:block;height:1.08em;width:auto;max-width:none;filter:drop-shadow(.03em .03em 0 #000)}
+#c2s1Title .tl-img{display:block;width:4.127em;height:auto;max-width:none;filter:drop-shadow(.03em .03em 0 #000)}
 #c2s1Intro:empty{display:none}
 #c2s1Title .tl-bar{display:flex;align-items:center;justify-content:space-between;gap:.15em;margin-top:.1em;padding:.06em .12em;background:var(--or);color:#121210;text-shadow:none}
 #c2s1Title .tl-sub{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:.19em;line-height:1.5;letter-spacing:.2em;white-space:nowrap}
@@ -746,11 +746,14 @@ html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;bor
 .page-hero.sp #c2s1Chip{padding:0;background:none;border:0;font-family:"Oswald","Noto Sans TC",sans-serif;font-weight:600;font-size:calc(var(--c1t)*.135);letter-spacing:.32em;color:rgba(255,255,255,.72);text-shadow:0 1px 8px rgba(0,0,0,.6)}
 /* 標題進場：標籤打字、大標題解碼（由 JS 控制，取代原本的 clipIn） */
 .page-hero.sp.intro .chip,.page-hero.sp.intro h1{animation:none}
-/* logo 靠左、約標題寬的 3/4，不搶標題；上下兩段間距用同一個比例 */
+/* 標題上方的小 logo（只有 ARENA BREAKOUT）靠左；上下兩段間距用同一個比例 */
 .page-hero.sp #c2s1Chip:has(.chip-img){display:block;line-height:0;letter-spacing:0;margin:0}
 .page-hero.sp #c2s1Chip:has(.chip-img)+h1{margin-top:calc(var(--c1t)*.18)}
 .page-hero.sp #c2s1Chip:has(.chip-img)+h1 .tl-bar{margin-top:.17em}
-#c2s1Chip .chip-img{display:block;width:calc(var(--c1t)*var(--ci,3.1));height:auto;max-width:100%;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.page-hero.sp #c2s1Chip[hidden]{display:none}
+.page-hero.sp #c2s1Chip[hidden]+h1{margin-top:0}
+.page-hero.sp #c2s1Chip[hidden]+h1 .tl-bar{margin-top:.17em}
+#c2s1Chip .chip-img{display:block;width:calc(var(--c1t)*var(--ci,1.6));height:auto;max-width:100%;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
 .page-hero.sp.pre .chip-img{opacity:0}
 .page-hero.sp.go .chip-img{animation:fadeUp .6s var(--ease) .1s both}
 .page-hero.sp.pre p,.page-hero.sp.pre .acts-band{animation:none;opacity:0}
@@ -1809,7 +1812,8 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   const C2S1 = D.c2s1 || {};
   // 標題上方：後台填了 logo 圖就顯示圖片（文字當替代文字），沒填則顯示文字
   if(C2S1.chipImg) $('#c2s1Chip').innerHTML = `<img class="chip-img" src="${esc(C2S1.chipImg)}" alt="${esc(C2S1.chip||'')}" decoding="async">`;
-  else $('#c2s1Chip').textContent = C2S1.chip || 'C2S1 · 體驗服';
+  else $('#c2s1Chip').textContent = C2S1.chip ?? 'C2S1 · 體驗服';
+  $('#c2s1Chip').hidden = !C2S1.chipImg && !(C2S1.chip ?? 'x');   // 後台小字和 logo 都清空就不顯示
   // 中文字（含全形標點）包成 .cjk 以套用 75% 字寬；整個標題用 aria-label 提供給螢幕閱讀器
   const isCJK = c=>/[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFF60\u3000-\u303F]/.test(c);
   // 標題：「C2S1：岡格尼爾 體驗服專區」拆成 主名稱（可換成藝術字圖片）＋下方橘條的副標；dc=true 時每個字包成解碼動畫用的格子
@@ -1832,9 +1836,9 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   function playC1Intro(){
     if(REDUCED) return;
     const hero=$('#c2s1Hero'), chip=$('#c2s1Chip'), h=$('#c2s1Title');
-    const chipT=C2S1.chip||'C2S1 · 體驗服', ttl=C2S1.title||'C2S1 體驗服專區', run=++introRun;
+    const chipT=C2S1.chip??'C2S1 · 體驗服', ttl=C2S1.title||'C2S1 體驗服專區', run=++introRun;
     hero.classList.remove('go'); hero.classList.add('intro','pre');
-    const cimg=!!C2S1.chipImg;
+    const cimg=!!C2S1.chipImg||!chipT;   // 用圖片或不顯示時跳過打字效果
     if(!cimg) chip.setAttribute('aria-label',chipT); h.setAttribute('aria-label',ttl);
     if(!cimg) chip.innerHTML='<span aria-hidden="true"></span><i class="caret" aria-hidden="true"></i>';
     h.innerHTML=titleHTML(ttl,true); h.classList.add('decoding');
@@ -1931,7 +1935,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   const C1FEAT=C1FEAT_DEF.map((d,i)=>({...d,...Object.fromEntries(Object.entries((C2S1.features||[])[i]||{}).filter(([k,v])=>v&&k!=='slug'))}));
   const featReady=f=>!!((f.md||'').trim()||f.cover||f.video);
   // 卡片最上方：有影片放影片（點了才播放），否則放封面圖
-  const popTop=f=>f.video?`<video class="pop-video" src="${esc(f.video)}" controls playsinline preload="metadata"${f.cover?` poster="${esc(f.cover)}"`:''}></video>`:f.cover?`<img class="pop-cover" src="${esc(f.cover)}" alt="">`:'';
+  const popTop=f=>f.video?`<video class="pop-video" src="${esc(f.video)}" controls playsinline preload="metadata" onloadedmetadata="this.videoWidth&&this.style.setProperty('--va',this.videoWidth+'/'+this.videoHeight)"${f.cover?` poster="${esc(f.cover)}"`:''}></video>`:f.cover?`<img class="pop-cover" src="${esc(f.cover)}" alt="">`:'';
   $('#c2s1Feat').innerHTML=C1FEAT.map((f,i)=>`<li><button type="button" data-feat="${i}" ${featReady(f)?'aria-haspopup="dialog"':''}><span class="fg" aria-hidden="true">${ico(f.icon)}</span><span class="fi">${ico(f.icon)}</span><span class="fe">${esc(f.en)}</span><span class="fl"><span class="fn">${esc(f.label).split(' ').map(w=>`<span class="fw">${w}</span>`).join(' ')}</span>${!featReady(f)?'<em>即將公布</em>':isEnded(f)?'<em>已結束</em>':''}</span><svg class="fa" aria-hidden="true"><use href="#i-arrow"/></svg></button></li>`).join('');
   function openC1Feat(i){
     const f=C1FEAT[i]; if(!f || pop.open) return;

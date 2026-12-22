@@ -485,11 +485,11 @@ window.SITE_DATA = {
     ]
   },
   "c2s1": {
-    "chip": "ARENA BREAKOUT CHAPTER 2 SEASON 1",
-    "chipImg": "images/c2s1-logo-ab-white.webp",
+    "chip": "",
+    "chipImg": "",
     "title": "C2S1：岡格尼爾 特設網頁",
     "titleEn": "GUNGNIR",
-    "titleImg": "images/c2s1-title-gungnir-white.svg",
+    "titleImg": "images/c2s1-logo-gungnir.webp",
     "tag": "新賽季情報",
     "intro": "",
     "timeline": [],
@@ -555,7 +555,7 @@ window.SITE_DATA = {
         "zoom": ""
       }
     ],
-    "heroImg": "images/20261203-180729-TW.webp",
+    "heroImg": "images/c2s1-hero-bg.webp",
     "actions": [
       {
         "label": "Android 標準版",
@@ -614,7 +614,7 @@ window.SITE_DATA = {
       {
         "title": "新地圖：岡格尼爾",
         "subtitle": "岡格尼爾－星城 新地圖登場",
-        "video": "images/20261217-gungnir-map-preview.mp4",
+        "video": "images/c2s1-gungnir-map-cg.mp4",
         "md": "卡莫納岡格尼爾發射基地的指揮控制區域，代號「星城」或「星城中心」。作為岡格尼爾計劃的重要基地之一，本應和暗區內的一切毫無瓜葛，但隨著神秘勢力「卡莫納人」的委託於特遣隊員中分發流轉，這裡也溜進了一些本不應出現於此的傢伙。\n\n## 權限卡 & 「黑色行動」平板\n進入對戰自動獲得「黑色行動」平板，擊敗本地守軍並拾取權限卡，提升權限等級，可以利用權限功能進入頂層 LCC 區域。\n\n## 首局探索\n首次進入【岡格尼爾·封鎖區】和【岡格尼爾·強化封鎖區】時，將不會遇到其他敵對僱傭兵。"
       },
       {

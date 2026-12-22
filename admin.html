@@ -723,7 +723,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       const VIEW={
         hero:()=>head('主視覺','頁面最上方的全螢幕畫面：標題、背景影片與預告片。')+`<div class="fields" style="margin-bottom:14px">
           <label class="f">頁面標題<input type="text" data-c2s1="title" value="${esc(c.title)}" placeholder="C2S1 體驗服專區"></label>
-          <label class="f">標題上方小字 <em>有放下方的 logo 圖時改顯示圖片，這行當替代文字</em><input type="text" data-c2s1="chip" value="${esc(c.chip)}" placeholder="C2S1 · 體驗服"></label>
+          <label class="f">標題上方小字 <em>有放下方的 logo 圖時改顯示圖片，這行當替代文字；兩個都清空就不顯示</em><input type="text" data-c2s1="chip" value="${esc(c.chip)}" placeholder="C2S1 · 體驗服"></label>
           <label class="f">橘條右側英文 <em>標題下方橘條右邊的小字，清空就不顯示</em><input type="text" data-c2s1="titleTag" value="${esc(c.titleTag??'TEST SERVER')}" placeholder="TEST SERVER"></label>
           <label class="f full">頁面簡介<textarea data-c2s1="intro">${esc(c.intro)}</textarea></label>
           </div><div class="list">${fold('media','背景影片與圖片','標題藝術字、背景影片、預告片',`<div class="fields">
