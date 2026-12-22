@@ -211,3 +211,7 @@
 /* QJY201、LSG-12 也有資料頁：整列可點 */
 .w-row .w-go{margin-top:20px}.w-row .w-img img{transition:transform .4s var(--ease)}
 @media(hover:hover){.w-row:hover .w-img img{transform:scale(1.02)}.w-row:hover .w-go{background:#121210;color:#fff}}
+/* 模式標準字 */
+.v-logo{display:block;width:min(300px,72%);height:auto;margin:4px 0 16px}
+.v-pan button:has(.v-logo) .v-bg img{object-position:50% 0}
+@media(max-width:860px){.v-pan button.on:has(.v-logo){height:420px}}

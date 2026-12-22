@@ -19,8 +19,9 @@ if(V==='f') D.more=[...[NOTES.move,...NOTES.more].map(m=>[m.t,m.md,m.sub]),
   ['新賽季福利',[['20261215-230543-ZH-TW-01','鐵塔聯合銀行：每週可用 600,000 柯恩幣兌換 180 張裝扮券'],['20261215-230547-02-ZH-TW','賽季手冊回歸：進階手冊與豪華手冊獎勵'],['20261215-230552-03-ZH-TW','全新柯恩幣優惠：不限購、每週與每月禮包']].map(([f,a])=>`[![${a}](../images/${f}.webp)](../images/${f}.webp)`).join('\n\n'),'']];
 const DOC=V==='f'?NOTES.modeDoc:{};   // 有完整介紹的模式：面板放一句話，再點一下開全文
 if(V==='f') D.modes.push(['排位賽','排位模式','','']);
-const M=D.modes.map(m=>({en:m[1],t:m[0],p:DOC[m[0]]?DOC[m[0]].p||DOC[m[0]].sub:m[2],i:m[3],doc:!!DOC[m[0]],cond:(DOC[m[0]]?.md.match(/進場費用 (.+?)，且裝備總價值須達 (.+?)。/)||[]).slice(1)}));
-const tx=(s,c='')=>s.plan?`<div class="v-tx v-plan ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${PLAN_IMG?`<a class="v-plan-img" href="${PLAN_IMG}" target="_blank" rel="noopener"><img src="${PLAN_IMG}" alt="岡格尼爾地圖平面圖"></a>`:'<div class="v-plan-img wait">岡格尼爾平面圖待補</div>'}</div>`:s.pic?`<div class="v-tx v-plan v-boss ${s.zoom?'v-note':''} ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${s.zoom?`<a class="v-plan-img" href="${A(s.pic)}" target="_blank" rel="noopener">`:'<div class="v-plan-img">'}<img src="${A(s.pic)}" alt="${s.alt||s.t}">${s.zoom?'</a>':'</div>'}<p class="${s.w?'v-wait':''}">${s.p}</p></div>`:`<div class="v-tx ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3><p class="${s.w?'v-wait':''}">${s.p}</p>${s.cond?.length?`<span class="v-cond"><span><i>進場費用</i><b>${s.cond[0]}</b></span><span><i>裝備總價值</i><b>${s.cond[1]}</b></span></span>`:''}${s.doc?`<span class="v-go">查看完整介紹 ${ic('arrow')}</span>`:''}</div>`;
+const MODE_LOGO={'Arena Breakout｜求生':'assets/mode-survival-logo.webp'};   // 有標準字的模式：放在名稱上方
+const M=D.modes.map(m=>({logo:V==='f'&&MODE_LOGO[m[0]],en:m[1],t:m[0],p:DOC[m[0]]?DOC[m[0]].p||DOC[m[0]].sub:m[2],i:m[3],doc:!!DOC[m[0]],cond:(DOC[m[0]]?.md.match(/進場費用 (.+?)，且裝備總價值須達 (.+?)。/)||[]).slice(1)}));
+const tx=(s,c='')=>s.plan?`<div class="v-tx v-plan ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${PLAN_IMG?`<a class="v-plan-img" href="${PLAN_IMG}" target="_blank" rel="noopener"><img src="${PLAN_IMG}" alt="岡格尼爾地圖平面圖"></a>`:'<div class="v-plan-img wait">岡格尼爾平面圖待補</div>'}</div>`:s.pic?`<div class="v-tx v-plan v-boss ${s.zoom?'v-note':''} ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${s.zoom?`<a class="v-plan-img" href="${A(s.pic)}" target="_blank" rel="noopener">`:'<div class="v-plan-img">'}<img src="${A(s.pic)}" alt="${s.alt||s.t}">${s.zoom?'</a>':'</div>'}<p class="${s.w?'v-wait':''}">${s.p}</p></div>`:`<div class="v-tx ${c}"><span class="en">${s.en}</span>${s.logo?`<img class="v-logo" src="${s.logo}" alt="">`:''}<h3>${s.t}</h3><p class="${s.w?'v-wait':''}">${s.p}</p>${s.cond?.length?`<span class="v-cond"><span><i>進場費用</i><b>${s.cond[0]}</b></span><span><i>裝備總價值</i><b>${s.cond[1]}</b></span></span>`:''}${s.doc?`<span class="v-go">查看完整介紹 ${ic('arrow')}</span>`:''}</div>`;
 const steps=l=>`<div class="v-steps">${l.map((s,i)=>tx(s,i?'':'on')).join('')}</div>`;
 
 /* 主視覺 */
@@ -54,7 +55,7 @@ const tabs=l=>`<div data-tabs><div class="v-tabs" role="tablist" style="--n:${l.
 /* 定案版的圖片：收到檔案後把路徑填進來，版位會自動換成圖片 */
 const GUN_IMG={'QJY201':'assets/guns/qjy201.webp','LSG-12':'assets/guns/lsg-12.webp','AA12':'assets/guns/aa12.webp','P50A':'assets/guns/p50a.webp'};   // 去背 PNG／WebP，槍口朝同一方向
 const GUN_PAGE={'QJY201':'gun.html?id=qjy201','LSG-12':'gun.html?id=lsg-12','AA12':'gun.html?id=aa12','P50A':'gun.html?id=p50a'};   // 有資料頁的槍才會變成可點的卡片
-const MODE_IMG={'發射區禁區':'','Arena Breakout｜求生':'','暗區：封鎖線':'','灣區：夜幕突擊':'','要塞風暴':'','排位賽':''};
+const MODE_IMG={'發射區禁區':'','Arena Breakout｜求生':'assets/mode-survival.webp','暗區：封鎖線':'','灣區：夜幕突擊':'','要塞風暴':'','排位賽':''};
 
 /* 新模式 */
 const panels=`<div class="v-pan">${M.map((m,i)=>`<button type="button" class="${i?'':'on'}" aria-expanded="${!i}">${V==='f'?(MODE_IMG[m.t]?`<div class="v-bg"><img src="${MODE_IMG[m.t]}" alt=""></div>`:'<div class="v-bg v-ph"><span>模式圖片待補</span></div>'):bgs([m.i])}<span class="nm">${m.t}</span>${tx(m)}</button>`).join('')}</div>`;
