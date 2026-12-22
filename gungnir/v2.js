@@ -77,8 +77,17 @@ const guns=V==='f'?`<div class="band sp-nt w-band" id="guns"><span class="sp-sce
 
 /* 待補：懶人包、影片、貼文 */
 const ph=(n,t,c='')=>`<div class="cards ${c}">${Array.from({length:n},(_,i)=>`<article class="card static c1rv" style="--d:${i}"><div class="thumb v-slot">${t}</div></article>`).join('')}</div>`;
+// 定案版的影片：新影片加在最前面，第一支就是預設顯示的那支。t 標題、p 開頭、li 條列、src 影片、pic 封面；橫式影片加 wide:1
+const FILMS=[
+  {t:'【聚焦C2S1】新槍械',p:'來看看 C2S1 的新槍：',li:['QJY 通用機槍（常規物資）：射速快、表現穩定，使用 7.62×51mm 彈藥','LSG-12 霰彈槍（賽季物資）：近距離交戰的新選擇，使用 12×70mm 彈藥'],src:'assets/focus-weapons.mp4',pic:'assets/focus-weapons.jpg'},
+];
+// 左邊標題、說明與影片清單，右邊播放器（左下角有選單按鈕，不能擋到控制列）；不滿三支時清單補預留格
+const filmTx=f=>`<h3${f.t[0]==='【'?' class="hang"':''}>${f.t}</h3>${f.p?`<p>${f.p}</p>`:''}${f.li?`<ul>${f.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`;
+const film=()=>`<div class="n-film"><div class="n-play c1rv"><video id="fv" preload="none" playsinline></video><button type="button" id="fvb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+  <div class="n-ftx c1rv" style="--d:1"><div id="ftx" aria-live="polite"></div>
+  <div class="n-flist" role="group" aria-label="影片清單">${FILMS.map(f=>`<button type="button"><img src="${f.pic}" alt="" loading="lazy"><b>${f.t}</b></button>`).join('')}${'<div class="n-fwait"><i></i><b>影片待補</b></div>'.repeat(Math.max(0,3-FILMS.length))}</div></div></div>`;
 const rest=`<div class="band sp-help" id="guide"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('SEASON GUIDE','新賽季懶人包')}${ph(3,'懶人包圖片待補','v-kit')}</div></div>
-<div class="band sp-fb" id="video"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('VIDEO','新賽季相關影片')}${ph(3,'影片待補')}</div></div>
+<div class="band sp-fb" id="video"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('VIDEO','新賽季相關影片')}${V==='f'?film():ph(3,'影片待補')}</div></div>
 <div class="band alt sp-brief" id="posts"><span class="sp-scene" aria-hidden="true"><i></i></span><span class="sp-brief-mark" aria-hidden="true"></span><div class="wrap">${big('BRIEFING','新賽季相關貼文')}${ph(3,'貼文待補')}</div></div>`;
 
 /* 左下選單（沿用） */
@@ -112,6 +121,15 @@ const ksync=()=>{ const on=!kvv.paused; kvb.classList.toggle('paused',!on); kvb.
 kvv.onplay=kvv.onpause=ksync; ksync();
 kvb.onclick=()=>{ held=!kvv.paused; if(held) kvv.pause(); else kvv.play().catch(()=>{}); };
 new IntersectionObserver(l=>{ if(!l[0].isIntersecting) kvv.pause(); else if(!held) kvv.play().catch(()=>{}); }).observe(kvv);
+
+// 新賽季影片：按了才下載播放；捲離畫面就暫停
+const fv=$('#fv'), fvb=$('#fvb');
+if(fv){ const fl=$$('.n-flist button'), play=()=>{ fv.controls=true; fvb.hidden=true; fv.play().catch(()=>{}); fv.focus({preventScroll:true}); };
+  const pick=i=>{ const f=FILMS[i]; fv.pause(); fv.poster=f.pic; fv.src=f.src; fv.setAttribute('aria-label',f.t); fvb.setAttribute('aria-label','播放影片：'+f.t); $('#ftx').innerHTML=filmTx(f); $('.n-film').classList.toggle('wide',!!f.wide); fl.forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-pressed',k===i); }); };
+  fv.onplay=fv.onpause=()=>document.documentElement.classList.toggle('film-on',!fv.paused); fvb.onclick=play; pick(0);
+  // 點清單就換片播放；手機上播放器在清單上方，換片後捲回播放器
+  fl.forEach((b,i)=>b.onclick=()=>{ if(!b.classList.contains('on')) pick(i); play(); const r=fv.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) fv.scrollIntoView({block:'center',behavior:REDUCED?'auto':'smooth'}); });
+  new IntersectionObserver(l=>{ if(!l[0].isIntersecting) fv.pause(); }).observe(fv); }
 
 const pin=$('.v-pin'), strip=$('.v-strip'), track=$('.v-track'), wide=matchMedia('(min-width:861px)');
 if(pin) $$('.v-list button').forEach((b,i)=>b.onclick=()=>scrollTo({top:pin.offsetTop+(pin.offsetHeight-innerHeight)*(i+.4)/S.length,behavior:REDUCED?'auto':'smooth'}));
