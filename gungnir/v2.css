@@ -220,3 +220,9 @@
 
 /* 完整介紹裡的表格：第一欄是名稱，不換行 */
 #pop .md td:first-child,#pop .md th:first-child{white-space:nowrap;color:var(--txt);font-weight:700}
+/* 封鎖線圖解：桌機兩張並排，手機上下排 */
+#pop .md img[src*="blockade-"]{width:100%;border:0;aspect-ratio:700/488}#pop .md img[src*="blockade-field"]{aspect-ratio:700/424}
+#pop .md p:has(img+img){display:grid;grid-template-columns:1fr 1fr;gap:16px}#pop .md p:has(img+img) img{margin:0}
+@media(max-width:700px){#pop .md p:has(img+img){grid-template-columns:1fr}}
+@media(min-width:701px){#pop .md img[src*="blockade-far"]{width:calc(50% - 8px)}#pop .md img[src*="blockade-field"]{width:min(100%,500px)}}
+.v-pan .v-bg img[src*="mode-bay"]{object-position:72% 0}
