@@ -345,10 +345,10 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
 .pl-stage{grid-area:stage;position:relative;min-width:0;min-height:0;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .pl-stage.zoomed,.pl-full .pl-stage{touch-action:none}.pl-stage.drag{cursor:grabbing}
 .pl-map{position:absolute;inset:0;display:block;width:100%;height:100%}
-.pl-map .z-dark{fill:#2a2e34}.pl-map .z-light{fill:#50555c}.pl-map .z-brown{fill:#3d3529}.pl-map .z-blue{fill:#20394a}.pl-map .z-green{fill:#22382b}.pl-map .z-wall{fill:#9fb1c0}
+.pl-map .z-dark{fill:#2a2e34}.pl-map .z-light{fill:#50555c}.pl-map .z-brown{fill:#3d3529}.pl-map .z-blue{fill:#20394a}.pl-map .z-green{fill:#22382b}.pl-map .z-wall{fill:#9fb1c0}.pl-map .z-line{fill:none;stroke:#9fb1c0;stroke-width:5;stroke-linecap:square;stroke-linejoin:miter}
 .pl-i path{fill:#fff;stroke:#0a0b0d;stroke-width:3px;paint-order:stroke}
 .pl-t text{fill:#eef1f3;stroke:rgba(8,9,11,.8);stroke-width:3px;paint-order:stroke;stroke-linejoin:round;font:700 14px "Noto Sans TC",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.pl-t .big text{font-size:19px;font-weight:900}
-.pl-e .bg{fill:#8fd25c;stroke:#0a0b0d;stroke-width:1.5px}.pl-e .if .bg{fill:#e0e3a4}.pl-e path,.pl-e .no{fill:#1a1d17}.pl-e text{text-anchor:middle;dominant-baseline:central;pointer-events:none}.pl-e .n{fill:#a6e676;font:700 17px var(--fd)}.pl-e .if .n{fill:#f0f2b8}.pl-e .c{fill:#eef1f3;stroke:#0a0b0d;stroke-width:3px;paint-order:stroke;font:700 12px "Noto Sans TC",sans-serif}
+.pl-e .bg{fill:#8fd25c;stroke:#0a0b0d;stroke-width:1.5px}.pl-e .if .bg{fill:#e0e3a4}.pl-e .lv .bg{fill:#f1ec83}.pl-e path,.pl-e circle{fill:#1a1d17}.pl-e .ln{fill:none;stroke:#1a1d17;stroke-width:1.9px}.pl-e text{text-anchor:middle;dominant-baseline:central;pointer-events:none}.pl-e .c{fill:#eef1f3;stroke:#0a0b0d;stroke-width:3px;paint-order:stroke;font:700 12px "Noto Sans TC",sans-serif}
 .pl-d circle{fill:#ff6a1f;stroke:#2a0f02;stroke-width:1px}.pl-d .gl{fill:#ff6a1f;opacity:.3;stroke:none}
 .pl-d .dot{animation:plDot .28s var(--ease) both;animation-delay:calc(var(--i)*12ms)}
 @keyframes plDot{from{opacity:0;transform:scale(.2)}}

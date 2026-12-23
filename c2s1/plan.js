@@ -25,7 +25,9 @@ const Plan=(()=>{
     cable:'M-1-11h2v4h6.5V6.5H1V11h-2V6.5h-6.5V-7H-1zM1.5-4.5v8.5H5v-8.5z'};
   const RUN='M13.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9.9 19.4l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7-1.6 8.1-4.9-1-.4 2z';
   // 撤離點：綠底是一般撤離點，米黃底上方標「條件」
-  const exit=([a,b,n,c])=>`<g data-p="${a},${b}"${c?' class="if"':''}><rect class="bg" x="-15.5" y="-11.5" width="31" height="23"/><path d="${RUN}" transform="translate(-16.2 -10) scale(.82)"/><rect class="no" x="2" y="-9" width="11.5" height="18"/><text class="n" x="7.7" y=".8">${n}</text>${c?'<text class="c" y="-19">條件</text>':''}</g>`;
+  const exit=([a,b,c])=>`<g data-p="${a},${b}"${c?' class="if"':''}><rect class="bg" x="-11.5" y="-11.5" width="23" height="23"/><path d="${RUN}" transform="translate(-10.6 -10.2) scale(.85)"/>${c?'<text class="c" y="-19">條件</text>':''}</g>`;
+  // 拉閘點：條件撤離要先拉的閘
+  const lever=([a,b])=>`<g data-p="${a},${b}" class="lv"><rect class="bg" x="-11.5" y="-11.5" width="23" height="23"/><circle cx="-6.6" cy="-7" r="2.4"/><path d="M4.4-10H7.4v20H4.4zM8.7-10h1v20h-1zM-5.6 4.4-2.6 9.6-8.2 9.8z"/><path class="ln" d="M-6.6-7-.2-1.6M4.6-3.6a4 4 0 0 0 0 8M-9 0q0 4.6 2.8 6.6"/></g>`;
   const ZONE=['dark','light','brown','blue','green'], F0=3, T0=1, MAX=7, NOTE='不包括局內隨機刷新的容器';
   const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg>`;
   const x=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -38,7 +40,7 @@ const Plan=(()=>{
     <div class="pl-zoom"><span class="pl-n" aria-hidden="true"><i>N</i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M12 4l2.6 8L12 20l-2.6-8z"/></svg></span><button type="button" data-z="1.6" aria-label="放大">${x('M12 5v14M5 12h14')}</button><button type="button" data-z=".625" aria-label="縮小">${x('M5 12h14')}</button>${full?'':`<button type="button" data-open aria-label="全螢幕開啟">${x('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}</button>`}</div>
   </div></div>`;
 
-  const draw=(svg,f)=>{ svg.innerHTML=`${ZONE.map(z=>f.z[z]?`<path class="z-${z}" fill-rule="evenodd" d="${f.z[z]}"/>`:'').join('')}<path class="z-wall" fill-rule="evenodd" d="${f.w}"/><g class="pl-i">${f.i.map(([a,b,k])=>`<g data-p="${a},${b}"><path fill-rule="evenodd" d="${MARK[k]}"/></g>`).join('')}</g><g class="pl-t">${f.t.map(([a,b,n,g])=>`<g data-p="${a},${b}"${g?' class="big"':''}><text>${n}</text></g>`).join('')}</g><g class="pl-d"></g><g class="pl-e">${f.e.map(exit).join('')}</g>`; };
+  const draw=(svg,f)=>{ svg.innerHTML=`${ZONE.map(z=>f.z[z]?`<path class="z-${z}" fill-rule="evenodd" d="${f.z[z]}"/>`:'').join('')}<path class="z-wall" fill-rule="evenodd" d="${f.w}"/><path class="z-line" d="${f.l}"/><g class="pl-i">${f.i.map(([a,b,k])=>`<g data-p="${a},${b}"><path fill-rule="evenodd" d="${MARK[k]}"/></g>`).join('')}</g><g class="pl-t">${f.t.map(([a,b,n,g])=>`<g data-p="${a},${b}"${g?' class="big"':''}><text>${n}</text></g>`).join('')}</g><g class="pl-e">${f.g.map(lever).join('')}${f.e.map(exit).join('')}</g><g class="pl-d"></g>`; };
   const dots=(svg,l=[])=>{ const g=svg.querySelector('.pl-d'); g.innerHTML=l.map(([a,b],i)=>`<g data-p="${a},${b}"><g class="dot" style="--i:${Math.min(i,12)}"><circle class="gl" r="10"/><circle r="5.5"/></g></g>`).join(''); };
   // 把 v（畫面中心 x, y 與每像素幾單位 u）套到 svg；名稱、圖示、點位維持固定大小
   const apply=(svg,v,w,h,k=1)=>{ svg.setAttribute('viewBox',`${(v.x-w*v.u/2).toFixed(2)} ${(v.y-h*v.u/2).toFixed(2)} ${(w*v.u).toFixed(2)} ${(h*v.u).toFixed(2)}`);
@@ -63,7 +65,7 @@ const Plan=(()=>{
     const set=(f,t)=>{ const nf=f!==F, f1=PLAN.f[f]; if(nf){ F=f; draw(svg,f1); v=null; }
       if(nf||t!==K){ K=t; dots(svg,f1.d[t]); }
       qa('[data-f]').forEach((b,i)=>b.setAttribute('aria-pressed',i===F)); qa('[data-t]').forEach((b,i)=>{ b.setAttribute('aria-pressed',i===K); b.classList.toggle('none',!f1.d[i]?.length); });
-      const n=f1.d[t]; msg.textContent=!n?'Coming Soon…':n.length?'':`${f1.n}沒有標示${T[t][0]}`; svg.setAttribute('aria-label',`${f1.n}平面圖，標示${T[t][0]}位置${n?.length?`，共 ${n.length} 處`:''}${f1.e.length?`；撤離點 ${f1.e.map(q=>q[2]+(q[3]?'（條件）':'')).join('、')}`:''}`);
+      const n=f1.d[t]; msg.textContent=!n?'Coming Soon…':n.length?'':`${f1.n}沒有標示${T[t][0]}`; svg.setAttribute('aria-label',`${f1.n}平面圖，標示${T[t][0]}位置${n?.length?`，共 ${n.length} 處`:''}${f1.e.length?`；撤離點 ${f1.e.length} 處${f1.e.some(q=>q[2])?`，其中條件撤離點 ${f1.e.filter(q=>q[2]).length} 處`:''}`:''}${f1.g.length?`；拉閘點 ${f1.g.length} 處`:''}`);
       if(nf||!v) size(); else show(v); };
     el.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const d=b.dataset; if(d.f) set(+d.f,K); else if(d.t) set(F,+d.t); else if(d.z) glide(at(v.u/+d.z)); });
     // 拖曳與雙指縮放；沒放大時手機照常捲動頁面
