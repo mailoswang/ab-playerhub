@@ -1,0 +1,92 @@
+// 地圖平面圖：左邊選物資類型、右邊選樓層，按鍵位置比照遊戲內的戰術地圖
+// 寬度夠：類型在左、樓層與縮放在右；手機：地圖在上，縮放、樓層、類型依序排在下方
+const Plan=(()=>{
+  // 圖示：24×24，鏤空用 evenodd
+  const T=[
+    ['保險箱','M3 2h18v18H3zM5 4v14h14V4zM12 6.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zM12 8.3a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4zM12 10a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM5 20.8h3V22H5zM16 20.8h3V22h-3zM6 5h12v12H6z'],
+    ['武器箱','M5 3.5h14l1.5 3h-17zM2.5 7.8h19V21h-19zM6 11v2.6h6.6l.9 1h1.3l1.2 4h2.6l-1-4.6V11z'],
+    ['軍用補給箱','M4 5h16l1.8 1.6V10h-6.2l-1 1.6H9.4L8.4 10H2.2V6.6zM3 11.2h4.7l1 1.6h6.6l1-1.6H21l-.8 8.3H3.8z'],
+    ['空投罐','M12 2c5 0 9 3 9.5 7.2-1.6-1.3-3.6-1.3-5 0-1.4-1-7.6-1-9 0-1.4-1.3-3.4-1.3-5 0C3 5 7 2 12 2zM3.4 10l1-.4 4.2 5H7.3zM20.6 10l-1-.4-4.2 5h1.3zM6 15.6h12V22H6z'],
+    ['物資箱','M2 6.5 9 4l3 1.6L15 4l7 2.5-2.6 3L12 7 4.6 9.5zM1.6 11.5 4 10l7.4 2.7-2.2 3.3zM22.4 11.5 20 10l-7.4 2.7 2.2 3.3zM4.5 14.3l5.2 3 1.7-2.5V21l-6.9-2.5zM19.5 14.3l-5.2 3-1.7-2.5V21l6.9-2.5z'],
+    ['工具箱','M4.5 3.5h15l2 2.6h-19zM2.5 7h19v14h-19zM7 9.3l-.9.9.9 2 1.2.4 2.3 2.3-3.6 3.5 1.5 1.5 3.5-3.6 2.9 2.9c.9.9 2.6-.7 1.7-1.7l-3-2.9 3.9-3.9-.9-.9-3.9 3.9-2.3-2.3-.4-1.2z'],
+    ['醫療箱','M7.5 5.5V3.8L9.2 2.5h4.6l1.7 1.3v1.7h2.7L20 7.3v12L18 21H4.3L2.5 19.3v-12l1.8-1.8zM9.2 5.5h4.6V4.2H9.2zM9.7 9v2.8H6.9v3h2.8v2.8h3v-2.8h2.8v-3h-2.8V9zM21 8.2l1.2.8v9.2l-1.2.8z'],
+    ['行李箱','M8 1.5h8V6h2.5L20 7.5V19l-1 1h-.6a1.9 1.9 0 1 1-3.6 0H9.2a1.9 1.9 0 1 1-3.6 0H5l-1-1V7.5L5.5 6H8zM9.6 3v3h4.8V3zM9 8v1.2h6V8z'],
+    ['電腦','M1.5 4h14v11.5h-14zM3 13.2v1h11v-1zM7 16.3h3l.4 1.7h2.1v1.5h-8V18h2.1zM17 4h5.5v15.5H17zM18.2 5.5V7h3.1V5.5zM18.2 8.2v1h3.1v-1zM19.7 14a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z'],
+    ['外套','M8.3 3 12 8l3.7-5 2.3 1.6V21H6V4.6zM5 6v12.5L1 17.2zM19 6v12.5l4-1.3z'],
+    ['手提箱','M8 3h8l1 1v2.5h4.5V20h-1.8v1h-2v-1H6.3v1h-2v-1H2.5V6.5H7V4zM8.7 4.7v1.8h6.6V4.7z'],
+    ['運動包','M6 5h12.5l3.3 7.5L22 18l-5 2.5L3.5 19 2 17.5 3 9zM5.5 7l-.6 1.4L15 9.8l2.5-2.3-1.2-.5-1.9 1.2zM6 17.5h1.5v-3.8l1.2-1h4l1 1V18h1.5v-5l-1.8-1.9H8L6 12.9z'],
+    ['抽屜','M7 3.5h10V10h-2.5l-1 1.7h-3L9.5 10H7zM5.5 5v5.5H3zM18.5 5v5.5H21zM2.5 11.8h6L9.6 13.5h4.8l1.1-1.7h6V20.5h-19zM8.5 15.5v1.7h7v-1.7z'],
+    ['收銀機','M6 2.5h5v2h9l1.3 8.5H2.7L4 4.5h2zM6 6.3l-.4 2.7h12.8L18 6.3zM5 10.6v1h7v-1zM13.5 10.6v1h1.6v-1zM16.5 10.6v1h1.6v-1zM2 14.2h20v7H2zM10.5 16.7v1.5h3v-1.5z'],
+    ['實驗品箱','M12 1.5l9 3.7L12.2 9 3 5.2zM2.5 6.7l8.9 3.6V22.5l-8.9-4.3zM21.5 6.7l-8.9 3.6V22.5l8.9-4.3zM14.3 12.5l5-2v1.5l-5 2zM14.3 15.3l3-1.2v1.5l-3 1.2z'],
+    ['遺留箱','M4.5 6.5 19 5l3.5 3.3L9 10.2 7.8 7.8 1.5 10zM2 11.3 7 9.5l1.2 2.2-.4 1L3 13.5zM9.2 11.7l12.9-1.9-1.4 6.7L6.5 20 4 14.7l4.8-1z']].map(([n,d])=>[n,d.replace(/(\.\d)00/g,'$1')]);
+  const MARK={up:'M0-10 5.5-4H2V3.5H-2V-4H-5.5zM-7-1.5h2V10h-2zM5-1.5h2V10H5zM-4 5.5H4v2H-4z',
+    down:'M0 10-5.5 4H-2V-3.5H2V4H5.5zM-7-10h2V1.5h-2zM5-10h2V1.5H5zM-4-7.5H4v2H-4z',
+    lift:'M0-12 3-9H-3zM0 12 3 9H-3zM-7-7.5H7v15H-7zM-4.5-5v10.5h3.7V-5zM.8-5v10.5h3.7V-5z',
+    cable:'M-1-11h2v4h6.5V6.5H1V11h-2V6.5h-6.5V-7H-1zM1.5-4.5v8.5H5v-8.5z'};
+  const ZONE=['dark','light','brown','blue','green'], F0=3, T0=1, MAX=7, NOTE='不包括局內隨機刷新的容器';
+  const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg>`;
+  const x=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const stage='<svg class="pl-map" role="img"></svg>';
+  const html=(full)=>`<div class="pl${full?' pl-full':''}" data-plan><div class="pl-in">
+    <p class="pl-note">${NOTE}</p>
+    <div class="pl-types" role="group" aria-label="物資類型">${T.map(([n,d],i)=>`<button type="button" data-t="${i}">${icon(d)}<span>${n}</span></button>`).join('')}</div>
+    <div class="pl-stage">${stage}<p class="pl-msg" role="status"></p></div>
+    <div class="pl-floors" role="group" aria-label="樓層">${PLAN.f.map((f,i)=>`<button type="button" data-f="${i}" aria-label="${f.n}">${f.n.replace(/^星城/,'<i>星城</i>')}</button>`).join('')}</div>
+    <div class="pl-zoom"><span class="pl-n" aria-hidden="true"><i>N</i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M12 4l2.6 8L12 20l-2.6-8z"/></svg></span><button type="button" data-z="1.6" aria-label="放大">${x('M12 5v14M5 12h14')}</button><button type="button" data-z=".625" aria-label="縮小">${x('M5 12h14')}</button>${full?'':`<button type="button" data-open aria-label="全螢幕開啟">${x('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}</button>`}</div>
+  </div></div>`;
+
+  const draw=(svg,f)=>{ svg.innerHTML=`${ZONE.map(z=>f.z[z]?`<path class="z-${z}" fill-rule="evenodd" d="${f.z[z]}"/>`:'').join('')}<path class="z-wall" fill-rule="evenodd" d="${f.w}"/><g class="pl-i">${f.i.map(([a,b,k])=>`<g data-p="${a},${b}"><path fill-rule="evenodd" d="${MARK[k]}"/></g>`).join('')}</g><g class="pl-t">${f.t.map(([a,b,n,g])=>`<g data-p="${a},${b}"${g?' class="big"':''}><text>${n}</text></g>`).join('')}</g><g class="pl-d"></g>`; };
+  const dots=(svg,l=[])=>{ const g=svg.querySelector('.pl-d'); g.innerHTML=l.map(([a,b],i)=>`<g data-p="${a},${b}"><g class="dot" style="--i:${Math.min(i,12)}"><circle class="gl" r="10"/><circle r="5.5"/></g></g>`).join(''); };
+  // 把 v（畫面中心 x, y 與每像素幾單位 u）套到 svg；名稱、圖示、點位維持固定大小
+  const apply=(svg,v,w,h,k=1)=>{ svg.setAttribute('viewBox',`${(v.x-w*v.u/2).toFixed(2)} ${(v.y-h*v.u/2).toFixed(2)} ${(w*v.u).toFixed(2)} ${(h*v.u).toFixed(2)}`);
+    const put=(e,s)=>{ const [a,b]=e.dataset.p.split(','); e.setAttribute('transform',`translate(${a} ${b}) scale(${(v.u*s).toFixed(4)})`); return [+a,+b]; };
+    svg.querySelectorAll('.pl-i>g').forEach(e=>put(e,.8*k)); svg.querySelectorAll('.pl-d>g').forEach(e=>put(e,k));
+    // 名稱互相蓋到時只留大區名，放大後再出現
+    const used=[]; [...svg.querySelectorAll('.pl-t>g')].sort((a,b)=>b.classList.contains('big')-a.classList.contains('big')).forEach(e=>{ const [a,b]=put(e,k), s=(e.classList.contains('big')?19:14)*k*v.u, hw=e.textContent.length*s/2+3*v.u, hh=s*.62; const hit=used.some(q=>Math.abs(q[0]-a)<q[2]+hw&&Math.abs(q[1]-b)<q[3]+hh); e.style.display=hit?'none':''; if(!hit) used.push([a,b,hw,hh]); }); };
+  const fitOf=(f,w,h,p)=>{ const [a,b,c,d]=f.b; return {x:(a+c)/2,y:(b+d)/2,u:Math.max((c-a)/Math.max(40,w-p*2),(d-b)/Math.max(40,h-p*2))}; };
+
+  // 平面圖在畫面上時收起飄動的火花，免得和橘色點位混在一起
+  const vis=new Set(), io=new IntersectionObserver(l=>{ l.forEach(e=>vis[e.isIntersecting?'add':'delete'](e.target)); document.documentElement.classList.toggle('plan-on',vis.size>0); },{threshold:.15}), seen=e=>io.observe(e);
+  function mount(el){
+    const q=s=>el.querySelector(s), qa=s=>[...el.querySelectorAll(s)], svg=q('.pl-map'), st=q('.pl-stage'), msg=q('.pl-msg');
+    let F=-1,K=-1,v=null,fit=null,W=0,H=0,raf=0;
+    const small=()=>W<420, pad=()=>small()?10:22;
+    const lim=n=>{ const [a,b,c,d]=PLAN.f[F].b; n.u=Math.min(fit.u,Math.max(fit.u/MAX,n.u)); const mx=Math.max(0,(c-a)/2-W*n.u/2+pad()*n.u), my=Math.max(0,(d-b)/2-H*n.u/2+pad()*n.u); n.x=Math.min(fit.x+mx,Math.max(fit.x-mx,n.x)); n.y=Math.min(fit.y+my,Math.max(fit.y-my,n.y)); return n; };
+    // 地圖越小，名稱與點位跟著縮一點；放大後回到正常大小
+    const show=n=>{ v=lim(n); const m=1214/fitOf(PLAN.f[F0],W,H,pad()).u; apply(svg,v,W,H,Math.min(1,Math.max(.75,m/480)*(fit.u/v.u)**.35)); const z=v.u<fit.u*.985; st.classList.toggle('zoomed',z); q('[data-z=".625"]').disabled=!z; q('[data-z="1.6"]').disabled=v.u<=fit.u/MAX*1.01; };
+    const glide=n=>{ cancelAnimationFrame(raf); n=lim({...n}); const a={...v},t0=performance.now(); if(REDUCED) return show(n); const f=t=>{ const k=Math.min(1,Math.max(0,(t-t0)/260)),e=1-(1-k)**3; show({x:a.x+(n.x-a.x)*e,y:a.y+(n.y-a.y)*e,u:a.u*(n.u/a.u)**e}); if(k<1) raf=requestAnimationFrame(f); }; raf=requestAnimationFrame(f); };
+    const at=(u,cx,cy)=>{ const r=st.getBoundingClientRect(),dx=(cx??r.left+W/2)-r.left-W/2,dy=(cy??r.top+H/2)-r.top-H/2; u=Math.min(fit.u,Math.max(fit.u/MAX,u)); return {x:v.x+dx*(v.u-u),y:v.y+dy*(v.u-u),u}; };
+    const size=()=>{ const w=st.clientWidth,h=st.clientHeight; if(!w||!h||F<0) return; const z=v&&fit?v.u/fit.u:1,o=v; W=w; H=h; fit=fitOf(PLAN.f[F],W,H,pad()); cancelAnimationFrame(raf); show(o?{x:o.x,y:o.y,u:fit.u*z}:{...fit}); };
+    const set=(f,t)=>{ const nf=f!==F, f1=PLAN.f[f]; if(nf){ F=f; draw(svg,f1); v=null; }
+      if(nf||t!==K){ K=t; dots(svg,f1.d[t]); }
+      qa('[data-f]').forEach((b,i)=>b.setAttribute('aria-pressed',i===F)); qa('[data-t]').forEach((b,i)=>{ b.setAttribute('aria-pressed',i===K); b.classList.toggle('none',!f1.d[i]?.length); });
+      const n=f1.d[t]; msg.textContent=!n?'Coming Soon…':n.length?'':`${f1.n}沒有標示${T[t][0]}`; svg.setAttribute('aria-label',`${f1.n}平面圖，標示${T[t][0]}位置${n?.length?`，共 ${n.length} 處`:''}`);
+      if(nf||!v) size(); else show(v); };
+    el.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const d=b.dataset; if(d.f) set(+d.f,K); else if(d.t) set(F,+d.t); else if(d.z) glide(at(v.u/+d.z)); });
+    // 拖曳與雙指縮放；沒放大時手機照常捲動頁面
+    const P=new Map(); let g=null; const mid=()=>{ const l=[...P.values()]; return l.length>1?{x:(l[0].x+l[1].x)/2,y:(l[0].y+l[1].y)/2,d:Math.hypot(l[0].x-l[1].x,l[0].y-l[1].y)||1}:{...l[0],d:0}; };
+    st.addEventListener('pointerdown',e=>{ if(e.button) return; cancelAnimationFrame(raf); P.set(e.pointerId,{x:e.clientX,y:e.clientY}); g=mid(); st.setPointerCapture(e.pointerId); st.classList.add('drag'); });
+    st.addEventListener('pointermove',e=>{ if(!P.has(e.pointerId)) return; P.set(e.pointerId,{x:e.clientX,y:e.clientY}); const m=mid(); let n={x:v.x-(m.x-g.x)*v.u,y:v.y-(m.y-g.y)*v.u,u:v.u}; if(m.d&&g.d){ v=n; n=at(v.u*g.d/m.d,m.x,m.y); } g=m; show(n); });
+    const end=e=>{ if(!P.delete(e.pointerId)) return; if(P.size) g=mid(); else st.classList.remove('drag'); }; ['pointerup','pointercancel','lostpointercapture'].forEach(n=>st.addEventListener(n,end));
+    st.addEventListener('dblclick',e=>glide(v.u<fit.u/3?{...fit}:at(v.u/2,e.clientX,e.clientY)));
+    // 沒放大時單指上下滑是捲頁；兩指放上來就只縮放地圖
+    ['touchstart','touchmove'].forEach(n=>st.addEventListener(n,e=>{ if(e.touches.length>1&&e.cancelable) e.preventDefault(); },{passive:false}));
+    // 觸控板雙指縮放（或按住 Ctrl 滾動）才縮放，一般滾動仍是捲頁
+    st.addEventListener('wheel',e=>{ if(!e.ctrlKey&&!el.classList.contains('pl-full')) return; e.preventDefault(); cancelAnimationFrame(raf); show(at(v.u*Math.exp(Math.max(-40,Math.min(40,e.deltaY))*(e.ctrlKey?.012:.004)),e.clientX,e.clientY)); },{passive:false});
+    new ResizeObserver(size).observe(st); seen(st); set(F0,T0); return {set,get:()=>[F,K]};
+  }
+
+  let dlg=null,ui=null,back=null;
+  function open(f,t,from){
+    if(!dlg){ document.body.insertAdjacentHTML('beforeend',`<dialog id="plx" aria-label="地圖平面圖"><div class="plx-h"><b>地圖平面圖</b><button type="button" class="plx-x" aria-label="關閉平面圖">${x('M15 5l-7 7 7 7')}</button></div>${html(1)}</dialog>`); dlg=document.getElementById('plx'); dlg.querySelector('.plx-x').onclick=()=>dlg.close();
+      addEventListener('popstate',()=>{ if(dlg.open&&!history.state?.plan) dlg.close(); });
+      dlg.addEventListener('close',()=>{ document.documentElement.classList.remove('plx-on'); if(history.state?.plan) history.back(); back?.(...ui.get()); }); }
+    history.pushState({plan:1},''); document.documentElement.classList.add('plx-on'); dlg.showModal(); if(!ui) ui=mount(dlg.querySelector('[data-plan]')); ui.set(f,t);
+    back=from;
+  }
+  function init(root=document){
+    if(history.state?.plan) history.replaceState(null,'');
+    root.querySelectorAll('[data-plan]').forEach(el=>{ const u=mount(el), o=el.querySelector('[data-open]'); if(o) o.onclick=e=>{ e.stopPropagation(); open(...u.get(),(f,t)=>u.set(f,t)); }; });
+  }
+  return {html,init};
+})();

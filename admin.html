@@ -598,7 +598,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   }
   // 「更新內容視窗」編輯區：Markdown 內容 + 工具列 + 即時預覽 + 專屬連結
   const MDBAR=[['h1','大標題'],['h2','小標題'],['h3','小小標題'],['b','粗體'],['ul','項目符號'],['ol','編號'],['quote','引言'],['link','連結'],['hr','分隔線'],['img','插入圖片']];
-  const C1FEAT=[{label:'新地圖 岡格尼爾',en:'NEW MAP',icon:'map',slug:'gungnir',to:'/c2s1/map/'},{label:'新賽季 新模式',en:'NEW MODES',icon:'swords',slug:'newmode',to:'/c2s1/modes/'},{label:'全新排位模式',en:'RANKED',icon:'trophy',slug:'ranked'}];
+  const C1FEAT=[{label:'新地圖',en:'NEW MAP',icon:'map',slug:'gungnir',to:'/c2s1/map/'},{label:'新模式',en:'NEW MODES',icon:'swords',slug:'newmode',to:'/c2s1/modes/'},{label:'新槍械',en:'NEW WEAPONS',icon:'gun',slug:'newgun',to:'/c2s1/guns/'}];
   // 預覽：剛上傳、網站還沒部署好的圖片，先用本機的檔案顯示
   function mdPreview(el,src){ if(!el||!window.MD) return; el.innerHTML=MD.render(src||''); el.querySelectorAll('img').forEach(im=>{ const s=im.getAttribute('src'); if(localThumbs.has(s)) im.src=localThumbs.get(s); }); }
   function mdEditor(list,i,v,prevLabel='網站上視窗內的樣子'){
@@ -613,6 +613,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   // 編輯器畫好之後補上預覽內容
   function fillPreviews(){ document.querySelectorAll('#panel .md-src[data-prev]').forEach(ta=>mdPreview($(`#panel .md-prev[data-for="${CSS.escape(ta.dataset.prev)}"]`),ta.value)); }
   // 更新清單：自訂卡片＋公告段落，依網站上的順序排列（updOrder 存順序、updHide 存隱藏的段落）
+  // 「全新武器裝備」改由網站上的「新槍械」大按鈕前往，不列在清單裡
   function updItems(){
     const c=data.c2s1, sq=t=>String(t).replace(/\s+/g,''), hide=String(c.updHide||'').split('\n').map(sq).filter(Boolean);
     const ids=new Set(), ord=Array.isArray(c.updOrder)?c.updOrder:[], pos=x=>{ const k=ord.indexOf(x.k); return k<0?1e9:k; };
@@ -621,7 +622,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       ids.add(x.id);
       return {k:'x:'+x.id,t:x.label||'（未命名）',card:true,on:!!(x.label&&((x.md||'').trim()||x.cover||x.video))};
     });
-    const secs=(window.MD?MD.sections(c.notes.md||''):[]).filter(x=>x.title).map(x=>({k:'s:'+x.title,t:x.title,on:!hide.some(k=>sq(x.title).includes(k))}));
+    const secs=(window.MD?MD.sections(c.notes.md||''):[]).filter(x=>x.title&&x.title!=='全新武器裝備').map(x=>({k:'s:'+x.title,t:x.title,on:!hide.some(k=>sq(x.title).includes(k))}));
     const all=[...cards,...secs].sort((a,b)=>pos(a)-pos(b));
     return {on:all.filter(x=>x.on), off:all.filter(x=>!x.on)};
   }

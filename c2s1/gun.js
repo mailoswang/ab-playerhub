@@ -2,15 +2,14 @@
 const ID=(document.documentElement.dataset.gun||new URLSearchParams(location.search).get('id')||'').toLowerCase(), KEY=GUNS[ID]?ID:'aa12', G=GUNS[KEY];
 const ic=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const big=(en,zh,c='dark')=>`<div class="sp-big ${c}"><b>${en}</b><span><em>${zh}</em><small>GUNGNIR · C2S1</small></span></div>`;
-const LINE=['qjy201','lsg-12'];   // 暫用描邊線稿的槍，有清楚的去背圖後從這裡拿掉
 const COL=['子彈穿透','基礎傷害','護甲傷害','彈藥初速','精準度','垂直後座控制','水平後座控制','導致創口機率'];
 document.title=`${G.name} ${G.kind}｜C2S1 岡格尼爾`;
 document.body.insertAdjacentHTML('beforeend',`<main data-page="c2s1" class="on">
 <div class="band sp-nt w-band g-top"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">
-  <nav class="g-nav" aria-label="槍枝"><a class="g-back" href="/c2s1/guns/">${ic('arrow')}返回新槍枝</a><div>${Object.entries(GUNS).map(([k,g])=>`<a href="/c2s1/guns/${k}/" ${k===KEY?'aria-current="page"':''}>${g.name}</a>`).join('')}</div></nav>
-  <h1 class="sr">${G.name} ${G.kind}</h1>${big(G.name,G.kind,'lite')}
+  <nav class="g-nav" aria-label="槍枝"><a class="g-back" href="/c2s1/guns/">${ic('arrow')}返回新槍械</a><div>${Object.entries(GUNS).map(([k,g])=>`<a href="/c2s1/guns/${k}/" ${k===KEY?'aria-current="page"':''}>${g.name}</a>`).join('')}</div></nav>
+  <h1 class="sr">${G.name} ${G.kind}</h1>${big(G.name,G.kind)}
   <div class="g-stage"><span class="w-bg" aria-hidden="true">${G.name}</span>
-    <img class="g-gun" src="/c2s1/assets/guns/${KEY}${LINE.includes(KEY)?'-line.svg':'.webp'}" alt="${G.name} ${G.kind}">
+    <img class="g-gun" src="/c2s1/assets/guns/${KEY}.webp" alt="${G.name} ${G.kind}">
     <dl class="g-stat">${G.stats.map(([n,v,m])=>`<div><dt>${n}</dt><dd>${v}</dd><i style="--v:${Math.min(1,v/m)}"></i></div>`).join('')}</dl>
     <div class="g-info"><div class="g-out"><img src="/c2s1/assets/guns/${KEY}-outline.webp" alt="${G.name} 剪影"></div><p>${G.desc}</p></div></div>
   <dl class="g-spec">${G.spec.map(([n,v])=>`<div><dt>${n}</dt><dd>${v}</dd></div>`).join('')}</dl>

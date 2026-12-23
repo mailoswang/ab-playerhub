@@ -24,9 +24,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script>
-try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]preview/.test(location.search))document.documentElement.classList.add('booting')}catch(e){}
+/* 開場動畫：同一個分頁只在第一次進站和重新整理時播，站內換頁不重播 */
+try{const s=sessionStorage.getItem('bt');sessionStorage.setItem('bt','1');if((!s||performance.getEntriesByType('navigation')[0]?.type==='reload')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]preview/.test(location.search))document.documentElement.classList.add('booting')}catch(e){}
 </script>
 <style>
+/* 站內換頁淡入淡出（支援的瀏覽器） */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 /* 視覺語言參考官方站與社群活動站：近黑底、鐵灰面板、暗區橘；
    Oswald（標題/數字）+ Roboto Condensed（內文英數）+ Noto Sans TC；
    直角按鈕帶亮橘描邊、導覽「[ ]」括號標示、細線分隔、區塊標題附英文副標。 */
@@ -672,7 +675,7 @@ html.on-c2s1 header,html.on-c2s1 .drawer{display:none}
   /* 更新重點條列：文字底線由左畫出 */
   .sp-upd-list :is(button,a) span{background:linear-gradient(var(--or2),var(--or2)) right bottom/0 1px no-repeat;transition:background-size .6s var(--ease);padding-bottom:2px}
   .sp-upd-list :is(button,a):hover span{background-size:100% 1px;background-position:left bottom}
-  /* 軍需補給／精選活動／排位模式：底部橘線由左掃過、英文字距微微拉開 */
+  /* 三顆重點按鈕：底部橘線由左掃過、英文字距微微拉開 */
   .sp-feat-list :is(button,a)::after{content:"";position:absolute;left:clamp(10px,1.8vw,26px);right:clamp(28px,3vw,44px);bottom:clamp(10px,1.2vw,16px);height:2px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
   .sp-feat-list :is(button,a):hover::after{transform:scaleX(1)}
   .sp-feat-list .fe{transition:letter-spacing .45s var(--ease)}
@@ -713,7 +716,7 @@ html.on-c2s1 .drawer .btn{justify-self:stretch;background:#121210;color:#fff;bor
   .sp-feat-list{gap:6px;margin-bottom:6px}
   .sp-feat-list :is(button,a){min-height:118px;padding:12px 9px 14px;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
   .sp-feat-list .fi{width:28px;height:28px}.sp-feat-list .fi svg{width:15px;height:15px}
-  .sp-feat-list .fe{font-size:min(4.8vw,24px);margin-top:10px;letter-spacing:.01em;white-space:nowrap}
+  .sp-feat-list .fe{width:min-content;font-size:min(5.8vw,26px);line-height:1.02;margin-top:10px;letter-spacing:.01em}
   .sp-feat-list .fl{font-size:min(3.1vw,14px);letter-spacing:0;white-space:nowrap;gap:4px}
   .sp-feat-list .fl{position:static}.sp-feat-list .fl em{position:absolute;left:43px;top:18px;font-size:10px;line-height:15px;letter-spacing:0;padding:0 4px}
   .sp-feat-list .fa{top:12px;right:9px;width:15px;height:15px}
@@ -1550,7 +1553,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     <div class="sp-upd-bg" aria-hidden="true" data-drift="-.6">GUNGNIR</div>
     <div class="wrap">
       <div class="sp-big"><b>UPDATE</b><span><em>體驗服更新重點</em><small id="c2s1UpdSub">GUNGNIR · C2S1</small></span></div>
-      <!-- 重點按鈕：軍需補給、精選活動、排位模式（點了跳出卡片，內容在後台用 Markdown 撰寫） -->
+      <!-- 重點按鈕：新地圖、新模式、新槍械（前往正式服頁面） -->
       <ul class="sp-feat-list" id="c2s1Feat"></ul>
       <ol class="sp-upd-list" id="c2s1UpdList"></ol>
       <button type="button" class="sp-upd-btn" data-c1notes="-1">查看完整更新內容 <span aria-hidden="true">→</span></button>
@@ -1955,9 +1958,9 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     }
     m.classList.toggle('has', !!(vid||img));
   }
-  // 重點按鈕：軍需補給／精選活動／排位模式，點了跳出卡片；專屬連結 #c2s1/supply 等
+  // 重點按鈕：新地圖／新模式／新槍械；專屬連結 #c2s1/gungnir、newmode、newgun
   // 有 to 的按鈕直接前往正式服頁面，不開卡片（後台填的卡片內容保留但不顯示；拿掉 to 就恢復卡片）
-  const C1FEAT_DEF=[{label:'新地圖 岡格尼爾',en:'NEW MAP',icon:'map',slug:'gungnir',to:'/c2s1/map/'},{label:'新賽季 新模式',en:'NEW MODES',icon:'swords',slug:'newmode',to:'/c2s1/modes/'},{label:'全新排位模式',en:'RANKED',icon:'trophy',slug:'ranked'}];
+  const C1FEAT_DEF=[{label:'新地圖',en:'NEW MAP',icon:'map',slug:'gungnir',to:'/c2s1/map/'},{label:'新模式',en:'NEW MODES',icon:'swords',slug:'newmode',to:'/c2s1/modes/'},{label:'新槍械',en:'NEW WEAPONS',icon:'gun',slug:'newgun',to:'/c2s1/guns/'}];
   const C1FEAT=C1FEAT_DEF.map((d,i)=>({...d,...Object.fromEntries(Object.entries((C2S1.features||[])[i]||{}).filter(([k,v])=>v&&k!=='slug'&&k!=='to'))}));
   const featReady=f=>!!f.to||!!((f.md||'').trim()||f.cover||f.video);
   // 卡片最上方：有影片放影片（點了才播放），否則放封面圖
@@ -2213,12 +2216,12 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     if(hasNotes && window.MD){
       secs=MD.sections(C1NOTES.md);
       const hide=String(C2S1.updHide||'').split('\n').map(x=>x.replace(/\s+/g,'')).filter(Boolean);
-      const items=secs.map((x,i)=>({i,t:x.title})).filter(x=>x.t && !hide.some(k=>x.t.replace(/\s+/g,'').includes(k)));
+      const UPD_SKIP=['全新武器裝備'];   // 已改由上方「新槍械」大按鈕前往，不再列進清單（完整公告照常保留）
+      const items=secs.map((x,i)=>({i,t:x.title})).filter(x=>x.t && !UPD_SKIP.includes(x.t) && !hide.some(k=>x.t.replace(/\s+/g,'').includes(k)));
       const ord=Array.isArray(C2S1.updOrder)?C2S1.updOrder:[], pos=x=>{ const k=ord.indexOf(x.k); return k<0?1e9:k; };   // 後台排的順序；沒排過的放最後
-      const UPD_TO={'全新武器裝備':'/c2s1/guns/'};   // 這些段落直接前往正式服頁面，不開卡片（段落標題要一字不差）
       const all=[...C1UPX.map((x,j)=>({x:j,t:x.label,k:'x:'+x.id})),...items.map(x=>({...x,k:'s:'+x.t}))].sort((a,b)=>pos(a)-pos(b));
       n=all.length;
-      list.innerHTML=all.map(x=>x.x!=null?`<li><button type="button" data-c1x="${x.x}" aria-haspopup="dialog"><span>${esc(x.t)}</span></button></li>`:UPD_TO[x.t]?`<li><a href="${UPD_TO[x.t]}"><span>${esc(x.t)}</span></a></li>`:`<li><button type="button" data-c1notes="${x.i}" aria-haspopup="dialog"><span>${esc(x.t)}</span></button></li>`).join('');
+      list.innerHTML=all.map(x=>x.x!=null?`<li><button type="button" data-c1x="${x.x}" aria-haspopup="dialog"><span>${esc(x.t)}</span></button></li>`:`<li><button type="button" data-c1notes="${x.i}" aria-haspopup="dialog"><span>${esc(x.t)}</span></button></li>`).join('');
       if(C1NOTES.subtitle) $('#c2s1UpdSub').textContent=C1NOTES.subtitle;
     }
     $('#c2s1Upd').hidden=!n;
@@ -2571,7 +2574,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
         go(); requestAnimationFrame(go); setTimeout(go,350); setTimeout(go,900); document.fonts?.ready.then(go);
       }
     }
-    if(p==='c2s1' && window.openC1Feat){ const sl=vh().split('/')[1]; const fi=['gungnir','newmode','ranked'].indexOf(sl); if(fi>=0) openC1Feat(fi);
+    if(p==='c2s1' && window.openC1Feat){ const sl=vh().split('/')[1]; const fi=['gungnir','newmode','newgun'].indexOf(sl==='ranked'?'newmode':sl);   /* 舊的排位連結改到新模式 */ if(fi>=0) openC1Feat(fi);
       else if(sl && openC1Help(sl)){}
       else if(sl && window.C1UPX){ const xi=C1UPX.findIndex(x=>x.slug===sl); if(xi>=0) openC1Upx(xi); } }
   }
