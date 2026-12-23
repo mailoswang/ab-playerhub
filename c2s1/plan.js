@@ -19,6 +19,8 @@ const Plan=(()=>{
     ['收銀機','M6 2.5h5v2h9l1.3 8.5H2.7L4 4.5h2zM6 6.3l-.4 2.7h12.8L18 6.3zM5 10.6v1h7v-1zM13.5 10.6v1h1.6v-1zM16.5 10.6v1h1.6v-1zM2 14.2h20v7H2zM10.5 16.7v1.5h3v-1.5z'],
     ['實驗品箱','M12 1.5l9 3.7L12.2 9 3 5.2zM2.5 6.7l8.9 3.6V22.5l-8.9-4.3zM21.5 6.7l-8.9 3.6V22.5l8.9-4.3zM14.3 12.5l5-2v1.5l-5 2zM14.3 15.3l3-1.2v1.5l-3 1.2z'],
     ['遺留箱','M4.5 6.5 19 5l3.5 3.3L9 10.2 7.8 7.8 1.5 10zM2 11.3 7 9.5l1.2 2.2-.4 1L3 13.5zM9.2 11.7l12.9-1.9-1.4 6.7L6.5 20 4 14.7l4.8-1z']].map(([n,d])=>[n,d.replace(/(\.\d)00/g,'$1')]);
+  // 全部顯示時每種物資的底色，順序同上
+  const COL=['#ffc53d','#ff6a1f','#e0483e','#b06bff','#d9a066','#7fa7ff','#ff7fb0','#5fd0e6','#4d8dff','#c9b8ff','#ffb0a0','#36c9a8','#c8d0d8','#ffe08a','#8ce0ff','#ff9f43'], ALL=-1;
   const MARK={up:'M0-10 5.5-4H2V3.5H-2V-4H-5.5zM-7-1.5h2V10h-2zM5-1.5h2V10H5zM-4 5.5H4v2H-4z',
     down:'M0 10-5.5 4H-2V-3.5H2V4H5.5zM-7-10h2V1.5h-2zM5-10h2V1.5H5zM-4-7.5H4v2H-4z',
     lift:'M0-12 3-9H-3zM0 12 3 9H-3zM-7-7.5H7v15H-7zM-4.5-5v10.5h3.7V-5zM.8-5v10.5h3.7V-5z',
@@ -33,19 +35,36 @@ const Plan=(()=>{
   const x=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const stage='<svg class="pl-map" role="img"></svg>';
   const html=(full)=>`<div class="pl${full?' pl-full':''}" data-plan><div class="pl-in">
-    <p class="pl-note">${NOTE}</p>
-    <div class="pl-types" role="group" aria-label="物資類型">${T.map(([n,d],i)=>`<button type="button" data-t="${i}">${icon(d)}<span>${n}</span></button>`).join('')}</div>
+    <p class="pl-note">${NOTE}</p><p class="pl-key"></p>
+    <div class="pl-types" role="group" aria-label="物資類型"><button type="button" data-all="1">${icon('M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z')}<span>全部顯示</span><b></b></button>${T.map(([n,d],i)=>`<button type="button" data-t="${i}" style="--c:${COL[i]}">${icon(d)}<span>${n}</span><b></b></button>`).join('')}</div>
     <div class="pl-stage">${stage}<p class="pl-msg" role="status"></p></div>
     <div class="pl-floors" role="group" aria-label="樓層">${PLAN.f.map((f,i)=>`<button type="button" data-f="${i}" aria-label="${f.n}">${f.n.replace(/^星城/,'<i>星城</i>')}</button>`).join('')}</div>
     <div class="pl-zoom"><span class="pl-n" aria-hidden="true"><i>N</i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M12 4l2.6 8L12 20l-2.6-8z"/></svg></span><button type="button" data-z="1.6" aria-label="放大">${x('M12 5v14M5 12h14')}</button><button type="button" data-z=".625" aria-label="縮小">${x('M5 12h14')}</button>${full?'':`<button type="button" data-open aria-label="全螢幕開啟">${x('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}</button>`}</div>
   </div></div>`;
 
-  const draw=(svg,f)=>{ svg.innerHTML=`${ZONE.map(z=>f.z[z]?`<path class="z-${z}" fill-rule="evenodd" d="${f.z[z]}"/>`:'').join('')}<path class="z-wall" fill-rule="evenodd" d="${f.w}"/><path class="z-line" d="${f.l}"/><g class="pl-i">${f.i.map(([a,b,k])=>`<g data-p="${a},${b}"><path fill-rule="evenodd" d="${MARK[k]}"/></g>`).join('')}</g><g class="pl-t">${f.t.map(([a,b,n,g])=>`<g data-p="${a},${b}"${g?' class="big"':''}><text>${n}</text></g>`).join('')}</g><g class="pl-e">${f.g.map(lever).join('')}${f.e.map(exit).join('')}</g><g class="pl-d"></g>`; };
+  const draw=(svg,f)=>{ svg.innerHTML=`${ZONE.map(z=>f.z[z]?`<path class="z-${z}" fill-rule="evenodd" d="${f.z[z]}"/>`:'').join('')}<path class="z-wall" fill-rule="evenodd" d="${f.w}"/><path class="z-line" d="${f.l}"/><g class="pl-i">${f.i.map(([a,b,k])=>`<g data-p="${a},${b}"><path fill-rule="evenodd" d="${MARK[k]}"/></g>`).join('')}</g><g class="pl-l"></g><g class="pl-t">${f.t.map(([a,b,n,g])=>`<g data-p="${a},${b}"${g?' class="big"':''}><text>${n}</text></g>`).join('')}</g><g class="pl-e">${f.g.map(lever).join('')}${f.e.map(exit).join('')}</g><g class="pl-d"></g>`; };
   const dots=(svg,l=[])=>{ const g=svg.querySelector('.pl-d'); g.innerHTML=l.map(([a,b],i)=>`<g data-p="${a},${b}"><g class="dot" style="--i:${Math.min(i,12)}"><circle class="gl" r="10"/><circle r="5.5"/></g></g>`).join(''); };
+  // 全部顯示：每個點畫成該類型底色的圓章，附上名稱
+  const all=(svg,f)=>{ const l=T.flatMap(([n,d],t)=>(f.d[t]||[]).map(([a,b])=>({t,a,b,x:0,y:0})));
+    svg.querySelector('.pl-d').innerHTML=`<g class="ba">${l.map(p=>`<g style="--c:${COL[p.t]}"><title>${T[p.t][0]}</title><circle r="10"/><path fill-rule="evenodd" d="${T[p.t][1]}" transform="scale(.56) translate(-12 -12)"/></g>`).join('')}</g>`;
+    svg.querySelector('.pl-l').innerHTML='<path/><path class="o"/>'; const g=svg.querySelectorAll('.ba>g'); l.forEach((p,i)=>p.e=g[i]); return l; };
+  // 擠在一起的圓章彼此推開，也避開區域名稱、撤離點與樓梯；回傳每點要移動的像素
+  const spread=(svg,l,u,k,R)=>{ const B=[]; svg.querySelectorAll('.pl-t>g,.pl-e>g,.pl-i>g').forEach(e=>{ if(e.style.display==='none') return; const [a,b]=e.dataset.p.split(',').map(n=>n/u), c=e.parentNode.classList; let w=6*k,h=8.5*k,t=h; if(c.contains('pl-t')){ const z=(e.classList.contains('big')?19:14)*k; w=e.textContent.length*z/2; h=t=z*.52; } else if(c.contains('pl-e')){ w=h=t=12*k; if(e.classList.contains('if')) t=25*k; } B.push([a-w,b-t,a+w,b+h,c.contains('pl-t')?'t':c.contains('pl-e')?'e':'i']); });
+    // 撤離點和名稱上下相鄰、中間塞不下一顆圓章時，當成同一塊來避開，圓章才不會卡在中間
+    for(const p of B) for(const o of B) if(p[4]==='e'&&o[4]==='t'&&o[1]<p[3]+R*2.2&&p[1]<o[3]+R*2.2&&Math.min(o[2],p[2])-Math.max(o[0],p[0])>R){ const m=[Math.min(o[0],p[0]),Math.min(o[1],p[1]),Math.max(o[2],p[2]),Math.max(o[3],p[3])]; m.forEach((n,i)=>{ o[i]=p[i]=n; }); }
+    const p=l.map((o,i)=>{ const X=o.a/u,Y=o.b/u; return {X,Y,x:X+Math.cos(i*2.4)*.3,y:Y+Math.sin(i*2.4)*.3}; }), far=R*9, near=[], box=p.map(o=>B.filter(b=>o.X>b[0]-far&&o.X<b[2]+far&&o.Y>b[1]-far&&o.Y<b[3]+far));
+    for(let i=0;i<p.length;i++) for(let j=i+1;j<p.length;j++) if(Math.abs(p[i].X-p[j].X)<far&&Math.abs(p[i].Y-p[j].Y)<far) near.push([p[i],p[j]]);
+    for(let n=0;n<420;n++){ if(n<300) for(const o of p){ o.x+=(o.X-o.x)*.03; o.y+=(o.Y-o.y)*.03; }
+      for(const [a,b] of near){ const x=b.x-a.x,y=b.y-a.y,d=x*x+y*y,m=R*2.1; if(d<m*m){ const e=Math.sqrt(d)||.01,g=(m-e)/e/2; a.x-=x*g; a.y-=y*g; b.x+=x*g; b.y+=y*g; } }
+      p.forEach((o,i)=>{ for(const [l,t,r,b] of box[i]){ const x=o.x-Math.max(l,Math.min(r,o.x)),y=o.y-Math.max(t,Math.min(b,o.y)),d=Math.hypot(x,y); if(!d){ const m=Math.min(o.x-l,r-o.x,o.y-t,b-o.y); if(m===o.x-l) o.x=l-R; else if(m===r-o.x) o.x=r+R; else if(m===o.y-t) o.y=t-R; else o.y=b+R; } else if(d<R){ o.x+=x/d*(R-d); o.y+=y/d*(R-d); } } }); }
+    return p.map(o=>[o.x-o.X,o.y-o.Y]); };
+  // 移得比較遠的，用白線連回實際位置
+  const stick=(svg,l,u,R)=>{ let a='',b=''; const w=R*.2*u; l.forEach(p=>{ const x=p.a+p.x*u,y=p.b+p.y*u; p.e.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(u*R/10.7).toFixed(4)})`); if(Math.hypot(p.x,p.y)>R*.9){ a+=`M${p.a} ${p.b}L${x.toFixed(1)} ${y.toFixed(1)}`; b+=`M${p.a} ${p.b}h.01`; } });
+    const [m,n]=svg.querySelector('.pl-l').children; m.setAttribute('d',a); n.setAttribute('d',b); m.style.strokeWidth=u*1.1; n.style.strokeWidth=w*2; };
   // 把 v（畫面中心 x, y 與每像素幾單位 u）套到 svg；名稱、圖示、點位維持固定大小
   const apply=(svg,v,w,h,k=1)=>{ svg.setAttribute('viewBox',`${(v.x-w*v.u/2).toFixed(2)} ${(v.y-h*v.u/2).toFixed(2)} ${(w*v.u).toFixed(2)} ${(h*v.u).toFixed(2)}`);
     const put=(e,s)=>{ const [a,b]=e.dataset.p.split(','); e.setAttribute('transform',`translate(${a} ${b}) scale(${(v.u*s).toFixed(4)})`); return [+a,+b]; };
-    svg.querySelectorAll('.pl-i>g').forEach(e=>put(e,.8*k)); svg.querySelectorAll('.pl-d>g,.pl-e>g').forEach(e=>put(e,k));
+    svg.querySelectorAll('.pl-i>g').forEach(e=>put(e,.8*k)); svg.querySelectorAll('.pl-d>[data-p],.pl-e>g').forEach(e=>put(e,k));
     // 名稱互相蓋到時只留大區名，放大後再出現
     const used=[]; [...svg.querySelectorAll('.pl-t>g')].sort((a,b)=>b.classList.contains('big')-a.classList.contains('big')).forEach(e=>{ const [a,b]=put(e,k), s=(e.classList.contains('big')?19:14)*k*v.u, hw=e.textContent.length*s/2+3*v.u, hh=s*.62; const hit=used.some(q=>Math.abs(q[0]-a)<q[2]+hw&&Math.abs(q[1]-b)<q[3]+hh); e.style.display=hit?'none':''; if(!hit) used.push([a,b,hw,hh]); }); };
   const fitOf=(f,w,h,p)=>{ const [a,b,c,d]=f.b; return {x:(a+c)/2,y:(b+d)/2,u:Math.max((c-a)/Math.max(40,w-p*2),(d-b)/Math.max(40,h-p*2))}; };
@@ -54,20 +73,25 @@ const Plan=(()=>{
   const vis=new Set(), io=new IntersectionObserver(l=>{ l.forEach(e=>vis[e.isIntersecting?'add':'delete'](e.target)); document.documentElement.classList.toggle('plan-on',vis.size>0); },{threshold:.15}), seen=e=>io.observe(e);
   function mount(el){
     const q=s=>el.querySelector(s), qa=s=>[...el.querySelectorAll(s)], svg=q('.pl-map'), st=q('.pl-stage'), msg=q('.pl-msg');
-    let F=-1,K=-1,v=null,fit=null,W=0,H=0,raf=0;
+    let F=-1,K=null,v=null,fit=null,W=0,H=0,raf=0,L=null,tm=0,mv=0,key='';
     const small=()=>W<420, pad=()=>small()?10:22;
     const lim=n=>{ const [a,b,c,d]=PLAN.f[F].b; n.u=Math.min(fit.u,Math.max(fit.u/MAX,n.u)); const mx=Math.max(0,(c-a)/2-W*n.u/2+pad()*n.u), my=Math.max(0,(d-b)/2-H*n.u/2+pad()*n.u); n.x=Math.min(fit.x+mx,Math.max(fit.x-mx,n.x)); n.y=Math.min(fit.y+my,Math.max(fit.y-my,n.y)); return n; };
     // 地圖越小，名稱與點位跟著縮一點；放大後回到正常大小
-    const show=n=>{ v=lim(n); const m=1214/fitOf(PLAN.f[F0],W,H,pad()).u; apply(svg,v,W,H,Math.min(1,Math.max(.75,m/480)*(fit.u/v.u)**.35)); const z=v.u<fit.u*.985; st.classList.toggle('zoomed',z); q('[data-z=".625"]').disabled=!z; q('[data-z="1.6"]').disabled=v.u<=fit.u/MAX*1.01; };
+    const show=n=>{ v=lim(n); const m=1214/fitOf(PLAN.f[F0],W,H,pad()).u, k=Math.min(1,Math.max(.75,m/480)*(fit.u/v.u)**.35); apply(svg,v,W,H,k);
+      if(L){ const R=Math.min(12,Math.min(10,2.8+m/150+(L.length<60?1.5:0))*(fit.u/v.u)**.4), now=[F,v.u.toFixed(4),W,H].join(); stick(svg,L,v.u,R); if(now!==key){ clearTimeout(tm); if(key) tm=setTimeout(()=>settle(k,R,1),90); else settle(k,R); key=now; } } const z=v.u<fit.u*.985; st.classList.toggle('zoomed',z); q('[data-z=".625"]').disabled=!z; q('[data-z="1.6"]').disabled=v.u<=fit.u/MAX*1.01; };
+    // 縮放停下來後重新排開，圓章滑到新位置
+    const settle=(k,R,soft)=>{ cancelAnimationFrame(mv); const l=L,to=spread(svg,l,v.u,k,R),from=l.map(p=>[p.x,p.y]),t0=performance.now(); const f=t=>{ if(L!==l) return; const e=soft&&!REDUCED?1-(1-Math.min(1,Math.max(0,(t-t0)/200)))**3:1; l.forEach((p,i)=>{ p.x=from[i][0]+(to[i][0]-from[i][0])*e; p.y=from[i][1]+(to[i][1]-from[i][1])*e; }); stick(svg,l,v.u,R); if(e<1) mv=requestAnimationFrame(f); }; f(t0); };
     const glide=n=>{ cancelAnimationFrame(raf); n=lim({...n}); const a={...v},t0=performance.now(); if(REDUCED) return show(n); const f=t=>{ const k=Math.min(1,Math.max(0,(t-t0)/260)),e=1-(1-k)**3; show({x:a.x+(n.x-a.x)*e,y:a.y+(n.y-a.y)*e,u:a.u*(n.u/a.u)**e}); if(k<1) raf=requestAnimationFrame(f); }; raf=requestAnimationFrame(f); };
     const at=(u,cx,cy)=>{ const r=st.getBoundingClientRect(),dx=(cx??r.left+W/2)-r.left-W/2,dy=(cy??r.top+H/2)-r.top-H/2; u=Math.min(fit.u,Math.max(fit.u/MAX,u)); return {x:v.x+dx*(v.u-u),y:v.y+dy*(v.u-u),u}; };
     const size=()=>{ const w=st.clientWidth,h=st.clientHeight; if(!w||!h||F<0) return; const z=v&&fit?v.u/fit.u:1,o=v; W=w; H=h; fit=fitOf(PLAN.f[F],W,H,pad()); cancelAnimationFrame(raf); show(o?{x:o.x,y:o.y,u:fit.u*z}:{...fit}); };
     const set=(f,t)=>{ const nf=f!==F, f1=PLAN.f[f]; if(nf){ F=f; draw(svg,f1); v=null; }
-      if(nf||t!==K){ K=t; dots(svg,f1.d[t]); }
-      qa('[data-f]').forEach((b,i)=>b.setAttribute('aria-pressed',i===F)); qa('[data-t]').forEach((b,i)=>{ b.setAttribute('aria-pressed',i===K); b.classList.toggle('none',!f1.d[i]?.length); });
-      const n=f1.d[t]; msg.textContent=!n?'Coming Soon…':n.length?'':`${f1.n}沒有標示${T[t][0]}`; svg.setAttribute('aria-label',`${f1.n}平面圖，標示${T[t][0]}位置${n?.length?`，共 ${n.length} 處`:''}${f1.e.length?`；撤離點 ${f1.e.length} 處${f1.e.some(q=>q[2])?`，其中條件撤離點 ${f1.e.filter(q=>q[2]).length} 處`:''}`:''}${f1.g.length?`；拉閘點 ${f1.g.length} 處`:''}`);
+      if(nf||t!==K){ K=t; clearTimeout(tm); cancelAnimationFrame(mv); key=''; L=null; if(t===ALL) L=all(svg,f1); else { svg.querySelector('.pl-l').innerHTML=''; dots(svg,f1.d[t]); } }
+      qa('[data-f]').forEach((b,i)=>b.setAttribute('aria-pressed',i===F)); qa('[data-t]').forEach((b,i)=>{ b.setAttribute('aria-pressed',i===K); b.classList.toggle('none',!f1.d[i]?.length); b.lastChild.textContent=t===ALL?f1.d[i]?.length??'':''; });
+      const A=q('[data-all]'), E=[['一般撤離點',f1.e.filter(e=>!e[2]),e=>exit(e)],['條件撤離點',f1.e.filter(e=>e[2]),e=>exit([0,0,1]).replace(/<text.*?<\/text>/,'')],['拉閘點',f1.g,e=>lever(e)]]; A.setAttribute('aria-pressed',t===ALL); A.lastChild.textContent=t===ALL?L.length:''; q('.pl-in').classList.toggle('all',t===ALL);
+      q('.pl-key').innerHTML=t===ALL?E.filter(e=>e[1].length).map(([n,l,d])=>`<span><svg viewBox="-12.5 -12.5 25 25" aria-hidden="true"><g class="pl-e">${d(l[0])}</g></svg>${n}<b>${l.length}</b></span>`).join(''):'';
+      const n=t===ALL?L:f1.d[t], tn=t===ALL?'全部物資':T[t][0]; msg.textContent=!n?'Coming Soon…':n.length?'':`${f1.n}沒有標示${tn}`; svg.setAttribute('aria-label',`${f1.n}平面圖，標示${tn}位置${n?.length?`，共 ${n.length} 處`:''}${f1.e.length?`；撤離點 ${f1.e.length} 處${f1.e.some(q=>q[2])?`，其中條件撤離點 ${f1.e.filter(q=>q[2]).length} 處`:''}`:''}${f1.g.length?`；拉閘點 ${f1.g.length} 處`:''}`);
       if(nf||!v) size(); else show(v); };
-    el.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const d=b.dataset; if(d.f) set(+d.f,K); else if(d.t) set(F,+d.t); else if(d.z) glide(at(v.u/+d.z)); });
+    el.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const d=b.dataset; if(d.f) set(+d.f,K); else if(d.all) set(F,ALL); else if(d.t) set(F,+d.t); else if(d.z) glide(at(v.u/+d.z)); });
     // 拖曳與雙指縮放；沒放大時手機照常捲動頁面
     const P=new Map(); let g=null; const mid=()=>{ const l=[...P.values()]; return l.length>1?{x:(l[0].x+l[1].x)/2,y:(l[0].y+l[1].y)/2,d:Math.hypot(l[0].x-l[1].x,l[0].y-l[1].y)||1}:{...l[0],d:0}; };
     st.addEventListener('pointerdown',e=>{ if(e.button) return; cancelAnimationFrame(raf); P.set(e.pointerId,{x:e.clientX,y:e.clientY}); g=mid(); st.setPointerCapture(e.pointerId); st.classList.add('drag'); });

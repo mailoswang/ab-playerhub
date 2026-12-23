@@ -337,11 +337,16 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
 .pl button svg{display:block;fill:currentColor}
 .pl button:hover{color:#fff;background:rgba(58,63,68,.8)}
 .pl [aria-pressed=true],.pl [aria-pressed=true]:hover{color:#fff;border-color:rgba(226,97,3,.7);box-shadow:inset 0 -3px var(--or);background:rgba(38,42,46,.9)}
-.pl-types{grid-area:types;display:grid;grid-auto-flow:column;grid-template-rows:repeat(16,minmax(0,1fr));gap:3px;min-height:0}
-.pl-types button{display:flex;align-items:center;width:126px;padding:0 8px 0 9px;text-align:left;white-space:nowrap}
+.pl-types{grid-area:types;display:grid;grid-auto-flow:column;grid-template-rows:repeat(17,minmax(0,1fr));gap:3px;min-height:0}
+.pl-types button{position:relative;display:flex;align-items:center;width:138px;padding:0 8px 0 9px;text-align:left;white-space:nowrap}
 .pl-types svg{flex:none;width:18px;height:18px}
 .pl-types span{margin-left:8px;padding-left:9px;background:linear-gradient(currentColor,currentColor) 0 50%/1px 12px no-repeat;background-blend-mode:normal}
 .pl-types .none:not([aria-pressed=true]){color:#7d868d}
+/* 全部顯示：類型清單變成圖例，圖示加上底色、後面寫數量 */
+.pl-types b,.pl-key b{margin-left:auto;padding-left:6px;font:600 14px/1 var(--fd);color:#aab4bd}.pl-types b:empty{display:none}
+.all .pl-types [data-t] svg{width:20px;height:20px;margin-left:-1px;padding:3px;border-radius:50%;background:var(--c);color:#101215}.all .pl-types span{padding-left:0;background:none}.all .pl-types .none svg{opacity:.35}
+.pl .pl-key{grid-area:note;justify-self:end;display:flex;align-items:center;gap:4px 16px;margin:0;font-size:13px;line-height:1.4;color:#d3d8dc}.pl-key:empty{display:none!important}.pl-key span{display:flex;align-items:center;white-space:nowrap}.pl-key svg{width:18px;height:18px;margin-right:7px}
+.pl-l path{fill:none;stroke:#fff;stroke-opacity:.75;stroke-linecap:round}.pl-l .o{stroke-opacity:1}
 .pl-stage{grid-area:stage;position:relative;min-width:0;min-height:0;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .pl-stage.zoomed,.pl-full .pl-stage{touch-action:none}.pl-stage.drag{cursor:grabbing}
 .pl-map{position:absolute;inset:0;display:block;width:100%;height:100%}
@@ -349,7 +354,7 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
 .pl-i path{fill:#fff;stroke:#0a0b0d;stroke-width:3px;paint-order:stroke}
 .pl-t text{fill:#eef1f3;stroke:rgba(8,9,11,.8);stroke-width:3px;paint-order:stroke;stroke-linejoin:round;font:700 14px "Noto Sans TC",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.pl-t .big text{font-size:19px;font-weight:900}
 .pl-e .bg{fill:#8fd25c;stroke:#0a0b0d;stroke-width:1.5px}.pl-e .if .bg{fill:#e0e3a4}.pl-e .lv .bg{fill:#f1ec83}.pl-e path,.pl-e circle{fill:#1a1d17}.pl-e .ln{fill:none;stroke:#1a1d17;stroke-width:1.9px}.pl-e text{text-anchor:middle;dominant-baseline:central;pointer-events:none}.pl-e .c{fill:#eef1f3;stroke:#0a0b0d;stroke-width:3px;paint-order:stroke;font:700 12px "Noto Sans TC",sans-serif}
-.pl-d circle{fill:#ff6a1f;stroke:#2a0f02;stroke-width:1px}.pl-d .gl{fill:#ff6a1f;opacity:.3;stroke:none}
+.pl-d circle{fill:#ff6a1f;stroke:#2a0f02;stroke-width:1px}.pl-d .gl{fill:#ff6a1f;opacity:.3;stroke:none}.pl-d .ba circle{fill:var(--c);stroke:#0a0b0d;stroke-width:1.4px}.pl-d .ba path{fill:#101215}.pl-d .ba{animation:plAll .25s both}@keyframes plAll{from{opacity:0}}
 .pl-d .dot{animation:plDot .28s var(--ease) both;animation-delay:calc(var(--i)*12ms)}
 @keyframes plDot{from{opacity:0;transform:scale(.2)}}
 .pl .pl-msg{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);padding:6px 12px;background:rgba(10,11,13,.86);font-size:14px;line-height:1.4;color:#eef1f3;pointer-events:none}.pl-msg:empty{display:none}
@@ -371,12 +376,15 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
 .plx-x{display:grid;place-items:center;width:64px;height:56px;border:0;background:none;color:#fff;cursor:pointer}.plx-x svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3}
 #plx .pl{flex:1;min-height:0;margin:0}#plx .pl-in{height:100%;padding:0 16px 16px}
 @container (min-width:1000px){#plx .pl-types button{width:150px}#plx .pl-floors button{width:110px;height:46px}}
-@media(max-height:850px){.pl-types{grid-template-rows:repeat(8,minmax(0,1fr))}}
+@media(max-height:850px){.pl-types{grid-template:repeat(9,minmax(0,1fr))/auto auto}.pl-types [data-all]{grid-column:1/-1;width:auto}}
 /* 手機：地圖在上，縮放、樓層、類型依序排在下方，都在同一段裡操作 */
 @media(max-width:599px),(max-width:860px) and (min-height:600px){
   .pl-in{grid-template:"stage stage" minmax(0,1fr) "note zoom" auto "floors floors" auto "types types" auto/minmax(0,1fr) auto;gap:8px}
   .pl .pl-types{grid-auto-flow:row;grid-template:none/repeat(4,minmax(0,1fr));gap:4px}
   .pl-types button{flex-direction:column;justify-content:center;gap:4px;width:auto;height:48px;padding:0 2px 2px;font-size:13px}.pl-types span{margin:0;padding:0;background:none}.pl-types svg{width:18px;height:18px}
+  .pl-types [data-all]{grid-column:1/-1;flex-direction:row;gap:8px;height:42px;font-size:14px}.pl-types [data-all] b{margin:0;padding:0}
+  .all .pl-types [data-t] svg{margin:0}.pl-types [data-t] b{position:absolute;top:4px;right:5px;padding:0;font-size:13px}
+  .pl-in.all{grid-template:"stage stage" minmax(0,1fr) "key key" auto "note zoom" auto "floors floors" auto "types types" auto/minmax(0,1fr) auto}.pl .pl-key{grid-area:key;justify-self:start;flex-wrap:wrap}
   .pl-floors{align-self:auto;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.pl-floors button{width:auto;height:44px;padding:0;font-size:14px}.pl-floors i{display:none}
   .pl-zoom{grid-auto-flow:column;align-items:center;gap:4px}.pl-zoom button{width:52px}.pl-n{margin:0 8px 0 0;grid-auto-flow:column;align-items:center;gap:5px}.pl-n svg{width:26px;height:26px}
 }
@@ -386,7 +394,7 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
 }
 @media(max-width:599px),(max-width:860px) and (min-height:600px){.m-map .pl-in{height:auto}.m-map .pl-stage{height:clamp(220px,33svh,300px)}}
 @media(min-width:600px) and (max-width:860px) and (min-height:600px){.pl .pl-types{grid-template-columns:repeat(8,minmax(0,1fr))}.m-map .pl-stage{height:clamp(300px,40svh,440px)}}
-@media(prefers-reduced-motion:reduce){.pl-d .dot{animation:none}}
+@media(prefers-reduced-motion:reduce){.pl-d .dot,.pl-d .ba{animation:none}}
 
 /* 開季橫幅：一行放得下就排一行，放不下時整句移到第二行，日期不拆開 */
 .sn-text{flex:none;overflow:visible}
