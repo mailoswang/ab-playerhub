@@ -1960,7 +1960,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   }
   // 重點按鈕：新地圖／新模式／新槍械；專屬連結 #c2s1/gungnir、newmode、newgun
   // 有 to 的按鈕直接前往正式服頁面，不開卡片（後台填的卡片內容保留但不顯示；拿掉 to 就恢復卡片）
-  const C1FEAT_DEF=[{label:'新地圖',en:'NEW MAP',icon:'map',slug:'gungnir',to:'/c2s1/map/'},{label:'新模式',en:'NEW MODES',icon:'swords',slug:'newmode',to:'/c2s1/modes/'},{label:'新槍械',en:'NEW WEAPONS',icon:'gun',slug:'newgun',to:'/c2s1/guns/'}];
+  const C1FEAT_DEF=[{label:'新地圖',en:'NEW MAP',icon:'map',slug:'gungnir',to:'/c2s1/#map'},{label:'新模式',en:'NEW MODES',icon:'swords',slug:'newmode',to:'/c2s1/#modes'},{label:'新槍械',en:'NEW WEAPONS',icon:'gun',slug:'newgun',to:'/c2s1/#guns'}];
   const C1FEAT=C1FEAT_DEF.map((d,i)=>({...d,...Object.fromEntries(Object.entries((C2S1.features||[])[i]||{}).filter(([k,v])=>v&&k!=='slug'&&k!=='to'))}));
   const featReady=f=>!!f.to||!!((f.md||'').trim()||f.cover||f.video);
   // 卡片最上方：有影片放影片（點了才播放），否則放封面圖

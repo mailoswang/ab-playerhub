@@ -260,6 +260,11 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
                {k:'url',l:'連結',t:'link',h:'「開啟連結」時使用；外部網址會開新分頁。留空則卡片不能點，也不顯示按鈕文字',full:1},{k:'zoom',l:'放大圖片',t:'img',h:'選填；「放大顯示圖片」時使用，留空則放大封面圖',full:1}],
     channels: [{k:'name',l:'名稱'},{k:'k',l:'圖示文字',h:'1 個字，例如 D'},{k:'sub',l:'說明',t:'area'},{k:'url',l:'連結',t:'link',h:'網址或 mailto:信箱'}],
     guides:   [{k:'img',l:'圖片',t:'img',h:'長圖也可以，會依原比例完整顯示',full:1},{k:'caption',l:'說明文字',t:'area',h:'選填，顯示在圖片下方',full:1}],
+    // C2S1 新賽季（正式服首頁）
+    mvideos:  [{k:'title',l:'影片標題',h:'也會顯示在影片清單上，例如 【聚焦C2S1】新槍械',full:1},{k:'text',l:'說明',t:'area',h:'選填，一兩句話',full:1},{k:'points',l:'條列重點',t:'area',h:'選填，一行一點',full:1},
+               {k:'ratio',l:'影片方向',t:'select',opts:{'9:16':'直式 9:16（1080×1920）','16:9':'橫式 16:9（1920×1080）'}},
+               {k:'src',l:'影片',t:'video',h:'MP4，40 MB 以內；不支援 YouTube 網址。沒有影片時這一則不會顯示',full:1},{k:'pic',l:'影片封面',t:'img',h:'選填，播放前顯示；和影片同一方向。留空則顯示影片第一格',full:1}],
+    mguides:  [{k:'img',l:'圖片',t:'img',h:'點擊可放大',full:1},{k:'ratio',l:'圖片比例',t:'select',h:'圖片會完整顯示不裁切',opts:{'4:5':'直式 4:5（1440×1800）','16:9':'橫式 16:9（1920×1080）','1:1':'正方形 1:1'}},{k:'caption',l:'說明文字',h:'選填，顯示在圖片下方'}],
     roles:    [{k:'title',l:'職缺類型',h:'例如 導師、創作者、社群版主'},{k:'open',l:'招募中（取消勾選會顯示「暫停招募」）',t:'bool'},{k:'desc',l:'簡介',t:'area',h:'這個職缺在做什麼',full:1},{k:'how',l:'加入方式',t:'area',h:'條件、流程、需要準備的資料等',full:1},{k:'url',l:'加入連結',t:'link',h:'報名表單、Discord 邀請連結等；留空顯示「即將公布」'},{k:'btn',l:'按鈕文字',h:'留空顯示「立即加入」'}],
     hl:       [{k:'title',l:'標題'},{k:'desc',l:'說明',t:'area',h:'按 Enter 換行；超過 6 行會自動折疊',full:1},{k:'img',l:'圖片',t:'img',h:'選填，顯示在說明下方，點擊可放大',full:1}],
     tl:       [{k:'date',l:'日期'},{k:'label',l:'事件',t:'area'}],
@@ -280,6 +285,8 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     quick:{span:'1',wideImg:'',wideMode:'bg',icon:'globe',title:'新入口',short:'',sub:'',url:'',img:'',hot:false},
     tools:{icon:'map',title:'新工具',sub:'',url:'',badge:''},
     posts:{title:'新文章',sub:'',date:'',end:'',endMark:false,ratio:'16:9',img:'',action:'link',cta:'READ',url:'',zoom:''},
+    mvideos:{title:'新影片',text:'',points:'',ratio:'9:16',src:'',pic:''},
+    mguides:{img:'',ratio:'4:5',caption:''},
     channels:{k:'?',name:'新頻道',sub:'',url:''},
     guides:{img:'',caption:''},
     hl:{title:'新重點',desc:'',img:''},
@@ -287,7 +294,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     tl:{date:'',label:''},
     acts:{label:'新按鈕',sub:'',icon:'info',style:'dark',action:'link',url:'',cardTitle:'',cardText:'',cardImg:'',cardBtn:'',cardUrl:'',soonText:''},
   };
-  const TABS = [['hero','主視覺'],['content','內容中心'],['quick','首頁快速入口'],['c2s1','C2S1 體驗服'],['tools','暗區指揮官'],['season','C2S0 新賽季'],['toolspage','工具'],['join','加入我們'],['contact','聯絡我們'],['channels','社群頻道']];
+  const TABS = [['hero','主視覺'],['content','內容中心'],['quick','首頁快速入口'],['c2s1main','C2S1 新賽季'],['c2s1','C2S1 體驗服'],['tools','暗區指揮官'],['season','C2S0 新賽季'],['toolspage','工具'],['join','加入我們'],['contact','聯絡我們'],['channels','社群頻道']];
   const PREVIEW_KEY='compass-preview', CFG_KEY='compass-admin', TOKEN_KEY='compass-admin-token';
 
   // ================= 狀態 =================
@@ -299,6 +306,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   const openSet = new WeakSet();
   const openSecs = new Set();   // C2S1 分頁裡展開中的區塊
   let c2Sub = 'hero';           // C2S1 目前的小分頁
+  let mSub = 'video';           // C2S1 新賽季目前的小分頁
   let cfg = {owner:'',repo:'',branch:'main',path:'data.js',preview:'',remember:false};
   let token = '';
 
@@ -313,6 +321,10 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     d.contact ||= {}; d.contact.formUrl ??= ''; d.contact.entries ||= {}; ['name','mail','type','msg'].forEach(k=>d.contact.entries[k] ??= ''); d.contact.types ||= [];
     d.c2s1 ||= {}; ['chip','title','intro','tag'].forEach(k=>d.c2s1[k] ??= ''); d.c2s1.timeline ||= []; d.c2s1.posts ||= []; d.c2s1.actions ||= []; d.c2s1.notes ||= {label:'體驗服更新內容',sub:'',icon:'doc',style:'dark',title:'',subtitle:'',md:''};
     d.c2s1.posts.forEach(p=>{ p.action ||= 'link'; p.cta ??= 'READ'; p.zoom ??= ''; });
+    // 正式服首頁：還沒存過影片時，帶入網站上原本就有的那一支
+    d.c2s1main ||= {}; d.c2s1main.posts ||= []; d.c2s1main.guides ||= [];
+    d.c2s1main.posts.forEach(p=>{ p.action ||= 'link'; p.cta ??= 'READ'; p.zoom ??= ''; });
+    d.c2s1main.videos ||= [{title:'【聚焦C2S1】新槍械',text:'來看看 C2S1 的新槍：',points:'QJY 通用機槍（常規物資）：射速快、表現穩定，使用 7.62×51mm 彈藥\nLSG-12 霰彈槍（賽季物資）：近距離交戰的新選擇，使用 12×70mm 彈藥',ratio:'9:16',src:'c2s1/assets/focus-weapons.mp4',pic:'c2s1/assets/focus-weapons.jpg'}];
     ['end','intro','video'].forEach(k=>d.season[k] ??= '');
     return d;
   }
@@ -326,6 +338,9 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     if(id==='c2s1notes') return [data.c2s1.notes];
     if(id==='c2s1feat'){ const c=data.c2s1; if(!Array.isArray(c.features)) c.features=[]; while(c.features.length<3) c.features.push({}); return c.features; }
     if(id==='c2s1modes'){ const c=data.c2s1; if(!c.modes||typeof c.modes!=='object') c.modes={}; return [c.modes]; }
+    if(id==='mvideos') return data.c2s1main.videos;
+    if(id==='mposts') return data.c2s1main.posts;
+    if(id==='mguides') return data.c2s1main.guides;
     if(id==='seasonobj') return [data.season];
     if(id==='tpobj') return [data.toolsPage];
     if(id==='tp-guides') return data.toolsPage.guides;
@@ -349,7 +364,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     return data[id];
   }
   // 清單種類：同一種欄位設定可用在不同位置（例如 C2S1 卡片沿用內容中心文章的欄位）
-  const kindOf = id=> id.startsWith('posts:')||id==='c2s1posts' ? 'posts' : id==='c2s1tl'||id==='tp-tl' ? 'tl' : id==='c2s1acts' ? 'acts' : id==='tp-guides' ? 'guides' : id==='tp-hl' ? 'hl' : id;
+  const kindOf = id=> id.startsWith('posts:')||id==='c2s1posts'||id==='mposts' ? 'posts' : id==='c2s1tl'||id==='tp-tl' ? 'tl' : id==='c2s1acts' ? 'acts' : id==='tp-guides' ? 'guides' : id==='tp-hl' ? 'hl' : id;
   const schemaOf = id=>SCHEMA[kindOf(id)];
 
   // ================= 設定存取 =================
@@ -462,7 +477,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     if(uploadTarget.mdTa) return uploadMdImg(file,uploadTarget.mdTa,uploadTarget.pos);
     toast('圖片上傳中…');
     try{
-      const big = ['guides','hero','hl','seasonobj','c2s1obj','c2s1modes','tpobj','tp-guides','tp-hl'].includes(list);
+      const big = ['guides','hero','hl','seasonobj','c2s1obj','c2s1modes','tpobj','tp-guides','tp-hl','mguides'].includes(list);
       const f = await shrink(file, big?2400:1600, big?.92:.85);
       if(f.size>8*1024*1024) throw new Error('圖片太大（超過 8MB）');
       const ext=(f.name.match(/\.\w+$/)||['.jpg'])[0].toLowerCase();
@@ -547,8 +562,8 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
         <summary><span class="icon-cur">${icoSvg(v)}</span><b>${esc(ICONS[v]||'未選擇')}</b><em>更換圖示 ▾</em></summary>
         <div class="icon-grid">${Object.entries(ICONS).map(([k,n])=>`<button type="button" class="${k===v?'on':''}" data-act="seticon" data-list="${esc(list)}" data-i="${i}" data-k="${f.k}" data-v="${k}" title="${esc(n)}" aria-pressed="${k===v}">${icoSvg(k)}<span>${esc(n)}</span></button>`).join('')}</div>
       </details></div>`;
-    if(f.t==='imgs'){   // 只有 C2S1 情報卡片使用：img2～img8，填一張就多出下一格
-      if(list!=='c2s1posts') return '';
+    if(f.t==='imgs'){   // 只有 C2S1 情報卡片、新賽季貼文使用：img2～img8，填一張就多出下一格
+      if(list!=='c2s1posts'&&list!=='mposts') return '';
       const o=listOf(list)[i]; let n=2; while(n<8 && o['img'+n]) n++;
       return `<div class="f full" style="border-top:1px dashed var(--line);padding-top:12px"><span style="font-size:13px;color:var(--txt2);font-weight:500">更多圖片 <em>選填；和封面圖同一比例，最多 8 張（含封面），網站上可以左右滑動切換</em></span></div>`
         + Array.from({length:n-1},(_,j)=>field(list,i,{k:'img'+(j+2),l:`第 ${j+2} 張圖片`,t:'img',full:1},o['img'+(j+2)])).join('');
@@ -598,7 +613,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   }
   // 「更新內容視窗」編輯區：Markdown 內容 + 工具列 + 即時預覽 + 專屬連結
   const MDBAR=[['h1','大標題'],['h2','小標題'],['h3','小小標題'],['b','粗體'],['ul','項目符號'],['ol','編號'],['quote','引言'],['link','連結'],['hr','分隔線'],['img','插入圖片']];
-  const C1FEAT=[{label:'新地圖',en:'NEW MAP',icon:'map',slug:'gungnir',to:'/c2s1/map/'},{label:'新模式',en:'NEW MODES',icon:'swords',slug:'newmode',to:'/c2s1/modes/'},{label:'新槍械',en:'NEW WEAPONS',icon:'gun',slug:'newgun',to:'/c2s1/guns/'}];
+  const C1FEAT=[{label:'新地圖',en:'NEW MAP',icon:'map',slug:'gungnir',to:'/c2s1/#map'},{label:'新模式',en:'NEW MODES',icon:'swords',slug:'newmode',to:'/c2s1/#modes'},{label:'新槍械',en:'NEW WEAPONS',icon:'gun',slug:'newgun',to:'/c2s1/#guns'}];
   // 預覽：剛上傳、網站還沒部署好的圖片，先用本機的檔案顯示
   function mdPreview(el,src){ if(!el||!window.MD) return; el.innerHTML=MD.render(src||''); el.querySelectorAll('img').forEach(im=>{ const s=im.getAttribute('src'); if(localThumbs.has(s)) im.src=localThumbs.get(s); }); }
   function mdEditor(list,i,v,prevLabel='網站上視窗內的樣子'){
@@ -714,6 +729,17 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     }
     else if(tab==='channels'){
       P.innerHTML = `<h2>社群頻道</h2><p class="desc">首頁「社群營地」、聯絡我們頁與頁尾共用。</p>`+renderList('channels',{addLabel:'新增頻道',titleKey:'name',subKey:'sub'});
+    }
+    else if(tab==='c2s1main'){
+      const m=data.c2s1main, SUB=[['guide','懶人包',m.guides.length],['video','SPOTLIGHTS 影片',m.videos.length],['posts','貼文',m.posts.length]];
+      const head=(t,desc,hash)=>`<h2 style="font-size:19px;margin:0 0 4px">${t}</h2><p class="desc" style="margin:0 0 14px">${desc} <button type="button" class="btn sm" data-act="copynotes" data-v="${esc(new URL('/c2s1/#'+hash,location.href).href)}" style="margin-left:4px">複製直達連結</button></p>`;
+      const VIEW={
+        guide:()=>head('SEASON GUIDE 新賽季懶人包','圖片卡片，點擊可放大。沒有圖片時顯示「Coming Soon…」。','guide')+renderList('mguides',{addLabel:'新增圖片',titleKey:'caption'}),
+        video:()=>head('SPOTLIGHTS 聚焦新賽季','第一支是預設顯示的影片，新影片會加在最上面。','video')+renderList('mvideos',{collapsible:true,addLabel:'新增影片',addTop:true}),
+        posts:()=>head('BRIEFING 新賽季相關貼文','欄位與內容中心的文章相同，新貼文會加在最上面。先顯示 6 則，其餘按「查看更多」展開。沒有貼文時顯示「Coming Soon…」。','posts')+renderList('mposts',{collapsible:true,addLabel:'新增貼文',addTop:true,subKey:'date'}),
+      };
+      P.innerHTML = `<h2>C2S1 新賽季</h2><p class="desc">正式服新賽季首頁 /c2s1/ 的內容，分頁順序和網頁由上到下的順序相同。更新重點、新地圖、新模式、新槍械不在後台編輯。</p>
+        <div class="cats c2-sub">${SUB.map(([k,n,x])=>`<button type="button" aria-pressed="${k===mSub}" data-msub="${k}">${n}<sup>${x}</sup></button>`).join('')}</div>${VIEW[mSub]()}`;
     }
     else if(tab==='c2s1'){
       const c=data.c2s1, nt=listOf('c2s1notice')[0], ntl=listOf('c2s1nt'), noticeOn=nt.on!==false&&ntl.some(x=>x.show!==false&&x.banner!==false&&(x.title||'').trim());
@@ -915,6 +941,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     if(mv){ const i=+mv.closest('[data-updi]').dataset.updi, d=+mv.dataset.updmv; updMove(i,i+d);
       const row=$(`#updPrev [data-updi="${i+d}"]`); (row?.querySelector(`[data-updmv="${d}"]:not(:disabled)`)||row?.querySelector('[data-updmv]:not(:disabled)'))?.focus(); return; }
     const sb=e.target.closest('[data-c2sub]'); if(sb){ c2Sub=sb.dataset.c2sub; return render(); }
+    const ms=e.target.closest('[data-msub]'); if(ms){ mSub=ms.dataset.msub; return render(); }
     const cb=e.target.closest('[data-cat]'); if(cb){ catIdx=+cb.dataset.cat; return render(); }
     const b=e.target.closest('[data-act]'); if(!b) return;
     e.preventDefault();
@@ -926,7 +953,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       b.dataset.top ? arr.unshift(n) : arr.push(n); openSet.add(n);
     }
     else if(act==='del'){
-      const name = list==='cats' ? `分類「${arr[i].name}」及其中 ${arr[i].posts.length} 篇文章` : `「${arr[i].title||arr[i].name||arr[i].label||'此項目'}」`;
+      const name = list==='cats' ? `分類「${arr[i].name}」及其中 ${arr[i].posts.length} 篇文章` : `「${arr[i].title||arr[i].name||arr[i].label||arr[i].caption||'此項目'}」`;
       if(!confirm(`確定刪除${name}？`)) return;
       arr.splice(i,1);
     }
@@ -955,7 +982,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   $('#saveBtn2').addEventListener('click',publish);
   $('#previewBtn').addEventListener('click',()=>{
     store.set(PREVIEW_KEY, JSON.stringify(data));
-    const page = cfg.preview || $('#cPreview').value.trim() || 'index.html';
+    const page = tab==='c2s1main' ? 'c2s1/' : cfg.preview || $('#cPreview').value.trim() || 'index.html';
     window.open(page + (page.includes('?')?'&':'?') + 'preview', '_blank', 'noopener');
   });
   $('#downloadBtn').addEventListener('click',()=>{

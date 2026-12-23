@@ -74,18 +74,34 @@ const gunBg=g=>`<span class="w-bg" aria-hidden="true">${g[0]}</span>`;
 const guns=V==='f'?`<div class="band sp-nt w-band" id="guns"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('NEW WEAPONS','新槍械')}
   ${D.guns.slice(0,2).map((g,i)=>{ const u=GUN_PAGE[g[0]], t=u?'a':'article'; return `<${t} ${u?`href="${u}"`:''} class="w-row ${i?'flip':''} c1rv">${gunBg(g)}${u?gunTx(g).replace(/<\/div>$/,`<span class="w-go">查看槍枝資料 ${ic('arrow')}</span></div>`):gunTx(g)}${gunImg(g[0])}</${t}>`; }).join('')}
   <div class="w-pair">${D.guns.slice(2).map((g,i)=>{ const u=GUN_PAGE[g[0]], t=u?'a':'article'; return `<${t} ${u?`href="${u}"`:''} class="c1rv" style="--d:${i};--w:${GUN_W[g[0]]||'100%'}"><div class="w-fig">${gunBg(g)}${gunImg(g[0])}</div>${u?gunTx(g).replace(/<\/div>$/,`<span class="w-go">查看槍枝資料 ${ic('arrow')}</span></div>`):gunTx(g)}</${t}>`; }).join('')}</div>${arms()}</div></div>`:`<div class="band sp-nt" id="guns"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('NEW WEAPONS','新槍械','lite')}<ul class="sp-nt-list">${D.guns.map(g=>`<li class="c1rv"><div class="sp-nt-row"><time>${g[0]}</time><span class="nt-ic">${ic('gun')}</span><span class="nt-bar"><span class="nt-tag">${g[1]}</span><p>${g[2]}</p></span></div></li>`).join('')}</ul></div></div>`;
-/* 待補：懶人包、影片、貼文 */
+/* 懶人包、影片、貼文：內容在後台「C2S1 新賽季」分頁編輯，存在 data.js 的 c2s1main；沒有內容的區段顯示 Coming Soon… */
+let SITE=window.SITE_DATA||{};
+if(/[?&]preview\b/.test(location.search)) try{ SITE=JSON.parse(localStorage.getItem('compass-preview'))||SITE; }catch{}   // 後台按「預覽」：改用還沒發佈的草稿
+const MAIN=SITE.c2s1main||{}, esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const url=u=>{ u=String(u??'').trim(); return !u||u==='#'?'':/^(https?:\/\/|mailto:|\/(?!\/))/i.test(u)?u:/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(u)?'':'/'+u; };
 const ph=(n,t,c='')=>`<div class="cards ${c}">${Array.from({length:n},(_,i)=>`<article class="card static c1rv" style="--d:${i}"><div class="thumb v-slot">${t}</div></article>`).join('')}</div>`;
-const FILMS=[
+const FILMS=Array.isArray(MAIN.videos)?MAIN.videos.filter(v=>v.title&&url(v.src)).map(v=>({t:esc(v.title),p:esc(v.text),li:String(v.points||'').split('\n').map(x=>x.trim()).filter(Boolean).map(esc),src:url(v.src),pic:url(v.pic),wide:v.ratio==='16:9'})):[
   {t:'【聚焦C2S1】新槍械',p:'來看看 C2S1 的新槍：',li:['QJY 通用機槍（常規物資）：射速快、表現穩定，使用 7.62×51mm 彈藥','LSG-12 霰彈槍（賽季物資）：近距離交戰的新選擇，使用 12×70mm 彈藥'],src:'/c2s1/assets/focus-weapons.mp4',pic:'/c2s1/assets/focus-weapons.jpg'},
 ];
-const filmTx=f=>`<h3${f.t[0]==='【'?' class="hang"':''}>${f.t}</h3>${f.p?`<p>${f.p}</p>`:''}${f.li?`<ul>${f.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`;
-const film=()=>`<div class="n-film"><div class="n-play c1rv"><video id="fv" preload="none" playsinline></video><button type="button" id="fvb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+const filmTx=f=>`<h3${f.t[0]==='【'?' class="hang"':''}>${f.t}</h3>${f.p?`<p>${f.p}</p>`:''}${f.li?.length?`<ul>${f.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`;
+const film=()=>!FILMS.length?ph(3,'Coming Soon…'):`<div class="n-film"><div class="n-play c1rv"><video id="fv" preload="none" playsinline></video><button type="button" id="fvb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
   <div class="n-ftx c1rv" style="--d:1"><div id="ftx" aria-live="polite"></div>
   <div class="n-flist" role="group" aria-label="影片清單">${FILMS.map(f=>`<button type="button">${f.t}</button>`).join('')}${FILMS.length<3?'<span>Coming Soon…</span>':''}</div></div></div>`;
-const rest=`<div class="band sp-help" id="guide"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('SEASON GUIDE','新賽季懶人包')}${ph(3,'Coming Soon…','v-kit')}</div></div>
+const endAt=o=>{ const m=String(o.end||'').match(/^(\d{4})-(\d\d)-(\d\d)(?:T(\d\d:\d\d))?/); return m?Date.parse(`${m[1]}-${m[2]}-${m[3]}T${m[4]||'23:59'}:00+08:00`):Infinity; };
+const ended=o=>o.endMark===true&&Date.now()>endAt(o);
+const POSTS=(MAIN.posts||[]).filter(p=>p.title||p.img).sort((a,b)=>ended(a)-ended(b)), GUIDES=(MAIN.guides||[]).filter(g=>url(g.img)), POST_N=6;
+const pImgs=p=>[p.img,...[2,3,4,5,6,7,8].map(n=>p['img'+n])].map(url).filter(Boolean);
+const car=l=>`<div class="car-track">${l.map(x=>`<img src="${esc(x)}" alt="" loading="lazy" draggable="false">`).join('')}</div><span class="car-btn prev" data-car="-1" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span class="car-btn next" data-car="1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span><span class="car-dots" aria-hidden="true">${l.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</span><span class="car-n" aria-hidden="true"><b>1</b> / ${l.length}</span>`;
+const post=(p,i)=>{ const l=pImgs(p), to=url(p.url), act=p.action==='image'&&(url(p.zoom)||l.length)?'image':p.action==='none'||p.action==='image'||!to?'none':'link', end=ended(p), cta=act==='none'?'':p.cta??'READ';
+  const at=`class="card c1rv${act==='none'?' static':''}${end?' ended':''}" style="--d:${i%3}"${i<POST_N?'':' hidden'}`;
+  const inner=`<div class="thumb${p.ratio==='4:5'?' r45':''}${l.length>1?' car':l.length?'':' v-slot'}">${l.length>1?car(l):l.length?`<img src="${esc(l[0])}" alt="" loading="lazy">`:''}${end?'<span class="end">已結束</span>':''}</div><div class="body"><h3><span>${esc(p.title)}</span></h3>${p.sub?`<p>${esc(p.sub)}</p>`:''}<div class="meta"><span>${esc(p.date)}</span>${cta?`<i>${esc(cta)} ›</i>`:''}</div></div>`;
+  return act==='image'?`<button type="button" ${at} data-post="${i}" aria-label="放大圖片：${esc(p.title)}">${inner}</button>`:act==='none'?`<article ${at}>${inner}</article>`:`<a ${at} href="${esc(to)}"${/^https?:/i.test(to)?' target="_blank" rel="noopener noreferrer"':''}>${inner}</a>`; };
+const posts=()=>!POSTS.length?ph(3,'Coming Soon…'):`<div class="cards">${POSTS.map(post).join('')}</div>${POSTS.length>POST_N?'<div class="loadmore"><button type="button" class="btn" id="morePosts">查看更多</button></div>':''}`;
+const guides=()=>!GUIDES.length?ph(3,'Coming Soon…','v-kit'):`<div class="cards${GUIDES.every(g=>g.ratio!=='16:9')?' v-kit':''}">${GUIDES.map((g,i)=>`<button type="button" class="card c1rv" style="--d:${i%3}" data-guide="${i}" aria-label="放大圖片${g.caption?'：'+esc(g.caption):` ${i+1}`}"><div class="thumb" style="aspect-ratio:${{'16:9':'16/9','1:1':'1'}[g.ratio]||'4/5'}"><img src="${esc(url(g.img))}" alt="" loading="lazy"></div>${g.caption?`<div class="body"><h3><span>${esc(g.caption)}</span></h3></div>`:''}</button>`).join('')}</div>`;
+const LB=`<dialog id="lb" aria-label="圖片檢視"><div class="lb-bar"><span id="lbCount"></span><button type="button" id="lbPrev" aria-label="上一張">‹</button><button type="button" id="lbNext" aria-label="下一張">›</button><button type="button" id="lbClose" aria-label="關閉">✕</button></div><div class="lb-body" id="lbBody"><img id="lbImg" alt=""><p class="lb-cap" id="lbCap"></p></div></dialog>`;
+const rest=`<div class="band sp-help" id="guide"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('SEASON GUIDE','新賽季懶人包')}${guides()}</div></div>
 <div class="band sp-fb" id="video"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('SPOTLIGHTS','聚焦新賽季')}${V==='f'?film():ph(3,'Coming Soon…')}</div></div>
-<div class="band alt sp-brief" id="posts"><span class="sp-scene" aria-hidden="true"><i></i></span><span class="sp-brief-mark" aria-hidden="true"></span><div class="wrap">${big('BRIEFING','新賽季相關貼文')}${ph(3,'Coming Soon…')}</div></div>`;
+<div class="band alt sp-brief" id="posts"><span class="sp-scene" aria-hidden="true"><i></i></span><span class="sp-brief-mark" aria-hidden="true"></span><div class="wrap">${big('BRIEFING','新賽季相關貼文')}${posts()}</div></div>${LB}`;
 /* 左下選單（沿用）；獨立頁面只列出已公開的頁面 */
 const BETA='/c2s1/beta/#update';
 const PARTS=[['map','新地圖','NEW MAP'],['modes','新模式','NEW MODES'],['guns','新槍械','NEW WEAPONS']];
@@ -140,9 +156,23 @@ const ksync=()=>{ const on=!kvv.paused; kvb.classList.toggle('paused',!on); kvb.
 kvv.onplay=kvv.onpause=ksync; ksync();
 kvb.onclick=()=>{ held=!kvv.paused; if(held) kvv.pause(); else kvv.play().catch(()=>{}); };
 new IntersectionObserver(l=>{ if(!l[0].isIntersecting) kvv.pause(); else if(!held) kvv.play().catch(()=>{}); }).observe(kvv); }
+const lb=$('#lb');
+if(lb){ const body=$('#lbBody'), im=$('#lbImg'), pv=$('#lbPrev'), nx=$('#lbNext'); let L=[],n=0;
+  const at=i=>{ if(!L[i]) return; n=i; body.classList.remove('full'); body.scrollTop=0; im.src=L[i].img; im.alt=L[i].cap||`圖片 ${i+1}`; $('#lbCap').textContent=L[i].cap||''; $('#lbCount').textContent=`${i+1} / ${L.length}`; pv.disabled=!i; nx.disabled=i===L.length-1; pv.hidden=nx.hidden=L.length<2; };
+  const open=(l,i)=>{ L=l; at(i); history.pushState({pop:1},''); lb.showModal(); };
+  pv.onclick=()=>at(n-1); nx.onclick=()=>at(n+1); $('#lbClose').onclick=()=>lb.close(); im.onclick=()=>body.classList.toggle('full'); body.onclick=e=>{ if(e.target===body) lb.close(); };
+  lb.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') at(n-1); if(e.key==='ArrowRight') at(n+1); });
+  addEventListener('popstate',()=>{ if(lb.open&&!history.state?.pop) lb.close(); }); lb.addEventListener('close',()=>{ if(history.state?.pop) history.back(); });
+  $('#guide').addEventListener('click',e=>{ const b=e.target.closest('[data-guide]'); if(b) open(GUIDES.map(g=>({img:url(g.img),cap:g.caption})),+b.dataset.guide); });
+  const box=$('#posts');
+  box.addEventListener('click',e=>{ const c=e.target.closest('[data-car]'); if(c){ e.preventDefault(); const t=$('.car-track',c.parentElement); t.scrollBy({left:t.clientWidth*c.dataset.car,behavior:REDUCED?'auto':'smooth'}); return; }
+    const b=e.target.closest('[data-post]'); if(!b) return; const p=POSTS[b.dataset.post], z=url(p.zoom), t=$('.car-track',b), l=z?[z]:pImgs(p); open(l.map(img=>({img,cap:p.title})),!z&&t?Math.round(t.scrollLeft/Math.max(1,t.clientWidth)):0); });
+  box.addEventListener('scroll',e=>{ const t=e.target; if(!t.classList?.contains('car-track')) return; const th=t.parentElement, k=Math.round(t.scrollLeft/Math.max(1,t.clientWidth)); $$('.car-dots i',th).forEach((d,j)=>d.classList.toggle('on',j===k)); $('.car-n b',th).textContent=k+1; $('.prev',th).hidden=k<=0; $('.next',th).hidden=k>=t.children.length-1; },true);
+  const more=$('#morePosts'); if(more) more.onclick=()=>{ const h=$$('.card[hidden]',box); h.slice(0,POST_N).forEach(c=>c.hidden=false); more.parentElement.hidden=h.length<=POST_N; h[0].focus(); };
+}
 const fv=$('#fv'), fvb=$('#fvb');
 if(fv){ const fl=$$('.n-flist button'), play=()=>{ fv.controls=true; fvb.hidden=true; fv.play().catch(()=>{}); fv.focus({preventScroll:true}); };
-  const pick=i=>{ const f=FILMS[i]; fv.pause(); fv.poster=f.pic; fv.src=f.src; fv.setAttribute('aria-label',f.t); fvb.setAttribute('aria-label','播放影片：'+f.t); $('#ftx').innerHTML=filmTx(f); $('.n-film').classList.toggle('wide',!!f.wide); fl.forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-pressed',k===i); }); };
+  const pick=i=>{ const f=FILMS[i]; fv.pause(); fv.poster=f.pic; fv.preload=f.pic?'none':'metadata'; fv.src=f.src; fv.setAttribute('aria-label',f.t); fvb.setAttribute('aria-label','播放影片：'+f.t); $('#ftx').innerHTML=filmTx(f); $('.n-film').classList.toggle('wide',!!f.wide); fl.forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-pressed',k===i); }); };
   fv.onplay=fv.onpause=()=>document.documentElement.classList.toggle('film-on',!fv.paused); fvb.onclick=play; pick(0);
   fl.forEach((b,i)=>b.onclick=()=>{ if(!b.classList.contains('on')) pick(i); play(); const r=fv.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) fv.scrollIntoView({block:'center',behavior:REDUCED?'auto':'smooth'}); });
   new IntersectionObserver(l=>{ if(!l[0].isIntersecting) fv.pause(); }).observe(fv); }
