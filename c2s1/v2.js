@@ -169,10 +169,12 @@ onScroll(()=>{ const vh=innerHeight;
 });
 if(!PAGE&&location.hash&&NAV.some(n=>'#'+n[0]===location.hash)) $(location.hash).scrollIntoView({behavior:'instant'});
 const planAt=S.findIndex(s=>s.plan);
-if(planAt>=0&&(pin||mm)){ const toPlan=()=>{ if(location.hash!=='#plan') return; let moved=false; ['touchstart','wheel','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>moved=true,{once:true,passive:true}));
+if(planAt>=0&&(pin||mm)){ const own=document.documentElement.dataset.seg==='plan', want=()=>own&&!location.hash||location.hash==='#plan';
+  const toPlan=()=>{ if(!want()) return;
+    if(/\/map\/$/.test(location.pathname)&&PAGE==='map') history.replaceState(null,'','/c2s1/plan/'); let moved=false; ['touchstart','wheel','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>moved=true,{once:true,passive:true}));
     const jump=()=>{ if(moved) return; if(wide.matches&&pin) toSeg(planAt,true); else openSeg(planAt,true); };
     jump(); document.fonts?.ready.then(()=>requestAnimationFrame(jump)); if(document.readyState!=='complete') addEventListener('load',()=>setTimeout(jump,60),{once:true}); };
-  if(location.hash==='#plan') history.scrollRestoration='manual';
+  if(want()) history.scrollRestoration='manual';
   toPlan(); addEventListener('hashchange',toPlan); }
 Embers.start();
 if(V!=='f'&&!/clean/.test(location.search)) document.body.insertAdjacentHTML('beforeend',`<nav id="sw" aria-label="切換提案"><a href="index.html">總覽</a>${'abcde'.split('').map(x=>`<a href="${x}.html" ${x===V?'aria-current="page"':''}>${x.toUpperCase()}</a>`).join('')}</nav>`);
