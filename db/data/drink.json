@@ -10,8 +10,7 @@
             "itemActTime": 5,
             "itemEnergy": 15,
             "itemWater": 15,
-            "itemRefection": "無",
-            "itemGetWay": 2
+            "itemRefection": "無"
         },
         {
             "itemID": 404010006,
@@ -23,8 +22,7 @@
             "itemActTime": 5,
             "itemEnergy": 10,
             "itemWater": 35,
-            "itemRefection": "中",
-            "itemGetWay": 2
+            "itemRefection": "中"
         },
         {
             "itemID": 404010007,
@@ -36,8 +34,7 @@
             "itemActTime": 5,
             "itemEnergy": 30,
             "itemWater": 12,
-            "itemRefection": "無",
-            "itemGetWay": 2
+            "itemRefection": "無"
         },
         {
             "itemID": 404010004,
@@ -49,8 +46,7 @@
             "itemActTime": 8.6,
             "itemEnergy": 10,
             "itemWater": 50,
-            "itemRefection": "無",
-            "itemGetWay": 2
+            "itemRefection": "無"
         },
         {
             "itemID": 404010005,
@@ -62,8 +58,7 @@
             "itemActTime": 8.6,
             "itemEnergy": 10,
             "itemWater": 50,
-            "itemRefection": "無",
-            "itemGetWay": 2
+            "itemRefection": "無"
         },
         {
             "itemID": 404010002,
@@ -75,8 +70,7 @@
             "itemActTime": 8.6,
             "itemEnergy": 10,
             "itemWater": 50,
-            "itemRefection": "無",
-            "itemGetWay": 2
+            "itemRefection": "無"
         },
         {
             "itemID": 404010001,
@@ -88,10 +82,7 @@
             "itemActTime": 10,
             "itemEnergy": 0,
             "itemWater": 60,
-            "itemRefection": "無",
-            "itemGetWay": 1,
-            "npcID": 2,
-            "itemGetCondition": "180柯恩幣"
+            "itemRefection": "無"
         },
         {
             "itemID": 404010009,
@@ -103,8 +94,7 @@
             "itemActTime": 5.5,
             "itemEnergy": 5,
             "itemWater": 50,
-            "itemRefection": "無",
-            "itemGetWay": 2
+            "itemRefection": "無"
         },
         {
             "itemID": 404010010,
@@ -116,8 +106,7 @@
             "itemActTime": 5.2,
             "itemEnergy": 25,
             "itemWater": 15,
-            "itemRefection": "無",
-            "itemGetWay": 2
+            "itemRefection": "無"
         },
         {
             "itemID": 404010011,
@@ -129,8 +118,7 @@
             "itemActTime": 5.59,
             "itemEnergy": 45,
             "itemWater": 30,
-            "itemRefection": "高",
-            "itemGetWay": 2
+            "itemRefection": "高"
         },
         {
             "itemID": 404010008,
@@ -142,8 +130,7 @@
             "itemActTime": 12.94,
             "itemEnergy": 0,
             "itemWater": 100,
-            "itemRefection": "無",
-            "itemGetWay": 2
+            "itemRefection": "無"
         },
         {
             "itemID": 404010016,
@@ -155,9 +142,7 @@
             "itemActTime": "7",
             "itemEnergy": "10",
             "itemWater": "40",
-            "itemRefection": "高",
-            "itemGetWay": 1,
-            "npcID": 101
+            "itemRefection": "高"
         },
         {
             "itemID": 404010021,
@@ -169,8 +154,7 @@
             "itemActTime": 7,
             "itemEnergy": 15,
             "itemWater": 40,
-            "itemRefection": "極高",
-            "itemGetWay": 2
+            "itemRefection": "極高"
         },
         {
             "itemID": 404010022,
@@ -182,8 +166,7 @@
             "itemActTime": 9,
             "itemEnergy": 0,
             "itemWater": 100,
-            "itemRefection": "無",
-            "itemGetWay": 2
+            "itemRefection": "無"
         }
     ],
     "info": [
@@ -197,10 +180,7 @@
             "itemActTime": "啟用時間",
             "itemEnergy": "能量變化",
             "itemWater": "水量變化",
-            "itemRefection": "體力恢復",
-            "itemGetWay": "獲取方式",
-            "npcID": "npcid",
-            "itemGetCondition": "獲取條件"
+            "itemRefection": "體力恢復"
         }
     ]
 }

@@ -13,14 +13,13 @@
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 1
+            "itemHealSpeed": 18,
+            "itemCure": "傷口 40"
         },
         {
             "itemID": "401040001",
             "itemName": "標準軍用急救包",
-            "itemDesc": "武裝力量使用的便捷急救包，方便戰場上快速治療。",
+            "itemDesc": "作戰人員使用的攜帶型急救包，方便戰場上快速治療。",
             "itemResult": "無",
             "itemWeight": 0.4,
             "itemVolume": "1*1",
@@ -30,14 +29,13 @@
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 8
+            "itemHealSpeed": 20,
+            "itemCure": "傷口 40"
         },
         {
             "itemID": "401040008",
             "itemName": "926快速急救包",
-            "itemDesc": "926裝備公司製造的快速急救包，專門為救援隊員所設計，用於災後快速救助傷員。",
+            "itemDesc": "926裝備公司製造的快速急救包，專門為救援隊員所設計，用於災後快速救助傷患。",
             "itemResult": "無",
             "itemWeight": 0.7,
             "itemVolume": "2*1",
@@ -47,9 +45,8 @@
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 8
+            "itemHealSpeed": 30,
+            "itemCure": "傷口 40"
         },
         {
             "itemID": "401040005",
@@ -64,14 +61,13 @@
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 14
+            "itemHealSpeed": 34,
+            "itemCure": "傷口 40"
         },
         {
             "itemID": "401040009",
             "itemName": "100D戰地醫療包",
-            "itemDesc": "專門為救援人員配備的高階醫療包，結實耐用，使用方便，能夠快速止血。",
+            "itemDesc": "專門為救援人員配備的高級醫療包，結實耐用，使用方便，能夠快速修復傷口。",
             "itemResult": "無",
             "itemWeight": 0.9,
             "itemVolume": "2*1",
@@ -81,14 +77,13 @@
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 20
+            "itemHealSpeed": 44,
+            "itemCure": "傷口 40"
         },
         {
             "itemID": "401040011",
             "itemName": "TMK野戰醫療包",
-            "itemDesc": "查普曼裝備公司出品的野戰醫療包，設計上既考慮了隱秘性，也考慮了實用性，專為野外特種作戰單位研發。",
+            "itemDesc": "查普曼裝備公司出品的野戰醫療包，設計上既考慮了隱祕性，也考慮了實用性，專為野外特種作戰單位研發。",
             "itemResult": "無",
             "itemWeight": 1.75,
             "itemVolume": "2*2",
@@ -98,14 +93,13 @@
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemHealSpeed": 80,
+            "itemCure": "傷口 40"
         },
         {
             "itemID": "401040010",
             "itemName": "STO急救套裝",
-            "itemDesc": "康健醫藥生產的急救套裝，專為醫療兵設計，堅固防火，結實安全，配備了各種急救藥品與醫療器械。",
+            "itemDesc": "康蘭醫藥生產的急救套裝，專為醫療兵設計，堅固防火，結實安全，配備了各種急救藥品與醫療器械。",
             "itemResult": "無",
             "itemWeight": 2.1,
             "itemVolume": "2*2",
@@ -115,15 +109,15 @@
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemHealSpeed": 100,
+            "itemCure": "傷口 40、重傷 400",
+            "itemMaxHealthCost": "-20%"
         },
         {
             "itemID": 401010005,
             "itemName": "消炎止痛藥",
-            "itemDesc": "可消炎止痛的紅色小膠囊，十分便宜，不是很耐用，其止疼效果只能維持較短的時間，但在戰場上足以應急。",
-            "itemResult": "鎮靜：\r\n不會受到疼痛影響。持續 60秒。",
+            "itemDesc": "可消炎止痛的紅色小膠囊，十分便宜，不是很耐用，其止痛效果只能維持較短的時間，但在戰場上足以應急。",
+            "itemResult": "鎮靜：\r\n不會受到疼痛影響。持續60秒。",
             "itemWeight": 0.1,
             "itemVolume": "1*1",
             "itemDurability": 3,
@@ -131,16 +125,13 @@
             "itemEffectTime": 60,
             "itemEffectTimeTotal": 180,
             "itemEnergy": "無",
-            "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 1
+            "itemWater": "無"
         },
         {
             "itemID": 401010008,
-            "itemName": "提神口服液",
+            "itemName": "提神藥水",
             "itemDesc": "一款快速提神醒腦的口服藥劑，富含多種維生素。",
-            "itemResult": "鎮靜：\r\n不會受到疼痛影響。持續 240秒。",
+            "itemResult": "鎮靜：\r\n不會受到疼痛影響。持續240秒。",
             "itemWeight": 0.01,
             "itemVolume": "1*1",
             "itemDurability": 1,
@@ -148,16 +139,13 @@
             "itemEffectTime": 240,
             "itemEffectTimeTotal": 240,
             "itemEnergy": "無",
-            "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 8
+            "itemWater": "無"
         },
         {
             "itemID": 401010007,
             "itemName": "濃縮鎮痛劑",
-            "itemDesc": "經過濃縮的高效鎮痛藥劑，效果顯著，可迅速恢復受傷人員的行動能力。完全抑制腿部受到損傷時的減速效果，同時輕微降低受到傷害時的擴散速度。",
-            "itemResult": "鎮靜：\r\n不會受到疼痛影響。持續 270秒。\r\n損傷控制：強化肌肉質量，輕微降低四肢傷勢擴散速度。持續時間270秒。",
+            "itemDesc": "經過濃縮的高效鎮痛藥劑，效果顯著，可迅速恢復受傷人員的行動能力。完全抑制腿部受到損傷時的減速效果，並略微降低受到傷害時的擴散速度。",
+            "itemResult": "鎮靜：\r\n不會受到疼痛影響。持續270秒。\r\n損傷控制：\r\n強化肌肉品質，略微降低四肢傷勢擴散速度。持續時間270秒。",
             "itemWeight": 0.01,
             "itemVolume": "1*1",
             "itemDurability": 1,
@@ -165,16 +153,13 @@
             "itemEffectTime": 270,
             "itemEffectTimeTotal": 270,
             "itemEnergy": "無",
-            "itemWater": -10,
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 8
+            "itemWater": -10
         },
         {
             "itemID": 401010001,
-            "itemName": "速效止痛藥",
+            "itemName": "快速止痛藥",
             "itemDesc": "小份止痛膠囊，價格低廉，能夠快速抑制輕度疼痛。其特殊的包裝讓攜帶和使用都很方便。完全抑制腿部受到損傷時的減速效果，同時輕微降低受到傷害時的擴散速度。",
-            "itemResult": "鎮靜：\r\n不會受到疼痛影響。持續 180秒\r\n損傷控制：強化肌肉質量，輕微降低四肢傷勢擴散速度。持續時間180秒。",
+            "itemResult": "鎮靜：\r\n不會受到疼痛影響。持續180秒。\r\n損傷控制：\r\n強化肌肉品質，略微降低四肢傷勢擴散速度。持續時間180秒。",
             "itemWeight": 0.11,
             "itemVolume": "1*1",
             "itemDurability": 3,
@@ -182,16 +167,13 @@
             "itemEffectTime": 180,
             "itemEffectTimeTotal": 540,
             "itemEnergy": "無",
-            "itemWater": -13,
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 14
+            "itemWater": -13
         },
         {
             "itemID": 401010003,
             "itemName": "AP鎮痛片",
-            "itemDesc": "瓶裝的鎮痛片，能夠緩解使用者的疼痛，在特殊情況下可以應急。完全抑制腿部受到損傷時的減速效果，同時適度減緩受到傷害時的擴散速度。",
-            "itemResult": "鎮靜：\r\n不會受到疼痛影響。持續 210秒。\r\n損傷控制：強化肌肉質量，適度減緩四肢傷勢擴散速度。持續時間210秒。",
+            "itemDesc": "瓶裝的鎮痛片，能夠緩解使用者的疼痛，在特殊情況下可以應急。完全抑制腿部受到損傷時的減速效果，並適度減緩受到傷害時的擴散速度。",
+            "itemResult": "鎮靜：\r\n不會受到疼痛影響。持續210秒。\r\n損傷控制：\r\n強化肌肉品質，適度減緩四肢傷勢擴散速度。持續時間210秒。",
             "itemWeight": 0.3,
             "itemVolume": "1*1",
             "itemDurability": 6,
@@ -199,16 +181,13 @@
             "itemEffectTime": 210,
             "itemEffectTimeTotal": 1260,
             "itemEnergy": "無",
-            "itemWater": -16,
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 20
+            "itemWater": -16
         },
         {
             "itemID": 401010002,
             "itemName": "特效止痛藥",
             "itemDesc": "一瓶特效止痛膠囊，通過減少前列腺素的合成緩解疼痛，也可用於治療感冒發熱。完全抑制腿部受到損傷時的減速效果，同時顯著抑制受到傷害時的擴散速度。",
-            "itemResult": "鎮靜：\r\n不會受到疼痛影響。持續300秒。\r\n損傷控制：強化肌肉質量，顯著抑制四肢傷勢擴散速度。持續時間300秒。",
+            "itemResult": "鎮靜：\r\n不會受到疼痛影響。持續300秒。\r\n損傷控制：\r\n強化肌肉品質，明顯抑制四肢傷勢擴散速度。持續時間300秒。",
             "itemWeight": 0.28,
             "itemVolume": "1*1",
             "itemDurability": 8,
@@ -216,66 +195,57 @@
             "itemEffectTime": 300,
             "itemEffectTimeTotal": 2400,
             "itemEnergy": "無",
-            "itemWater": -19,
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWater": -19
         },
         {
             "itemID": "401030101",
-            "itemName": "快捷繃帶",
-            "itemDesc": "醫院常見的醫療繃帶，能夠簡單處理小傷口，便宜實用，但是不要指望它對大型傷口有很好的治療效果。",
+            "itemName": "快速繃帶",
+            "itemDesc": "醫院常見的醫療繃帶，能夠簡單處理小傷口，便宜實用，但是不要期待它對大型傷口有很好的治療效果。",
             "itemResult": "無",
             "itemWeight": 0.04,
             "itemVolume": "1*1",
             "itemDurability": 1,
-            "itemActTime": 6.8,
+            "itemActTime": 4,
             "itemEffectTime": "無",
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 1
+            "itemCure": "傷口 1"
         },
         {
             "itemID": "401030102",
             "itemName": "野戰繃帶",
-            "itemDesc": "926公司針對戰場環境設計的牢固野戰繃帶，能夠安全衛生地覆蓋創口，達到修復效果。",
+            "itemDesc": "926公司針對戰場環境設計的牢固野戰繃帶，能夠安全衛生地覆蓋傷口，達到修復效果。",
             "itemResult": "無",
             "itemWeight": 0.06,
             "itemVolume": "1*1",
             "itemDurability": 2,
-            "itemActTime": 6.8,
+            "itemActTime": 4,
             "itemEffectTime": "無",
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 8
+            "itemCure": "傷口 1"
         },
         {
             "itemID": "401030103",
             "itemName": "OPM繃帶",
-            "itemDesc": "查普曼研發的醫用高分子繃帶，材質輕，易塑形，硬度高，能夠迅速包裹創口，起到促使癒合的效果。",
+            "itemDesc": "查普曼研發的醫用高分子繃帶，材質輕，易塑形，硬度高，能夠迅速包裹傷口，達到促使癒合的效果。",
             "itemResult": "無",
             "itemWeight": 0.08,
             "itemVolume": "1*1",
             "itemDurability": 4,
-            "itemActTime": 6.8,
+            "itemActTime": 4,
             "itemEffectTime": "無",
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 14
+            "itemCure": "傷口 1"
         },
         {
             "itemID": "401030201",
             "itemName": "簡易手術袋",
-            "itemDesc": "非常簡易的手術袋，其唯一優點是輕便。內有簡陋的手術工具，治療效率低下，僅可用於簡單處理受傷部位。",
+            "itemDesc": "非常簡易的手術袋，唯一優點是輕便。內有簡陋的手術工具，治療效率低下，僅可用於簡單處理受傷部位。可恢復少量健康值。",
             "itemResult": "無",
             "itemWeight": 0.65,
             "itemVolume": "1*1",
@@ -285,14 +255,13 @@
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 14
+            "itemHealthRestore": "+5",
+            "itemCure": "重傷 1"
         },
         {
             "itemID": "401030202",
             "itemName": "標準軍用手術包",
-            "itemDesc": "常見的標準軍用手術包，便於攜帶。可在戰場上對傷者進行臨時創傷治療，提高使用者生存機率。",
+            "itemDesc": "常見的標準軍用手術包，便於攜帶。可在戰場上對傷者進行臨時傷口治療，提高使用者生存機率。可恢復少量健康值。",
             "itemResult": "無",
             "itemWeight": 0.79,
             "itemVolume": "2*1",
@@ -302,14 +271,13 @@
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 20
+            "itemHealthRestore": "+5",
+            "itemCure": "重傷 1"
         },
         {
             "itemID": "401030203",
             "itemName": "TMK軍用手術包",
-            "itemDesc": "查普曼公司生產的軍用手術包，工具齊全。在設計之初即是為了在戰場上使用，能夠有效修復受創的身體部分，恢復患者的行動能力。",
+            "itemDesc": "查普曼公司生產的軍用手術包，工具齊全。在設計之初即是為了在戰場上使用，能夠有效修復受傷的身體部位，恢復患者的行動能力。可恢復中量健康值。",
             "itemResult": "無",
             "itemWeight": 1.1,
             "itemVolume": "3*1",
@@ -319,14 +287,13 @@
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemHealthRestore": "+25",
+            "itemCure": "重傷 1"
         },
         {
             "itemID": "401030204",
             "itemName": "STO戰地手術套裝",
-            "itemDesc": "康健醫藥生產的戰地手術套裝，攜帶不便，多用於正規戰地醫院，能夠全面修復較大的創口。若正確操作可以多次使用。",
+            "itemDesc": "康蘭醫藥生產的戰地手術套裝，攜帶不便，多用於正規戰地醫院，能夠全面修復較大的傷口。若正確操作可以多次使用。可恢復大量健康值。",
             "itemResult": "無",
             "itemWeight": 0.87,
             "itemVolume": "2*2",
@@ -336,32 +303,29 @@
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemHealthRestore": "+30",
+            "itemCure": "重傷 1"
         },
         {
             "itemID": "401030301",
             "itemName": "G-96吸入器",
             "itemDesc": "一款用於治療肺部損傷的藥劑，主要成分為沙美特羅。在戰場上遭遇催淚彈，肺部受損時，沒有什麼比它見效更快了。",
-            "itemResult": "輕度肺損傷\r\n重度肺損傷",
+            "itemResult": "肺部保護：\r\n吸入清肺氣體可以短暫保護肺部安全。持續30秒。",
             "itemWeight": 0.1,
             "itemVolume": "1*1",
             "itemDurability": 4,
             "itemActTime": 6,
-            "itemEffectTime": "無",
+            "itemEffectTime": 30,
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemCure": "輕度肺部損傷 1、重度肺部損傷 1"
         },
         {
             "itemID": 401050001,
-            "itemName": "再生強度劑",
-            "itemDesc": "基於蛋白酶作用機理而研發的一款針劑，它的主要成分是從一種南美蝮蛇的體內分離精製而得，用於迅速激活人體自我修復功能，在一定時間內可回復大量健康值，十分有效。",
-            "itemResult": "再生：\r\n各部位每5秒回復部位總血量的10%。持續 300秒。",
+            "itemName": "再生強效劑",
+            "itemDesc": "基於蛋白酶作用機制而研發的一款針劑，它的主要成分是從一種南美蝮蛇的體內分離精製而得，用於迅速啟動人體自我修復功能，在一定時間內可回復大量健康值，十分有效。",
+            "itemResult": "再生：\r\n各部位每5秒恢復部位總健康值的10%。持續300秒。",
             "itemWeight": 0.01,
             "itemVolume": "1*1",
             "itemDurability": 1,
@@ -369,16 +333,13 @@
             "itemEffectTime": 300,
             "itemEffectTimeTotal": 300,
             "itemEnergy": -15,
-            "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWater": "無"
         },
         {
             "itemID": 401050003,
             "itemName": "再生注射劑",
-            "itemDesc": "一款以促紅素為主要成分的注射劑，可在較短的時間裡少量回復健康值，價格相對低廉，是戰場上救急的手段之一。",
-            "itemResult": "再生：\r\n各部位每5秒回復部位總血量的5%。持續回復各部位健康值。持續 180秒。",
+            "itemDesc": "一款以紅血球生成素為主要成分的注射劑，可在較短的時間裡少量回復健康值，價格相對低廉，是戰場上救急的手段之一。",
+            "itemResult": "再生：\r\n各部位每5秒恢復部位總健康值的5%。持續180秒。",
             "itemWeight": 0.01,
             "itemVolume": "1*1",
             "itemDurability": 1,
@@ -386,16 +347,13 @@
             "itemEffectTime": 180,
             "itemEffectTimeTotal": 180,
             "itemEnergy": -9,
-            "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 20
+            "itemWater": "無"
         },
         {
             "itemID": 401050004,
-            "itemName": "耐力強度劑",
-            "itemDesc": "專為高負荷行軍作戰所研發的強度劑，使用後可在一定時間內減少體能消耗，緩解疲勞並快速恢復體力，效果拔群。",
-            "itemResult": "興奮：\r\n使體力上限提升40%，消耗降低40%，回復速率增加40%。持續 300秒。",
+            "itemName": "耐力強效劑",
+            "itemDesc": "專為高負荷行軍作戰所研發的藥劑，使用後可在一定時間內減少體能消耗，緩解疲勞並快速恢復體力，效果拔群。",
+            "itemResult": "興奮：\r\n使體力上限提升40%，消耗降低35%，恢復速度增加40%。持續300秒。",
             "itemWeight": 0.01,
             "itemVolume": "1*1",
             "itemDurability": 1,
@@ -403,16 +361,13 @@
             "itemEffectTime": 300,
             "itemEffectTimeTotal": 300,
             "itemEnergy": -15,
-            "itemWater": "無",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWater": "無"
         },
         {
             "itemID": 401050005,
             "itemName": "耐力注射劑",
-            "itemDesc": "一種用於刺激中樞神經系統的注射式藥劑，可以迅速激活人體機能，保持體力，但該針劑維持的時間不長。",
-            "itemResult": "興奮：\r\n使體力上限提升20%，消耗降低20%，回復速率增加20%。持續 180秒。",
+            "itemDesc": "一種用於刺激中樞神經系統的注射式藥劑，可以迅速啟動人體機能，保持體力，但該針劑維持的時間不長。",
+            "itemResult": "興奮：\r\n使體力上限提升20%，消耗降低20%，恢復速度增加20%。持續180秒。",
             "itemWeight": 0.01,
             "itemVolume": "1*1",
             "itemDurability": 1,
@@ -420,16 +375,13 @@
             "itemEffectTime": 180,
             "itemEffectTimeTotal": 180,
             "itemEnergy": -9,
-            "itemWater": "無",
-            "itemGetWay": 1,
-            "npcID": 2,
-            "itemGetCondition": 14
+            "itemWater": "無"
         },
         {
             "itemID": 401050006,
-            "itemName": "肌肉強度劑",
-            "itemDesc": "專門為野外作戰單位研發的藥劑，使用後可以迅速增加肌肉強度，大幅提升負重能力，再沉重的背囊也不在話下。",
-            "itemResult": "堅毅：\r\n超重與完全超重上限提升15KG。持續 300秒。",
+            "itemName": "肌肉強效劑",
+            "itemDesc": "專門為野外作戰單位研發的藥劑，使用後可以迅速增加肌肉強度，大幅提升負重能力，再沉重的背包也不在話下。",
+            "itemResult": "堅毅：\r\n超重上限提升10KG，嚴重超重上限提升15KG。持續300秒。",
             "itemWeight": 0.01,
             "itemVolume": "1*1",
             "itemDurability": 1,
@@ -437,16 +389,13 @@
             "itemEffectTime": 300,
             "itemEffectTimeTotal": 300,
             "itemEnergy": -15,
-            "itemWater": "無",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWater": "無"
         },
         {
             "itemID": 401050007,
             "itemName": "肌肉注射劑",
             "itemDesc": "能夠有效增強肌肉組織活力的注射器，可提高人體負重能力。唯一的缺點是持續時間較短。",
-            "itemResult": "堅毅：\r\n超重與完全超重上限提升10KG。持續 180秒。",
+            "itemResult": "堅毅：\r\n超重上限提升5KG，嚴重超重上限提升10KG。持續180秒。",
             "itemWeight": 0.01,
             "itemVolume": "1*1",
             "itemDurability": 1,
@@ -454,10 +403,7 @@
             "itemEffectTime": 180,
             "itemEffectTimeTotal": 180,
             "itemEnergy": -9,
-            "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 2,
-            "itemGetCondition": 8
+            "itemWater": "無"
         },
         {
             "itemID": "401040012",
@@ -471,15 +417,12 @@
             "itemEffectTime": "無",
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
-            "itemWater": "無",
-            "itemGetWay": 1,
-            "npcID": 101,
-            "itemGetCondition": ""
+            "itemWater": "無"
         },
         {
             "itemID": "401030205",
             "itemName": "STO戰地手術袋",
-            "itemDesc": "在收集大量戰場資料後，格勒調整優化了常用標準軍用手術包的操作工具與流程，生產了這一款戰地手術袋，使其在便於攜帶的同時，可高效處理受創的身體部位。",
+            "itemDesc": "在收集大量的戰場資訊後，格勒對常用標準軍用手術包的操作工具與流程進行了調整和改進，生產出這一款戰地手術袋，不僅便於攜帶，還能高效率處理受傷的身體部位。可恢復少量健康值。",
             "itemResult": "無",
             "itemWeight": 0.8,
             "itemVolume": "2*1",
@@ -489,9 +432,8 @@
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
             "itemWater": "無",
-            "itemGetWay": 1,
-            "npcID": 101,
-            "itemGetCondition": ""
+            "itemHealthRestore": "+5",
+            "itemCure": "重傷 1"
         },
         {
             "itemID": "401030206",
@@ -505,10 +447,7 @@
             "itemEffectTime": "無",
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
-            "itemWater": "無",
-            "itemGetWay": 1,
-            "npcID": 101,
-            "itemGetCondition": ""
+            "itemWater": "無"
         },
         {
             "itemID": "401030207",
@@ -522,10 +461,7 @@
             "itemEffectTime": "無",
             "itemEffectTimeTotal": "無",
             "itemEnergy": "無",
-            "itemWater": "無",
-            "itemGetWay": 1,
-            "npcID": 101,
-            "itemGetCondition": ""
+            "itemWater": "無"
         },
         {
             "itemID": 401050013,
@@ -539,10 +475,7 @@
             "itemEffectTime": "無",
             "itemEffectTimeTotal": "無",
             "itemEnergy": -15,
-            "itemWater": "無",
-            "itemGetWay": 1,
-            "npcID": 101,
-            "itemGetCondition": ""
+            "itemWater": "無"
         },
         {
             "itemID": 401050014,
@@ -556,10 +489,7 @@
             "itemEffectTime": 120,
             "itemEffectTimeTotal": "無",
             "itemEnergy": -9,
-            "itemWater": "無",
-            "itemGetWay": 1,
-            "npcID": 101,
-            "itemGetCondition": ""
+            "itemWater": "無"
         },
         {
             "itemID": 401050015,
@@ -573,10 +503,7 @@
             "itemEffectTime": 120,
             "itemEffectTimeTotal": "無",
             "itemEnergy": -15,
-            "itemWater": "無",
-            "itemGetWay": 1,
-            "npcID": 101,
-            "itemGetCondition": ""
+            "itemWater": "無"
         },
         {
             "itemID": 401050016,
@@ -590,10 +517,7 @@
             "itemEffectTime": 120,
             "itemEffectTimeTotal": "無",
             "itemEnergy": -9,
-            "itemWater": "無",
-            "itemGetWay": 1,
-            "npcID": 101,
-            "itemGetCondition": ""
+            "itemWater": "無"
         },
         {
             "itemID": 401050020,
@@ -607,10 +531,7 @@
             "itemEffectTime": "∞",
             "itemEffectTimeTotal": "∞",
             "itemEnergy": -20,
-            "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 7,
-            "itemGetCondition": 1
+            "itemWater": "無"
         },
         {
             "itemID": 401050021,
@@ -624,10 +545,7 @@
             "itemEffectTime": "∞",
             "itemEffectTimeTotal": "∞",
             "itemEnergy": -20,
-            "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 7,
-            "itemGetCondition": 2
+            "itemWater": "無"
         },
         {
             "itemID": 401050022,
@@ -641,10 +559,7 @@
             "itemEffectTime": "∞",
             "itemEffectTimeTotal": "∞",
             "itemEnergy": -20,
-            "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 7,
-            "itemGetCondition": 2
+            "itemWater": "無"
         },
         {
             "itemID": 401050023,
@@ -658,10 +573,7 @@
             "itemEffectTime": 180,
             "itemEffectTimeTotal": 180,
             "itemEnergy": -15,
-            "itemWater": "無",
-            "itemGetWay": "1|2",
-            "npcID": 7,
-            "itemGetCondition": 1
+            "itemWater": "無"
         },
         {
             "itemID": 401050024,
@@ -675,10 +587,7 @@
             "itemEffectTime": "∞",
             "itemEffectTimeTotal": "∞",
             "itemEnergy": -20,
-            "itemWater": "無",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWater": "無"
         },
         {
             "itemID": 401050030,
@@ -692,10 +601,7 @@
             "itemEffectTime": 35,
             "itemEffectTimeTotal": 35,
             "itemEnergy": -15,
-            "itemWater": -15,
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWater": -15
         },
         {
             "itemID": 401050031,
@@ -709,10 +615,7 @@
             "itemEffectTime": 300,
             "itemEffectTimeTotal": 300,
             "itemEnergy": -15,
-            "itemWater": -15,
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWater": -15
         },
         {
             "itemID": 401030302,
@@ -726,10 +629,7 @@
             "itemEffectTime": 60,
             "itemEffectTimeTotal": 60,
             "itemEnergy": 0,
-            "itemWater": 0,
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWater": 0
         }
     ]
 }

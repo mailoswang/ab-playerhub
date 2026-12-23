@@ -75,7 +75,7 @@ window.SITE_DATA = {
       "icon": "server",
       "title": "暗區資料庫",
       "short": "資料庫",
-      "sub": "槍械、裝備、地圖資料",
+      "sub": "槍械、子彈、戰術道具資料",
       "url": "#db",
       "hot": false,
       "img": ""

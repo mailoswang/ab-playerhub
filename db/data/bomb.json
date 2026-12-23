@@ -3,37 +3,33 @@
         {
             "itemName": "M67破片手榴彈",
             "itemID": 104010001,
-            "itemDesc": "採用小型預製破片的手雷，爆炸時可以使鋼製外殼碎裂成極小的破片，傷害範圍大，但對護甲的穿透能力較為一般。",
-            "itemDelayEffect": "4~5",
+            "itemDesc": "採用小型預製破片的手榴彈，爆炸時可以使鋼製外殼碎裂成極小塊的破片，傷害範圍大，但對護甲的穿透能力較為一般。",
+            "itemDelayEffect": "5.5~6.5",
             "itemEffectRange": "較大",
             "itemEffectTime": "",
             "itemArmorDamage": "中等",
             "itemPenetration": "中等",
             "itemPieceCount": "大量",
             "itemPieceType": "小鋼片",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWeight": 0.59
         },
         {
             "itemName": "M18煙霧彈",
             "itemID": 104020001,
-            "itemDesc": "能夠製造濃煙區域用來掩護戰鬥人員或者特定目標。",
+            "itemDesc": "能夠製造濃煙區域，用來掩護戰鬥人員或者特定目標。",
             "itemDelayEffect": "2~2.5",
             "itemEffectRange": "較大",
-            "itemEffectTime": 30,
+            "itemEffectTime": 40,
             "itemArmorDamage": "",
             "itemPenetration": "",
             "itemPieceCount": "",
             "itemPieceType": "",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWeight": 0.62
         },
         {
             "itemName": "Z3震撼彈",
             "itemID": 104030001,
-            "itemDesc": "使用強光與噪聲來有效癱瘓目標的戰術武器。",
+            "itemDesc": "使用強光與巨響來有效癱瘓目標的戰術武器，敵人被命中時還會被迫發出一些聲音。",
             "itemDelayEffect": "2.5~3",
             "itemEffectRange": "中等",
             "itemEffectTime": "",
@@ -41,29 +37,25 @@
             "itemPenetration": "",
             "itemPieceCount": "",
             "itemPieceType": "",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWeight": 0.59
         },
         {
             "itemName": "M84閃光彈",
             "itemID": 104040001,
-            "itemDesc": "能夠製造一片大範圍強光，直視它爆炸的人在沒有防護的情況夏會短時間失明。",
-            "itemDelayEffect": "2.5~3",
-            "itemEffectRange": "較大",
+            "itemDesc": "能夠製造一片大範圍強光，在沒有防護的情況下直視爆炸會造成短暫失明。",
+            "itemDelayEffect": "2",
+            "itemEffectRange": "極大",
             "itemEffectTime": "",
             "itemArmorDamage": "",
             "itemPenetration": "",
             "itemPieceCount": "",
             "itemPieceType": "",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWeight": 0.62
         },
         {
             "itemName": "燃燒瓶",
             "itemID": 104050001,
-            "itemDesc": "裝滿了液態燃料的玻璃瓶，點燃投擲出去可以製造一片燃燒區域。",
+            "itemDesc": "裝滿了液態燃料的玻璃瓶，點燃投擲出去可以製造一片燃燒的區域。",
             "itemDelayEffect": "",
             "itemEffectRange": "較大",
             "itemEffectTime": 15,
@@ -71,14 +63,12 @@
             "itemPenetration": "",
             "itemPieceCount": "",
             "itemPieceType": "",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWeight": 0.38
         },
         {
-            "itemName": "X5腳步發生器",
+            "itemName": "X 5腳步聲產生器",
             "itemID": 104060001,
-            "itemDesc": "用廢棄收音機改造而成的小型播音器，可投擲並粘著在任何地方，裝置中持續播放的隨機腳步聲能夠有效誤導敵人。",
+            "itemDesc": "用廢棄收音機改造而成的小型播放器，可投擲並黏著在任何地方，裝置中持續播放的隨機腳步聲能夠有效誤導敵人。",
             "itemDelayEffect": "",
             "itemEffectRange": "較大",
             "itemEffectTime": 80,
@@ -86,12 +76,10 @@
             "itemPenetration": "",
             "itemPieceCount": "",
             "itemPieceType": "",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWeight": 0.6
         },
         {
-            "itemName": "GLI F4催淚煙霧彈",
+            "itemName": "GLI-F4催淚煙霧彈",
             "itemID": 104070001,
             "itemDesc": "催淚煙霧彈，吸入後會刺激肺部，導致劇烈咳嗽，眼睛接觸後會導致灼傷，視力暫時性受損。",
             "itemDelayEffect": "2~2.5",
@@ -101,39 +89,33 @@
             "itemPenetration": "",
             "itemPieceCount": "",
             "itemPieceType": "",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWeight": 0.6
         },
         {
             "itemName": "GHO 2進攻手榴彈",
             "itemID": 104080001,
-            "itemDesc": "無破片的進攻型手榴彈，裝填了大量的火藥，爆炸後會產生強烈的衝擊波，可以傷害到掩體後的敵人，使敵人產生長時間的耳鳴，減速效果。",
-            "itemDelayEffect": "4~5",
+            "itemDesc": "無破片的進攻型手榴彈，裝填了大量的火藥，爆炸後會產生強烈的衝擊波，可以傷害到掩體後的敵人，並且使敵人產生長時間的耳鳴，並具有緩速效果。",
+            "itemDelayEffect": "5.5~6.5",
             "itemEffectRange": "中等",
             "itemEffectTime": "",
             "itemArmorDamage": "",
             "itemPenetration": "",
             "itemPieceCount": "",
             "itemPieceType": "",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWeight": 1.2
         },
         {
-            "itemName": "MK II破片手雷",
+            "itemName": "MK II破片手榴彈",
             "itemID": 104090001,
-            "itemDesc": "以外殼上的大塊預製破片作為主要傷害手段的手榴彈，因此對護甲的穿透力更高，相應的傷害範圍會較低。",
-            "itemDelayEffect": "4~5",
+            "itemDesc": "以外殼上的大塊預製破片作為主要傷害手段的手榴彈，因此對護甲的穿透力更高。",
+            "itemDelayEffect": "6.5~6.5",
             "itemEffectRange": "較大",
             "itemEffectTime": "",
             "itemArmorDamage": "較高",
             "itemPenetration": "較高",
             "itemPieceCount": "少量",
             "itemPieceType": "鐵片",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWeight": 0.59
         },
         {
             "itemName": "T-13 衝擊手榴彈",
@@ -146,9 +128,7 @@
             "itemPenetration": "較低",
             "itemPieceCount": "少量",
             "itemPieceType": "小鋼片",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWeight": 0.59
         },
         {
             "itemName": "SG30煙霧彈",
@@ -160,10 +140,7 @@
             "itemArmorDamage": "",
             "itemPenetration": "",
             "itemPieceCount": "",
-            "itemPieceType": "",
-            "itemGetWay": 1,
-            "npcID": 101,
-            "itemGetCondition": ""
+            "itemPieceType": ""
         },
         {
             "itemName": "M290震撼彈",
@@ -175,15 +152,12 @@
             "itemArmorDamage": "",
             "itemPenetration": "",
             "itemPieceCount": "",
-            "itemPieceType": "",
-            "itemGetWay": 1,
-            "npcID": 101,
-            "itemGetCondition": ""
+            "itemPieceType": ""
         },
         {
             "itemName": "K-58震撼彈",
             "itemID": 104180001,
-            "itemDesc": "單兵攜行型高性能震撼彈，能夠有效地使震爆範圍內的敵人暫時失去防衛能力。 ",
+            "itemDesc": "單兵可攜式高性能震撼彈，能有效地使爆炸範圍內的敵人暫時失去防衛能力，敵人被命中時還會被迫發出一些聲音。",
             "itemDelayEffect": "2.5~3",
             "itemEffectRange": "中等",
             "itemEffectTime": "",
@@ -191,9 +165,7 @@
             "itemPenetration": "",
             "itemPieceCount": "",
             "itemPieceType": "",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemWeight": 0.59
         },
         {
             "itemName": "實驗型創傷手雷",
@@ -205,10 +177,7 @@
             "itemArmorDamage": "較低",
             "itemPenetration": "較低",
             "itemPieceCount": "少量",
-            "itemPieceType": "小鋼片",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemPieceType": "小鋼片"
         },
         {
             "itemName": "實驗型震撼手雷",
@@ -220,10 +189,7 @@
             "itemArmorDamage": "",
             "itemPenetration": "",
             "itemPieceCount": "",
-            "itemPieceType": "",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemPieceType": ""
         },
         {
             "itemName": "實驗型閃光手雷",
@@ -235,10 +201,7 @@
             "itemArmorDamage": "",
             "itemPenetration": "",
             "itemPieceCount": "",
-            "itemPieceType": "",
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemPieceType": ""
         },
         {
             "itemName": "RDG-2煙霧彈",
@@ -250,10 +213,7 @@
             "itemArmorDamage": "",
             "itemPenetration": "",
             "itemPieceCount": "",
-            "itemPieceType": "",
-            "itemGetWay": "",
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemPieceType": ""
         }
     ],
     "info": [
@@ -268,9 +228,7 @@
             "itemPenetration": "穿透效率",
             "itemPieceCount": "破片數量",
             "itemPieceType": "破片類型",
-            "itemGetWay": "獲取方式",
-            "npcID": "聯絡人/boss id",
-            "itemGetCondition": "獲取條件"
+            "itemWeight": "重量（公斤）"
         }
     ]
 }

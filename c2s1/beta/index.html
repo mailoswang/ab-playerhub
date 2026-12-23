@@ -1283,7 +1283,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
       <a class="brk" href="#home">首頁</a>
       <a class="brk" href="#c2s1">C2S1 體驗服</a>
       <a class="brk" href="#c2s0">C2S0 新賽季</a>
-      <!-- 資料庫先隱藏 <a class="brk" href="#db">資料庫</a> -->
+      <a class="brk" href="#db">資料庫</a>
       <a class="brk" href="#tools">工具</a>
       <!-- 暗區指揮官先隱藏 <a class="brk" href="#commander">暗區指揮官</a> -->
       <a class="brk" href="#join">加入我們</a>
@@ -1309,7 +1309,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   <a href="#home">首頁 <span>›</span></a>
   <a href="#c2s1">C2S1 體驗服專區 <span>›</span></a>
   <a href="#c2s0">C2S0 新賽季 <span>›</span></a>
-  <!-- 資料庫先隱藏 <a href="#db">資料庫 <span>›</span></a> -->
+  <a href="#db">資料庫 <span>›</span></a>
   <a href="#tools">工具 <span>›</span></a>
   <!-- 暗區指揮官先隱藏 <a href="#commander">暗區指揮官 <span>›</span></a> -->
   <a href="#join">加入我們 <span>›</span></a>
@@ -1461,7 +1461,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
     <div class="wrap">
       <span class="chip">DATABASE</span>
       <h1>暗區資料庫</h1>
-      <p>槍枝、子彈、裝備、藥品、鑰匙、地圖與聯絡人資料。資料更新至 2026 年 12 月。</p>
+      <p>槍枝、子彈、健康系統、戰術道具、能力、鑰匙、藥品與食物資料。資料更新至 2026 年 12 月。</p>
     </div>
   </div>
   <div class="wrap db" id="dbRoot"></div>
@@ -1678,7 +1678,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
         <a class="logo" href="#home"><svg aria-hidden="true"><use href="#logo"/></svg><span><b><svg class="wm" viewBox="0 0 1999 512" aria-hidden="true"><use href="#wordmark"/></svg><span class="wm-t">暗區指南針</span></b></span></a>
         <p style="color:var(--txt3);font-size:15px;margin:14px 0 0;max-width:24em">暗區指南針是由暗區官方社群夥伴經營與維護的暗區突圍社群入口網站，一站直達暗區各個地方，收錄攻略、新賽季與體驗服情報、新賽季特設網頁、工具與社群內容。</p>
       </div>
-      <div><h2>SITE</h2><ul><li><a href="#home">首頁</a></li><li><a href="#c2s1">C2S1 體驗服專區</a></li><li><a href="#c2s0">C2S0 新賽季</a></li><!-- 資料庫先隱藏 <li><a href="#db">暗區資料庫</a></li> --><li><a href="#tools">工具</a></li><!-- 暗區指揮官先隱藏 <li><a href="#commander">暗區指揮官</a></li> --><li><a href="#join">加入我們</a></li><li><a href="#contact">聯絡我們</a></li></ul></div>
+      <div><h2>SITE</h2><ul><li><a href="#home">首頁</a></li><li><a href="#c2s1">C2S1 體驗服專區</a></li><li><a href="#c2s0">C2S0 新賽季</a></li><li><a href="#db">暗區資料庫</a></li><li><a href="#tools">工具</a></li><!-- 暗區指揮官先隱藏 <li><a href="#commander">暗區指揮官</a></li> --><li><a href="#join">加入我們</a></li><li><a href="#contact">聯絡我們</a></li></ul></div>
       <div><h2>CONTENT</h2><ul id="footCats"></ul></div>
       <div><h2>COMMUNITY</h2><ul id="footChans"></ul></div>
     </div>
@@ -1691,7 +1691,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
 
 <script src="data.js"></script>
 <script src="md.js?v=3"></script>
-<!-- 資料庫先隱藏 <script src="db.js"></script> -->
+<script src="db.js"></script>
 <script>
 {
   // ===== 網址 =====
@@ -1720,7 +1720,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   if (new URLSearchParams(location.search).has('preview')) {
     try { const d = JSON.parse(localStorage.getItem('compass-preview')); if (d) D = d; } catch {}
   }
-  const QUICK = (D.quick || []).filter(q=>!/^#db(\/|$)/.test(q.url||'')) /* 資料庫先隱藏 */, TOOLS = D.tools || [], CHANNELS = D.channels || [];
+  const QUICK = D.quick || [], TOOLS = D.tools || [], CHANNELS = D.channels || [];
   const CATS = (D.categories || []).map(c=>c.name);
   const POSTS = Object.fromEntries((D.categories || []).map(c=>[c.name, c.posts || []]));
   const SEASON = D.season || {};
@@ -1834,7 +1834,7 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   }
   pageBg('c2s0', SEASON.heroImg, SEASON.heroImgPos);
   pageBg('tools', (D.toolsPage||{}).heroImg, (D.toolsPage||{}).heroImgPos);
-  // 資料庫先隱藏 pageBg('db', 'images/db-hero.webp');
+  pageBg('db', 'images/db-hero.webp');
 
   // C2S1 體驗服專區
   const C2S1 = D.c2s1 || {};
@@ -2540,9 +2540,9 @@ nav.top a.brk::before,nav.top a.brk::after{display:none}
   });
 
   // 路由
-  // 資料庫先隱藏：要恢復就在 PAGES 加回 'db'，並還原標示「資料庫先隱藏」的各處和網站描述
+  // 資料庫只公開部分分類：要增減就改 db.js 的 HIDE_CATS
   // 暗區指揮官先隱藏：要恢復就在 PAGES 加回 'commander'，並還原導覽列、手機選單、頁尾的連結和網站描述
-  const PAGES=['home','c2s1','c2s0','tools','join','contact'];
+  const PAGES=['home','c2s1','c2s0','db','tools','join','contact'];
   const C1SEC={update:'c2s1Upd',notices:'c2s1NtBand',mode:'c2s1ModeBand',feedback:'c2s1FbBand',support:'c2s1HelpBand',timeline:'c2s1TlBand',briefing:'c2s1BriefBand'};
   let routed=false, lastRouteP='';
   function route(top=true){

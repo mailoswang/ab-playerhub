@@ -9,8 +9,7 @@
             "itemDurability": 1,
             "itemActTime": 6.5,
             "itemEnergy": 30,
-            "itemWater": 5,
-            "itemGetWay": 2
+            "itemWater": 5
         },
         {
             "itemID": 404020003,
@@ -21,8 +20,7 @@
             "itemDurability": 1,
             "itemActTime": 5.2,
             "itemEnergy": 10,
-            "itemWater": 0,
-            "itemGetWay": 2
+            "itemWater": 0
         },
         {
             "itemID": 404020002,
@@ -33,8 +31,7 @@
             "itemDurability": 1,
             "itemActTime": 9.4,
             "itemEnergy": 25,
-            "itemWater": 0,
-            "itemGetWay": 2
+            "itemWater": 0
         },
         {
             "itemID": 404020005,
@@ -45,8 +42,7 @@
             "itemDurability": 1,
             "itemActTime": 6.3,
             "itemEnergy": 45,
-            "itemWater": -5,
-            "itemGetWay": 2
+            "itemWater": -5
         },
         {
             "itemID": 404020006,
@@ -57,8 +53,7 @@
             "itemDurability": 1,
             "itemActTime": 8.5,
             "itemEnergy": 65,
-            "itemWater": -20,
-            "itemGetWay": 2
+            "itemWater": -20
         },
         {
             "itemID": 404020007,
@@ -69,10 +64,7 @@
             "itemDurability": 1,
             "itemActTime": 5.2,
             "itemEnergy": 70,
-            "itemWater": 0,
-            "itemGetWay": 1,
-            "npcID": 2,
-            "itemGetCondition": "280柯恩幣"
+            "itemWater": 0
         },
         {
             "itemID": 404020009,
@@ -84,7 +76,6 @@
             "itemActTime": 5.3,
             "itemEnergy": 71,
             "itemWater": -15,
-            "itemGetWay": 2,
             "itemRefection": "低"
         },
         {
@@ -96,8 +87,7 @@
             "itemDurability": 1,
             "itemActTime": 6.63,
             "itemEnergy": 15,
-            "itemWater": -5,
-            "itemGetWay": 2
+            "itemWater": -5
         },
         {
             "itemID": 404020012,
@@ -108,8 +98,7 @@
             "itemDurability": 1,
             "itemActTime": 6.63,
             "itemEnergy": 12,
-            "itemWater": -2,
-            "itemGetWay": 2
+            "itemWater": -2
         },
         {
             "itemID": 404020017,
@@ -121,7 +110,6 @@
             "itemActTime": 5.3,
             "itemEnergy": 30,
             "itemWater": -5,
-            "itemGetWay": 2,
             "itemRefection": "中"
         },
         {
@@ -133,8 +121,7 @@
             "itemDurability": 1,
             "itemActTime": 9.67,
             "itemEnergy": 75,
-            "itemWater": -55,
-            "itemGetWay": 2
+            "itemWater": -55
         },
         {
             "itemID": 404020010,
@@ -145,8 +132,7 @@
             "itemDurability": 1,
             "itemActTime": 10.16,
             "itemEnergy": 70,
-            "itemWater": -40,
-            "itemGetWay": 2
+            "itemWater": -40
         },
         {
             "itemID": 404020013,
@@ -157,8 +143,7 @@
             "itemDurability": 1,
             "itemActTime": 6.3,
             "itemEnergy": 15,
-            "itemWater": 20,
-            "itemGetWay": 2
+            "itemWater": 20
         },
         {
             "itemID": 404020014,
@@ -169,8 +154,7 @@
             "itemDurability": 1,
             "itemActTime": 4.83,
             "itemEnergy": 20,
-            "itemWater": 10,
-            "itemGetWay": 2
+            "itemWater": 10
         },
         {
             "itemID": 404020015,
@@ -181,8 +165,7 @@
             "itemDurability": 1,
             "itemActTime": 8.7,
             "itemEnergy": 50,
-            "itemWater": -8,
-            "itemGetWay": 2
+            "itemWater": -8
         },
         {
             "itemID": 404020016,
@@ -193,8 +176,7 @@
             "itemDurability": 1,
             "itemActTime": 13.36,
             "itemEnergy": 100,
-            "itemWater": -100,
-            "itemGetWay": 2
+            "itemWater": -100
         },
         {
             "itemID": 404020018,
@@ -205,8 +187,7 @@
             "itemDurability": 1,
             "itemActTime": 8.9,
             "itemEnergy": 70,
-            "itemWater": -30,
-            "itemGetWay": 2
+            "itemWater": -30
         },
         {
             "itemID": 404020019,
@@ -217,8 +198,7 @@
             "itemDurability": 1,
             "itemActTime": 8.33,
             "itemEnergy": 60,
-            "itemWater": -15,
-            "itemGetWay": 2
+            "itemWater": -15
         },
         {
             "itemID": 404020001,
@@ -229,8 +209,7 @@
             "itemDurability": 1,
             "itemActTime": 8.23,
             "itemEnergy": 40,
-            "itemWater": -8,
-            "itemGetWay": 2
+            "itemWater": -8
         },
         {
             "itemID": 404020076,
@@ -241,8 +220,7 @@
             "itemDurability": 1,
             "itemActTime": 9,
             "itemEnergy": 100,
-            "itemWater": 0,
-            "itemGetWay": 2
+            "itemWater": 0
         }
     ],
     "info": [
@@ -256,10 +234,7 @@
             "itemActTime": "啟用時間",
             "itemEnergy": "能量變化",
             "itemWater": "水量變化",
-            "itemRefection": "體力恢復",
-            "itemGetWay": "獲取方式",
-            "npcID": "npcid",
-            "itemGetCondition": "獲取條件"
+            "itemRefection": "體力恢復"
         }
     ]
 }

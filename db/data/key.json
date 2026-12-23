@@ -8,10 +8,7 @@
             "itemSizeY": "1",
             "itemDurability": "15",
             "itemWeight": "0.01",
-            "itemIconID": "405010008",
-            "itemGetWay": "1|2",
-            "npcID": "3",
-            "itemGetCondition": "限時物品"
+            "itemIconID": "405010008"
         },
         {
             "itemID": "405010003",
@@ -21,10 +18,7 @@
             "itemSizeY": "1",
             "itemDurability": "25",
             "itemWeight": "0.01",
-            "itemIconID": "405010025",
-            "itemGetWay": "2",
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemIconID": "405010025"
         },
         {
             "itemID": "405010004",
@@ -34,10 +28,7 @@
             "itemSizeY": "1",
             "itemDurability": "15",
             "itemWeight": "0.01",
-            "itemIconID": "405020016",
-            "itemGetWay": "1|2",
-            "npcID": "3",
-            "itemGetCondition": "限時物品"
+            "itemIconID": "405020016"
         },
         {
             "itemID": "405010006",
@@ -47,10 +38,7 @@
             "itemSizeY": "1",
             "itemDurability": "10",
             "itemWeight": "0.01",
-            "itemIconID": "405020016",
-            "itemGetWay": "1|2",
-            "npcID": "3",
-            "itemGetCondition": "限時物品"
+            "itemIconID": "405020016"
         },
         {
             "itemID": "405010013",
@@ -60,10 +48,7 @@
             "itemSizeY": "1",
             "itemDurability": "15",
             "itemWeight": "0.01",
-            "itemIconID": "405020002",
-            "itemGetWay": "1|2",
-            "npcID": "3",
-            "itemGetCondition": "限時物品"
+            "itemIconID": "405020002"
         }
     ],
     "map2020101": [
@@ -75,10 +60,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405020025,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405020025
         },
         {
             "itemID": 405030006,
@@ -88,10 +70,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010023,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010023
         },
         {
             "itemID": 405030001,
@@ -101,10 +80,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405020024,
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemIconID": 405020024
         },
         {
             "itemID": 405030005,
@@ -114,10 +90,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405010023,
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemIconID": 405010023
         },
         {
             "itemID": 405030009,
@@ -127,10 +100,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405010030,
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemIconID": 405010030
         },
         {
             "itemID": 405030011,
@@ -140,10 +110,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010030,
-            "itemGetWay": 2,
-            "npcID": "",
-            "itemGetCondition": ""
+            "itemIconID": 405010030
         }
     ],
     "map2030101": [
@@ -155,8 +122,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405010004,
-            "itemGetWay": "1|2"
+            "itemIconID": 405010004
         },
         {
             "itemID": 405020004,
@@ -166,8 +132,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010004,
-            "itemGetWay": "1|2"
+            "itemIconID": 405010004
         },
         {
             "itemID": 405020007,
@@ -177,8 +142,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010001,
-            "itemGetWay": "1|2"
+            "itemIconID": 405010001
         },
         {
             "itemID": 405020009,
@@ -188,8 +152,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405030004,
-            "itemGetWay": "1|2"
+            "itemIconID": 405030004
         },
         {
             "itemID": 405020012,
@@ -199,8 +162,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405010003,
-            "itemGetWay": "1|2"
+            "itemIconID": 405010003
         },
         {
             "itemID": 405020013,
@@ -210,8 +172,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405010028,
-            "itemGetWay": "1|2"
+            "itemIconID": 405010028
         },
         {
             "itemID": 405020016,
@@ -221,8 +182,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405010030,
-            "itemGetWay": "1|2"
+            "itemIconID": 405010030
         },
         {
             "itemID": 405020018,
@@ -232,8 +192,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405030025,
-            "itemGetWay": "1|2"
+            "itemIconID": 405030025
         }
     ],
     "map2040101": [
@@ -245,8 +204,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405010091,
-            "itemGetWay": 2
+            "itemIconID": 405010091
         },
         {
             "itemID": 405040003,
@@ -256,8 +214,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405050103,
-            "itemGetWay": "1|2"
+            "itemIconID": 405050103
         },
         {
             "itemID": 405040004,
@@ -267,8 +224,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405020024,
-            "itemGetWay": "1|2"
+            "itemIconID": 405020024
         },
         {
             "itemID": 405040005,
@@ -278,8 +234,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405050102,
-            "itemGetWay": "1|2"
+            "itemIconID": 405050102
         },
         {
             "itemID": 405040006,
@@ -289,8 +244,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405050102,
-            "itemGetWay": "1|2"
+            "itemIconID": 405050102
         },
         {
             "itemID": 405040007,
@@ -300,8 +254,7 @@
             "itemSizeY": "1",
             "itemDurability": 1,
             "itemWeight": 0.01,
-            "itemIconID": 405020024,
-            "itemGetWay": "1|2"
+            "itemIconID": 405020024
         }
     ],
     "map2050101": [
@@ -313,10 +266,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010005,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010005
         },
         {
             "itemID": 405050002,
@@ -326,10 +276,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405010006,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010006
         },
         {
             "itemID": 405050004,
@@ -339,10 +286,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405010006,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010006
         },
         {
             "itemID": 405050008,
@@ -352,10 +296,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010005,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010005
         },
         {
             "itemID": 405050010,
@@ -365,10 +306,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010005,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010005
         },
         {
             "itemID": 405050011,
@@ -378,10 +316,7 @@
             "itemSizeY": "1",
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010006,
-            "itemGetWay": "1|2",
-            "npcID": "3",
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010006
         },
         {
             "itemID": 405050012,
@@ -391,10 +326,7 @@
             "itemSizeY": "1",
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405050105,
-            "itemGetWay": "1|2",
-            "npcID": "3",
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405050105
         }
     ],
     "map2060101": [
@@ -406,10 +338,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010012,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010012
         },
         {
             "itemID": 405060002,
@@ -419,10 +348,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010010,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010010
         },
         {
             "itemID": 405060003,
@@ -432,10 +358,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405010011,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010011
         },
         {
             "itemID": 405060004,
@@ -445,10 +368,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010030,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010030
         },
         {
             "itemID": 405060005,
@@ -458,10 +378,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405020025,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405020025
         },
         {
             "itemID": 405060007,
@@ -471,10 +388,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405010013,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010013
         },
         {
             "itemID": 405060008,
@@ -484,10 +398,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010013,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010013
         },
         {
             "itemID": 405060009,
@@ -497,10 +408,7 @@
             "itemSizeY": 1,
             "itemDurability": 5,
             "itemWeight": 0.01,
-            "itemIconID": 405010013,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010013
         },
         {
             "itemID": 405060010,
@@ -510,10 +418,7 @@
             "itemSizeY": 1,
             "itemDurability": 5,
             "itemWeight": 0.01,
-            "itemIconID": 405010013,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010013
         },
         {
             "itemID": 405060011,
@@ -523,10 +428,7 @@
             "itemSizeY": 1,
             "itemDurability": 20,
             "itemWeight": 0.01,
-            "itemIconID": 405010025,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405010025
         }
     ],
     "map2080101": [
@@ -538,8 +440,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405020027,
-            "itemGetWay": 2
+            "itemIconID": 405020027
         },
         {
             "itemID": 405080002,
@@ -549,8 +450,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405020027,
-            "itemGetWay": 2
+            "itemIconID": 405020027
         },
         {
             "itemID": 405080003,
@@ -560,8 +460,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010025,
-            "itemGetWay": 2
+            "itemIconID": 405010025
         },
         {
             "itemID": 405080004,
@@ -571,8 +470,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010025,
-            "itemGetWay": 2
+            "itemIconID": 405010025
         },
         {
             "itemID": 405080005,
@@ -582,8 +480,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010025,
-            "itemGetWay": 2
+            "itemIconID": 405010025
         },
         {
             "itemID": 405080006,
@@ -593,8 +490,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010025,
-            "itemGetWay": 2
+            "itemIconID": 405010025
         },
         {
             "itemID": 405080007,
@@ -604,8 +500,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405020027,
-            "itemGetWay": 2
+            "itemIconID": 405020027
         },
         {
             "itemID": 405080008,
@@ -615,8 +510,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405020027,
-            "itemGetWay": 2
+            "itemIconID": 405020027
         },
         {
             "itemID": 405080009,
@@ -626,8 +520,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010008,
-            "itemGetWay": 2
+            "itemIconID": 405010008
         },
         {
             "itemID": 405080010,
@@ -637,8 +530,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405010008,
-            "itemGetWay": 2
+            "itemIconID": 405010008
         }
     ],
     "map2090101": [
@@ -650,10 +542,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405100001,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405100001
         },
         {
             "itemID": 405100002,
@@ -663,10 +552,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405100002,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405100002
         },
         {
             "itemID": 405100003,
@@ -676,10 +562,7 @@
             "itemSizeY": 1,
             "itemDurability": 10,
             "itemWeight": 0.01,
-            "itemIconID": 405100003,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405100003
         },
         {
             "itemID": 405100004,
@@ -689,10 +572,7 @@
             "itemSizeY": 1,
             "itemDurability": 4,
             "itemWeight": 0.01,
-            "itemIconID": 405100004,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405100004
         },
         {
             "itemID": 405100005,
@@ -702,10 +582,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405100005,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405100005
         },
         {
             "itemID": 405100006,
@@ -715,10 +592,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405100006,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405100006
         },
         {
             "itemID": 405100007,
@@ -728,10 +602,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405100007,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405100007
         },
         {
             "itemID": 405100008,
@@ -741,10 +612,7 @@
             "itemSizeY": 1,
             "itemDurability": 4,
             "itemWeight": 0.01,
-            "itemIconID": 405100008,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405100008
         },
         {
             "itemID": 405100009,
@@ -754,10 +622,7 @@
             "itemSizeY": 1,
             "itemDurability": 15,
             "itemWeight": 0.01,
-            "itemIconID": 405100009,
-            "itemGetWay": "1|2",
-            "npcID": 3,
-            "itemGetCondition": "限時物品"
+            "itemIconID": 405100009
         }
     ],
     "info": [
@@ -769,10 +634,7 @@
             "itemSizeY": "所佔格子Y",
             "itemDurability": "耐久度",
             "itemWeight": "物品重量",
-            "itemIconID": "物品iconID",
-            "itemGetWay": "獲取方式",
-            "npcID": "聯絡人id",
-            "itemGetCondition": "獲取條件"
+            "itemIconID": "物品iconID"
         }
     ],
     "classify": [

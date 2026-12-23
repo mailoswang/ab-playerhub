@@ -50,7 +50,7 @@
         },
         {
             "itemID": 401010008,
-            "itemName": "提神口服液",
+            "itemName": "提神藥水",
             "itemExchangeMaterials": "408070004|408060001",
             "itemExchangeNumber": "1|1",
             "itemJson": "drug",
@@ -66,7 +66,7 @@
         },
         {
             "itemID": 401010001,
-            "itemName": "速效止痛藥",
+            "itemName": "快速止痛藥",
             "itemExchangeMaterials": "408060008|408120004",
             "itemExchangeNumber": "1|1",
             "itemJson": "drug",
@@ -82,7 +82,7 @@
         },
         {
             "itemID": 401030101,
-            "itemName": "快捷繃帶",
+            "itemName": "快速繃帶",
             "itemExchangeMaterials": 403010001,
             "itemExchangeNumber": 80,
             "itemJson": "drug"

@@ -31,7 +31,7 @@
         },
         {
             "itemID": 801020901,
-            "itemName": "T79標準",
+            "itemName": "79式標準",
             "itemExchangeMaterials": 403010001,
             "itemExchangeNumber": 2135,
             "itemJson": "gun",
@@ -47,7 +47,7 @@
         },
         {
             "itemID": 801021401,
-            "itemName": "T85標準",
+            "itemName": "QCQ85標準",
             "itemExchangeMaterials": "408060033|408120004",
             "itemExchangeNumber": "2|2",
             "itemJson": "gun",
@@ -94,7 +94,7 @@
         },
         {
             "itemID": 802010501,
-            "itemName": "T54標準",
+            "itemName": "54式標準",
             "itemExchangeMaterials": 403010001,
             "itemExchangeNumber": 431,
             "itemJson": "gun"
@@ -115,7 +115,7 @@
         },
         {
             "itemID": 801012901,
-            "itemName": "QBZ191",
+            "itemName": "LR-AR1",
             "itemExchangeMaterials": "408020019|408020017",
             "itemExchangeNumber": "2|2",
             "itemJson": "gun",
@@ -123,7 +123,7 @@
         },
         {
             "itemID": 801013001,
-            "itemName": "QBZ192",
+            "itemName": "LR-AR2",
             "itemExchangeMaterials": "408010012|408030009",
             "itemExchangeNumber": "4|4",
             "itemJson": "gun",

@@ -37,14 +37,14 @@
   const W=['重量（公斤）',x=>x.itemWeight], S=['所佔格子',sz], DUR=['耐久度',x=>x.itemTypesOfFire];
   const armorCols=[['防彈級別',x=>x.itemLevel],['材質',mat],['防護部位',x=>x.itemProtect],DUR,W,S];
   const eqDetail=[['結構強度',x=>x.itemStructureStrength],['人機工效',x=>x.itemEngonomics],['移動速度',x=>pct(x.itemMoveSpeed)],['聽力影響',x=>x.itemSoundBlock],['降噪度',x=>x.itemNoiseReduce],['拾音度',x=>x.itemSoundPick],['總容量',x=>x.itemCapacity],['不可同時裝備',x=>has(x.itemMutex)?String(x.itemMutex).replace(/\|/g,'、'):'']];
-  const drugDetail=[['效果',x=>x.itemResult],['每次生效時間（秒）',x=>x.itemEffectTime],['總生效時間（秒）',x=>x.itemEffectTimeTotal],['能量',x=>x.itemEnergy],['水分',x=>x.itemWater],['解除／恢復',x=>x.itemRefection]];
+  const drugDetail=[['效果',x=>x.itemResult],['每次生效時間（秒）',x=>x.itemEffectTime],['總生效時間（秒）',x=>x.itemEffectTimeTotal],['能量',x=>x.itemEnergy],['水分',x=>x.itemWater],['解除／恢復',x=>x.itemRefection],['治療速度（每秒）',x=>x.itemHealSpeed],['健康值恢復',x=>x.itemHealthRestore],['扣除健康值上限',x=>x.itemMaxHealthCost],['治療狀態（消耗容量）',x=>x.itemCure]];
   const drugCols=[['耐久度',x=>x.itemDurability],['使用時間（秒）',x=>x.itemActTime],W,['水分',x=>x.itemWater],S];
 
   function gunExtra(g){
     const bar=(l,v)=>has(v)?`<div class="db-bar"><span>${l}</span><i><b style="width:${Math.max(0,Math.min(100,+v||0))}%"></b></i><em>${esc(v)}</em></div>`:'';
-    const bs=D.bullet.bullet.filter(b=>String(b.itemID).startsWith(String(g.itemBullets)));
+    const bs=!has(g.itemBullets)?[]:D.bullet.bullet.filter(b=>String(b.itemID).startsWith(String(g.itemBullets)));
     return `<div class="db-gunpic"><img class="out" src="${IMG}guns/outer/${esc(g.itemID)}.webp" alt="" aria-hidden="true" loading="lazy"><img class="main" src="${IMG}guns/picture/${esc(g.itemID)}.webp" alt="${esc(g.itemName)}" loading="lazy"></div><div class="db-bars">${bar('垂直後座控制',g.itemVerticalRecoil)}${bar('水平後座控制',g.itemHorizontalRecoil)}${bar('腰射穩定性',g.itemAccuracy)}${bar('人機工效',g.itemEngonomics)}${bar('精準度',g.itemAdsMoa)}</div>`
-      +wayHTML(g)+(bs.length?`<h4>可用子彈</h4>${bulletTable(bs)}`:'');
+      +(bs.length?`<h4>可用子彈</h4>${bulletTable(bs)}`:'');
   }
   // 裝備詳情：遊戲內圖示、背包與彈掛的內部格子圖
   const rewardPic=id=>D.ingame[id]?'ingame/equip/'+D.ingame[id]+'/'+id:itemPic(id);
@@ -72,7 +72,7 @@
     const gunSort=[[80101],[80102],[80103],[80104],[80105],[80106],[80111],[80108],[80201],[80107]].map(([id])=>[id,(D.gun.sort.find(s=>String(s.id)===String(id))||{}).name]);
     const guns=gunSort.map(([id,n])=>T(id,n,D.gun.gun.filter(g=>String(g.itemSortId)===String(id)),
       [['射速（RPM）',x=>x.itemFireRate],['供彈方式',x=>String(x.itemMagazinesCapacity).replace(/\//g,'/\u200b')],['尺寸',sz],['重量（公斤）',x=>x.itemWeight],['槍口速度',x=>x.itemMuzzleVelocity]],
-      [['開火模式',x=>String(x.itemTypesOfFire||'').replace(/[;；|]/g,'、')],['有效射程',x=>x.itemEffectiveDistance]],
+      [['開火模式',x=>String(x.itemTypesOfFire||'').replace(/[;；|]/g,'、')],['有效射程',x=>x.itemEffectiveDistance],['擊發威力',x=>x.itemFirePower],['射擊體力損耗',x=>x.itemStaminaCost],['受擊懲罰控制',x=>x.itemHitControl],['開鏡移動速度',x=>x.itemAdsMoveSpeed],['靜步速度',x=>x.itemQuietSpeed],['移動腰射控制',x=>x.itemMovingHipControl],['更換彈匣速度',x=>x.itemReloadSpeed],['檢查彈匣速度',x=>x.itemCheckMagSpeed],['槍聲抑制',x=>x.itemSoundSuppression],['水平後座力穩定度',x=>x.itemHorizontalStability],['垂直後座力穩定度',x=>x.itemVerticalStability],['無視護甲倒地保護',x=>x.itemIgnoreArmorKnockdown]],
       {sub:x=>(x.itemCaliber||'')+(x.itemCaliberDesc||''),extra:gunExtra,cls:'gun'}));
     const cal={}; D.bullet.bullet.forEach(b=>{ const k=String(b.itemID).slice(0,7); (cal[k]=cal[k]||[]).push(b); });
     const calName=k=>{ const g=D.gun.gun.find(g=>String(g.itemBullets)===k); return g?(g.itemCaliber||'')+(g.itemCaliberDesc||''):cal[k][0].itemName; };
@@ -84,7 +84,7 @@
       T('antigasmask','防毒面具',D.antigasmask.antigasmask,[['防毒效果',x=>x.itemDefensePoison],['防閃光效果',x=>x.itemDefenseFlash],DUR,W,S],[]),
       T('bag','背包',D.bag.bag,[W,S,['總容量',x=>x.itemCapacity]],[]),
       T('earphone','耳機',D.earphone.earphone,[['拾音度',x=>x.itemSoundPick],['降噪度',x=>x.itemNoiseReduce],W,S],[]),armorTab('legarmor','腿部護甲')];
-    const bomb=[T('all','投擲武器',D.bomb.bomb,[['有效範圍',x=>x.itemEffectRange],['生效延時（秒）',x=>x.itemDelayEffect],['效果時間',x=>x.itemEffectTime]],[['護甲傷害',x=>x.itemArmorDamage],['穿透效率',x=>x.itemPenetration],['破片數量',x=>x.itemPieceCount],['破片類型',x=>x.itemPieceType]])];
+    const bomb=[T('all','投擲武器',D.bomb.bomb,[['有效範圍',x=>x.itemEffectRange],['生效延時（秒）',x=>x.itemDelayEffect],['效果時間',x=>x.itemEffectTime]],[W,['護甲傷害',x=>x.itemArmorDamage],['穿透效率',x=>x.itemPenetration],['破片數量',x=>x.itemPieceCount],['破片類型',x=>x.itemPieceType]])];
     const partSize=x=>(x.SizeX||x.itemSizeX)+'×'+(x.SizeY||x.itemSizeY), PW=['重量（公斤）',x=>x.Weight!=null?x.Weight:x.itemWeight], PS=['所佔格子',partSize];
     const plus=v=>has(v)?(Number(v)>0?'+':'')+v:'', ext=x=>{ if(!has(x.itemExtSize)) return ''; const a=String(x.itemExtSize).split(';').map(Number), n=['上方','下方','前方','後方']; return a.some(Boolean)?a.map((v,i)=>v?n[i]+' +'+v:'').filter(Boolean).join('、'):'無'; };
     const pctp=v=>has(v)?(Number(v)>0?'+':'')+Math.round(Number(v)*100)+'%':'';
@@ -97,7 +97,7 @@
     const perk=[pT('all','全部',perks),...D.perk.type.map(t=>pT(t.ID,t.Name,perks.filter(p=>p.perkType===t.ID)))];
     // 原資料站沒有公開的內容先隱藏，要恢復就從這裡拿掉
     const HIDE_MAPS=['礦區','軍港'];          // 地圖介紹、封鎖區、鑰匙
-    const HIDE_CATS=['part','misc'];          // 槍械配件、雜物
+    const HIDE_CATS=['part','misc','equip','map','zone','npc'];   // 槍械配件、雜物、裝備、地圖介紹、封鎖區、聯絡人介紹
     const HIDE_NPC=[7,101];                   // 塔莉婭、羅德里格斯
     const HIDE_BOSS=['前線要塞','電視台','電視台-封鎖區'];    // 首領介紹（用地圖的完整名稱）
     const key=['map2010101','map2020101','map2030101','map2040101','map2050101','map2090101','map2060101','map2080101'].map(m=>T(m,D.key.classify.find(c=>c.classifyNameEN===m).classifyName.replace('北山','北部山區'),D.key[m],[['重量（公斤）',x=>x.itemWeight],['耐久度',x=>x.itemDurability],S],[],{img:x=>'keys/'+x.itemIconID})).filter(t=>!HIDE_MAPS.includes(t.name));
