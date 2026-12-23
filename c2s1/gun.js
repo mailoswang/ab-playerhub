@@ -2,6 +2,7 @@
 const ID=(document.documentElement.dataset.gun||new URLSearchParams(location.search).get('id')||'').toLowerCase(), KEY=GUNS[ID]?ID:'aa12', G=GUNS[KEY];
 const ic=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const big=(en,zh,c='dark')=>`<div class="sp-big ${c}"><b>${en}</b><span><em>${zh}</em><small>GUNGNIR · C2S1</small></span></div>`;
+const SHOW_AMMO=false;   // 子彈數據先隱藏；改成 true 就會恢復
 const COL=['子彈穿透','基礎傷害','護甲傷害','彈藥初速','精準度','垂直後座控制','水平後座控制','導致創口機率'];
 document.title=`${G.name} ${G.kind}｜C2S1 岡格尼爾`;
 document.body.insertAdjacentHTML('beforeend',`<main data-page="c2s1" class="on">
@@ -14,7 +15,7 @@ document.body.insertAdjacentHTML('beforeend',`<main data-page="c2s1" class="on">
     <div class="g-info"><div class="g-out"><img src="/c2s1/assets/guns/${KEY}-outline.webp" alt="${G.name} 剪影"></div><p>${G.desc}</p></div></div>
   <dl class="g-spec">${G.spec.map(([n,v])=>`<div><dt>${n}</dt><dd>${v}</dd></div>`).join('')}</dl>
 </div></div>
-<div class="band sp-mode"><div class="wrap">${big('AMMO','子彈數據')}
-  <table class="g-ammo"><thead><tr><th scope="col">子彈名稱</th>${COL.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${G.ammo.map(a=>`<tr><th scope="row"><img src="/db/img/bullet/${a.id}.webp" alt="" loading="lazy">${a.n}</th>${a.v.map((v,i)=>`<td data-l="${COL[i]}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></main>`);
+${SHOW_AMMO?`<div class="band sp-mode"><div class="wrap">${big('AMMO','子彈數據')}
+  <table class="g-ammo"><thead><tr><th scope="col">子彈名稱</th>${COL.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${G.ammo.map(a=>`<tr><th scope="row"><img src="/db/img/bullet/${a.id}.webp" alt="" loading="lazy">${a.n}</th>${a.v.map((v,i)=>`<td data-l="${COL[i]}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`:''}</main>`);
 const io=new IntersectionObserver(l=>l.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('c1in'); io.unobserve(e.target); } }),{threshold:.1}); $$('.sp-big,.g-stat').forEach(e=>io.observe(e));
 Embers.start();
