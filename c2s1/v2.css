@@ -417,3 +417,6 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
 @media(max-width:380px){.v-pan .v-cond{gap:6px}.v-cond>span{padding:7px 9px 8px}.v-cond i{font-size:13px}.v-cond b{font-size:14px;white-space:nowrap}}
 /* 有條件的手機卡片展開是 520；收起時除了發射區，取景都照 420 的位置 */
 @media(max-width:860px){.v-pan button:not(.on):has(.v-cond):not(:has(img[src*="liftoff"])){--ih:420px}}
+/* 死鬥：近身戰。桌機展開時兩個人都入鏡，收起時取右邊的人；七張卡片，展開的那張維持一半寬 */
+@media(min-width:861px){.v-pan button.on{flex:6}.v-pan .v-bg img[src*="deathmatch"]{object-position:72% 0}.v-pan button:not(.on) .v-bg img[src*="deathmatch"]{object-position:83% 0}}
+@media(max-width:860px){.v-pan .v-bg img[src*="deathmatch"]{object-position:88% 0}.v-pan .v-bg:has(img[src*="deathmatch"]) img{--y:112px;--x:88%}}

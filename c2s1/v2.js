@@ -14,7 +14,7 @@ if(PAGE){ S.forEach(s=>{ if(s.w) s.p=''; }); }
 if(V==='f') D.more=[...[NOTES.move,...NOTES.more].map(m=>[m.t,m.md,m.sub]),
   ['新賽季福利',[['20261215-230543-ZH-TW-01','鐵塔聯合銀行：每週可用 600,000 柯恩幣兌換 180 張裝扮券'],['20261215-230547-02-ZH-TW','賽季手冊回歸：進階手冊與豪華手冊獎勵'],['20261215-230552-03-ZH-TW','全新柯恩幣優惠：不限購、每週與每月禮包']].map(([f,a])=>`[![${a}](/images/${f}.webp)](/images/${f}.webp)`).join('\n\n'),'']];
 const DOC=V==='f'?NOTES.modeDoc:{};
-if(V==='f') D.modes.push(['排位賽','排位模式','','']);
+if(V==='f') D.modes.push(['死鬥：近身戰','全新模式','',''],['排位賽','排位模式','','']);
 const MODE_LOGO={'Arena Breakout｜求生':'/c2s1/assets/mode-survival-logo.webp'};
 const MEDALS=Array.from({length:8},(_,i)=>`<img src="/c2s1/assets/medal-${i+1}.webp" alt="" width="264" height="352" loading="lazy">`).join('');
 const M=D.modes.map(m=>({medals:V==='f'&&m[0]==='排位賽',logo:V==='f'&&MODE_LOGO[m[0]],en:m[1],t:m[0],p:DOC[m[0]]?DOC[m[0]].p||DOC[m[0]].sub:m[2],i:m[3],doc:!!DOC[m[0]],cond:DOC[m[0]]?.cond}));
@@ -58,7 +58,7 @@ const tabs=l=>`<div data-tabs><div class="v-tabs" role="tablist" style="--n:${l.
 /* 定案版的圖片：收到檔案後把路徑填進來，版位會自動換成圖片 */
 const GUN_IMG={'QJY201':'/c2s1/assets/guns/qjy201.webp','LSG-12':'/c2s1/assets/guns/lsg-12.webp','AA12':'/c2s1/assets/guns/aa12.webp','P50A':'/c2s1/assets/guns/p50a.webp'};
 const GUN_PAGE={"QJY201":"/c2s1/guns/qjy201/","LSG-12":"/c2s1/guns/lsg-12/","AA12":"/c2s1/guns/aa12/","P50A":"/c2s1/guns/p50a/"};
-const MODE_IMG={'發射區禁區':'/c2s1/assets/liftoff.jpg','Arena Breakout｜求生':'/c2s1/assets/mode-survival.webp','暗區：封鎖線':'/c2s1/assets/mode-blockade.webp','灣區：夜幕突擊':'/c2s1/assets/mode-night.webp','電視台：弱光行動':'/c2s1/assets/mode-tv.webp','排位賽':'/c2s1/assets/mode-ranked.webp'};
+const MODE_IMG={'發射區禁區':'/c2s1/assets/liftoff.jpg','Arena Breakout｜求生':'/c2s1/assets/mode-survival.webp','暗區：封鎖線':'/c2s1/assets/mode-blockade.webp','灣區：夜幕突擊':'/c2s1/assets/mode-night.webp','電視台：弱光行動':'/c2s1/assets/mode-tv.webp','死鬥：近身戰':'/c2s1/assets/mode-deathmatch.webp','排位賽':'/c2s1/assets/mode-ranked.webp'};
 
 /* 新模式 */
 const panels=`<div class="v-pan">${M.map((m,i)=>`<button type="button" class="${i?'':'on'}" aria-expanded="${!i}">${V==='f'?(MODE_IMG[m.t]?`<div class="v-bg"><img src="${MODE_IMG[m.t]}" alt=""></div>`:'<div class="v-bg v-ph"><span>Coming Soon…</span></div>'):bgs([m.i])}<span class="nm">${m.t}</span>${tx(m)}</button>`).join('')}</div>`;
