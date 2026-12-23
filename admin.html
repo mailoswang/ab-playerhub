@@ -63,19 +63,16 @@ input.bad{border-color:var(--red)}
 .check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--txt2);min-height:40px}
 .check input{width:18px;height:18px;accent-color:var(--or)}
 
-/* 連線 */
 .conn-sum{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .conn-sum b{font-family:var(--fd);font-weight:500;letter-spacing:.03em}
 .help{margin-top:14px;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);font-size:13px;color:var(--txt2)}
 .help ol{margin:6px 0 0;padding-left:20px}
 .help code{background:var(--panel2);padding:0 5px;color:var(--txt)}
 
-/* 分頁 */
 .tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line2);margin-bottom:20px}
 .tabs button{flex:none;min-height:46px;padding:0 16px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;font-weight:700;color:var(--txt2)}
 .tabs button[aria-selected=true]{color:var(--or2);border-bottom-color:var(--or)}
 
-/* 清單項目 */
 .list{display:grid;gap:10px}
 .item{background:var(--bg2);border:1px solid var(--line2)}
 .item>summary,.item>.ihead{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}
@@ -92,7 +89,6 @@ input.bad{border-color:var(--red)}
 .add-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .empty{padding:24px;text-align:center;color:var(--txt3);border:1px dashed var(--line2)}
 
-/* 分類列 */
 .cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .cats button{min-height:38px;padding:0 14px;background:var(--panel2);border:1px solid var(--line2);cursor:pointer;font-weight:700;color:var(--txt2)}
 .cats button[aria-pressed=true]{background:var(--or);border-color:var(--or-edge);color:#fff}
@@ -112,9 +108,7 @@ input.bad{border-color:var(--red)}
 .catbar{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;padding:12px;background:var(--bg2);border:1px solid var(--line);margin-bottom:16px}
 .catbar label{flex:1;min-width:160px}
 
-/* 圖片欄位 */
 .img-field{display:flex;gap:10px;align-items:flex-start}
-/* 圖示選擇器 */
 .icon-pick{margin-top:4px;border:1px solid var(--line2);background:var(--field)}
 .icon-pick>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;cursor:pointer;list-style:none}
 .icon-pick>summary::-webkit-details-marker{display:none}
@@ -162,7 +156,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
 .fp-box img{width:100%;height:100%;object-fit:cover;display:block}
 .fp-prev figcaption{font-size:11px;color:var(--txt3);margin-top:3px}
 
-/* 提示 */
 #toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;background:#101215;border:1px solid var(--line3);padding:12px 18px;max-width:calc(100% - 32px);box-shadow:0 12px 30px rgba(0,0,0,.6)}
 #toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast.err{border-color:var(--red)}
@@ -190,7 +183,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
 
 <main class="wrap">
 
-  <!-- 連線設定 -->
   <section class="card" id="connCard">
     <div id="connForm">
       <h2>連線到 GitHub</h2>
@@ -247,8 +239,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
 <script src="md.js?v=3"></script>
 <script>
 {
-  // ================= 設定 =================
-  // 圖示清單來自 icons.js（與網站共用）
   const ICONS = Object.fromEntries((window.ICON_LIST||[]).map(x=>[x.id,x.label]));
   const icoSvg = id=>`<svg aria-hidden="true"><use href="#i-${esc(ICONS[id]?id:'grid')}"/></svg>`;
   const LINK_HINT = '站內：#c2s0、#commander、#contact、scroll:feed；外部：https://…';
@@ -260,7 +250,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
                {k:'url',l:'連結',t:'link',h:'「開啟連結」時使用；外部網址會開新分頁。留空則卡片不能點，也不顯示按鈕文字',full:1},{k:'zoom',l:'放大圖片',t:'img',h:'選填；「放大顯示圖片」時使用，留空則放大封面圖',full:1}],
     channels: [{k:'name',l:'名稱'},{k:'k',l:'圖示文字',h:'1 個字，例如 D'},{k:'sub',l:'說明',t:'area'},{k:'url',l:'連結',t:'link',h:'網址或 mailto:信箱'}],
     guides:   [{k:'img',l:'圖片',t:'img',h:'長圖也可以，會依原比例完整顯示',full:1},{k:'caption',l:'說明文字',t:'area',h:'選填，顯示在圖片下方',full:1}],
-    // C2S1 新賽季（正式服首頁）
     mvideos:  [{k:'title',l:'影片標題',h:'也會顯示在影片清單上，例如 【聚焦C2S1】新槍械',full:1},{k:'text',l:'說明',t:'area',h:'選填，一兩句話',full:1},{k:'points',l:'條列重點',t:'area',h:'選填，一行一點',full:1},
                {k:'ratio',l:'影片方向',t:'select',opts:{'9:16':'直式 9:16（1080×1920）','16:9':'橫式 16:9（1920×1080）'}},
                {k:'src',l:'影片',t:'video',h:'MP4，40 MB 以內；不支援 YouTube 網址。沒有影片時這一則不會顯示',full:1},{k:'pic',l:'影片封面',t:'img',h:'選填，播放前顯示；和影片同一方向。留空則顯示影片第一格',full:1}],
@@ -297,16 +286,15 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   const TABS = [['hero','主視覺'],['content','內容中心'],['quick','首頁快速入口'],['c2s1main','C2S1 新賽季'],['c2s1','C2S1 體驗服'],['tools','暗區指揮官'],['season','C2S0 新賽季'],['toolspage','工具'],['join','加入我們'],['contact','聯絡我們'],['channels','社群頻道']];
   const PREVIEW_KEY='compass-preview', CFG_KEY='compass-admin', TOKEN_KEY='compass-admin-token';
 
-  // ================= 狀態 =================
   const $ = s=>document.querySelector(s);
   const esc = s=>String(s ?? '').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const clone = o=>JSON.parse(JSON.stringify(o));
   let data = normalize(clone(window.SITE_DATA || {}));
   let sha = null, dirty = false, tab = 'content', catIdx = 0;
   const openSet = new WeakSet();
-  const openSecs = new Set();   // C2S1 分頁裡展開中的區塊
-  let c2Sub = 'hero';           // C2S1 目前的小分頁
-  let mSub = 'video';           // C2S1 新賽季目前的小分頁
+  const openSecs = new Set();
+  let c2Sub = 'hero';
+  let mSub = 'video';
   let cfg = {owner:'',repo:'',branch:'main',path:'data.js',preview:'',remember:false};
   let token = '';
 
@@ -321,7 +309,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     d.contact ||= {}; d.contact.formUrl ??= ''; d.contact.entries ||= {}; ['name','mail','type','msg'].forEach(k=>d.contact.entries[k] ??= ''); d.contact.types ||= [];
     d.c2s1 ||= {}; ['chip','title','intro','tag'].forEach(k=>d.c2s1[k] ??= ''); d.c2s1.timeline ||= []; d.c2s1.posts ||= []; d.c2s1.actions ||= []; d.c2s1.notes ||= {label:'體驗服更新內容',sub:'',icon:'doc',style:'dark',title:'',subtitle:'',md:''};
     d.c2s1.posts.forEach(p=>{ p.action ||= 'link'; p.cta ??= 'READ'; p.zoom ??= ''; });
-    // 正式服首頁：還沒存過影片時，帶入網站上原本就有的那一支
     d.c2s1main ||= {}; d.c2s1main.posts ||= []; d.c2s1main.guides ||= [];
     d.c2s1main.posts.forEach(p=>{ p.action ||= 'link'; p.cta ??= 'READ'; p.zoom ??= ''; });
     d.c2s1main.videos ||= [{title:'C2S1：岡格尼爾',text:'',points:'全新地圖：岡格尼爾，室內鏖戰 火力全開\n全新 PvE 玩法：自在成長，克敵制勝\n藏身處：僱傭兵的家\n參與遊戲，解鎖賽季獎勵：全新維克多外觀套裝\n無論槍刀，都夠硬核\n「暗區：封鎖線」：卸下裝備 打一局牌吧',ratio:'16:9',src:'c2s1/assets/season-overview.mp4',pic:'c2s1/assets/season-overview.jpg'},{title:'【聚焦C2S1】新槍械',text:'來看看 C2S1 的新槍：',points:'QJY 通用機槍（常規物資）：射速快、表現穩定，使用 7.62×51mm 彈藥\nLSG-12 霰彈槍（賽季物資）：近距離交戰的新選擇，使用 12×70mm 彈藥',ratio:'9:16',src:'c2s1/assets/focus-weapons.mp4',pic:'c2s1/assets/focus-weapons.jpg'}];
@@ -348,7 +335,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     if(id==='tp-tl') return data.toolsPage.timeline;
     if(id==='c2s1obj') return [data.c2s1];
     if(id==='c2s1nt'){ const c=data.c2s1, n=c.notice||{}, seen=new Set();
-      if(!Array.isArray(c.notices)) c.notices=n.text?[{title:n.text,date:'',tag:n.tag||'',subtitle:n.subtitle||'',cover:n.cover||'',md:n.md||'',show:true,banner:true}]:[];   // 舊版橫幅內容轉成第一則通知
+      if(!Array.isArray(c.notices)) c.notices=n.text?[{title:n.text,date:'',tag:n.tag||'',subtitle:n.subtitle||'',cover:n.cover||'',md:n.md||'',show:true,banner:true}]:[];
       c.notices.forEach(x=>{ if(!x.id||seen.has(x.id)) x.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6); seen.add(x.id); });
       return c.notices; }
     if(id==='c2s1help'){ const c=data.c2s1; if(!Array.isArray(c.help)) c.help=[]; while(c.help.length<3) c.help.push({}); return c.help; }
@@ -363,22 +350,19 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     if(id.startsWith('posts:')) return data.categories[+id.slice(6)].posts;
     return data[id];
   }
-  // 清單種類：同一種欄位設定可用在不同位置（例如 C2S1 卡片沿用內容中心文章的欄位）
   const kindOf = id=> id.startsWith('posts:')||id==='c2s1posts'||id==='mposts' ? 'posts' : id==='c2s1tl'||id==='tp-tl' ? 'tl' : id==='c2s1acts' ? 'acts' : id==='tp-guides' ? 'guides' : id==='tp-hl' ? 'hl' : id;
   const schemaOf = id=>SCHEMA[kindOf(id)];
 
-  // ================= 設定存取 =================
   const store = {
     get(k,ses){ try{ return (ses?sessionStorage:localStorage).getItem(k); }catch{ return null; } },
     set(k,v,ses){ try{ (ses?sessionStorage:localStorage).setItem(k,v); }catch{} },
     del(k){ try{ localStorage.removeItem(k); sessionStorage.removeItem(k); }catch{} },
   };
   function guessFromLocation(){
-    // 部署在 xxx.github.io 時自動帶入 owner / repo / 路徑
     const h=location.hostname; if(!h.endsWith('.github.io')) return {};
     const owner=h.split('.')[0];
     const segs=location.pathname.split('/').filter(Boolean).map(decodeURIComponent);
-    segs.pop(); // admin.html
+    segs.pop();
     let repo=`${owner}.github.io`, dir=segs;
     if(segs.length){ repo=segs[0]; dir=segs.slice(1); }
     return {owner, repo, path:[...dir,'data.js'].join('/')};
@@ -398,7 +382,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     if(token) store.set(TOKEN_KEY, token, !cfg.remember);
   }
 
-  // ================= GitHub API =================
   const encPath = p=>p.split('/').map(encodeURIComponent).join('/');
   async function gh(method, path, body){
     const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encPath(path)}` + (method==='GET'?`?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`:'');
@@ -419,7 +402,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   }
   const toB64 = bytes=>{ let s=''; for(let i=0;i<bytes.length;i+=0x8000) s+=String.fromCharCode(...bytes.subarray(i,i+0x8000)); return btoa(s); };
   const fromB64 = b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
-  const serialize = d=>'// 由後台 admin.html 產生與更新；也可以直接手動編輯（需維持合法 JSON 格式）\nwindow.SITE_DATA = '+JSON.stringify(d,null,2)+';\n';
+  const serialize = d=>'window.SITE_DATA = '+JSON.stringify(d,null,2)+';\n';
   function parseDataJs(text){
     const a=text.indexOf('{'), b=text.lastIndexOf('}');
     if(a<0||b<a) throw new Error('data.js 格式無法辨識');
@@ -456,7 +439,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     updateState();
   }
 
-  // ================= 圖片上傳 =================
   let uploadTarget = null;
   async function shrink(file,max=1600,q=.85){
     if(!/image\/(jpeg|png|webp)/.test(file.type)) return file;
@@ -492,7 +474,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       toast('圖片已上傳，記得按「發佈」讓文章套用','good',5000);
     }catch(err){ toast(err.message,'err',6000); }
   });
-  // Markdown 內文圖片：上傳後在游標位置插入 ![](images/...)
   async function uploadMdImg(file,key,pos){
     toast('圖片上傳中…');
     try{
@@ -515,7 +496,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       toast('圖片已插入，記得按「發佈」；可在 ![ ] 的括號裡補上圖片說明','good',6000);
     }catch(err){ toast(err.message,'err',6000); }
   }
-  // 影片直接上傳原檔（不壓縮）；建議先轉成 MP4（H.264）、10 MB 以內，手機載入才快
   async function uploadVideo(file,list,i,k){
     if(!/^video\/(mp4|webm)$/.test(file.type)) return toast('影片只接受 MP4 或 WebM','err',6000);
     if(file.size>40*1024*1024) return toast(`影片太大（${(file.size/1048576).toFixed(1)} MB），請壓到 40 MB 以內；建議 10 MB 以內`,'err',8000);
@@ -535,7 +515,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   const localThumbs = new Map();
   const thumbSrc = v=>localThumbs.get(v) || v;
 
-  // ================= 介面 =================
   function setDirty(v){ dirty=v; updateState(); }
   function updateState(){
     const st=$('#state'), span=st.querySelector('span');
@@ -562,7 +541,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
         <summary><span class="icon-cur">${icoSvg(v)}</span><b>${esc(ICONS[v]||'未選擇')}</b><em>更換圖示 ▾</em></summary>
         <div class="icon-grid">${Object.entries(ICONS).map(([k,n])=>`<button type="button" class="${k===v?'on':''}" data-act="seticon" data-list="${esc(list)}" data-i="${i}" data-k="${f.k}" data-v="${k}" title="${esc(n)}" aria-pressed="${k===v}">${icoSvg(k)}<span>${esc(n)}</span></button>`).join('')}</div>
       </details></div>`;
-    if(f.t==='imgs'){   // 只有 C2S1 情報卡片、新賽季貼文使用：img2～img8，填一張就多出下一格
+    if(f.t==='imgs'){
       if(list!=='c2s1posts'&&list!=='mposts') return '';
       const o=listOf(list)[i]; let n=2; while(n<8 && o['img'+n]) n++;
       return `<div class="f full" style="border-top:1px dashed var(--line);padding-top:12px"><span style="font-size:13px;color:var(--txt2);font-weight:500">更多圖片 <em>選填；和封面圖同一比例，最多 8 張（含封面），網站上可以左右滑動切換</em></span></div>`
@@ -589,7 +568,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     const bad = f.t==='link' && v && !/^(https?:\/\/|#|scroll:|mailto:)/.test(v);
     return `<label class="${cls}">${lab}<input type="text" ${a} value="${esc(v)}" ${bad?'class="bad"':''} spellcheck="false"></label>`;
   }
-  // 裁切重點：存成 "x% y%"，網站用 object-position 套用
   const POSRX=/^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/;
   function posPicker(list,i,f,v){
     const obj=listOf(list)[i], k=f.k+'Pos', def=f.pos.def||'50% 50%';
@@ -611,10 +589,8 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     fp.querySelector('.fp-pick').setAttribute('aria-valuetext',`水平 ${x}%、垂直 ${y}%`);
     fp.querySelectorAll('.fp-box img').forEach(im=>im.style.objectPosition=p);
   }
-  // 「更新內容視窗」編輯區：Markdown 內容 + 工具列 + 即時預覽 + 專屬連結
   const MDBAR=[['h1','大標題'],['h2','小標題'],['h3','小小標題'],['b','粗體'],['ul','項目符號'],['ol','編號'],['quote','引言'],['link','連結'],['hr','分隔線'],['img','插入圖片']];
   const C1FEAT=[{label:'新地圖',en:'NEW MAP',icon:'map',slug:'gungnir',to:'/c2s1/#map'},{label:'新模式',en:'NEW MODES',icon:'swords',slug:'newmode',to:'/c2s1/#modes'},{label:'新槍械',en:'NEW WEAPONS',icon:'gun',slug:'newgun',to:'/c2s1/#guns'}];
-  // 預覽：剛上傳、網站還沒部署好的圖片，先用本機的檔案顯示
   function mdPreview(el,src){ if(!el||!window.MD) return; el.innerHTML=MD.render(src||''); el.querySelectorAll('img').forEach(im=>{ const s=im.getAttribute('src'); if(localThumbs.has(s)) im.src=localThumbs.get(s); }); }
   function mdEditor(list,i,v,prevLabel='網站上視窗內的樣子'){
     const key=`${list}:${i}`;
@@ -625,10 +601,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       </div>
       <div class="f full"><span style="font-size:13px;color:var(--txt2);font-weight:500">預覽 <em>${esc(prevLabel)}</em></span><div class="md md-prev" data-for="${esc(key)}"></div></div>`;
   }
-  // 編輯器畫好之後補上預覽內容
   function fillPreviews(){ document.querySelectorAll('#panel .md-src[data-prev]').forEach(ta=>mdPreview($(`#panel .md-prev[data-for="${CSS.escape(ta.dataset.prev)}"]`),ta.value)); }
-  // 更新清單：自訂卡片＋公告段落，依網站上的順序排列（updOrder 存順序、updHide 存隱藏的段落）
-  // 「全新武器裝備」改由網站上的「新槍械」大按鈕前往，不列在清單裡
   function updItems(){
     const c=data.c2s1, sq=t=>String(t).replace(/\s+/g,''), hide=String(c.updHide||'').split('\n').map(sq).filter(Boolean);
     const ids=new Set(), ord=Array.isArray(c.updOrder)?c.updOrder:[], pos=x=>{ const k=ord.indexOf(x.k); return k<0?1e9:k; };
@@ -671,7 +644,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       e.preventDefault();
       if(b.dataset.md==='img'){ uploadTarget={mdTa:ta.dataset.prev,pos:ta.selectionStart}; $('#fileInput').accept='image/png,image/jpeg,image/webp,image/gif'; return $('#fileInput').click(); }
       let st=ta.selectionStart, en=ta.selectionEnd; const v=ta.value, sel=v.slice(st,en), k=b.dataset.md;
-      const ls=v.lastIndexOf('\n',st-1)+1;   // 所在行開頭
+      const ls=v.lastIndexOf('\n',st-1)+1;
       let out, a, z;
       const prefix=(p,num)=>{ const block=v.slice(ls,en)||''; const lines=block.split('\n').map((l,i)=>(num?`${i+1}. `:p)+l.replace(/^(#{1,4}\s|[-*+]\s|\d+[.)]\s|>\s?)/,'')); out=v.slice(0,ls)+lines.join('\n')+v.slice(en); a=z=ls+lines.join('\n').length; };
       if(k==='h1') prefix('# '); else if(k==='h2') prefix('## '); else if(k==='h3') prefix('### ');
@@ -743,7 +716,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     }
     else if(tab==='c2s1'){
       const c=data.c2s1, nt=listOf('c2s1notice')[0], ntl=listOf('c2s1nt'), noticeOn=nt.on!==false&&ntl.some(x=>x.show!==false&&x.banner!==false&&(x.title||'').trim());
-      // 依網頁由上到下的順序分成小分頁，一次只顯示一區
       const SUB=[['hero','主視覺'],['dl','下載按鈕'],['notice','橫幅通知',noticeOn?'顯示中':'隱藏'],['upd','UPDATE'],['nt','體驗服通知',ntl.length],['mode','模式輪轉'],['fb','意見回饋'],['help','協助'],['tl','時程',c.timeline.length],['brief','情報卡片',c.posts.length]];
       if(!SUB.some(x=>x[0]===c2Sub)) c2Sub='hero';
       const head=(t,desc,hash)=>`<h2 style="font-size:19px;margin:0 0 4px">${t}</h2><p class="desc" style="margin:0 0 14px">${desc}${hash?` <button type="button" class="btn sm" data-act="copynotes" data-v="${esc(new URL('/c2s1/beta/#'+hash,location.href).href)}" style="margin-left:4px">複製直達連結</button>`:''}</p>`;
@@ -877,7 +849,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     fillPreviews();
   }
 
-  // ================= 事件 =================
   $('#tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(b){ tab=b.dataset.tab; render(); } });
   const panel=$('#panel');
   panel.addEventListener('input',e=>{
@@ -903,14 +874,12 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     obj[el.dataset.k] = el.type==='checkbox' ? el.checked : el.value;
     setDirty(true);
     if(el.dataset.prev) mdPreview($(`#panel .md-prev[data-for="${CSS.escape(el.dataset.prev)}"]`),el.value);
-    // 即時更新標題列
     if((el.dataset.list==='c2s1notes'&&el.dataset.k==='md'||el.dataset.list==='c2s1upx')&&$('#updPrev')) $('#updPrev').innerHTML=updPrevHTML();
     const item=el.closest('.item'); if(item&&!item.dataset.sec){ const t=item.querySelector('.ttl'); const keys=['c2s1upx','c2s1feat','c2s1acts'].includes(el.dataset.list)?['label']:['title','name','label']; const tk=keys.find(k=>k in obj); if(t && tk){ t.firstChild.textContent = obj[tk]||'（未命名）'; } }
     if(el.dataset.list==='cats'){ const b=panel.querySelector(`[data-cat="${el.dataset.i}"]`); if(b) b.firstChild.textContent=el.value||'（未命名）'; }
     if(el.dataset.k==='url'){ el.classList.toggle('bad', !!el.value && !/^(https?:\/\/|#|scroll:|mailto:)/.test(el.value)); }
   });
   panel.addEventListener('change',e=>{ if(e.target.closest('.img-field')) render(); });
-  // 更新清單拖曳排序
   let updDrag=-1;
   const updRow=e=>e.target.closest?.('#updPrev [data-updi]');
   panel.addEventListener('dragstart',e=>{ const r=updRow(e); if(!r) return; updDrag=+r.dataset.updi; e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',''); r.classList.add('drag'); });

@@ -1,29 +1,23 @@
-/* 正式服頁面新增的部分；字體、顏色、按鈕、區段都沿用 site.css */
 #sw{position:fixed;z-index:60;right:16px;bottom:16px;display:flex;background:#fff;color:#111;font:700 14px/1 "Noto Sans TC",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 #sw a{min-width:38px;height:38px;display:grid;place-items:center;padding:0 9px}#sw a[aria-current]{background:#111;color:#fff}
 .band{position:relative}
 [data-page=c2s1].on{animation:none}
-/* 倒數：放在原本下載按鈕的位置，沿用按鈕外框 */
 .v-cd{--n:4}
 .v-cd .act-b{cursor:default;align-items:baseline;gap:10px;padding:12px 20px 14px}
 .v-cd b[data-cd]{font-family:var(--fd);font-weight:700;font-size:clamp(44px,5.4vw,84px);line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .v-cd small{font-size:16px;font-weight:700;color:var(--or2)}
 .v-cd .act-b:hover{border-color:rgba(210,222,230,.26)}
 @media(max-width:700px){.v-cd .act-b{min-height:84px;gap:4px;align-items:center;padding:8px 4px}.v-cd b[data-cd]{font-size:36px!important}.page-hero.sp .v-cd small{display:block;font-size:13px}}
-/* 大倒數（C、E） */
 .v-big .act-b{background:none!important;border:0;padding:0;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.v-big .act-b::before{display:none}
 .v-big b[data-cd]{font-size:clamp(76px,12.5vw,196px);line-height:.86;text-shadow:0 4px 34px rgba(0,0,0,.55)}
 .v-big .act-b:last-child b{color:var(--or2)}
 .v-big{border-top:1px solid var(--line3);padding-top:22px}
 @media(max-width:700px){.v-big b[data-cd]{font-size:17.5vw!important}}
-/* 主視覺加高，讓第一眼是滿版 */
 .page-hero.sp.v-full{min-height:max(560px,calc(100svh - 75px))}
 .v-lab{margin:0 0 12px;font-weight:900;font-size:18px;letter-spacing:.06em;color:#121210}
-/* 共用：場景文字 */
 .v-scene{position:relative;overflow:hidden;background:#07080a}
 .v-bg{position:absolute;inset:0}.v-bg :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .v-cg{position:absolute;inset:0}.v-cg video,.sp-media #kv{opacity:0;animation:none;transition:opacity .8s}.v-cg video.live,.sp-media #kv.live{opacity:1}
-/* 定案版：沒有倒數，主視覺縮短，第一眼就看得到 UPDATE */
 [data-v=f] .page-hero.sp.v-full{min-height:max(460px,calc(100svh - 310px))}[data-v=f] .page-hero.sp h1{margin-bottom:0}[data-v=f] .sp-upd{padding-top:clamp(32px,4vw,56px)}
 .v-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,10,.86),rgba(7,8,10,.5) 45%,rgba(7,8,10,.05) 80%),linear-gradient(0deg,var(--bg),transparent 40%)}
 .v-scene>.wrap{position:relative;z-index:2}
@@ -32,7 +26,6 @@
 .v-tx .en{display:block;font-family:var(--fd);font-size:13px;letter-spacing:.26em;color:var(--or2);margin-bottom:8px}
 .v-wait{display:inline-block;padding:10px 16px;border:1px dashed var(--line3);background:rgba(10,11,13,.6);color:var(--txt2)!important;font-size:15px!important}
 .v-cut{clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
-/* A：滿版影片＋歷史／首領雙卡 */
 .v-tall{min-height:100vh;display:flex;align-items:flex-end}
 .v-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
 .v-two .act-b{cursor:default;align-items:flex-start;background:rgba(13,15,18,.72)}.v-two small{font-size:16px;line-height:1.7;margin-top:6px}
@@ -40,7 +33,6 @@
 .v-duo article{position:relative;min-height:min(68vh,600px);display:flex;align-items:flex-end;padding:clamp(20px,3vw,40px);overflow:hidden}
 .v-duo .v-bg::after{background:linear-gradient(0deg,rgba(7,8,10,.92),rgba(7,8,10,.05) 65%)}.v-duo .v-tx{position:relative}
 .v-duo img{transition:transform .8s var(--ease)}
-/* B：固定畫面，捲動換景 */
 .v-pin{position:relative;background:#07080a}.v-pin .in{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,5vh,56px) 0 clamp(90px,15vh,150px)}
 .v-pin .v-bg>*{opacity:0;transform:scale(1.05);transition:opacity .9s ease,transform 1.6s var(--ease)}.v-pin .v-bg>.on{opacity:1;transform:none}
 .v-pin .in>.wrap{position:relative;z-index:2}
@@ -50,14 +42,12 @@
 .v-list button{position:relative;display:block;width:100%;padding:13px 4px 13px 18px;background:none;border:0;border-bottom:1px solid var(--line2);font-weight:900;font-size:17px;text-align:left;color:var(--txt2);cursor:pointer;transition:color .2s}
 .v-list button::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:var(--or);transform:scaleY(0);transition:transform .3s var(--ease)}
 .v-list button:hover{color:#fff}.v-list button.on{color:#fff}.v-list button.on::before{transform:none}
-/* C：橫向原畫 */
 .v-strip{position:relative;background:linear-gradient(180deg,var(--bg2),var(--bg))}.v-strip .in{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .v-strip .in>.wrap{width:var(--wrap)}
 .v-track{display:flex;gap:20px;width:max-content;padding:0 max(24px,calc((100vw - 1400px)/2));will-change:transform}
 .v-track article{position:relative;flex:none;height:min(64vh,640px);width:min(82vw,1120px);overflow:hidden;display:flex;align-items:flex-end;padding:clamp(20px,3vw,44px)}
 .v-track article .v-tx{position:relative}
 .v-track .v-bg::after{background:linear-gradient(0deg,rgba(7,8,10,.94),rgba(7,8,10,.45) 45%,transparent 75%)}
-/* D：分頁大圖 */
 .v-tabs{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:10px}
 .v-tabs button{position:relative;min-height:68px;padding:10px 14px;background:var(--panel);border:1px solid var(--line2);font-weight:900;font-size:clamp(14px,1.25vw,18px);line-height:1.35;text-align:left;cursor:pointer;color:var(--txt2);transition:background .2s,color .2s}
 .v-tabs button:hover{border-color:var(--or2);color:#fff}.v-tabs button.on{background:var(--or);border-color:var(--or-edge);color:#121210}
@@ -65,11 +55,9 @@
 .v-screen .v-bg>*{opacity:0;transition:opacity .7s}.v-screen .v-bg>.on{opacity:1}
 .v-screen .v-bg::after{background:linear-gradient(90deg,rgba(7,8,10,.88),rgba(7,8,10,.35) 55%,transparent 80%),linear-gradient(0deg,rgba(7,8,10,.7),transparent 50%)}
 .v-screen .v-steps{position:relative;min-height:0;width:100%}
-/* E：整頁背景一路升空 */
 .v-stage{position:fixed;inset:0;z-index:-1;background:#07080a}.v-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}.v-stage img.on{opacity:1}
 .v-chap{min-height:115vh;display:flex;align-items:center;background:linear-gradient(90deg,rgba(7,8,10,.86),rgba(7,8,10,.55) 42%,rgba(7,8,10,.04) 78%)}
 .v-chap .wrap{padding:80px 0}
-/* 模式：展開面板（B、E）、卡片（A、C） */
 .v-pan{display:flex;gap:8px;height:min(66vh,600px)}
 .v-pan button{position:relative;flex:1;overflow:hidden;padding:0;border:0;background:#000;text-align:left;cursor:pointer;transition:flex .6s var(--ease)}
 .v-pan button.on{flex:5}
@@ -84,7 +72,6 @@
 .v-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.v-cards .card{grid-column:span 2;cursor:default}.v-cards .card:nth-child(-n+2){grid-column:span 3}
 .v-cards .thumb img{object-fit:cover}.v-cards .cat{background:var(--or);color:#121210;font-weight:900}
 .v-cards p{font-size:16px}
-/* 待補版位 */
 .v-slot{display:grid;place-items:center;color:var(--txt3);font-size:15px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.02) 14px 28px),var(--panel2)}
 .v-kit .thumb{aspect-ratio:4/5}
 .card[hidden],.loadmore[hidden]{display:none}
@@ -105,25 +92,20 @@
 }
 @media(prefers-reduced-motion:reduce){.v-bg img,.v-stage img,.v-steps .v-tx,.v-pan *,.sp-media img{transition:none!important;transform:none}}
 @media(max-width:700px){.sp-feat-list .fe{font-size:min(4.3vw,28px);letter-spacing:0;white-space:nowrap}.v-two .act-b{flex-direction:row;justify-content:flex-start;align-items:flex-start;gap:12px;padding:14px;text-align:left}.page-hero.sp~* .v-two small,.v-two .act-b small{display:block;font-size:15px;text-wrap:pretty}.v-two .act-b b{font-size:17px}}
-/* 定案版：NEW MAP 裡的平面圖。整張放進標題與底部之間，背景壓暗讓圖清楚 */
 .v-plan{--ph:max(240px,calc(100vh - 400px))}
 .v-plan .en{display:inline;margin:0 14px 0 0}.v-plan h3{display:inline;font-size:22px}
 .v-plan-img{position:relative;display:block;width:fit-content;max-width:100%;margin-top:14px}
 .v-plan-img img{display:block;max-width:100%;max-height:var(--ph)}
 .v-plan-img.wait{display:grid;place-items:center;width:min(100%,calc(var(--ph)*16/9));aspect-ratio:16/9;border:1px dashed var(--line3);font-size:15px;color:var(--txt2);background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.03) 14px 28px),rgba(10,11,13,.6)}
-/* 首領：呈現方式同平面圖，說明放在圖下方；圖片不放大超過原尺寸 */
 .v-boss{--ph:max(200px,calc(100vh - 466px))}.v-boss p{margin-top:16px}
 .v-pin .in:has(.v-plan.on) .v-bg::after{background:rgba(7,8,10,.84)!important}
 .v-plan-img.wait::before,.v-plan-img.wait::after{content:"";position:absolute;width:26px;height:26px;border:0 solid var(--or)}
 .v-plan-img.wait::before{left:-1px;top:-1px;border-width:3px 0 0 3px}.v-plan-img.wait::after{right:-1px;bottom:-1px;border-width:0 3px 3px 0}
-/* 定案版：新模式圖片待補 */
 .v-ph{background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.03) 14px 28px),var(--panel2)}
 .v-ph span{position:absolute;z-index:1;left:0;right:0;top:36%;text-align:center;font-size:15px;color:var(--txt2);opacity:0;white-space:nowrap}
 .v-pan .on .v-ph span{opacity:1;transition:opacity .3s .35s}
 @media(max-width:860px){.v-ph span{top:12%}}
 .v-pan button:not(.on):hover .v-ph{background-color:#262b30}
-/* 定案版：新槍械。兩把新槍各一整列大圖，兩把回歸槍並排 */
-/* 配色取自遊戲內改槍畫面：藍黑背景、中央微亮、深灰面板 */
 .w-band{--g1:#e6eaec;--g2:#a9b1b8;--gl:#2b3138;background:#090b0e}
 .w-band .sp-scene i{display:none}.w-band .sp-scene{--shade:radial-gradient(90% 60% at 60% 0,rgba(44,54,70,.5),transparent 70%)}
 .w-band .sp-big{margin-bottom:0}
@@ -137,12 +119,10 @@
 .w-tx p{color:#b9c1c7;margin:0;max-width:24em;font-size:17px;font-weight:500;line-height:1.8;text-wrap:pretty}
 .w-img{position:relative;aspect-ratio:5/2;display:grid;place-items:center}
 .w-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(1.2) drop-shadow(0 18px 20px rgba(0,0,0,.6))}
-/* 深色槍身後方墊一圈冷灰的光，輪廓才看得清楚 */
 .w-img::before{content:"";position:absolute;inset:-12% -4%;background:radial-gradient(closest-side,rgba(112,130,154,.46),rgba(70,84,104,.2) 55%,transparent)}
 .w-img.wait{border:1px dashed var(--g2);font-size:15px;font-weight:500;color:var(--g2);text-align:center;line-height:1.7}
 .w-img.wait::before,.w-img.wait::after{content:"";position:absolute;width:26px;height:26px;border:0 solid var(--or)}
 .w-img.wait::before{left:-1px;top:-1px;border-width:3px 0 0 3px}.w-img.wait::after{right:-1px;bottom:-1px;border-width:0 3px 3px 0}
-/* 回歸槍：跟上面兩列同一套語言（直接放在淺灰底上、細線分隔），整格可點 */
 .w-pair{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--gl)}
 .w-pair>*{display:block;padding:clamp(28px,3.4vw,52px) clamp(20px,3vw,48px) clamp(28px,3vw,44px) 0;color:var(--g1)}
 .w-pair>*+*{padding-left:clamp(20px,3vw,48px);padding-right:0;border-left:1px solid var(--gl)}
@@ -154,7 +134,6 @@
 .w-pair .w-tx .w-go{grid-column:2;grid-row:1/4}
 .w-go{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1px solid #434b54;background:rgba(30,34,39,.8);color:#e6eaec;font-weight:900;font-size:16px;white-space:nowrap;transition:background .2s,color .2s}.w-go svg{width:18px;height:18px}
 @media(hover:hover){.w-pair a:hover .w-img img{transform:scale(1.03)}.w-pair a:hover .w-go{background:var(--or);border-color:var(--or);color:#121210}}
-/* 子彈、配件、槍械更名：同樣用細線分隔 */
 .n-modes h3{margin:0 0 12px;font-weight:900;font-size:clamp(20px,1.7vw,24px);line-height:1.4}
 .n-arms{color:var(--g1)}.n-arms details{border-bottom:1px solid var(--gl)}
 .n-arms summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:clamp(58px,5vw,72px);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}.n-arms summary::-webkit-details-marker{display:none}
@@ -168,7 +147,6 @@
 @media(min-width:861px){.n-two{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,6vw,96px)}}
 @supports(interpolate-size:allow-keywords){.n-arms{interpolate-size:allow-keywords}.n-arms details::details-content{block-size:0;overflow:clip;transition:block-size .4s var(--ease),content-visibility .4s allow-discrete}.n-arms [open]::details-content{block-size:auto}}
 .n-ren li{display:grid;grid-template-columns:1fr 18px 1.25fr;gap:16px;align-items:center}.n-ren svg{width:18px;height:18px;color:var(--or2)}.n-ren b{font-weight:900}
-/* 其他活動 & 模式更新 */
 .n-modes{margin-top:clamp(32px,3.4vw,52px);padding-top:clamp(22px,2.2vw,32px);border-top:1px solid var(--line2)}
 .n-modes .md{max-width:none;margin:0;padding:0;border:0;font-size:17px;color:#d3d8dc}.n-modes .md li{margin:8px 0;max-width:56em}
 #pop.doc .pop-in>p[hidden],#pop .md[hidden]{display:none}
@@ -178,7 +156,6 @@
   .w-bg,.flip .w-bg{left:-.03em;right:auto;top:14px;transform:none;font-size:46vw}.w-pair .w-bg{left:50%;top:50%;transform:translate(-50%,-50%);font-size:44vw}
   .w-pair{grid-template-columns:minmax(0,1fr)}.w-pair>*,.w-pair>*+*{padding:30px 0 34px;border-left:0}.w-pair>*+*{border-top:1px solid var(--gl)}
 }
-/* 新賽季影片：直式播放器＋說明 */
 .n-film{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3vw,48px);align-items:stretch}
 .n-play{position:relative;order:1;height:clamp(520px,76vh,720px);aspect-ratio:9/16;background:#000;border:1px solid var(--line3)}
 .n-play video{display:block;width:100%;height:100%;object-fit:contain}
@@ -189,71 +166,52 @@
 .n-ftx p{margin:0 0 10px;font-size:17px;line-height:1.8;color:#d3d8dc}
 .n-ftx ul{list-style:none;margin:0;padding:0;max-width:44em;font-size:17px;line-height:1.7;color:#d3d8dc}.n-ftx li{position:relative;padding:4px 0 4px 1.2em;text-wrap:pretty}.n-ftx li::before{content:"";position:absolute;left:0;top:1.05em;width:7px;height:7px;background:var(--or)}
 .n-ftx h3:not(.hang){text-indent:0}
-/* 影片清單：只有文字，一支一行，數量不限 */
 .n-flist{display:grid;max-width:44em;border-top:1px solid var(--line2)}
 .n-flist>*{position:relative;padding:15px 4px 15px 18px;border:0;border-bottom:1px solid var(--line2);background:none;color:#d3d8dc;font:inherit;font-weight:700;font-size:17px;line-height:1.5;text-align:left}
 .n-flist button{cursor:pointer;transition:color .2s,background .2s}.n-flist button:hover{color:#fff;background:rgba(255,255,255,.04)}.n-flist .on{color:#fff}.n-flist .on::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;background:var(--or)}
 .n-flist span{color:var(--txt2);font-weight:400}
-/* 橫式影片：播放器改 16:9 並放寬；區段高度不變，換片時下面不會跳動 */
 @media(min-width:861px){.n-film{min-height:clamp(520px,76vh,720px)}.n-film.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}.wide .n-play{height:auto;aspect-ratio:16/9;align-self:start}}
 @media(max-width:860px){.n-film{grid-template-columns:minmax(0,1fr)}.n-play{order:0;height:auto;width:min(100%,420px);margin:0 auto}.wide .n-play{width:100%;aspect-ratio:16/9}}
 .film-on .c1-dock{opacity:0;visibility:hidden}
 
-/* 模式卡片上的進場條件 */
 .v-cond{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.v-cond>span{display:grid;gap:3px;padding:8px 14px 9px;border-left:3px solid var(--or);background:rgba(7,8,10,.6);color:#fff}.v-cond i{font-style:normal;font-size:14px;color:var(--txt2)}.v-cond b{font-size:16px;font-weight:700}
 @media(max-width:860px){.v-pan button.on:has(.v-cond){height:410px}}
-/* 平衡性調整的標籤 */
 #pop .md ul:has(>.bal){padding-left:0}.md .bal{position:relative;margin:0;padding:9px 0 9px 58px;border-bottom:1px solid var(--line)}.md ul>.bal::before{display:none}.bal b{color:#fff}
 .baltag{position:absolute;left:0;top:11px;width:44px;border:1px solid var(--line3);font-size:13px;font-weight:700;line-height:22px;text-align:center;color:var(--txt2)}.baltag.up{border-color:#e9ecee;background:#e9ecee;color:#121210}.baltag.dn{border-color:var(--or);color:var(--or2)}
-/* 選單多了回首頁：螢幕矮時在選單裡捲動 */
 #nv .c1n-in{max-height:calc(100dvh - 96px)}
-/* 開場進度條：共用樣式的 .bar 是 flex，填色要指定寬度才看得到 */
 #btBar{flex:1}
-/* 權限卡段落：圖下方說明有兩行以上，圖高留少一點 */
 .v-note{--ph:max(200px,calc(100vh - 480px))}.v-note p{max-width:44em}
-/* QJY201、LSG-12 也有資料頁：整列可點 */
 .w-row .w-go{margin-top:20px}.w-row .w-img img{transition:transform .4s var(--ease)}
 @media(hover:hover){.w-row:hover .w-img img{transform:scale(1.02)}.w-row:hover .w-go{background:var(--or);border-color:var(--or);color:#121210}}
-/* 模式標準字 */
 .v-logo{display:block;width:min(300px,72%);height:auto;margin:4px 0 16px}
 .v-pan .v-bg img{object-position:50% 0}
 @media(max-width:860px){.v-pan button.on:has(.v-bg img){height:420px}}
-/* 展開的模式卡片佔一半寬，文字寬度跟著算，窄螢幕才不會超出卡片 */
 @media(min-width:861px){.v-pan .v-tx{width:min(560px,calc(50vw - 46px - 2*clamp(18px,2.4vw,36px)))}}
 
-/* 完整介紹裡的表格：第一欄是名稱，不換行 */
 #pop .md td:first-child,#pop .md th:first-child{white-space:nowrap;color:var(--txt);font-weight:700}
-/* 封鎖線圖解：桌機兩張並排，手機上下排 */
 #pop .md img[src*="blockade-"]{width:100%;border:0;aspect-ratio:700/488}#pop .md img[src*="blockade-field"]{aspect-ratio:700/424}
 #pop .md p:has(img+img){display:grid;grid-template-columns:1fr 1fr;gap:16px}#pop .md p:has(img+img) img{margin:0}
-/* 排位賽勳章：面板上一排，完整介紹裡四個一列附名稱 */
 .v-medals{display:grid;grid-template-columns:repeat(8,minmax(0,64px));gap:0 6px;margin-top:14px}.v-medals img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
 .v-pan button:not(.on) .v-medals img{filter:none}
 #pop .md ul:has(img[src*="medal-"]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 8px;margin:18px 0;padding:0;text-align:center}
 #pop .md li:has(img[src*="medal-"]){margin:0;line-height:1.45}#pop .md li:has(img[src*="medal-"])::before{display:none}
 #pop .md img[src*="medal-"]{width:min(100%,120px);margin:0 auto 6px;border:0;aspect-ratio:3/4}
 #pop .md li:has(img[src*="medal-"]) strong{display:block}#pop .md li:has(img[src*="medal-"]) em{font-style:normal;font-size:13px;color:var(--txt3)}
-/* 夜幕突擊、電視台玩法圖：先留好高度 */
 #pop .md img[src*="/night-"]{width:100%;border:0;aspect-ratio:717/400}#pop .md img[src*="/tv-"]{width:100%;border:0;aspect-ratio:1200/643}
 @media(max-width:700px){#pop .md p:has(img+img){grid-template-columns:1fr}}
 @media(min-width:701px){#pop .md img[src*="blockade-far"]{width:calc(50% - 8px)}#pop .md img[src*="blockade-field"]{width:min(100%,500px)}}
 .v-pan .v-bg img[src*="mode-night"]{object-position:21% 0}.v-pan .v-bg img[src*="mode-tv"]{object-position:26% 0}
 @media(min-width:861px){.v-pan .v-bg img{transition:filter .4s,object-position .6s var(--ease)}.v-pan button:not(.on) .v-bg img[src*="mode-night"]{object-position:31% 0}.v-pan button:not(.on) .v-bg img[src*="mode-tv"]{object-position:35% 0}}
 .v-pan .v-bg img[src*="liftoff"]{object-position:53% 0}
-/* 火箭圖偏亮：文字後方加深；手機加高，讓火箭露出來 */
 .v-pan .on .v-bg:has(img[src*="liftoff"])::after{background:linear-gradient(0deg,rgba(7,8,10,.95),rgba(7,8,10,.72) 45%,rgba(7,8,10,.38) 62%,rgba(7,8,10,0) 82%)}
 @media(max-width:860px){.v-pan button.on:has(.v-bg img):has(.v-cond){height:520px}.v-pan .on .v-bg:has(img[src*="liftoff"])::after{background:linear-gradient(0deg,rgba(7,8,10,.96),rgba(7,8,10,.76) 52%,rgba(7,8,10,.5) 66%,rgba(7,8,10,0) 86%)!important}}
-/* 排位賽：勳章在畫面偏右，取景對準勳章；圖本身暗，提亮一點 */
 .v-pan .v-bg img[src*="mode-ranked"]{object-position:69% 0}.v-pan .on .v-bg img[src*="mode-ranked"]{filter:brightness(1.35)}
-/* 新地圖：導覽影片 */
 .v-tour .v-plan-img{width:min(100%,calc(var(--ph)*16/9));aspect-ratio:16/9;background:#000;border:1px solid var(--line3)}
 .v-tour video{display:block;width:100%;height:100%;object-fit:contain}
 .v-tour button{position:absolute;inset:0;width:100%;display:grid;place-items:center;border:0;background:rgba(7,8,10,.18);color:#121210;cursor:pointer;transition:background .2s}.v-tour button[hidden]{display:none}
 .v-tour button svg{width:76px;height:76px;padding:20px 18px 20px 22px;background:var(--or);fill:currentColor;stroke:none}
 @media(hover:hover){.v-tour button:hover{background:rgba(7,8,10,0)}}
 @media(max-width:860px){.v-tour button svg{width:64px;height:64px;padding:17px 15px 17px 19px}}
-/* 描邊線稿不加陰影 */
-/* 獨立頁面（新地圖、新模式）的結尾連結 */
 .v-end{border-top:1px solid var(--line2);background:var(--bg,#07080a)}
 .v-end .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:clamp(24px,3vw,44px);padding-bottom:clamp(96px,9vw,120px)}
 .v-end a{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 24px;border:1px solid var(--or);color:var(--or2);font-weight:900;font-size:18px;transition:background .2s,color .2s}
@@ -262,9 +220,7 @@
 .c1n-list a[aria-current] b{color:var(--or2)}
 @media(hover:hover){.v-end a:hover{background:var(--or);color:#121210}}
 @media(max-width:700px){.v-end .wrap{flex-direction:column-reverse}.v-end a:not(.back) svg{margin-left:auto}}
-/* 新地圖右側清單：亮背景時墊一層暗角，字才清楚 */
 @media(min-width:861px){.v-pin .in>.v-bg::before{content:"";position:absolute;z-index:1;right:0;bottom:0;width:46%;height:76%;background:radial-gradient(ellipse at 100% 68%,rgba(7,8,10,.82),rgba(7,8,10,.6) 42%,transparent 72%)}}
-/* 手機版新模式：圖片維持展開時的大小，收合的橫條用 --y 移到主體（人物、火箭、夜視鏡），--x 讓主體避開左邊的名稱；展開時滑回原構圖 */
 @media(max-width:860px){
   .v-pan button{height:84px;--ih:420px}.v-pan button:has(.v-cond){--ih:520px}
   .v-pan .v-bg img{bottom:auto;height:var(--ih);transition:transform .5s var(--ease),object-position .5s var(--ease),filter .4s}
@@ -277,27 +233,22 @@
   .v-pan .v-bg:has(img[src*="mode-tv"]) img{--y:0px;--x:4%}
   .v-pan .v-bg:has(img[src*="mode-ranked"]) img{--y:150px;--x:78%}
 }
-/* 大手機橫放、直立平板：圖片改由寬度決定大小，位置跟著寬度算 */
 @media(min-width:568px) and (max-width:860px){
   .v-pan .v-bg:has(img[src*="mode-survival"]) img{--y:13.5vw}.v-pan .v-bg:has(img[src*="mode-blockade"]) img{--y:14vw}
   .v-pan .v-bg:has(img[src*="mode-night"]) img{--y:1vw}
 }
-/* 夜景圖和排位賽原本就暗：收合時提亮，看得出主體 */
 .v-pan button:not(.on) .v-bg:has(img[src*="mode-night"],img[src*="mode-tv"]) img{filter:grayscale(.45) brightness(1.7)}.v-pan button:not(.on) .v-bg:has(img[src*="mode-ranked"]) img{filter:grayscale(.45) brightness(1.35)}
 @media(max-width:700px){.n-arms details:last-child dl div{grid-template-columns:1fr}}
 .v-end .wrap{flex-wrap:wrap}@media(min-width:701px){.v-end .back{margin-right:auto}}
 
-/* 站內換頁淡入淡出（支援的瀏覽器） */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 html.on-c2s1{background:var(--bg,#0b0c0e)}
-/* 手機：結尾只留往下一頁；最後一頁留回體驗服 */
 @media(max-width:860px){.v-end a:not(.next){display:none}[data-part=guns] .v-end .back{display:inline-flex}}
-/* 手機版新地圖：標題、換景、段落清單都沿用桌機 */
 .m-map{display:none}
 @media(max-width:860px){
   #map>.v-pin{display:none}
   .v-pan{overflow-anchor:none}
-  .v-pan .nm{top:42px}.v-pan button:not(.on) .v-tx{transition:none}   /* 換卡片時名稱留在原處淡出，收起的說明直接消失 */
+  .v-pan .nm{top:42px}.v-pan button:not(.on) .v-tx{transition:none}
   .m-map{position:relative;display:block;overflow:clip;overflow-anchor:none;background:#07080a}
   .m-stage{position:sticky;top:0;height:100lvh;overflow:hidden}.m-flow{position:relative;margin-top:-100lvh}
   .m-stage .v-bg>*{opacity:0;transform:scale(1.05);transition:opacity .9s ease,transform 1.6s var(--ease)}.m-stage .v-bg>.on{opacity:1;transform:none}
@@ -307,12 +258,9 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
   .m-pic{display:block;width:100%}.m-pic.wait{display:grid;place-items:center;aspect-ratio:16/9;font-size:15px;color:var(--txt2);background:rgba(10,11,13,.6)}img.m-pic{aspect-ratio:1171/644}
   .m-map .v-plan-img{width:min(100%,calc((100svh - 130px)*16/9));margin:0;border:0}.m-map .v-wait{margin-top:12px}
   .m-st{list-style:none;margin:0;padding:0;display:grid;gap:8px}.m-st li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;font-weight:500;font-size:15px;line-height:1.45;color:#e6eaec;text-wrap:pretty}.m-st a{display:block;aspect-ratio:13/6;background-repeat:no-repeat;filter:brightness(1.25)}.m-st b{font-weight:700;color:var(--or2)}.m-st i,.m-st b{font-style:normal;white-space:nowrap}
-  /* 選單鈕放在標題右邊，跟著頁面捲走，不浮在內文上 */
   [data-part=map] .c1-dock{position:absolute;top:26px;bottom:auto;left:auto;right:16px}
   [data-part=map] #nv{position:absolute;left:auto!important;right:16px;top:84px;bottom:auto!important;--c1no:right top}
-  /* 桌機右側的段落清單，點到的那段就地展開；橘線貼齊畫面左緣，段落名稱、內文、大標對齊同一條線 */
   .m-acc{position:relative;isolation:isolate;margin-top:auto!important;padding-top:10px}
-  /* 壓暗的底跟著清單高度走，清單上方的背景保持乾淨 */
   .m-acc::before{content:"";position:absolute;z-index:-1;inset:-60px calc(50% - 50vw) -20px;background:linear-gradient(rgba(7,8,10,0),rgba(7,8,10,.66) 96px)}
   .m-acc section{border-bottom:1px solid var(--line2)}.m-acc section:last-child{border:0}
   .m-acc h3{margin:0}
@@ -324,10 +272,8 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
   .m-acc .on .bd{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .45s var(--ease),opacity .35s .15s}
 }
 @media(max-width:350px){.m-acc .on h3 span{transform:none}.m-acc h3>button{font-size:18px}}
-/* 平板直立、手機橫放：行動須知排成兩欄；圖片不超過 480px */
 @media(min-width:568px) and (max-width:860px){.m-st{grid-template-columns:1fr 1fr;gap:12px 20px}.m-map img.m-pic,.m-map .v-plan-img,.m-pic.wait{width:min(100%,480px,calc((100svh - 130px)*16/9))}}
 
-/* 地圖平面圖（plan.js）：左邊物資類型、中間地圖、右邊樓層，最右邊方位與縮放 */
 .v-plan:has(.pl){width:100%}
 .pl{container-type:inline-size;margin-top:14px}
 .pl-in{display:grid;grid-template:"note note note note" auto "types stage floors zoom" minmax(0,1fr)/auto minmax(0,1fr) auto auto;gap:10px 14px;height:var(--ph,480px)}
@@ -342,7 +288,6 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
 .pl-types svg{flex:none;width:18px;height:18px}
 .pl-types span{margin-left:8px;padding-left:9px;background:linear-gradient(currentColor,currentColor) 0 50%/1px 12px no-repeat;background-blend-mode:normal}
 .pl-types .none:not([aria-pressed=true]){color:#7d868d}
-/* 全部顯示：類型清單變成圖例，圖示加上底色、後面寫數量 */
 .pl-types b,.pl-key b{margin-left:auto;padding-left:6px;font:600 14px/1 var(--fd);color:#aab4bd}.pl-types b:empty{display:none}
 .all .pl-types [data-t] svg{width:20px;height:20px;margin-left:-1px;padding:3px;border-radius:50%;background:var(--c);color:#101215}.all .pl-types span{padding-left:0;background:none}.all .pl-types .none svg{opacity:.35}
 .pl .pl-key{grid-area:note;justify-self:end;display:flex;align-items:center;gap:4px 16px;margin:0;font-size:13px;line-height:1.4;color:#d3d8dc}.pl-key:empty{display:none!important}.pl-key span{display:flex;align-items:center;white-space:nowrap}.pl-key svg{width:18px;height:18px;margin-right:7px}
@@ -366,7 +311,6 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
 .pl-zoom button{display:grid;place-items:center;width:40px;height:40px;padding:0}.pl-zoom button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 .pl-zoom button:disabled{opacity:.4;cursor:default}
 .pl-n{display:grid;justify-items:center;margin-bottom:8px;color:#d3d8dc}.pl-n i{font:500 12px/1.3 var(--fd)}.pl-n svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.2}.pl-n svg path{fill:currentColor;stroke:none}
-/* 全螢幕 */
 .plx-on{overflow:hidden}
 #c2s1Embers{transition:opacity .4s}
 @media(min-width:861px){.plan-on:has(.v-plan.on .pl) #c2s1Embers{opacity:0!important}}@media(max-width:860px){.plan-on #c2s1Embers{opacity:0!important}}
@@ -377,7 +321,6 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
 #plx .pl{flex:1;min-height:0;margin:0}#plx .pl-in{height:100%;padding:0 16px 16px}
 @container (min-width:1000px){#plx .pl-types button{width:150px}#plx .pl-floors button{width:110px;height:46px}}
 @media(max-height:850px){.pl-types{grid-template:repeat(9,minmax(0,1fr))/auto auto}.pl-types [data-all]{grid-column:1/-1;width:auto}}
-/* 手機：地圖在上，縮放、樓層、類型依序排在下方，都在同一段裡操作 */
 @media(max-width:599px),(max-width:860px) and (min-height:600px){
   .pl-in{grid-template:"stage stage" minmax(0,1fr) "note zoom" auto "floors floors" auto "types types" auto/minmax(0,1fr) auto;gap:8px}
   .pl .pl-types{grid-auto-flow:row;grid-template:none/repeat(4,minmax(0,1fr));gap:4px}
@@ -396,11 +339,9 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
 @media(min-width:600px) and (max-width:860px) and (min-height:600px){.pl .pl-types{grid-template-columns:repeat(8,minmax(0,1fr))}.m-map .pl-stage{height:clamp(300px,40svh,440px)}}
 @media(prefers-reduced-motion:reduce){.pl-d .dot,.pl-d .ba{animation:none}}
 
-/* 開季橫幅：一行放得下就排一行，放不下時整句移到第二行，日期不拆開 */
 .sn-text{flex:none;overflow:visible}
 @media(max-width:640px){.sp-notice .wrap{height:auto;min-height:63px;padding-top:11px;padding-bottom:11px}.sn-slide{flex-wrap:wrap;gap:7px 10px}.sn-text{display:block;white-space:nowrap}}
 
-/* 新地圖：進入條件。橫條是可以帶入的裝備價值範圍，四區共用同一把尺；往右淡出＝沒有上限 */
 .v-entry{width:min(100%,880px)}.v-pin .in:has(.v-entry.on) .v-bg::after{background:linear-gradient(0deg,rgba(7,8,10,.9),rgba(7,8,10,.72) 55%,rgba(7,8,10,.45))!important}
 .v-ent .eh,.v-ent li{display:grid;grid-template-columns:132px minmax(0,1fr) 150px 96px;gap:0 24px;align-items:center}
 .v-ent .eh{position:relative;padding-bottom:8px;font-size:14px;line-height:1.4;color:var(--txt2)}.v-ent .eh span:nth-child(1){grid-column:3;text-align:right}.v-ent .eh span:nth-child(2){grid-column:4;text-align:right}.v-ent .eh small{grid-column:1/3;grid-row:1;font-size:13px;color:var(--txt3)}
@@ -415,8 +356,6 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
   .v-ent .en-n{grid-area:n;font-size:17px}.v-ent .en-v{grid-area:v}.v-ent .en-bar{grid-area:b;height:6px}.v-ent .en-c{grid-area:c}.v-ent .en-c .lb{display:inline}.v-ent .en-c b{font-size:17px}.v-ent .en-v b{font-size:20px}.v-ent li:has(.en-c>[aria-hidden]) .en-c{display:none}
 }
 @media(max-width:380px){.v-pan .v-cond{gap:6px}.v-cond>span{padding:7px 9px 8px}.v-cond i{font-size:13px}.v-cond b{font-size:14px;white-space:nowrap}}
-/* 有條件的手機卡片展開是 520；收起時除了發射區，取景都照 420 的位置 */
 @media(max-width:860px){.v-pan button:not(.on):has(.v-cond):not(:has(img[src*="liftoff"])){--ih:420px}}
-/* 死鬥：近身戰。桌機展開時兩個人都入鏡，收起時取右邊的人；七張卡片，展開的那張維持一半寬 */
 @media(min-width:861px){.v-pan button.on{flex:6}.v-pan .v-bg img[src*="deathmatch"]{object-position:72% 0}.v-pan button:not(.on) .v-bg img[src*="deathmatch"]{object-position:83% 0}}
 @media(max-width:860px){.v-pan .v-bg img[src*="deathmatch"]{object-position:88% 0}.v-pan .v-bg:has(img[src*="deathmatch"]) img{--y:112px;--x:88%}}

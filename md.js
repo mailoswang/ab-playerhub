@@ -1,8 +1,3 @@
-// 簡易 Markdown 轉換（網站與後台共用）
-// 支援：# ～ #### 標題、**粗體**、*斜體*、~~刪除線~~、`程式碼`、- / 1. 清單（縮排可巢狀）、
-//       - [加強] 名稱：說明（也可用 增強／削弱／調整，會在條目前面顯示標籤）、
-//       > 引言、--- 分隔線、[文字](網址)、![說明](圖片網址)、| 表格 |、``` 程式碼區塊
-// 所有文字都會先跳脫，連結只接受 https://、http://、#、mailto: 或站內相對路徑
 (function(){
   var esc=function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var unesc=function(s){ return s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&'); };
@@ -24,7 +19,6 @@
     }).join('').replace(/\n/g,'<br>');
   }
 
-  // 清單條目開頭的 [加強]／[增強]／[削弱]／[調整] 顯示成標籤，冒號前的名稱加粗
   var TAG=/^\[(加強|增強|削弱|調整)\]\s*(?:([^：\n]+)(?=：))?/;
   function item(t){
     var m=t.match(TAG); if(!m) return '<li>'+inline(t);
@@ -85,8 +79,6 @@
     }
     return out.join('\n');
   }
-  // 依段落標題（## ，不足兩個時用 # ）切成一段一段：[{title, sub, html}]
-  // 標題寫在引言區塊（> ## 標題）時，同一區塊的其他文字當作副標
   function sections(src){
     var t=document.createElement('template'); t.innerHTML=render(src);
     var root=t.content, hs=[].slice.call(root.querySelectorAll('h3'));

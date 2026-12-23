@@ -1,4 +1,3 @@
-/* 槍枝資料頁：沿用 NEW WEAPONS 的藍黑背景與深灰面板 */
 .g-top{color:var(--g1);padding-top:clamp(18px,2vw,28px)!important}
 .g-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(26px,3.4vw,48px)}
 .g-nav div{display:flex;gap:6px}
@@ -46,5 +45,4 @@
   .g-stage{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:10px}.g-stat,.g-info{grid-column:1}.g-info{grid-row:3}.g-out{width:240px}.g-stage .w-bg{top:110px;font-size:54vw}.g-stage::before{top:95px;width:120%;height:300px}
   .g-spec{grid-template-columns:1fr 1fr}.g-spec div:nth-child(n):nth-child(n):nth-child(n){grid-column:auto}.g-spec div:last-child:nth-child(odd):nth-child(n){grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.g-stat i{clip-path:none;transition:none}}
-/* 四把槍：手機上返回鈕一排、槍枝切換一排 */
 @media(max-width:700px){.g-nav{flex-direction:column;align-items:stretch;gap:8px}.g-back{align-self:flex-start}.g-nav div{display:grid;grid-template-columns:repeat(4,1fr)}.g-nav div a{justify-content:center;padding:0 4px;white-space:nowrap}}

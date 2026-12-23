@@ -1,4 +1,3 @@
-/* 暗區資料庫：第一次進入頁面時才載入 db/data/*.json；網址 #db/分類/子分類 */
 (function(){
   'use strict';
   const IMG='db/img/', root=document.getElementById('dbRoot');
@@ -15,7 +14,6 @@
   const itemPic=id=>{ const t=TYPE[id]; return t==='key'?'keys/'+ICON[id]:t?folder(t)+'/'+id:''; };
   root.addEventListener('error',e=>{ if(e.target.tagName==='IMG'){ const p=e.target.parentNode; e.target.remove(); if(p.classList.contains('db-pic')) p.innerHTML='<i>無圖</i>'; } },true);
 
-  // 取得方式：getWay 與 npcID 以「|」分隔；聯絡人與首領附頭像（沒有頭像的首領只顯示文字）
   const NOFACE=['2050201','2050301','2080101','2090101'];
   function wayHTML(x){
     const ways=String(x.itemGetWay||'').split('|').filter(Boolean), ids=String(x.npcID||'').split('|').filter(i=>i&&i!=='0');
@@ -33,7 +31,6 @@
   const mat=x=>((D.armor.material.find(m=>String(m.id)===String(x.itemMaterialId))||{}).name)||'';
   const pct=v=>has(v)?(Number(v)===0?'0%':Math.round(Number(v)*100)+'%'):'';
 
-  // 欄位：[標題, 取值函式]
   const W=['重量（公斤）',x=>x.itemWeight], S=['所佔格子',sz], DUR=['耐久度',x=>x.itemTypesOfFire];
   const armorCols=[['防彈級別',x=>x.itemLevel],['材質',mat],['防護部位',x=>x.itemProtect],DUR,W,S];
   const eqDetail=[['結構強度',x=>x.itemStructureStrength],['人機工效',x=>x.itemEngonomics],['移動速度',x=>pct(x.itemMoveSpeed)],['聽力影響',x=>x.itemSoundBlock],['降噪度',x=>x.itemNoiseReduce],['拾音度',x=>x.itemSoundPick],['總容量',x=>x.itemCapacity],['不可同時裝備',x=>has(x.itemMutex)?String(x.itemMutex).replace(/\|/g,'、'):'']];
@@ -46,7 +43,6 @@
     return `<div class="db-gunpic"><img class="out" src="${IMG}guns/outer/${esc(g.itemID)}.webp" alt="" aria-hidden="true" loading="lazy"><img class="main" src="${IMG}guns/picture/${esc(g.itemID)}.webp" alt="${esc(g.itemName)}" loading="lazy"></div><div class="db-bars">${bar('垂直後座控制',g.itemVerticalRecoil)}${bar('水平後座控制',g.itemHorizontalRecoil)}${bar('腰射穩定性',g.itemAccuracy)}${bar('人機工效',g.itemEngonomics)}${bar('精準度',g.itemAdsMoa)}</div>`
       +(bs.length?`<h4>可用子彈</h4>${bulletTable(bs)}`:'');
   }
-  // 裝備詳情：遊戲內圖示、背包與彈掛的內部格子圖
   const rewardPic=id=>D.ingame[id]?'ingame/equip/'+D.ingame[id]+'/'+id:itemPic(id);
   function eqExtra(x){
     const id=x.itemID, t=TYPE[id], a=[];
@@ -95,15 +91,13 @@
     const perks=D.perk.perk.slice().sort((a,b)=>a.perkCost-b.perkCost), ptype=p=>(D.perk.type.find(t=>t.ID===p.perkType)||{}).Name||'';
     const pT=(id,n,l)=>T(id,n,l,[['類型',ptype],['費用',x=>x.perkCost]],[],{img:x=>'perk/'+x.perkId,title:x=>x.perkName,desc:x=>x.perkDesc,aside:x=>x.perkAside_desc,key:x=>x.perkId});
     const perk=[pT('all','全部',perks),...D.perk.type.map(t=>pT(t.ID,t.Name,perks.filter(p=>p.perkType===t.ID)))];
-    // 原資料站沒有公開的內容先隱藏，要恢復就從這裡拿掉
-    const HIDE_MAPS=['礦區','軍港'];          // 地圖介紹、封鎖區、鑰匙
-    const HIDE_CATS=['part','misc','equip','map','zone','npc'];   // 槍械配件、雜物、裝備、地圖介紹、封鎖區、聯絡人介紹
-    const HIDE_NPC=[7,101];                   // 塔莉婭、羅德里格斯
-    const HIDE_BOSS=['前線要塞','電視台','電視台-封鎖區'];    // 首領介紹（用地圖的完整名稱）
+    const HIDE_MAPS=['礦區','軍港'];
+    const HIDE_CATS=['part','misc','equip','map','zone','npc'];
+    const HIDE_NPC=[7,101];
+    const HIDE_BOSS=['前線要塞','電視台','電視台-封鎖區'];
     const key=['map2010101','map2020101','map2030101','map2040101','map2050101','map2090101','map2060101','map2080101'].map(m=>T(m,D.key.classify.find(c=>c.classifyNameEN===m).classifyName.replace('北山','北部山區'),D.key[m],[['重量（公斤）',x=>x.itemWeight],['耐久度',x=>x.itemDurability],S],[],{img:x=>'keys/'+x.itemIconID})).filter(t=>!HIDE_MAPS.includes(t.name));
     const dr=(id,n)=>T(id,n,D.drug.drug.filter(x=>String(x.itemID).startsWith(id)),drugCols,drugDetail);
     const drugs=[dr('40101','藥物'),dr('40103','傷害救治'),dr('40104','醫療包'),dr('40105','增強劑'),T('40402','食品',D.food.food,drugCols,drugDetail),T('40401','飲料',D.drink.drink,drugCols,drugDetail)];
-    // 沒有歸到任何分頁的藥品（例如注射器代碼）也要看得到
     const used=new Set(drugs.flatMap(t=>t.items)), rest=D.drug.drug.filter(x=>!used.has(x));
     if(rest.length) drugs.push(T('other','其他',rest,drugCols,drugDetail));
 
@@ -123,13 +117,11 @@
   const title=(zh,note)=>`<div class="db-h"><h3>${zh}</h3>${note?`<small>${note}</small>`:''}</div>`;
   const dl=(list,cls)=>list.length?`<dl class="db-dl${cls?' '+cls:''}">${list.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:'';
 
-  // ---- 健康系統 ----
   const st=(x)=>`<span class="db-st"><img src="${IMG}healthy/${esc(String(x.img).replace('.jpg',''))}.webp" alt="" loading="lazy"></span><div><b>${esc(x.name)}</b><p>${esc(x.txt)}</p></div>`;
   function healthPart(){ return `<div class="db-body"><img class="db-human" src="${IMG}part/body.webp" alt="人體部位圖"><div class="db-parts">${D.maps.health.parts.map(p=>`<div><img src="${IMG}part/${p[0]}.webp" alt=""><div><b>${esc(p[1])}</b><p>${esc(p[2])}</p></div></div>`).join('')}</div></div>`; }
   function healthAdd(){ return `<div class="db-states">${D.maps.health.add.map(x=>`<div class="db-state">${st(x)}</div>`).join('')}</div>`; }
   function healthBad(){ return `<div class="db-states one">${D.maps.health.anomaly.map(x=>`<div class="db-state">${st(x)}${x.listId?`<div class="db-cure"><small>可用物品</small><ul>${x.listId.filter(i=>NAME[i]).map(i=>`<li>${pic(itemPic(i))}<span>${esc(NAME[i])}</span></li>`).join('')}</ul></div>`:''}</div>`).join('')}</div>`; }
 
-  // ---- 地圖、封鎖區 ----
   const zoom=(src,cap,cls)=>`<button type="button" class="db-zoom ${cls||''}" data-src="${IMG}map/${esc(src.replace(/\.\w+$/,''))}.webp" data-cap="${esc(cap)}" aria-label="放大：${esc(cap)}"><img src="${IMG}map/${esc(src.replace(/\.\w+$/,''))}.webp" alt="" loading="lazy" decoding="async"></button>`;
   const face=n=>{ const b=D.npc.boss.find(x=>x.chnName===n); return b&&!NOFACE.includes(String(b.id))?`<img class="face" src="${IMG}boss/${b.id}.webp" alt="" loading="lazy">`:''; };
   function mapHTML(m){
@@ -141,7 +133,6 @@
       ${title('撤離點')}<div class="db-exits">${m.exits.map((e,i)=>`<article>${zoom(e.img,e.name,'wide')}<div><b><i>${i+1}</i>${esc(e.name)}</b><em>${esc(e.type)}</em><p>${esc(e.desc)}</p></div></article>`).join('')}</div>${(m.extra||[]).map(x=>title(esc(x.name))+`<div class="db-states one">${x.rows.map(r=>`<div class="db-veh">${pic('map/'+r[0].replace(/\.\w+$/,''))}<div><b>${esc(r[1])}</b><p>${esc(r[2])}</p></div></div>`).join('')}</div>`).join('')}`;
   }
 
-  // ---- 聯絡人 ----
   let npcView='shop';
   function npcHTML(b){
     const s=D['businessman/'+b.id], tasks=D.task['businessman'+b.id]||[];
@@ -158,7 +149,6 @@
       <div class="db-seg"><button type="button" data-view="shop" aria-pressed="${npcView==='shop'}">出售商品</button><button type="button" data-view="task" aria-pressed="${npcView==='task'}">聯絡人任務</button></div>${npcView==='shop'?shop:task}`;
   }
 
-  // ---- 物品清單 ----
   const keyOf=(t,x)=>String(t.key?t.key(x):x.itemID), nameOf=(t,x)=>t.title?t.title(x):x.itemName;
   function row(t,x){
     const id=keyOf(t,x), on=open===id, f=v=>has(v)||v===0?esc(v):'—';
@@ -207,7 +197,7 @@
       root.querySelectorAll('.db-line[aria-expanded=true]').forEach(b=>{ b.setAttribute('aria-expanded','false'); b.parentNode.classList.remove('on'); const d=b.nextElementSibling; d.hidden=true; d.innerHTML=''; });
       open=was?null:id;
       if(!was){ let hit; CATS.some(c=>c.tabs.some(t=>t.cols&&t.items.some(x=>keyOf(t,x)===id&&(hit=[t,x])))); const d=l.nextElementSibling; d.innerHTML=detail(...hit); d.hidden=false; l.setAttribute('aria-expanded','true'); l.parentNode.classList.add('on'); }
-      const dy=l.getBoundingClientRect().top-y0; if(Math.abs(dy)>1) window.scrollBy({top:dy,behavior:'instant'});   // 上方的項目收合後，讓點到的這列留在原位
+      const dy=l.getBoundingClientRect().top-y0; if(Math.abs(dy)>1) window.scrollBy({top:dy,behavior:'instant'});
       return; }
     const a=e.target.closest('.db-cats a,.db-tabs a'); if(a&&q){ q=''; $('#dbQ').value=''; if(a.getAttribute('href')===location.hash) draw(); }
   });
