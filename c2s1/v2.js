@@ -84,6 +84,7 @@ const MAIN=SITE.c2s1main||{}, esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&
 const url=u=>{ u=String(u??'').trim(); return !u||u==='#'?'':/^(https?:\/\/|mailto:|\/(?!\/))/i.test(u)?u:/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(u)?'':'/'+u; };
 const ph=(n,t,c='')=>`<div class="cards ${c}">${Array.from({length:n},(_,i)=>`<article class="card static c1rv" style="--d:${i}"><div class="thumb v-slot">${t}</div></article>`).join('')}</div>`;
 const FILMS=Array.isArray(MAIN.videos)?MAIN.videos.filter(v=>v.title&&url(v.src)).map(v=>({t:esc(v.title),p:esc(v.text),li:String(v.points||'').split('\n').map(x=>x.trim()).filter(Boolean).map(esc),src:url(v.src),pic:url(v.pic),wide:v.ratio==='16:9'})):[
+  {t:'C2S1：岡格尼爾',p:'',li:['全新地圖：岡格尼爾，室內鏖戰 火力全開','全新 PvE 玩法：自在成長，克敵制勝','藏身處：僱傭兵的家','參與遊戲，解鎖賽季獎勵：全新維克多外觀套裝','無論槍刀，都夠硬核','「暗區：封鎖線」：卸下裝備 打一局牌吧'],src:'/c2s1/assets/season-overview.mp4',pic:'/c2s1/assets/season-overview.jpg',wide:true},
   {t:'【聚焦C2S1】新槍械',p:'來看看 C2S1 的新槍：',li:['QJY 通用機槍（常規物資）：射速快、表現穩定，使用 7.62×51mm 彈藥','LSG-12 霰彈槍（賽季物資）：近距離交戰的新選擇，使用 12×70mm 彈藥'],src:'/c2s1/assets/focus-weapons.mp4',pic:'/c2s1/assets/focus-weapons.jpg'},
 ];
 const filmTx=f=>`<h3${f.t[0]==='【'?' class="hang"':''}>${f.t}</h3>${f.p?`<p>${f.p}</p>`:''}${f.li?.length?`<ul>${f.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`;
