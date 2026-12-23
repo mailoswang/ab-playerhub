@@ -96,7 +96,7 @@
   .v-strip{height:auto!important}.v-strip .in{position:static;height:auto;padding:40px 0;display:block}.v-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding:0 24px;scrollbar-width:none}.v-track article{width:84vw;height:66vh;scroll-snap-align:center}
   .v-tabs{display:flex;overflow-x:auto;scrollbar-width:none}.v-tabs button{flex:none;min-height:50px;white-space:nowrap}.v-screen{height:68vh}
   .v-bg::after{background:linear-gradient(0deg,rgba(7,8,10,.95),rgba(7,8,10,.62) 55%,rgba(7,8,10,.2))!important}
-  .v-pan{flex-direction:column;height:auto}.v-pan button{flex:none!important;height:72px;transition:height .5s var(--ease)}.v-pan button.on{height:330px}.v-pan .nm{writing-mode:horizontal-tb;left:18px;bottom:auto;top:50%;transform:translateY(-50%)}.v-pan .v-tx{width:auto;right:18px}
+  .v-pan{flex-direction:column;height:auto}.v-pan button{flex:none!important;height:72px;transition:none}.v-pan button.on{height:330px}.v-pan .nm{writing-mode:horizontal-tb;left:18px;bottom:auto;top:50%;transform:translateY(-50%)}.v-pan .v-tx{width:auto;right:18px}
   .v-cards{grid-template-columns:1fr}.v-cards .card,.v-cards .card:nth-child(-n+2){grid-column:auto}
   .sp-nt .sp-nt-row{grid-template-columns:52px 1fr}.sp-nt .nt-bar{display:flex!important;flex-wrap:wrap}
   .v-chap{background:rgba(7,8,10,.66)}
@@ -297,6 +297,7 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
 @media(max-width:860px){
   #map>.v-pin{display:none}
   .v-pan{overflow-anchor:none}
+  .v-pan .nm{top:42px}.v-pan button:not(.on) .v-tx{transition:none}   /* 換卡片時名稱留在原處淡出，收起的說明直接消失 */
   .m-map{position:relative;display:block;overflow:clip;overflow-anchor:none;background:#07080a}
   .m-stage{position:sticky;top:0;height:100lvh;overflow:hidden}.m-flow{position:relative;margin-top:-100lvh}
   .m-stage .v-bg>*{opacity:0;transform:scale(1.05);transition:opacity .9s ease,transform 1.6s var(--ease)}.m-stage .v-bg>.on{opacity:1;transform:none}

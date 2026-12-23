@@ -84,13 +84,13 @@ const film=()=>`<div class="n-film"><div class="n-play c1rv"><video id="fv" prel
   <div class="n-ftx c1rv" style="--d:1"><div id="ftx" aria-live="polite"></div>
   <div class="n-flist" role="group" aria-label="影片清單">${FILMS.map(f=>`<button type="button">${f.t}</button>`).join('')}${FILMS.length<3?'<span>Coming Soon…</span>':''}</div></div></div>`;
 const rest=`<div class="band sp-help" id="guide"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('SEASON GUIDE','新賽季懶人包')}${ph(3,'Coming Soon…','v-kit')}</div></div>
-<div class="band sp-fb" id="video"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('VIDEO','聚焦新賽季')}${V==='f'?film():ph(3,'Coming Soon…')}</div></div>
+<div class="band sp-fb" id="video"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('SPOTLIGHTS','聚焦新賽季')}${V==='f'?film():ph(3,'Coming Soon…')}</div></div>
 <div class="band alt sp-brief" id="posts"><span class="sp-scene" aria-hidden="true"><i></i></span><span class="sp-brief-mark" aria-hidden="true"></span><div class="wrap">${big('BRIEFING','新賽季相關貼文')}${ph(3,'Coming Soon…')}</div></div>`;
 /* 左下選單（沿用）；獨立頁面只列出已公開的頁面 */
 const BETA='/c2s1/beta/#update';
 const PARTS=[['map','新地圖','NEW MAP'],['modes','新模式','NEW MODES'],['guns','新槍械','NEW WEAPONS']];
 let NAV=PARTS;
-if(!PAGE) NAV=[['update','更新重點','UPDATE'],['map','新地圖','NEW MAP'],['modes','新模式','NEW MODES'],['guns','新槍械','NEW WEAPONS'],['guide','懶人包','SEASON GUIDE'],['video','影片','VIDEO'],['posts','貼文','BRIEFING']];
+if(!PAGE) NAV=[['update','更新重點','UPDATE'],['map','新地圖','NEW MAP'],['modes','新模式','NEW MODES'],['guns','新槍械','NEW WEAPONS'],['guide','懶人包','SEASON GUIDE'],['video','聚焦新賽季','SPOTLIGHTS'],['posts','貼文','BRIEFING']];
 const dock=`<div class="c1-prog" aria-hidden="true"><i></i></div><div class="c1-dock"><button type="button" class="c1-trailer c1-navbtn" id="nb" aria-expanded="false" aria-controls="nv"><i class="c1t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="m1" d="M6 8h12"/><path class="m2" d="M6 12h12"/><path class="m3" d="M6 16h12"/></svg></i><span>選單</span></button></div>
 <nav class="c1-nav" id="nv" aria-label="頁面導航" hidden style="left:clamp(14px,2vw,28px);bottom:80px"><div class="c1n-in"><div class="c1n-kick"><span>NAVIGATION</span><i></i><span>GUNGNIR · C2S1</span></div><ol class="c1n-list">${NAV.map((n,i)=>`<li style="--n:${i}"><a href="${PAGE?`/c2s1/${n[0]}/`:'#'+n[0]}"${PAGE===n[0]?' aria-current="page"':''}><em></em><b>${n[1]}</b><small>${n[2]}</small></a></li>`).join('')}</ol>${V==='f'?`<div class="c1n-foot" style="--n:${NAV.length}"><a class="c1n-home" href="${PAGE?BETA:'/'}">${ic('arrow')}<span><b>${PAGE?'回體驗服專區':'回首頁'}</b><small>${PAGE?'C2S1 體驗服':'暗區指南針首頁'}</small></span></a></div>`:''}</div></nav>
 <dialog id="pop" aria-labelledby="popTitle"><div class="pop-card"><button type="button" class="pop-x" aria-label="關閉">✕</button><div class="pop-in"><h3 id="popTitle"></h3><p></p><div class="md" hidden></div></div></div></dialog>`;
@@ -117,10 +117,21 @@ nb.onclick=()=>nav(nv.hidden); if(!PAGE) $$('.c1n-list a',nv).forEach(a=>a.oncli
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!nv.hidden){ nav(false); nb.focus(); } }); document.addEventListener('pointerdown',e=>{ if(!nv.hidden&&!e.target.closest('#nv,#nb')) nav(false); });
 $$('[data-tabs]').forEach(w=>{ const b=$$('.v-tabs button',w); b.forEach((x,i)=>x.onclick=()=>{ b.forEach((y,k)=>{ y.classList.toggle('on',k===i); y.setAttribute('aria-selected',k===i); }); $$('.v-bg>*',w).forEach((y,k)=>y.classList.toggle('on',k===i)); $$('.v-tx',w).forEach((y,k)=>y.classList.toggle('on',k===i)); }); });
 const narrow=matchMedia('(max-width:860px)');
-const hold=(x,l)=>{ if(!narrow.matches) return; const y0=x.getBoundingClientRect().top, h=parseFloat(getComputedStyle(l[0].parentElement).rowGap)||0, t0=performance.now(); let end=0, stop=false;
-  const quit=()=>stop=true; ['touchstart','wheel'].forEach(e=>addEventListener(e,quit,{once:true,passive:true}));
-  const f=t=>{ if(stop) return; const k=Math.min(1,(t-t0)/560), r=x.getBoundingClientRect(), room=innerHeight-r.height-12, to=Math.max(12,Math.min(y0,room)); scrollBy({top:r.top-(y0+(to-y0)*k),behavior:'instant'}); if(k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
-$$('.v-pan button').forEach((x,i,l)=>x.onclick=()=>{ const d=DOC[M[i].t]; if(d&&x.classList.contains('on')) return show([M[i].t,d.md,d.sub]); hold(x,l); l.forEach(y=>{ y.classList.toggle('on',y===x); y.setAttribute('aria-expanded',y===x); }); });
+let moving=[];
+const inset=e=>parseFloat((getComputedStyle(e).clipPath.match(/inset\(([^)]*)\)/)?.[1].split(' ')||[])[2])||0;
+const swap=(x,l,on)=>{ if(!narrow.matches) return on();
+  const root=document.documentElement, all=[...l]; for(let e=l[0].parentElement;e&&e.parentElement&&e.tagName!=='MAIN';e=e.parentElement) all.push(...[...e.parentElement.children].filter(s=>s!==e));
+  const bg=e=>$('.v-bg',e), top=e=>e.getBoundingClientRect().top, seen=e=>bg(e).getBoundingClientRect().height-inset(e)-inset(bg(e));
+  const y0=top(x), t0=all.map(top), h0=l.map(seen);
+  moving.forEach(a=>a.cancel()); moving=[]; l.forEach(e=>e.style.overflow=''); root.style.overflowAnchor='none';
+  on(); const h1=l.map(e=>e.offsetHeight), to=Math.max(12,Math.min(y0,innerHeight-x.offsetHeight-12)); scrollBy({top:top(x)-to,behavior:'instant'});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>root.style.overflowAnchor=''));
+  if(REDUCED||!x.animate) return;
+  const opt={duration:480,easing:'cubic-bezier(.2,.7,.2,1)'}, go=(e,...a)=>moving.push(e.animate(a,opt));
+  all.map((e,i)=>[e,t0[i],e.getBoundingClientRect()]).forEach(([e,a,r])=>{ const d=a-r.top; if(Math.abs(d)<.5||!r.height||Math.min(a,r.top)>innerHeight||Math.max(a,r.top)+r.height+600<0) return; go(e,{transform:`translateY(${d}px)`},{transform:'none'}); });
+  l.forEach((e,i)=>{ const d=h1[i]-h0[i]; if(d>.5) go(e,{clipPath:`inset(0 0 ${d}px 0)`},{clipPath:'inset(0 0 0 0)'});
+    else if(d<-.5){ e.style.overflow='visible'; go(bg(e),{bottom:`${d}px`,clipPath:'inset(0 0 0 0)'},{bottom:`${d}px`,clipPath:`inset(0 0 ${-d}px 0)`}); moving.at(-1).onfinish=()=>e.style.overflow=''; } }); };
+$$('.v-pan button').forEach((x,i,l)=>x.onclick=()=>{ const d=DOC[M[i].t]; if(d&&x.classList.contains('on')) return show([M[i].t,d.md,d.sub]); swap(x,l,()=>l.forEach(y=>{ y.classList.toggle('on',y===x); y.setAttribute('aria-expanded',y===x); })); });
 const io=new IntersectionObserver(l=>l.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('c1in'); io.unobserve(e.target); } }),{threshold:.1}); $$('.c1rv,.sp-big').forEach(e=>io.observe(e));
 $$('[data-vid],#kv').forEach(v=>v.addEventListener('playing',()=>v.classList.add('live')));
 $$('[data-vid]').forEach(v=>{ v.muted=true; if(!REDUCED) new IntersectionObserver(l=>l[0].isIntersecting?v.play().catch(()=>{}):v.pause(),{rootMargin:'100% 0px'}).observe(v); });
