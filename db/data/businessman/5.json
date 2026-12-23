@@ -322,7 +322,7 @@
     "bullets": [
         {
             "itemID": 202030006,
-            "itemName": "5.56×45毫米WG子彈",
+            "itemName": "5.56×45毫米M193子彈",
             "itemExchangeMaterials": 403010001,
             "itemExchangeNumber": 12,
             "itemJson": "bullet"
@@ -382,7 +382,7 @@
         },
         {
             "itemID": 202120002,
-            "itemName": ".44口徑JHP子彈",
+            "itemName": ".44口徑LFNP子彈",
             "itemExchangeMaterials": 403010001,
             "itemExchangeNumber": 48,
             "itemJson": "bullet",
@@ -390,7 +390,7 @@
         },
         {
             "itemID": 202120005,
-            "itemName": ".44口徑LFN子彈",
+            "itemName": ".44口徑SJHP子彈",
             "itemExchangeMaterials": 403010001,
             "itemExchangeNumber": 115,
             "itemJson": "bullet",

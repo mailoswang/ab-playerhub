@@ -156,7 +156,7 @@
         },
         {
             "itemID": 202020004,
-            "itemName": "7.62x54 毫米T-46M子彈",
+            "itemName": "7.62x54 毫米T46M子彈",
             "itemBaseDamage": 75,
             "itemBaseSpeed": "800",
             "itemPenetrationFactor": "34",
@@ -184,7 +184,7 @@
         },
         {
             "itemID": 202030001,
-            "itemName": "5.56x45 毫米55HP狩獵彈",
+            "itemName": "5.56x45 毫米HP狩獵彈",
             "itemBaseDamage": 69,
             "itemBaseSpeed": "947",
             "itemPenetrationFactor": "14",
@@ -198,7 +198,7 @@
         },
         {
             "itemID": 202030002,
-            "itemName": "5.56x45 毫米55FMJ狩獵彈",
+            "itemName": "5.56x45 毫米FMJ狩獵彈",
             "itemBaseDamage": 53,
             "itemBaseSpeed": "957",
             "itemPenetrationFactor": "21",
@@ -254,7 +254,7 @@
         },
         {
             "itemID": 202030006,
-            "itemName": "5.56x45 毫米WG子彈",
+            "itemName": "5.56x45 毫米M193子彈",
             "itemBaseDamage": 52,
             "itemBaseSpeed": "957",
             "itemPenetrationFactor": "12",
@@ -296,7 +296,7 @@
         },
         {
             "itemID": 202040001,
-            "itemName": "9x19 毫米PSO gzh子彈",
+            "itemName": "9x19 毫米PSO子彈",
             "itemBaseDamage": 54,
             "itemBaseSpeed": "340",
             "itemPenetrationFactor": "15",
@@ -310,7 +310,7 @@
         },
         {
             "itemID": 202040002,
-            "itemName": "9x19 毫米Pst gzh子彈",
+            "itemName": "9x19 毫米Pst子彈",
             "itemBaseDamage": 50,
             "itemBaseSpeed": "457",
             "itemPenetrationFactor": "20.1",
@@ -579,7 +579,7 @@
             "itemName": "7.62x51 毫米M61子彈",
             "itemBaseDamage": 54,
             "itemBaseSpeed": "849",
-            "itemPenetrationFactor": "64",
+            "itemPenetrationFactor": "62",
             "PenetrationLevel": 6,
             "itemArmorDamage": 37.4,
             "itemBleedProbabilityDisplay": "",
@@ -604,7 +604,7 @@
         },
         {
             "itemID": 202060005,
-            "itemName": "7.62x51 毫米 BPZ FMJ子彈",
+            "itemName": "7.62x51 毫米BPZ子彈",
             "itemBaseDamage": 71,
             "itemBaseSpeed": "840",
             "itemPenetrationFactor": "34",
@@ -693,7 +693,7 @@
             "itemBaseSpeed": "295",
             "itemPenetrationFactor": "54",
             "PenetrationLevel": 5,
-            "itemArmorDamage": "21.73",
+            "itemArmorDamage": "29.7",
             "itemBleedProbabilityDisplay": "",
             "itemMoa": 4,
             "itemHorizontalRecoil": -4,
@@ -731,7 +731,7 @@
         {
             "itemID": 202100001,
             "itemName": "5.45x39 毫米 HP子彈",
-            "itemBaseDamage": 73,
+            "itemBaseDamage": 79,
             "itemBaseSpeed": "884",
             "itemPenetrationFactor": "15",
             "PenetrationLevel": 1,
@@ -777,7 +777,7 @@
             "itemBaseSpeed": "830",
             "itemPenetrationFactor": "52",
             "PenetrationLevel": 5,
-            "itemArmorDamage": 26.01,
+            "itemArmorDamage": 27.4,
             "itemBleedProbabilityDisplay": "",
             "itemMoa": 5,
             "itemHorizontalRecoil": -5,
@@ -856,7 +856,7 @@
         },
         {
             "itemID": 202120002,
-            "itemName": ".44口徑JHP子彈",
+            "itemName": ".44口徑LFNP子彈",
             "itemBaseDamage": 98,
             "itemBaseSpeed": "450",
             "itemPenetrationFactor": "23",
@@ -870,7 +870,7 @@
         },
         {
             "itemID": 202120005,
-            "itemName": ".44口徑LFN子彈",
+            "itemName": ".44口徑SJHP子彈",
             "itemBaseDamage": 80,
             "itemBaseSpeed": "434",
             "itemPenetrationFactor": "35",
@@ -894,6 +894,20 @@
             "itemMoa": 1,
             "itemHorizontalRecoil": -2,
             "itemVerticalRecoil": -1,
+            "itemExtraDistance": ""
+        },
+        {
+            "itemID": 202120007,
+            "itemName": ".44口徑JSP子彈",
+            "itemBaseDamage": 72,
+            "itemBaseSpeed": "450",
+            "itemPenetrationFactor": "42",
+            "PenetrationLevel": 4,
+            "itemArmorDamage": "18",
+            "itemBleedProbabilityDisplay": "低",
+            "itemMoa": 3,
+            "itemHorizontalRecoil": 2,
+            "itemVerticalRecoil": 2,
             "itemExtraDistance": ""
         },
         {
@@ -1221,7 +1235,7 @@
         {
             "itemID": 202030009,
             "itemName": "5.56×45毫米AP45子彈",
-            "itemBaseDamage": 42,
+            "itemBaseDamage": 44,
             "itemBaseSpeed": 1013,
             "itemPenetrationFactor": 54,
             "PenetrationLevel": 5,
