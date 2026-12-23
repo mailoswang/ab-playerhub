@@ -841,5 +841,27 @@ window.SITE_DATA = {
       }
     ],
     "timeline": []
+  },
+  "c2s1main": {
+    "posts": [],
+    "guides": [],
+    "videos": [
+      {
+        "title": "C2S1 30秒帶你看",
+        "text": "",
+        "points": "全新地圖：岡格尼爾，室內鏖戰 火力全開\n全新 PvE 玩法：自在成長，克敵制勝\n藏身處：僱傭兵的家\n參與遊戲，解鎖賽季獎勵：全新維克多外觀套裝\n無論槍刀，都夠硬核\n「暗區：封鎖線」：卸下裝備 打一局牌吧",
+        "ratio": "16:9",
+        "src": "c2s1/assets/season-overview.mp4",
+        "pic": "c2s1/assets/season-overview.jpg"
+      },
+      {
+        "title": "【聚焦C2S1】新槍械",
+        "text": "來看看 C2S1 的新槍：",
+        "points": "QJY 通用機槍（常規物資）：射速快、表現穩定，使用 7.62×51mm 彈藥\nLSG-12 霰彈槍（賽季物資）：近距離交戰的新選擇，使用 12×70mm 彈藥",
+        "ratio": "9:16",
+        "src": "c2s1/assets/focus-weapons.mp4",
+        "pic": "c2s1/assets/focus-weapons.jpg"
+      }
+    ]
   }
 };
