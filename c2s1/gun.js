@@ -6,7 +6,7 @@ const COL=['子彈穿透','基礎傷害','護甲傷害','彈藥初速','精準�
 document.title=`${G.name} ${G.kind}｜C2S1 岡格尼爾`;
 document.body.insertAdjacentHTML('beforeend',`<main data-page="c2s1" class="on">
 <div class="band sp-nt w-band g-top"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">
-  <nav class="g-nav" aria-label="槍枝"><a class="g-back" href="/c2s1/guns/">${ic('arrow')}返回新槍械</a><div>${Object.entries(GUNS).map(([k,g])=>`<a href="/c2s1/guns/${k}/" ${k===KEY?'aria-current="page"':''}>${g.name}</a>`).join('')}</div></nav>
+  <nav class="g-nav" aria-label="槍枝"><a class="g-back" href="/c2s1/#guns">${ic('arrow')}返回新槍械</a><div>${Object.entries(GUNS).map(([k,g])=>`<a href="/c2s1/guns/${k}/" ${k===KEY?'aria-current="page"':''}>${g.name}</a>`).join('')}</div></nav>
   <h1 class="sr">${G.name} ${G.kind}</h1>${big(G.name,G.kind)}
   <div class="g-stage"><span class="w-bg" aria-hidden="true">${G.name}</span>
     <img class="g-gun" src="/c2s1/assets/guns/${KEY}.webp" alt="${G.name} ${G.kind}">

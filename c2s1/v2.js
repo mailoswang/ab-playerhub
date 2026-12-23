@@ -11,6 +11,8 @@ const S=[
 if(V==='f'){ S.splice(1,0,{en:'MAP LAYOUT',t:'地圖平面圖',i:'pad',plan:1}); Object.assign(S.at(-1),{t:'首領 維克多',p:'Coming Soon…',pic:'viktor'}); Object.assign(S.find(s=>s.en==='ACCESS CARD'),{pic:'access-notice',zoom:1,alt:'遊戲內「岡格尼爾行動說明」：特遣會獲得「黑色行動」平板；擊敗本地守軍並拾取權限卡，以提升權限等級；利用權限功能可以進入頂層LCC區域；更多權限能力透過「黑色行動」平板檢視並使用'}); }
 if(V==='f') S.splice(1,0,{en:'MAP TOUR',t:'導覽影片',vt:'全新地圖岡格尼爾搶先看',i:'pad',film:'/images/20261217-gungnir-map-preview.mp4',poster:'/c2s1/assets/map-tour.webp'});
 if(PAGE){ S.forEach(s=>{ if(s.w) s.p=''; }); }
+if(V==='f') D.more=[...[NOTES.move,...NOTES.more].map(m=>[m.t,m.md,m.sub]),
+  ['新賽季福利',[['20261215-230543-ZH-TW-01','鐵塔聯合銀行：每週可用 600,000 柯恩幣兌換 180 張裝扮券'],['20261215-230547-02-ZH-TW','賽季手冊回歸：進階手冊與豪華手冊獎勵'],['20261215-230552-03-ZH-TW','全新柯恩幣優惠：不限購、每週與每月禮包']].map(([f,a])=>`[![${a}](/images/${f}.webp)](/images/${f}.webp)`).join('\n\n'),'']];
 const DOC=V==='f'?NOTES.modeDoc:{};
 if(V==='f') D.modes.push(['排位賽','排位模式','','']);
 const MODE_LOGO={'Arena Breakout｜求生':'/c2s1/assets/mode-survival-logo.webp'};
@@ -19,7 +21,20 @@ const M=D.modes.map(m=>({medals:V==='f'&&m[0]==='排位賽',logo:V==='f'&&MODE_L
 const filmBox=s=>`<div class="v-plan-img"><video src="${s.film}" poster="${s.poster}" preload="none" playsinline aria-label="${s.vt}"></video><button type="button" aria-label="播放影片：${s.vt}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>`;
 const tx=(s,c='')=>s.film?`<div class="v-tx v-plan v-tour ${c}"><span class="en">${s.en}</span><h3>${s.vt}</h3>${filmBox(s)}</div>`:s.plan?`<div class="v-tx v-plan ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${Plan.html()}</div>`:s.pic?`<div class="v-tx v-plan v-boss ${s.zoom?'v-note':''} ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${s.zoom?`<a class="v-plan-img" href="${A(s.pic)}" target="_blank" rel="noopener">`:'<div class="v-plan-img">'}<img src="${A(s.pic)}" alt="${s.alt||s.t}">${s.zoom?'</a>':'</div>'}${s.p?`<p class="${s.w?'v-wait':''}">${s.p}</p>`:''}</div>`:`<div class="v-tx ${c}"><span class="en">${s.en}</span>${s.logo?`<img class="v-logo" src="${s.logo}" alt="">`:''}<h3>${s.t}</h3><p class="${s.w?'v-wait':''}">${s.p}</p>${s.cond?.length?`<span class="v-cond"><span><i>進場費用</i><b>${s.cond[0]}</b></span><span><i>裝備總價值</i><b>${s.cond[1]}</b></span></span>`:''}${s.medals?`<span class="v-medals" role="img" aria-label="八枚排位勳章，由低到高">${MEDALS}</span>`:''}${s.doc?`<span class="v-go">查看完整介紹 ${ic('arrow')}</span>`:''}</div>`;
 const steps=l=>`<div class="v-steps">${l.map((s,i)=>tx(s,i?'':'on')).join('')}</div>`;
+/* 主視覺 */
+const cell=(k,u)=>`<div class="act-b"><b data-cd="${k}">00</b><small>${u}</small></div>`;
+const cd=c=>`<div class="acts-band"><div class="acts v-cd ${c}" role="timer" aria-label="新賽季倒數">${cell('d','天')}${cell('h','時')}${cell('m','分')}${cell('s','秒')}</div></div>`;
+const kv='<div class="sp-media has"><img src="/c2s1/assets/hero.webp" alt="" style="object-position:50% 36%"><video id="kv" src="/images/20261213-gungnir-trailer.mp4" muted loop playsinline preload="auto" style="object-position:50% 36%"></video></div><button type="button" class="sp-play" id="kvp" aria-label="暫停背景影片"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button>';
+const hero=`<div class="page-hero sp v-full" data-st="pad">${kv}
+  <i class="sp-corner tl" aria-hidden="true"></i><i class="sp-corner tr" aria-hidden="true"></i><span class="sp-vert" aria-hidden="true">GUNGNIR PROJECT ACTIVATED</span>
+  <div class="wrap"><h1 id="c2s1Title" aria-label="C2S1 岡格尼爾 正式服新賽季"><span class="tl-lock"><span class="tl-main"><img class="tl-img" src="/c2s1/assets/logo.webp" alt=""></span>${V==='f'?'':'<span class="tl-bar"><span class="tl-sub">正式服新賽季</span><span class="tl-tag">SPECIAL SITE</span></span>'}</span></h1>${V==='f'?'':cd('ce'.includes(V)?'v-big':'')}</div></div>
+  <div class="sp-notice"><div class="wrap"><div class="sn-slide"><span class="sn-tag">${ic('flag')}<span data-left></span></span><p class="sn-text">C2S1：岡格尼爾　<span class="nb"><span data-start></span>登場</span></p></div></div></div>`;
 
+/* 整面橘底：三個主要更新＋其他更新 */
+const feat=(id,i,en,zh)=>`<li><button type="button" data-go="${id}"><span class="fg" aria-hidden="true">${ic(i)}</span><span class="fi">${ic(i)}</span><span class="fe">${en}</span><span class="fl">${zh}</span><span class="fa">${ic('arrow')}</span></button></li>`;
+const upd=`<div class="sp-upd" id="update"><div class="sp-upd-bg" aria-hidden="true" data-drift="-.6">GUNGNIR</div><div class="wrap">${big('UPDATE','新賽季更新重點','')}
+  <ul class="sp-feat-list">${feat('map','map','NEW MAP','新地圖 岡格尼爾')}${feat('modes','target','NEW MODES','新賽季 新模式')}${feat('guns','gun','NEW WEAPONS','新槍械')}</ul>
+  <p class="v-lab">其他更新</p><ol class="sp-upd-list">${D.more.map((m,i)=>`<li class="c1rv" style="--d:${i%3}"><button type="button" data-more="${i}" aria-haspopup="dialog"><span>${m[0]}</span></button></li>`).join('')}</ol></div></div>`;
 /* 新地圖：五種沉浸方式 */
 const keys=`<div class="v-two">${[1,2].map(i=>`<div class="act-b"><span class="ai">${ic(i>1?'route':'keycard')}</span><span class="at"><b>${S[i].t}</b><small>${S[i].p}</small></span></div>`).join('')}</div>`;
 const duo=`<div class="v-duo">${S.slice(3).map(s=>`<article class="v-cut c1rv">${bgs([s.i])}${tx(s)}</article>`).join('')}</div>`;
@@ -39,7 +54,7 @@ const tabs=l=>`<div data-tabs><div class="v-tabs" role="tablist" style="--n:${l.
 
 /* 定案版的圖片：收到檔案後把路徑填進來，版位會自動換成圖片 */
 const GUN_IMG={'QJY201':'/c2s1/assets/guns/qjy201.webp','LSG-12':'/c2s1/assets/guns/lsg-12.webp','AA12':'/c2s1/assets/guns/aa12.webp','P50A':'/c2s1/assets/guns/p50a.webp'};
-const GUN_PAGE={"AA12":"/c2s1/guns/aa12/","P50A":"/c2s1/guns/p50a/"};
+const GUN_PAGE={"QJY201":"/c2s1/guns/qjy201/","LSG-12":"/c2s1/guns/lsg-12/","AA12":"/c2s1/guns/aa12/","P50A":"/c2s1/guns/p50a/"};
 const MODE_IMG={'發射區禁區':'/c2s1/assets/liftoff.jpg','Arena Breakout｜求生':'/c2s1/assets/mode-survival.webp','暗區：封鎖線':'/c2s1/assets/mode-blockade.webp','灣區：夜幕突擊':'/c2s1/assets/mode-night.webp','電視台：弱光行動':'/c2s1/assets/mode-tv.webp','排位賽':'/c2s1/assets/mode-ranked.webp'};
 
 /* 新模式 */
@@ -59,19 +74,33 @@ const gunBg=g=>`<span class="w-bg" aria-hidden="true">${g[0]}</span>`;
 const guns=V==='f'?`<div class="band sp-nt w-band" id="guns"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('NEW WEAPONS','新槍械')}
   ${D.guns.slice(0,2).map((g,i)=>{ const u=GUN_PAGE[g[0]], t=u?'a':'article'; return `<${t} ${u?`href="${u}"`:''} class="w-row ${i?'flip':''} c1rv">${gunBg(g)}${u?gunTx(g).replace(/<\/div>$/,`<span class="w-go">查看槍枝資料 ${ic('arrow')}</span></div>`):gunTx(g)}${gunImg(g[0])}</${t}>`; }).join('')}
   <div class="w-pair">${D.guns.slice(2).map((g,i)=>{ const u=GUN_PAGE[g[0]], t=u?'a':'article'; return `<${t} ${u?`href="${u}"`:''} class="c1rv" style="--d:${i};--w:${GUN_W[g[0]]||'100%'}"><div class="w-fig">${gunBg(g)}${gunImg(g[0])}</div>${u?gunTx(g).replace(/<\/div>$/,`<span class="w-go">查看槍枝資料 ${ic('arrow')}</span></div>`):gunTx(g)}</${t}>`; }).join('')}</div>${arms()}</div></div>`:`<div class="band sp-nt" id="guns"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('NEW WEAPONS','新槍械','lite')}<ul class="sp-nt-list">${D.guns.map(g=>`<li class="c1rv"><div class="sp-nt-row"><time>${g[0]}</time><span class="nt-ic">${ic('gun')}</span><span class="nt-bar"><span class="nt-tag">${g[1]}</span><p>${g[2]}</p></span></div></li>`).join('')}</ul></div></div>`;
-
+/* 待補：懶人包、影片、貼文 */
+const ph=(n,t,c='')=>`<div class="cards ${c}">${Array.from({length:n},(_,i)=>`<article class="card static c1rv" style="--d:${i}"><div class="thumb v-slot">${t}</div></article>`).join('')}</div>`;
+const FILMS=[
+  {t:'【聚焦C2S1】新槍械',p:'來看看 C2S1 的新槍：',li:['QJY 通用機槍（常規物資）：射速快、表現穩定，使用 7.62×51mm 彈藥','LSG-12 霰彈槍（賽季物資）：近距離交戰的新選擇，使用 12×70mm 彈藥'],src:'/c2s1/assets/focus-weapons.mp4',pic:'/c2s1/assets/focus-weapons.jpg'},
+];
+const filmTx=f=>`<h3${f.t[0]==='【'?' class="hang"':''}>${f.t}</h3>${f.p?`<p>${f.p}</p>`:''}${f.li?`<ul>${f.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`;
+const film=()=>`<div class="n-film"><div class="n-play c1rv"><video id="fv" preload="none" playsinline></video><button type="button" id="fvb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+  <div class="n-ftx c1rv" style="--d:1"><div id="ftx" aria-live="polite"></div>
+  <div class="n-flist" role="group" aria-label="影片清單">${FILMS.map(f=>`<button type="button">${f.t}</button>`).join('')}${FILMS.length<3?'<span>Coming Soon…</span>':''}</div></div></div>`;
+const rest=`<div class="band sp-help" id="guide"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('SEASON GUIDE','新賽季懶人包')}${ph(3,'Coming Soon…','v-kit')}</div></div>
+<div class="band sp-fb" id="video"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('VIDEO','聚焦新賽季')}${V==='f'?film():ph(3,'Coming Soon…')}</div></div>
+<div class="band alt sp-brief" id="posts"><span class="sp-scene" aria-hidden="true"><i></i></span><span class="sp-brief-mark" aria-hidden="true"></span><div class="wrap">${big('BRIEFING','新賽季相關貼文')}${ph(3,'Coming Soon…')}</div></div>`;
 /* 左下選單（沿用）；獨立頁面只列出已公開的頁面 */
 const BETA='/c2s1/beta/#update';
 const PARTS=[['map','新地圖','NEW MAP'],['modes','新模式','NEW MODES'],['guns','新槍械','NEW WEAPONS']];
 let NAV=PARTS;
+if(!PAGE) NAV=[['update','更新重點','UPDATE'],['map','新地圖','NEW MAP'],['modes','新模式','NEW MODES'],['guns','新槍械','NEW WEAPONS'],['guide','懶人包','SEASON GUIDE'],['video','影片','VIDEO'],['posts','貼文','BRIEFING']];
 const dock=`<div class="c1-prog" aria-hidden="true"><i></i></div><div class="c1-dock"><button type="button" class="c1-trailer c1-navbtn" id="nb" aria-expanded="false" aria-controls="nv"><i class="c1t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="m1" d="M6 8h12"/><path class="m2" d="M6 12h12"/><path class="m3" d="M6 16h12"/></svg></i><span>選單</span></button></div>
 <nav class="c1-nav" id="nv" aria-label="頁面導航" hidden style="left:clamp(14px,2vw,28px);bottom:80px"><div class="c1n-in"><div class="c1n-kick"><span>NAVIGATION</span><i></i><span>GUNGNIR · C2S1</span></div><ol class="c1n-list">${NAV.map((n,i)=>`<li style="--n:${i}"><a href="${PAGE?`/c2s1/${n[0]}/`:'#'+n[0]}"${PAGE===n[0]?' aria-current="page"':''}><em></em><b>${n[1]}</b><small>${n[2]}</small></a></li>`).join('')}</ol>${V==='f'?`<div class="c1n-foot" style="--n:${NAV.length}"><a class="c1n-home" href="${PAGE?BETA:'/'}">${ic('arrow')}<span><b>${PAGE?'回體驗服專區':'回首頁'}</b><small>${PAGE?'C2S1 體驗服':'暗區指南針首頁'}</small></span></a></div>`:''}</div></nav>
 <dialog id="pop" aria-labelledby="popTitle"><div class="pop-card"><button type="button" class="pop-x" aria-label="關閉">✕</button><div class="pop-in"><h3 id="popTitle"></h3><p></p><div class="md" hidden></div></div></div></dialog>`;
 const st=V==='e'?`<div class="v-stage" aria-hidden="true">${['pad','ignition','liftoff','rocket'].map((n,i)=>`<img data-n="${n}" src="${A(n)}" alt="" class="${i?'':'on'}">`).join('')}</div>`:'';
 const partEnd=()=>`<nav class="v-end" aria-label="相關頁面"><div class="wrap"><a href="${BETA}" class="back">${ic('arrow')}回體驗服專區</a>${PARTS.filter(n=>n[0]!==PAGE).map(n=>`<a href="/c2s1/${n[0]}/"${PARTS[PARTS.findIndex(p=>p[0]===PAGE)+1]===n?' class="next"':''}><small>${n[2]}</small>${n[1]}${ic('arrow')}</a>`).join('')}</div></nav>`;
 let body=PAGE&&`<h1 class="sr">${{map:'C2S1 新地圖 岡格尼爾－星城',modes:'C2S1 新賽季 新模式',guns:'C2S1 新槍械'}[PAGE]}</h1>${{map:maps[V],modes:()=>modes,guns:()=>guns}[PAGE]()}${partEnd()}`;
+if(!PAGE) body=hero+upd+maps[V]()+modes+guns+rest;
 document.body.insertAdjacentHTML('beforeend',`${st}${dock}<main data-page="c2s1" class="on">${body}</main>`);
-
+$$('[data-start]').forEach(e=>e.textContent=START_LABEL); tickCd(); setInterval(tickCd,1000);
+const left=()=>{ const n=SEASON_START&&Math.ceil((new Date(SEASON_START)-Date.now())/864e5); $$('[data-left]').forEach(e=>e.textContent=!SEASON_START?'距離新賽季還有00天':n>0?`距離新賽季還有${n}天`:'新賽季已登場'); }; left(); setInterval(left,60000);
 /* 行為 */
 const go=id=>{ history.replaceState(null,'','#'+id); $('#'+id).scrollIntoView({behavior:REDUCED?'auto':'smooth'}); };
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -95,6 +124,11 @@ $$('.v-pan button').forEach((x,i,l)=>x.onclick=()=>{ const d=DOC[M[i].t]; if(d&&
 const io=new IntersectionObserver(l=>l.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('c1in'); io.unobserve(e.target); } }),{threshold:.1}); $$('.c1rv,.sp-big').forEach(e=>io.observe(e));
 $$('[data-vid],#kv').forEach(v=>v.addEventListener('playing',()=>v.classList.add('live')));
 $$('[data-vid]').forEach(v=>{ v.muted=true; if(!REDUCED) new IntersectionObserver(l=>l[0].isIntersecting?v.play().catch(()=>{}):v.pause(),{rootMargin:'100% 0px'}).observe(v); });
+if(!PAGE){ const kvv=$('#kv'), kvb=$('#kvp'); let held=REDUCED; kvv.muted=true;
+const ksync=()=>{ const on=!kvv.paused; kvb.classList.toggle('paused',!on); kvb.setAttribute('aria-label',on?'暫停背景影片':'播放背景影片'); };
+kvv.onplay=kvv.onpause=ksync; ksync();
+kvb.onclick=()=>{ held=!kvv.paused; if(held) kvv.pause(); else kvv.play().catch(()=>{}); };
+new IntersectionObserver(l=>{ if(!l[0].isIntersecting) kvv.pause(); else if(!held) kvv.play().catch(()=>{}); }).observe(kvv); }
 const fv=$('#fv'), fvb=$('#fvb');
 if(fv){ const fl=$$('.n-flist button'), play=()=>{ fv.controls=true; fvb.hidden=true; fv.play().catch(()=>{}); fv.focus({preventScroll:true}); };
   const pick=i=>{ const f=FILMS[i]; fv.pause(); fv.poster=f.pic; fv.src=f.src; fv.setAttribute('aria-label',f.t); fvb.setAttribute('aria-label','播放影片：'+f.t); $('#ftx').innerHTML=filmTx(f); $('.n-film').classList.toggle('wide',!!f.wide); fl.forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-pressed',k===i); }); };
