@@ -359,3 +359,9 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
 @media(max-width:860px){.v-pan button:not(.on):has(.v-cond):not(:has(img[src*="liftoff"])){--ih:420px}}
 @media(min-width:861px){.v-pan button.on{flex:6}.v-pan .v-bg img[src*="deathmatch"]{object-position:72% 0}.v-pan button:not(.on) .v-bg img[src*="deathmatch"]{object-position:83% 0}}
 @media(max-width:860px){.v-pan .v-bg img[src*="deathmatch"]{object-position:88% 0}.v-pan .v-bg:has(img[src*="deathmatch"]) img{--y:112px;--x:88%}}
+
+@font-face{font-family:"C2 Title";src:url(/c2s1/assets/title80.ttf) format("truetype");font-weight:100 900;font-display:swap;unicode-range:U+21-7E,U+B7,U+D7}
+html :is(.sp-big>b,.sp-feat-list .fe,.w-tx>b,.w-bg,.sp-upd-bg,.c1-drift span,.g-stat dd,.g-spec dd,.g-ammo td,.en-v>b,.en-c>b),html .sp-upd-list button::before{font-family:"C2 Title",var(--fd)}
+html .g-stage .w-bg{font-size:calc(clamp(200px,36vw,560px)*.94)}
+@media(max-width:860px){html :is(.w-bg,.flip .w-bg,.w-pair .w-bg){font-size:calc(44vw*.92)}html .g-stage .w-bg{font-size:calc(54vw*.92)}}
+@media(max-width:700px){html :is(.sp-big b,.sp-mode .sp-big b){font-size:calc(clamp(48px,15vw,72px)*.96)}html .sp-feat-list .fe{font-size:calc(min(4.3vw,28px)*.96)}}
