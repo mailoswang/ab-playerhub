@@ -250,7 +250,7 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
   .v-pan{overflow-anchor:none}
   .v-pan .nm{top:42px}.v-pan button:not(.on) .v-tx{transition:none}
   .m-map{position:relative;display:block;overflow:clip;overflow-anchor:none;background:#07080a}
-  .m-stage{position:sticky;top:0;height:100lvh;overflow:hidden}.m-flow{position:relative;margin-top:-100lvh}
+  .m-stage{position:absolute;inset:0;overflow:hidden}.m-flow{position:relative}
   .m-stage .v-bg>*{opacity:0;transform:scale(1.05);transition:opacity .9s ease,transform 1.6s var(--ease)}.m-stage .v-bg>.on{opacity:1;transform:none}
   .m-stage .v-bg::after{background:linear-gradient(rgba(7,8,10,.8),rgba(7,8,10,.6) 17%,rgba(7,8,10,.06) 32%,rgba(7,8,10,.06) 46%,rgba(7,8,10,.5))!important}
   .m-flow{display:flex;flex-direction:column;min-height:max(100svh,calc(var(--mh,0px) + clamp(80px,14svh,140px)));padding:24px 0 20px}.m-map .sp-big{margin-bottom:0;text-shadow:0 1px 8px rgba(0,0,0,.55)}.m-map .sp-big small{color:#c3cacf}

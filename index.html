@@ -539,6 +539,7 @@ html.c1fx [data-page=c2s1] .c1rv.c1in{animation:c1Up .7s cubic-bezier(.2,.7,.3,1
 .c1-prog{position:fixed;left:0;right:0;top:var(--top);height:3px;z-index:49;pointer-events:none;opacity:0;transition:opacity .3s}
 .c1-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 10px rgba(255,115,58,.6)}
 html.on-c2s1 .c1-prog{opacity:1}
+@media(pointer:coarse){.c1-prog{display:none}}
 .c1-dock{position:fixed;left:clamp(14px,2vw,28px);bottom:max(18px,env(safe-area-inset-bottom));z-index:48;display:none;flex-direction:column;align-items:flex-start;gap:10px}
 html.on-c2s1 .c1-dock{display:flex}
 .c1-dock{transition:opacity .2s,transform .2s var(--ease),visibility .2s}.c1-dock.tuck{opacity:0;visibility:hidden;transform:translateY(12px)}
