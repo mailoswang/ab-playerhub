@@ -240,6 +240,19 @@ window.SITE_DATA = {
       "name": "活動",
       "posts": [
         {
+          "title": "深空獵骸｜限時軍需補給 - Arena Breakout",
+          "sub": "來自深淵虛空的獵手，已近在咫尺。深空獵骸蝴蝶刀登上軍需補給，登入即可領取 8 折優惠券。\n骨架造型刀身附有自動變色的檢視動作、連擊突刺和收刀花式動作，另有配套的裝備造型組合包。",
+          "date": "2026.12.24",
+          "end": "",
+          "endMark": false,
+          "ratio": "16:9",
+          "img": "images/20261224-191310-maxresdefault.jpg",
+          "action": "link",
+          "cta": "READ",
+          "url": "https://www.youtube.com/watch?v=zsWkrcH-QUo",
+          "zoom": ""
+        },
+        {
           "title": "暗區鴻運令來了！",
           "sub": "暗區鴻運令來了！\n孤鷹：精英無人機專家，專屬20抽大放送12月25日（UTC+0）開跑，一路送到 #元旦假期，送出2,400張裝扮券、武器與服裝造型，還有複合箱禮盒。\n",
           "date": "2026.12.25",
