@@ -259,6 +259,7 @@ button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;curs
 .page-hero p{margin:0;color:var(--txt2);max-width:38em}
 #seasonIntro,.ap-intro{white-space:pre-line}
 #c2s1Embers{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;opacity:0;transition:opacity .8s}
+@media(pointer:coarse){#c2s1Embers{inset:12px 0;height:calc(100% - 24px)}}
 #c2s1Embers.on{opacity:1}
 .sp-vert{position:absolute;z-index:3;right:clamp(4px,.9vw,12px);top:clamp(110px,10vw,140px);writing-mode:vertical-rl;font-family:var(--fd);font-size:13px;letter-spacing:.32em;color:rgba(255,255,255,.75);pointer-events:none;animation:fadeUp .8s var(--ease) 1.4s both}
 .sp-scroll{position:absolute;z-index:3;right:clamp(4px,.9vw,12px);bottom:clamp(24px,3vw,40px);display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font-family:var(--fd);font-size:12px;letter-spacing:.3em;text-decoration:none;animation:fadeUp .8s var(--ease) 1.6s both}
