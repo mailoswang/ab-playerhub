@@ -27,10 +27,10 @@ const steps=l=>`<div class="v-steps">${l.map((s,i)=>tx(s,i?'':'on')).join('')}</
 const cell=(k,u)=>`<div class="act-b"><b data-cd="${k}">00</b><small>${u}</small></div>`;
 const cd=c=>`<div class="acts-band"><div class="acts v-cd ${c}" role="timer" aria-label="新賽季倒數">${cell('d','天')}${cell('h','時')}${cell('m','分')}${cell('s','秒')}</div></div>`;
 const kv='<div class="sp-media has"><img src="/c2s1/assets/hero.webp" alt="" style="object-position:50% 36%"><video id="kv" src="/images/20261213-gungnir-trailer.mp4" muted loop playsinline preload="auto" style="object-position:50% 36%"></video></div><button type="button" class="sp-play" id="kvp" aria-label="暫停背景影片"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button>';
+const flip=n=>`<span class="vl-flip" role="img" aria-label="${n}">${[...String(n).padStart(2,'0')].map((x,i)=>`<svg viewBox="0 0 60 92" aria-hidden="true"><mask id="fm${i}"><path fill="#fff" d="M0 0H60V92H0z"/><circle cx="30" cy="7.6" r="3.4"/><path d="M0 45.2H60V46.8H0z"/><circle cx="0" cy="46" r="3"/><circle cx="60" cy="46" r="3"/></mask><g mask="url(#fm${i})"><rect class="c" width="60" height="92" rx="4"/><text class="g" x="30" y="84">${x}</text></g></svg>`).join('')}</span>`;
 const hero=`<div class="page-hero sp v-full" data-st="pad">${kv}
   <i class="sp-corner tl" aria-hidden="true"></i><i class="sp-corner tr" aria-hidden="true"></i><span class="sp-vert" aria-hidden="true">GUNGNIR PROJECT ACTIVATED</span>
-  <div class="wrap"><h1 id="c2s1Title" aria-label="C2S1 岡格尼爾 正式服新賽季"><span class="tl-lock"><span class="tl-main"><img class="tl-img" src="/c2s1/assets/logo.webp" alt=""></span>${V==='f'?'':'<span class="tl-bar"><span class="tl-sub">正式服新賽季</span><span class="tl-tag">SPECIAL SITE</span></span>'}</span></h1>${V==='f'?'':cd('ce'.includes(V)?'v-big':'')}</div></div>
-  <div class="sp-notice"><div class="wrap"><div class="sn-slide"><span class="sn-tag">${ic('flag')}<span data-left></span></span><p class="sn-text">C2S1：岡格尼爾　<span class="nb"><span data-start></span>登場</span></p></div></div></div>`;
+  <div class="wrap"><h1 id="c2s1Title" aria-label="C2S1 岡格尼爾 正式服新賽季"><span class="tl-lock"><span class="tl-main"><img class="tl-img" src="/c2s1/assets/logo.webp" alt=""></span>${V==='f'?'':'<span class="tl-bar"><span class="tl-sub">正式服新賽季</span><span class="tl-tag">SPECIAL SITE</span></span>'}</span></h1>${V==='f'?'':cd('ce'.includes(V)?'v-big':'')}<div class="v-left"><span class="vl-l">新賽季還有</span><span class="vl-n" data-left></span><span class="vl-d"><b data-start></b>登場</span></div></div></div>`;
 
 const feat=(id,i,en,zh)=>`<li><button type="button" data-go="${id}"><span class="fg" aria-hidden="true">${ic(i)}</span><span class="fi">${ic(i)}</span><span class="fe">${en}</span><span class="fl">${zh}</span><span class="fa">${ic('arrow')}</span></button></li>`;
 const upd=`<div class="sp-upd" id="update"><div class="sp-upd-bg" aria-hidden="true" data-drift="-.6">GUNGNIR</div><div class="wrap">${big('UPDATE','新賽季更新重點','')}
@@ -112,7 +112,8 @@ let body=PAGE&&`<h1 class="sr">${{map:'C2S1 新地圖 岡格尼爾－星城',mod
 if(!PAGE) body=hero+upd+maps[V]()+modes+guns+rest;
 document.body.insertAdjacentHTML('beforeend',`${st}${dock}<main data-page="c2s1" class="on">${body}</main>`);
 $$('[data-start]').forEach(e=>e.textContent=START_LABEL); tickCd(); setInterval(tickCd,1000);
-const left=()=>{ const n=SEASON_START&&Math.ceil((new Date(SEASON_START)-Date.now())/864e5); $$('[data-left]').forEach(e=>e.textContent=!SEASON_START?'距離新賽季還有00天':n>0?`距離新賽季還有${n}天`:'新賽季已登場'); }; left(); setInterval(left,60000);
+let shown; const left=()=>{ const n=SEASON_START?Math.max(0,Math.ceil((new Date(SEASON_START)-Date.now())/864e5)):'00'; if(n===shown) return; shown=n;
+  $('.v-left').classList.toggle('end',n===0); $('[data-left]').innerHTML=n===0?'新賽季已登場':flip(n)+'天'; }; if(!PAGE){ left(); setInterval(left,60000); }
 const go=id=>{ history.replaceState(null,'','#'+id); $('#'+id).scrollIntoView({behavior:REDUCED?'auto':'smooth'}); };
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 const pop=$('#pop'), show=m=>{ const doc=m.length>2; $('#popTitle').textContent=m[0]; pop.classList.toggle('doc',doc);
@@ -195,7 +196,7 @@ const dist=()=>track.scrollWidth-innerWidth, fit=()=>{ if(strip) strip.style.hei
 let cur=0,raf=0; const glide=()=>{ const t=wide.matches?prog(strip)*dist():0; cur+=(t-cur)*(REDUCED?1:.14); if(Math.abs(t-cur)<.4) cur=t; track.style.transform=`translate3d(${-cur}px,0,0)`; raf=cur===t?0:requestAnimationFrame(glide); };
 const drifts=$$('[data-drift]'), sts=$$('[data-st]');
 onScroll(()=>{ const vh=innerHeight;
-  if(!PAGE) $('.c1-dock').classList.toggle('tuck',$('.sp-notice').getBoundingClientRect().bottom>vh*.5);
+  if(!PAGE) $('.c1-dock').classList.toggle('tuck',$('.page-hero').getBoundingClientRect().bottom>vh*.5);
   $('.c1-prog i').style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-vh)})`;
   if(!REDUCED) drifts.forEach(e=>{ const r=e.parentElement.getBoundingClientRect(); if(r.bottom>0&&r.top<vh) e.style.setProperty('--dx',((r.top+r.height/2-vh/2)/vh*e.dataset.drift*Math.min(innerWidth,1600)*.18).toFixed(1)+'px'); });
   tourOff();
