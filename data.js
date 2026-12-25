@@ -771,6 +771,19 @@ window.SITE_DATA = {
     ],
     "notices": [
       {
+        "title": "12/25 請下載新版本安裝包！",
+        "date": "2026.12.25",
+        "end": "",
+        "endMark": false,
+        "tag": "",
+        "subtitle": "",
+        "cover": "",
+        "md": "# C2S1 體驗服更新現已登場\n體驗服新版本現已登場，請上體驗服特設網頁下載更新！\niOS版本需等待審核之後寄送郵件通知",
+        "show": true,
+        "banner": true,
+        "id": "my2re7o8vrt8"
+      },
+      {
         "title": "12/25 12:00-16:30停服維護",
         "date": "2026.12.24",
         "end": "",
@@ -780,7 +793,7 @@ window.SITE_DATA = {
         "cover": "",
         "md": "# C2S1 體驗服更新預告\n為了提升測試體驗並修正已知問題，測試伺服器將進行停機維護，維護期間將推出完整的用戶端更新。請留意以下時程：\n\n## 1. 維護時間：[12/25 12:00 - 12:45（台灣時間，UTC+8）]\n__- Android 預計重新開服時間：[12/25 16:30（台灣時間，UTC+8）]\n- iOS：開服時間須經 Apple 審核，可能會延後，請留意後續公告。\n\n## 2. 更新方式\n- Android：前往 Discord 的測試伺服器頻道下載最新安裝包。請先解除安裝舊版本，再安裝新版本。\n- iOS：透過 TestFlight 更新。收到更新通知後，開啟 TestFlight → 找到 Arena Breakout 測試伺服器 → 點擊「更新」。若未收到通知，請使用我們 Discord 伺服器中最新的邀請連結重新加入測試。__\n\n## 3. 注意事項\n更新後舊版用戶端將無法再使用，登入遊戲前請務必完成更新。\n更多通知與新賽季情報請前往特設網站 https://ab-playerhub.online/c2s1/beta/\n\n感謝你的理解與配合！\n\n-Arena Breakout 團隊-",
         "show": true,
-        "banner": true,
+        "banner": false,
         "id": "my1gt63yuu5l"
       },
       {
