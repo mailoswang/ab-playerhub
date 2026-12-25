@@ -250,7 +250,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
                {k:'url',l:'連結',t:'link',h:'「開啟連結」時使用；外部網址會開新分頁。留空則卡片不能點，也不顯示按鈕文字',full:1},{k:'zoom',l:'放大圖片',t:'img',h:'選填；「放大顯示圖片」時使用，留空則放大封面圖',full:1}],
     channels: [{k:'name',l:'名稱'},{k:'k',l:'圖示文字',h:'1 個字，例如 D'},{k:'sub',l:'說明',t:'area'},{k:'url',l:'連結',t:'link',h:'網址或 mailto:信箱'}],
     guides:   [{k:'img',l:'圖片',t:'img',h:'長圖也可以，會依原比例完整顯示',full:1},{k:'caption',l:'說明文字',t:'area',h:'選填，顯示在圖片下方',full:1}],
-    mvideos:  [{k:'title',l:'影片標題',h:'也會顯示在影片清單上，例如 【聚焦C2S1】新槍械',full:1},{k:'text',l:'說明',t:'area',h:'選填，一兩句話',full:1},{k:'points',l:'條列重點',t:'area',h:'選填，一行一點',full:1},
+    mvideos:  [{k:'hide',l:'先隱藏，不顯示在網站上',t:'bool',full:1},{k:'title',l:'影片標題',h:'也會顯示在影片清單上，例如 【聚焦C2S1】新槍械',full:1},{k:'text',l:'說明',t:'area',h:'選填，一兩句話',full:1},{k:'points',l:'條列重點',t:'area',h:'選填，一行一點',full:1},
                {k:'ratio',l:'影片方向',t:'select',opts:{'9:16':'直式 9:16（1080×1920）','16:9':'橫式 16:9（1920×1080）'}},
                {k:'src',l:'影片',t:'video',h:'MP4，40 MB 以內；不支援 YouTube 網址。沒有影片時這一則不會顯示',full:1},{k:'pic',l:'影片封面',t:'img',h:'選填，播放前顯示；和影片同一方向。留空則顯示影片第一格',full:1}],
     mguides:  [{k:'img',l:'圖片',t:'img',h:'點擊可放大',full:1},{k:'ratio',l:'圖片比例',t:'select',h:'圖片會完整顯示不裁切',opts:{'4:5':'直式 4:5（1440×1800）','16:9':'橫式 16:9（1920×1080）','1:1':'正方形 1:1'}},{k:'caption',l:'說明文字',h:'選填，顯示在圖片下方'}],
@@ -311,7 +311,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     d.c2s1.posts.forEach(p=>{ p.action ||= 'link'; p.cta ??= 'READ'; p.zoom ??= ''; });
     d.c2s1main ||= {}; d.c2s1main.posts ||= []; d.c2s1main.guides ||= [];
     d.c2s1main.posts.forEach(p=>{ p.action ||= 'link'; p.cta ??= 'READ'; p.zoom ??= ''; });
-    d.c2s1main.videos ||= [{title:'C2S1：岡格尼爾',text:'',points:'全新地圖：岡格尼爾，室內鏖戰 火力全開\n全新 PvE 玩法：自在成長，克敵制勝\n藏身處：僱傭兵的家\n參與遊戲，解鎖賽季獎勵：全新維克多外觀套裝\n無論槍刀，都夠硬核\n「暗區：封鎖線」：卸下裝備 打一局牌吧',ratio:'16:9',src:'c2s1/assets/season-overview.mp4',pic:'c2s1/assets/season-overview.jpg'},{title:'【聚焦C2S1】新槍械',text:'來看看 C2S1 的新槍：',points:'QJY 通用機槍（常規物資）：射速快、表現穩定，使用 7.62×51mm 彈藥\nLSG-12 霰彈槍（賽季物資）：近距離交戰的新選擇，使用 12×70mm 彈藥',ratio:'9:16',src:'c2s1/assets/focus-weapons.mp4',pic:'c2s1/assets/focus-weapons.jpg'}];
+    d.c2s1main.videos ||= [{title:'【聚焦C2S1】新槍械',text:'來看看 C2S1 的新槍：',points:'QJY 通用機槍（常規物資）：射速快、表現穩定，使用 7.62×51mm 彈藥\nLSG-12 霰彈槍（賽季物資）：近距離交戰的新選擇，使用 12×70mm 彈藥',ratio:'9:16',src:'c2s1/assets/focus-weapons.mp4',pic:'c2s1/assets/focus-weapons.jpg'}];
     ['end','intro','video'].forEach(k=>d.season[k] ??= '');
     return d;
   }
@@ -667,7 +667,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   function renderList(list,{collapsible=false,addLabel='新增',addTop=false,titleKey='title',subKey=''}={}){
     const arr=listOf(list), sc=schemaOf(list);
     const items = arr.map((it,i)=>{
-      const head=`<span class="no">${String(i+1).padStart(2,'0')}</span>${it.icon?`<svg class="hico" aria-hidden="true"><use href="#i-${esc(it.icon)}"/></svg>`:''}<span class="ttl">${esc(it[titleKey]||'（未命名）')}${subKey&&it[subKey]?`<small>${esc(it[subKey])}</small>`:''}</span>${itemOps(list,i,arr.length)}`;
+      const head=`<span class="no">${String(i+1).padStart(2,'0')}</span>${it.icon?`<svg class="hico" aria-hidden="true"><use href="#i-${esc(it.icon)}"/></svg>`:''}<span class="ttl">${esc(it[titleKey]||'（未命名）')}${it.hide===true?'<small>已隱藏</small>':''}${subKey&&it[subKey]?`<small>${esc(it[subKey])}</small>`:''}</span>${itemOps(list,i,arr.length)}`;
       const body=`<div class="ibody"><div class="fields">${sc.map(f=>field(list,i,f,it[f.k])).join('')}</div></div>`;
       return collapsible
         ? `<details class="item" data-obj="${i}" ${openSet.has(it)?'open':''}><summary>${head}</summary>${body}</details>`
@@ -708,7 +708,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       const head=(t,desc,hash)=>`<h2 style="font-size:19px;margin:0 0 4px">${t}</h2><p class="desc" style="margin:0 0 14px">${desc} <button type="button" class="btn sm" data-act="copynotes" data-v="${esc(new URL('/c2s1/#'+hash,location.href).href)}" style="margin-left:4px">複製直達連結</button></p>`;
       const VIEW={
         guide:()=>head('SEASON GUIDE 新賽季懶人包','圖片卡片，點擊可放大。沒有圖片時顯示「Coming Soon…」。','guide')+renderList('mguides',{addLabel:'新增圖片',titleKey:'caption'}),
-        video:()=>head('SPOTLIGHTS 聚焦新賽季','第一支是預設顯示的影片，新影片會加在最上面。','video')+renderList('mvideos',{collapsible:true,addLabel:'新增影片',addTop:true}),
+        video:()=>head('SPOTLIGHTS 聚焦新賽季','第一支沒有隱藏的影片會預設顯示，新影片會加在最上面。','video')+renderList('mvideos',{collapsible:true,addLabel:'新增影片',addTop:true}),
         posts:()=>head('BRIEFING 新賽季相關貼文','欄位與內容中心的文章相同，新貼文會加在最上面。先顯示 6 則，其餘按「查看更多」展開。沒有貼文時顯示「Coming Soon…」。','posts')+renderList('mposts',{collapsible:true,addLabel:'新增貼文',addTop:true,subKey:'date'}),
       };
       P.innerHTML = `<h2>C2S1 新賽季</h2><p class="desc">正式服新賽季首頁 /c2s1/ 的內容，分頁順序和網頁由上到下的順序相同。更新重點、新地圖、新模式、新槍械不在後台編輯。</p>
