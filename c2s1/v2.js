@@ -16,8 +16,7 @@ const REWARDS=[
   ['20261215-230552-03-ZH-TW','全新柯恩幣優惠：不限購、每週與每月禮包','全新柯恩幣優惠','花得更少，獲得更多柯恩幣，最高優惠 87%'],
 ];
 const rwImg=f=>`/images/${f}.webp`;
-if(V==='f') D.more=[...[NOTES.move,...NOTES.more].map(m=>[m.t,m.md,m.sub]),
-  ['新賽季福利',REWARDS.map(([f,a])=>`[![${a}](/images/${f}.webp)](/images/${f}.webp)`).join('\n\n'),'']];
+if(V==='f') D.more=[{0:'新賽季福利',go:'rewards'},...[NOTES.move,...NOTES.more].map(m=>[m.t,m.md,m.sub])];
 const DOC=V==='f'?NOTES.modeDoc:{};
 if(V==='f') D.modes.push(['死鬥：近身戰','全新模式','',''],['排位賽','排位模式','','']);
 const MODE_LOGO={'Arena Breakout｜求生':'/c2s1/assets/mode-survival-logo.webp'};
@@ -41,7 +40,7 @@ const hero=`<div class="page-hero sp v-full" data-st="pad">${kv}
 const feat=(id,i,en,zh)=>`<li><button type="button" data-go="${id}"><span class="fg" aria-hidden="true">${ic(i)}</span><span class="fi">${ic(i)}</span><span class="fe">${en}</span><span class="fl">${zh}</span><span class="fa">${ic('arrow')}</span></button></li>`;
 const upd=`<div class="sp-upd" id="update"><div class="sp-upd-bg" aria-hidden="true" data-drift="-.6">GUNGNIR</div><div class="wrap">${big('UPDATE','新賽季更新重點','')}
   <ul class="sp-feat-list">${feat('map','map','NEW MAP','新地圖 岡格尼爾')}${feat('modes','target','NEW MODES','新賽季 新模式')}${feat('guns','gun','NEW WEAPONS','新槍械')}</ul>
-  <p class="v-lab">其他更新</p><ol class="sp-upd-list">${D.more.map((m,i)=>`<li class="c1rv" style="--d:${i%3}"><button type="button" data-more="${i}" aria-haspopup="dialog"><span>${m[0]}</span></button></li>`).join('')}</ol></div></div>`;
+  <p class="v-lab">其他更新</p><ol class="sp-upd-list">${D.more.map((m,i)=>`<li class="c1rv" style="--d:${i%3}"><button type="button" ${m.go?`data-go="${m.go}"`:`data-more="${i}" aria-haspopup="dialog"`}><span>${m[0]}</span></button></li>`).join('')}</ol></div></div>`;
 const keys=`<div class="v-two">${[1,2].map(i=>`<div class="act-b"><span class="ai">${ic(i>1?'route':'keycard')}</span><span class="at"><b>${S[i].t}</b><small>${S[i].p}</small></span></div>`).join('')}</div>`;
 const duo=`<div class="v-duo">${S.slice(3).map(s=>`<article class="v-cut c1rv">${bgs([s.i])}${tx(s)}</article>`).join('')}</div>`;
 const maps={

@@ -383,6 +383,7 @@ html.on-c2s1{background:var(--bg,#0b0c0e)}
 @media(prefers-reduced-motion:reduce){.nrw-tx>div{animation:none}}
 .v-boss:has(.v-cond){--ph:max(200px,calc(100vh - 504px))}
 @media(max-width:860px){.m-pic+p{margin-top:12px}}
+.sp-upd{overflow:clip}
 
 @font-face{font-family:"C2 Title";src:url(/c2s1/assets/title80.ttf) format("truetype");font-weight:100 900;font-display:swap;unicode-range:U+21-7E,U+B7,U+D7}
 html :is(.sp-big>b,.sp-feat-list .fe,.w-tx>b,.w-bg,.sp-upd-bg,.c1-drift span,.g-stat dd,.g-spec dd,.g-ammo td,.en-v>b,.en-c>b),html .sp-upd-list button::before{font-family:"C2 Title",var(--fd)}
