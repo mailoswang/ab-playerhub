@@ -68,7 +68,7 @@ const drift='<div class="c1-drift" aria-hidden="true"><span data-drift="-1">GUNG
 const modes=`<div class="band sp-mode" id="modes" data-st="rocket">${drift}<div class="wrap">${big('NEW MODES','新賽季 新模式')}${{a:mcards,b:panels,c:mcards,d:tabs(M),e:panels,f:panels}[V]}${V==='f'?`<div class="n-modes c1rv"><h3>${NOTES.modes.t}</h3><div class="md">${MD.render(NOTES.modes.md)}</div></div>`:''}</div></div>`;
 
 const dl=l=>`<dl>${l.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
-const arms=()=>`<div class="n-arms">${[['子彈',dl(NOTES.ammo)],['配件',`<ul class="n-two">${NOTES.parts.map(x=>`<li>${x}</li>`).join('')}</ul>`],['槍械更名',`<ul class="n-two n-ren">${NOTES.rename.map(([a,b])=>`<li><span>${a}</span>${ic('arrow')}<b>${b}</b></li>`).join('')}</ul>`],['註',dl(NOTES.mat)]].map(([t,h])=>`<details class="c1rv"><summary><h3>${t}</h3>${tri}</summary><div class="bd">${h}</div></details>`).join('')}</div>`;
+const arms=()=>`<div class="n-arms">${[['子彈',dl(NOTES.ammo)],['配件',`<ul class="n-two">${NOTES.parts.map(x=>`<li>${x}</li>`).join('')}</ul>`],...(NOTES.rename?[['槍械更名',`<ul class="n-two n-ren">${NOTES.rename.map(([a,b])=>`<li><span>${a}</span>${ic('arrow')}<b>${b}</b></li>`).join('')}</ul>`]]:[]),['註',dl(NOTES.mat)]].map(([t,h])=>`<details class="c1rv"><summary><h3>${t}</h3>${tri}</summary><div class="bd">${h}</div></details>`).join('')}</div>`;
 const GUN_W={'P50A':'78%'};
 const gunImg=n=>GUN_IMG[n]?`<div class="w-img"><img src="${GUN_IMG[n]}" alt="${n}" loading="lazy"></div>`:`<div class="w-img wait">Coming Soon…</div>`;
 const gunTx=g=>`<div class="w-tx"><b>${g[0]}</b><span class="w-tag">${g[1]}</span><p>${g[2]}</p></div>`;
