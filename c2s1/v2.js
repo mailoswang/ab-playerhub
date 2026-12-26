@@ -81,7 +81,7 @@ if(/[?&]preview\b/.test(location.search)) try{ SITE=JSON.parse(localStorage.getI
 const MAIN=SITE.c2s1main||{}, esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const url=u=>{ u=String(u??'').trim(); return !u||u==='#'?'':/^(https?:\/\/|mailto:|\/(?!\/))/i.test(u)?u:/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(u)?'':'/'+u; };
 const ph=(n,t,c='')=>`<div class="cards ${c}">${Array.from({length:n},(_,i)=>`<article class="card static c1rv" style="--d:${i}"><div class="thumb v-slot">${t}</div></article>`).join('')}</div>`;
-const FILMS=Array.isArray(MAIN.videos)?MAIN.videos.filter(v=>!v.hide&&!(Date.parse(v.from)>Date.now())&&v.title&&url(v.src)).map(v=>({t:esc(v.title),p:esc(v.text),li:String(v.points||'').split('\n').map(x=>x.trim()).filter(Boolean).map(esc),src:url(v.src),pic:url(v.pic),wide:v.ratio==='16:9'})):[
+const FILMS=Array.isArray(MAIN.videos)?MAIN.videos.filter(v=>(v.from?Date.now()>=Date.parse(v.from):!v.hide)&&v.title&&url(v.src)).map(v=>({t:esc(v.title),p:esc(v.text),li:String(v.points||'').split('\n').map(x=>x.trim()).filter(Boolean).map(esc),src:url(v.src),pic:url(v.pic),wide:v.ratio==='16:9'})):[
   {t:'【聚焦C2S1】新槍械',p:'來看看 C2S1 的新槍：',li:['QJY 通用機槍（常規物資）：射速快、表現穩定，使用 7.62×51mm 彈藥','LSG-12 霰彈槍（賽季物資）：近距離交戰的新選擇，使用 12×70mm 彈藥'],src:'/c2s1/assets/focus-weapons.mp4',pic:'/c2s1/assets/focus-weapons.jpg'},
 ];
 const filmTx=f=>`<h3${f.t[0]==='【'?' class="hang"':''}>${f.t}</h3>${f.p?`<p>${f.p}</p>`:''}${f.li?.length?`<ul>${f.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`;

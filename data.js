@@ -939,6 +939,16 @@ window.SITE_DATA = {
     "guides": [],
     "videos": [
       {
+        "title": "C2S1：岡格尼爾 劇情預告",
+        "text": "",
+        "points": "",
+        "ratio": "16:9",
+        "hide": true,
+        "from": "2026-12-26T20:00:00+08:00",
+        "src": "c2s1/assets/gungnir-story.mp4",
+        "pic": "c2s1/assets/gungnir-story.jpg"
+      },
+      {
         "title": "【聚焦C2S1】新槍械",
         "text": "來看看 C2S1 的新槍：",
         "points": "QJY 通用機槍（常規物資）：射速快、表現穩定，使用 7.62×51mm 彈藥\nLSG-12 霰彈槍（賽季物資）：近距離交戰的新選擇，使用 12×70mm 彈藥",
