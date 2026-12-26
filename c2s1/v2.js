@@ -84,7 +84,7 @@ const ph=(n,t,c='')=>`<div class="cards ${c}">${Array.from({length:n},(_,i)=>`<a
 const FILMS=Array.isArray(MAIN.videos)?MAIN.videos.filter(v=>(v.from?Date.now()>=Date.parse(v.from):!v.hide)&&v.title&&url(v.src)).map(v=>({t:esc(v.title),p:esc(v.text),li:String(v.points||'').split('\n').map(x=>x.trim()).filter(Boolean).map(esc),src:url(v.src),pic:url(v.pic),wide:v.ratio==='16:9'})):[
   {t:'【聚焦C2S1】新槍械',p:'來看看 C2S1 的新槍：',li:['QJY 通用機槍（常規物資）：射速快、表現穩定，使用 7.62×51mm 彈藥','LSG-12 霰彈槍（賽季物資）：近距離交戰的新選擇，使用 12×70mm 彈藥'],src:'/c2s1/assets/focus-weapons.mp4',pic:'/c2s1/assets/focus-weapons.jpg'},
 ];
-const filmTx=f=>`<h3${f.t[0]==='【'?' class="hang"':''}>${f.t}</h3>${f.p?`<p>${f.p}</p>`:''}${f.li?.length?`<ul>${f.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`;
+const filmTx=f=>`<h3${f.t[0]==='【'?' class="hang"':''}>${f.t.replace(/([a-z]) (?=\d)/gi,'$1&nbsp;')}</h3>${f.p?f.p.split('\n').filter(x=>x.trim()).map(x=>`<p>${x}</p>`).join(''):''}${f.li?.length?`<ul>${f.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`;
 const film=()=>!FILMS.length?ph(3,'Coming Soon…'):`<div class="n-film"><div class="n-play c1rv"><video id="fv" preload="none" playsinline></video><button type="button" id="fvb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
   <div class="n-ftx c1rv" style="--d:1"><div id="ftx" aria-live="polite"></div>
   ${FILMS.length>1?`<div class="n-flist" role="group" aria-label="影片清單">${FILMS.map(f=>`<button type="button">${f.t}</button>`).join('')}</div>`:''}</div></div>`;

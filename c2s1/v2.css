@@ -163,9 +163,9 @@
 .n-play button svg{width:76px;height:76px;padding:20px 18px 20px 22px;background:var(--or);fill:currentColor;stroke:none}
 .n-ftx{display:flex;flex-direction:column;gap:clamp(24px,4vh,40px);min-width:0}
 .n-ftx h3{margin:0 0 14px;font-weight:700;font-size:clamp(24px,2.6vw,38px);line-height:1.3;text-indent:-.5em}
-.n-ftx p{margin:0 0 10px;font-size:17px;line-height:1.8;color:#d3d8dc}
+.n-ftx p{margin:0 0 10px;text-wrap:pretty;font-size:17px;line-height:1.8;color:#d3d8dc}
 .n-ftx ul{list-style:none;margin:0;padding:0;max-width:44em;font-size:17px;line-height:1.7;color:#d3d8dc}.n-ftx li{position:relative;padding:4px 0 4px 1.2em;text-wrap:pretty}.n-ftx li::before{content:"";position:absolute;left:0;top:1.05em;width:7px;height:7px;background:var(--or)}
-.n-ftx h3:not(.hang){text-indent:0}
+.n-ftx h3:not(.hang){text-indent:0}.wide .n-ftx h3{font-size:clamp(23px,2.25vw,34px);text-wrap:balance}
 .n-flist{display:grid;max-width:44em;border-top:1px solid var(--line2)}
 .n-flist>*{position:relative;padding:15px 4px 15px 18px;border:0;border-bottom:1px solid var(--line2);background:none;color:#d3d8dc;font:inherit;font-weight:700;font-size:17px;line-height:1.5;text-align:left}
 .n-flist button{cursor:pointer;transition:color .2s,background .2s}.n-flist button:hover{color:#fff;background:rgba(255,255,255,.04)}.n-flist .on{color:#fff}.n-flist .on::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;background:var(--or)}

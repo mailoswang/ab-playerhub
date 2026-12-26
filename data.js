@@ -939,8 +939,8 @@ window.SITE_DATA = {
     "guides": [],
     "videos": [
       {
-        "title": "C2S1：岡格尼爾 劇情預告",
-        "text": "",
+        "title": "一縷微光 | Chapter 2 Season 1：岡格尼爾概念預告片",
+        "text": "為卡莫納而戰，從來不是唯一的戰鬥。\n隨著蘇梅克彗星逼近，人類正面臨任何軍隊都無法獨自戰勝的威脅。\n岡格尼爾計劃承載著人類走向地球之外的未來希望。然而，當權力、野心與生存都成為賭注，人類將如何抉擇？",
         "points": "",
         "ratio": "16:9",
         "src": "c2s1/assets/gungnir-story.mp4",
