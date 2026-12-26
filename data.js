@@ -189,6 +189,19 @@ window.SITE_DATA = {
       "name": "本週更新",
       "posts": [
         {
+          "title": "違規處理週報 2026/12/14-20",
+          "sub": "",
+          "date": "2026.12.26",
+          "end": "",
+          "endMark": false,
+          "ratio": "16:9",
+          "img": "images/20261226-183602-tw-2.webp",
+          "action": "link",
+          "cta": "READ",
+          "url": "",
+          "zoom": ""
+        },
+        {
           "title": "違規處理週報 2026/12/07-13",
           "sub": "",
           "date": "2026.12.19",
