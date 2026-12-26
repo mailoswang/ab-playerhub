@@ -8,12 +8,13 @@ window.SITE_DATA = {
     {
       "span": "4",
       "icon": "flask",
-      "title": "C2S1：岡格尼爾 體驗服專區",
-      "short": "C2S1 體驗服",
-      "sub": "測試時程、體驗服情報一次看",
-      "url": "#c2s1",
+      "title": "C2S1：岡格尼爾 新賽季專區",
+      "short": "C2S1 新賽季",
+      "sub": "新地圖、新模式、新槍械一次看",
+      "url": "/c2s1/",
       "hot": true,
-      "img": "",
+      "img": "images/c2s1-logo-gungnir.webp",
+      "imgWide": true,
       "wideImg": "images/20261203-202109-TW.webp",
       "wideImgPos": "50% 32%"
     },
