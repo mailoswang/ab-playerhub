@@ -28,6 +28,7 @@
   }
   const size=x=>has(x.itemSize)?x.itemSize:has(x.itemVolume)?x.itemVolume:has(x.itemSizeX)?x.itemSizeX+'×'+x.itemSizeY:'';
   const sz=x=>String(size(x)).replace('*','×');
+  const cells=v=>{ const m=String(v).trim().match(/^(\d+)\s*[×x*]\s*(\d+)$/); return m?`<span class="sz" style="--w:${m[1]}" aria-hidden="true">${'<i></i>'.repeat(m[1]*m[2])}</span>`:''; };
   const mat=x=>((D.armor.material.find(m=>String(m.id)===String(x.itemMaterialId))||{}).name)||'';
   const pct=v=>has(v)?(Number(v)===0?'0%':Math.round(Number(v)*100)+'%'):'';
 
@@ -152,7 +153,7 @@
   const keyOf=(t,x)=>String(t.key?t.key(x):x.itemID), nameOf=(t,x)=>t.title?t.title(x):x.itemName;
   function row(t,x){
     const id=keyOf(t,x), on=open===id, f=v=>has(v)||v===0?esc(v):'—';
-    return `<div class="db-row${on?' on':''} ${t.cls||''}"><button type="button" class="db-line" data-item="${esc(id)}" aria-expanded="${on}" style="--n:${t.cols.length}"><span class="db-name">${pic(t.img(x))}<span><b>${esc(nameOf(t,x))}</b>${t.sub?`<small>${esc(t.sub(x))}</small>`:''}</span></span>${t.cols.map(c=>`<span class="db-c"><small>${c[0]}</small><em>${f(c[1](x))}</em></span>`).join('')}</button><div class="db-detail"${on?'':' hidden'}>${on?detail(t,x):''}</div></div>`;
+    return `<div class="db-row${on?' on':''} ${t.cls||''}"><button type="button" class="db-line" data-item="${esc(id)}" aria-expanded="${on}" style="--n:${t.cols.length}"><span class="db-name">${pic(t.img(x))}<span><b>${esc(nameOf(t,x))}</b>${t.sub?`<small>${esc(t.sub(x))}</small>`:''}</span></span>${t.cols.map(c=>`<span class="db-c"><small>${c[0]}</small><em>${f(c[1](x))}</em>${/尺寸|格子/.test(c[0])?cells(c[1](x)):''}</span>`).join('')}</button><div class="db-detail"${on?'':' hidden'}>${on?detail(t,x):''}</div></div>`;
   }
   function detail(t,x){
     const d=t.desc?t.desc(x):x.itemDesc;
@@ -176,7 +177,7 @@
     return {cat,tab};
   }
   function frame(){
-    root.innerHTML=`<aside class="db-side"><label class="db-search"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr">搜尋資料庫</span><input type="search" id="dbQ" placeholder="搜尋物品名稱" autocomplete="off"></label><div class="db-cats" role="navigation" aria-label="資料庫分類">${CATS.map(c=>`<a href="#db/${c.id}" data-cat="${c.id}"><svg aria-hidden="true"><use href="#i-${c.icon}"/></svg><span>${c.name}</span><i aria-hidden="true">›</i></a>`).join('')}</div></aside><div class="db-main"><div class="db-tabs" role="navigation" aria-label="子分類"></div><div class="db-view"></div></div>`;
+    root.innerHTML=`<aside class="db-side"><label class="db-search"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr">搜尋資料庫</span><input type="search" id="dbQ" placeholder="搜尋物品名稱" autocomplete="off"></label><div class="db-cats" role="navigation" aria-label="資料庫分類">${CATS.map(c=>`<a href="#db/${c.id}" data-cat="${c.id}"><svg aria-hidden="true"><use href="#i-${c.icon}"/></svg><span>${c.name}</span><i aria-hidden="true"><svg class="gi" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>`).join('')}</div></aside><div class="db-main"><div class="db-tabs" role="navigation" aria-label="子分類"></div><div class="db-view"></div></div>`;
     let tm; root.querySelector('#dbQ').addEventListener('input',e=>{ clearTimeout(tm); tm=setTimeout(()=>{ q=e.target.value.trim(); open=null; draw(); },120); });
   }
   const $=s=>root.querySelector(s);

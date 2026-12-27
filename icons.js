@@ -15,8 +15,8 @@
     ["grid", "格狀", "<symbol id=\"i-grid\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"/></symbol>"],
     ["users", "人群（社群）", "<symbol id=\"i-users\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5\"/><path d=\"M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.4 3.5 5.2\"/></symbol>"],
     ["play", "播放", "<symbol id=\"i-play\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 4l13 8-13 8z\"/></symbol>"],
-    ["ext", "外連", "<symbol id=\"i-ext\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M14 4h6v6M20 4l-9 9M18 14v6H4V6h6\"/></symbol>"],
-    ["dl", "下載", "<symbol id=\"i-dl\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 4v11M7 10l5 5 5-5M4 20h16\"/></symbol>"],
+    ["ext", "外連", "<symbol id=\"i-ext\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M3 6.6h6.4v2.3H5.3v10.8h13.2v-4.6h2.3V22H3z\"/><path d=\"M14.4 2 22 8.2l-7.6 6.2v-3.7c-3.9 0-6.1 1.3-7.5 4.8 0-6 2.8-9.3 7.5-9.7z\"/></symbol>"],
+    ["dl", "下載", "<symbol id=\"i-dl\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M9 2.5h6V9.5h5l-8 8-8-8h5zM4 19.3h16v2.4H4z\"/></symbol>"],
     ["search", "搜尋", "<symbol id=\"i-search\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-4-4\"/></symbol>"],
     ["shield", "盾牌（安全）", "<symbol id=\"i-shield\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/><path d=\"M9 12l2 2 4-4\"/></symbol>"],
     ["trophy", "獎盃（賽事）", "<symbol id=\"i-trophy\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6\"/></symbol>"],
@@ -122,7 +122,7 @@
     ["snow", "雪花", "<symbol id=\"i-snow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7\"/><path d=\"M9 4l3 2 3-2M9 20l3-2 3 2\"/></symbol>"],
     ["stopwatch", "碼錶（速通）", "<symbol id=\"i-stopwatch\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"14\" r=\"7\"/><path d=\"M12 14v-4M10 3h4M12 3v4M18 7l1.5-1.5\"/></symbol>"],
     ["hourglass", "沙漏（限時）", "<symbol id=\"i-hourglass\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9\"/></symbol>"],
-    ["warning", "警告", "<symbol id=\"i-warning\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18v.5\"/></symbol>"],
+    ["warning", "警告", "<symbol id=\"i-warning\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M12 2.5 22.5 21.5h-21zM10.8 9v6.8h2.4V9zM10.8 17.2v2.2h2.4v-2.2z\"/></symbol>"],
     ["check", "勾選（完成）", "<symbol id=\"i-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12l3 3 5-6\"/></symbol>"],
     ["cross", "叉號（取消）", "<symbol id=\"i-cross\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></symbol>"],
     ["signal", "訊號", "<symbol id=\"i-signal\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 20v-3M10 20v-7M15 20V9M20 20V4\"/></symbol>"],
@@ -142,7 +142,10 @@
     ["guide", "導師（帶領新人）", "<symbol id=\"i-guide\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"8\" cy=\"5\" r=\"2.5\"/><path d=\"M4 21v-6a4 4 0 0 1 8 0v6\"/><circle cx=\"17\" cy=\"9.5\" r=\"2\"/><path d=\"M14 21v-4a3 3 0 0 1 6 0v4\"/><path d=\"M11 12.5l3.5-.5\"/></symbol>"],
     ["coach", "導師（解說）", "<symbol id=\"i-coach\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"7\" cy=\"9\" r=\"3\"/><path d=\"M2 21c.7-3.5 2.6-5.5 5-5.5s4.3 2 5 5.5\"/><path d=\"M13 3h8v6h-4l-3 2.5V9h-1z\"/></symbol>"]
   ];
-  var HIDDEN = ["<symbol id=\"i-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></symbol>"];
+  var HIDDEN = ["<symbol id=\"i-arrow\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M5 4h6.6l8 8-8 8H5l8-8z\"/></symbol>",
+    "<symbol id=\"i-x\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M19.6 2.6 21.4 4.4 4.4 21.4 2.6 19.6zM4.4 2.6 12.9 11.1 11.1 12.9 2.6 4.4zM15.5 13.7 21.4 19.6 19.6 21.4 13.7 15.5z\"/></symbol>",
+    "<symbol id=\"i-side\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 2.5 16.5 12 8 21.5V16l3-4-3-4z\"/></symbol>",
+    "<symbol id=\"i-down\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M2.5 8h5.7L12 12.6 15.8 8h5.7L12 18.5z\"/></symbol>"];
   window.ICON_LIST = LIST.map(function(x){ return { id: x[0], label: x[1] }; });
   var svg = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + LIST.map(function(x){ return x[2]; }).join('') + HIDDEN.join('') + '</defs></svg>';
   var me = document.currentScript;

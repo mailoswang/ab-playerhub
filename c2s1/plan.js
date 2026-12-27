@@ -33,7 +33,7 @@ const Plan=(()=>{
     <div class="pl-types" role="group" aria-label="物資類型"><button type="button" data-all="1">${icon('M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z')}<span>全部顯示</span><b></b></button>${T.map(([n,d],i)=>`<button type="button" data-t="${i}" style="--c:${COL[i]}">${icon(d)}<span>${n}</span><b></b></button>`).join('')}</div>
     <div class="pl-stage">${stage}<p class="pl-msg" role="status"></p></div>
     <div class="pl-floors" role="group" aria-label="樓層">${PLAN.f.map((f,i)=>`<button type="button" data-f="${i}" aria-label="${f.n}">${f.n.replace(/^星城/,'<i>星城</i>')}</button>`).join('')}</div>
-    <div class="pl-zoom"><span class="pl-n" aria-hidden="true"><i>N</i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M12 4l2.6 8L12 20l-2.6-8z"/></svg></span><button type="button" data-z="1.6" aria-label="放大">${x('M12 5v14M5 12h14')}</button><button type="button" data-z=".625" aria-label="縮小">${x('M5 12h14')}</button>${full?'':`<button type="button" data-open aria-label="全螢幕開啟">${x('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}</button>`}</div>
+    <div class="pl-zoom"><span class="pl-n" aria-hidden="true"><i>N</i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M12 4l2.6 8L12 20l-2.6-8z"/></svg></span><button type="button" data-z="1.6" aria-label="放大"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 4h3.6v6.2H20v3.6h-6.2V20h-3.6v-6.2H4v-3.6h6.2z"/></svg></button><button type="button" data-z=".625" aria-label="縮小"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.2h16v3.6H4z"/></svg></button>${full?'':`<button type="button" data-open aria-label="全螢幕開啟">${x('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}</button>`}</div>
   </div></div>`;
 
   const draw=(svg,f)=>{ svg.innerHTML=`${ZONE.map(z=>f.z[z]?`<path class="z-${z}" fill-rule="evenodd" d="${f.z[z]}"/>`:'').join('')}<path class="z-wall" fill-rule="evenodd" d="${f.w}"/><path class="z-line" d="${f.l}"/><g class="pl-i">${f.i.map(([a,b,k])=>`<g data-p="${a},${b}"><path fill-rule="evenodd" d="${MARK[k]}"/></g>`).join('')}</g><g class="pl-l"></g><g class="pl-t">${f.t.map(([a,b,n,g])=>`<g data-p="${a},${b}"${g?' class="big"':''}><text>${n}</text></g>`).join('')}</g><g class="pl-e">${f.g.map(lever).join('')}${f.e.map(exit).join('')}</g><g class="pl-d"></g>`; };
@@ -89,7 +89,7 @@ const Plan=(()=>{
 
   let dlg=null,ui=null,back=null;
   function open(f,t,from){
-    if(!dlg){ document.body.insertAdjacentHTML('beforeend',`<dialog id="plx" aria-label="地圖平面圖"><div class="plx-h"><b>地圖平面圖</b><button type="button" class="plx-x" aria-label="關閉平面圖">${x('M15 5l-7 7 7 7')}</button></div>${html(1)}</dialog>`); dlg=document.getElementById('plx'); dlg.querySelector('.plx-x').onclick=()=>dlg.close();
+    if(!dlg){ document.body.insertAdjacentHTML('beforeend',`<dialog id="plx" aria-label="地圖平面圖"><div class="plx-h"><b>地圖平面圖</b><button type="button" class="plx-x" aria-label="關閉平面圖"><svg class="gi l" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>${html(1)}</dialog>`); dlg=document.getElementById('plx'); dlg.querySelector('.plx-x').onclick=()=>dlg.close();
       addEventListener('popstate',()=>{ if(dlg.open&&!history.state?.plan) dlg.close(); });
       dlg.addEventListener('close',()=>{ document.documentElement.classList.remove('plx-on'); if(history.state?.plan) history.back(); back?.(...ui.get()); }); }
     history.pushState({plan:1},''); document.documentElement.classList.add('plx-on'); dlg.showModal(); if(!ui) ui=mount(dlg.querySelector('[data-plan]')); ui.set(f,t);
