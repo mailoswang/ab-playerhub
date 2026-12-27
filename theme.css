@@ -230,6 +230,6 @@ body :is(.n-play,.v-tour) button svg path{display:none}
 @media(max-width:860px){body :is(.n-play,.v-tour) button svg{width:76px;height:74px}}
 .up-ic{display:block;width:68%;height:68%;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .fg .up-ic{width:100%;height:100%}
-[data-go=map]{--m:url(/images/ui/up-map.webp)}
-[data-go=modes]{--m:url(/images/ui/up-modes.webp)}
-[data-go=guns]{--m:url(/images/ui/up-guns.webp)}
+[data-go=map]{--m:url(/images/ui/up-map.svg)}
+[data-go=modes]{--m:url(/images/ui/up-modes.svg)}
+[data-go=guns]{--m:url(/images/ui/up-guns.svg)}
