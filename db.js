@@ -177,7 +177,8 @@
     return {cat,tab};
   }
   function frame(){
-    root.innerHTML=`<aside class="db-side"><label class="db-search"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr">搜尋資料庫</span><input type="search" id="dbQ" placeholder="搜尋物品名稱" autocomplete="off"></label><div class="db-cats" role="navigation" aria-label="資料庫分類">${CATS.map(c=>`<a href="#db/${c.id}" data-cat="${c.id}"><svg aria-hidden="true"><use href="#i-${c.icon}"/></svg><span>${c.name}</span><i aria-hidden="true"><svg class="gi" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>`).join('')}</div></aside><div class="db-main"><div class="db-tabs" role="navigation" aria-label="子分類"></div><div class="db-view"></div></div>`;
+    const GAME_IC={gun:0,health:1,equip:2,drug:3,map:4,bullet:8,bomb:9,npc:10,zone:11,key:12,perk:13};
+    root.innerHTML=`<aside class="db-side"><label class="db-search"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr">搜尋資料庫</span><input type="search" id="dbQ" placeholder="搜尋物品名稱" autocomplete="off"></label><div class="db-cats" role="navigation" aria-label="資料庫分類">${CATS.map(c=>`<a href="#db/${c.id}" data-cat="${c.id}">${c.id in GAME_IC?`<em class="db-ic" style="--n:${GAME_IC[c.id]}" aria-hidden="true"></em>`:`<svg aria-hidden="true"><use href="#i-${c.icon}"/></svg>`}<span>${c.name}</span><i aria-hidden="true"><svg class="gi" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>`).join('')}</div></aside><div class="db-main"><div class="db-tabs" role="navigation" aria-label="子分類"></div><div class="db-view"></div></div>`;
     let tm; root.querySelector('#dbQ').addEventListener('input',e=>{ clearTimeout(tm); tm=setTimeout(()=>{ q=e.target.value.trim(); open=null; draw(); },120); });
   }
   const $=s=>root.querySelector(s);
