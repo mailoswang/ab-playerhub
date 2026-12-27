@@ -69,7 +69,6 @@ footer{background:#141718}
 input,select,textarea,.db-search{border-color:var(--line2)}
 
 .sp-upd{background:var(--or);color:#16191b}
-.sp-upd::before{display:none}
 .sp-upd .sp-big:not(.dark) em,.sp-upd .sp-big:not(.dark) small{color:#16191b}
 .sp-upd-bg{color:rgba(20,10,6,.17)}
 .sp-feat-list :is(button,a),.sp-upd-list :is(button,a){background-color:#16191b}
