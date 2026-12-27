@@ -225,9 +225,9 @@ a.go{justify-content:center;gap:14px}
 .chan .ci[data-ic=facebook]{background-image:url(images/ui/facebook.png)}
 .chan .ci[data-ic=youtube]{background-image:url(images/ui/youtube.png)}
 .chan .ci[data-ic=instagram]{background-image:url(images/ui/instagram.png)}
-.n-play button svg{width:96px;height:94px;padding:0;background:url(images/ui/play.webp) center/100% 100% no-repeat}
-.n-play button svg path{display:none}
-@media(max-width:860px){.n-play button svg{width:76px;height:74px}}
+body :is(.n-play,.v-tour) button svg{width:96px;height:94px;padding:0;background:url(images/ui/play.webp) center/100% 100% no-repeat}
+body :is(.n-play,.v-tour) button svg path{display:none}
+@media(max-width:860px){body :is(.n-play,.v-tour) button svg{width:76px;height:74px}}
 .up-ic{display:block;width:68%;height:68%;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .fg .up-ic{width:100%;height:100%}
 [data-go=map]{--m:url(/images/ui/up-map.webp)}
