@@ -36,7 +36,7 @@ header{position:sticky;top:0;z-index:50;height:var(--top);background:linear-grad
 
 .logo b{position:relative}
 
-svg.lf,.bt svg.lf{display:block;width:100%;height:auto;aspect-ratio:1999/1012;overflow:visible}
+svg.lf,.bt svg.lf{display:block;width:100%;height:auto;aspect-ratio:2480/1012;overflow:visible}
 
 .logo .div{width:1px;height:32px;background:var(--line3);margin:0 2px}
 
@@ -541,7 +541,7 @@ footer ul a:hover{color:var(--or2)}
 #boot::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px}
 #boot.out{clip-path:inset(0 0 100% 0)}
 .bt{position:relative;display:grid;justify-items:center;gap:14px;text-align:center}
-.bt svg.lf{width:min(320px,74vw);margin-bottom:14px}
+.bt svg.lf{width:min(397px,88vw);margin-bottom:14px}
 .bt .needle{transform-origin:1000px 256px;animation:needle 1.25s cubic-bezier(.2,.7,.3,1) both}
 .bt .tk{opacity:0;animation:tkOut 1.25s linear both}
 @keyframes tkOut{0%,80%{opacity:1}100%{opacity:0}}
