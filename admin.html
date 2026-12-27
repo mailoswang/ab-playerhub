@@ -93,17 +93,6 @@ input.bad{border-color:var(--red)}
 .cats button{min-height:38px;padding:0 14px;background:var(--panel2);border:1px solid var(--line2);cursor:pointer;font-weight:700;color:var(--txt2)}
 .cats button[aria-pressed=true]{background:var(--or);border-color:var(--or-edge);color:#fff}
 .c2-sub{margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line2)}
-.c2-h{font-size:16px;margin:28px 0 10px;padding-left:10px;border-left:3px solid var(--or)}
-.upd-pick{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.upd-pick li{display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 10px;background:var(--bg2);border:1px solid var(--line2)}
-.upd-pick li[draggable]{cursor:grab}.upd-pick li.drag{opacity:.4}.upd-pick li.over{border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
-.upd-pick.off li{opacity:.7}
-.upd-grip{color:var(--txt3);flex:none}.upd-pick b{font-family:var(--fd);color:var(--or2);width:22px;flex:none}
-.upd-t{flex:1;min-width:0;font-weight:700;font-size:14px}
-.upd-pick .check{flex:none;min-height:36px;font-size:13px;cursor:pointer}
-.upd-tag{flex:none;font-style:normal;font-size:12px;color:var(--txt3)}
-.upd-mv{display:flex;gap:4px;flex:none}
-@media(max-width:700px){.upd-grip{display:none}.upd-pick li{gap:8px;padding:4px 8px}}
 .cats button sup{font-family:var(--fd);font-weight:400;margin-left:3px}
 .catbar{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;padding:12px;background:var(--bg2);border:1px solid var(--line);margin-bottom:16px}
 .catbar label{flex:1;min-width:160px}
@@ -126,22 +115,6 @@ input.bad{border-color:var(--red)}
 .img-field .thumb{width:112px;aspect-ratio:16/9;flex:none;background:var(--panel2) center/contain no-repeat;border:1px solid var(--line2);display:grid;place-items:center;font-size:11px;color:var(--txt3)}
 .img-field .col{flex:1;display:grid;gap:6px}
 .img-field .row{display:flex;gap:6px;flex-wrap:wrap}
-.md-bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.md-bar button{min-height:32px;padding:4px 10px;border:1px solid var(--line2);background:var(--panel2);color:var(--txt);font-size:13px;cursor:pointer}
-.md-bar button:hover{border-color:var(--or2)}
-textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.6}
-.md-help{font-size:12px;color:var(--txt3);line-height:1.8;margin-top:4px}.md-help code{color:var(--txt2);background:var(--field);padding:0 4px}
-.md-prev{max-height:520px;overflow:auto;padding:4px 22px 18px;border:1px solid var(--line2);background:var(--panel)}
-.md{color:var(--txt2);line-height:1.8;font-size:15px}
-.md p{margin:12px 0}.md h2,.md h3,.md h4,.md h5{color:var(--txt);line-height:1.4;margin:22px 0 10px}
-.md h2{font-size:21px;padding-bottom:8px;border-bottom:1px solid var(--line2)}.md h3{font-size:18px;padding-left:12px;border-left:3px solid var(--or)}.md h4{font-size:16px;color:var(--or2)}.md h5{font-size:15px}
-.md strong{color:var(--txt)}.md a{color:var(--or2)}.md ul,.md ol{margin:10px 0;padding-left:1.4em}.md li{margin:4px 0}
-.md ul>li{list-style:none;position:relative}.md ul>li::before{content:"";position:absolute;left:-1em;top:.72em;width:6px;height:6px;background:var(--or)}.md ul ul>li::before{background:transparent;border:1px solid var(--or2)}
-.md ul:has(>.bal){padding-left:0}.md .bal{position:relative;margin:0;padding:9px 0 9px 58px;border-bottom:1px solid var(--line)}.md ul>.bal::before{display:none}.bal b{color:#fff}
-.baltag{position:absolute;left:0;top:11px;width:44px;border:1px solid var(--line3);font-size:13px;font-weight:700;line-height:22px;text-align:center;color:var(--txt2)}.baltag.up{border-color:#e9ecee;background:#e9ecee;color:#121210}.baltag.dn{border-color:var(--or);color:var(--or2)}
-.md ol>li::marker{color:var(--or2);font-weight:700}.md code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:rgba(255,255,255,.06);padding:1px 5px}
-.md pre{background:#08090a;border:1px solid var(--line2);padding:12px;overflow:auto}.md blockquote{margin:14px 0;padding:8px 16px;border-left:3px solid var(--or);background:rgba(232,98,10,.06)}
-.md hr{border:0;border-top:1px solid var(--line2);margin:22px 0}.md img{max-width:100%;height:auto}.md-tw{overflow-x:auto}.md table{border-collapse:collapse;min-width:100%}.md th,.md td{border:1px solid var(--line2);padding:6px 10px;text-align:left}
 .fp{margin-top:10px;padding:10px;border:1px dashed var(--line2);background:var(--panel2)}
 .fp-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--txt2);font-weight:500;margin-bottom:8px}
 .fp-h em{font-style:normal;font-weight:400;color:var(--txt3);font-size:12px;flex:1;min-width:180px}
@@ -166,7 +139,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
 </style>
 </head>
 <body>
-<script src="icons.js"></script>
+<script src="icons.js?v=dc270b24"></script>
 
 <header>
   <div class="wrap bar">
@@ -236,7 +209,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
 <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 
 <script src="data.js"></script>
-<script src="md.js?v=3"></script>
 <script>
 {
   const ICONS = Object.fromEntries((window.ICON_LIST||[]).map(x=>[x.id,x.label]));
@@ -257,20 +229,8 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     roles:    [{k:'title',l:'職缺類型',h:'例如 導師、創作者、社群版主'},{k:'open',l:'招募中（取消勾選會顯示「暫停招募」）',t:'bool'},{k:'desc',l:'簡介',t:'area',h:'這個職缺在做什麼',full:1},{k:'how',l:'加入方式',t:'area',h:'條件、流程、需要準備的資料等',full:1},{k:'url',l:'加入連結',t:'link',h:'報名表單、Discord 邀請連結等；留空顯示「即將公布」'},{k:'btn',l:'按鈕文字',h:'留空顯示「立即加入」'}],
     hl:       [{k:'title',l:'標題'},{k:'desc',l:'說明',t:'area',h:'按 Enter 換行；超過 6 行會自動折疊',full:1},{k:'img',l:'圖片',t:'img',h:'選填，顯示在說明下方，點擊可放大',full:1}],
     tl:       [{k:'date',l:'日期'},{k:'label',l:'事件',t:'area'}],
-    acts:     [{k:'label',l:'按鈕名稱',h:'手機上建議 5 字內'},{k:'sub',l:'說明',h:'選填，顯示在名稱下方；建議 10 字內。APK 的日期和版本號會自動顯示，不用填'},{k:'icon',l:'圖示',t:'icon'},
-               {k:'style',l:'按鈕樣式',t:'select',opts:{dark:'深色（預設）',pri:'橘色（醒目）',line:'橘色外框'}},
-               {k:'action',l:'點擊按鈕時',t:'select',opts:{link:'開啟連結',card:'彈出卡片',soon:'提示尚未開放'}},
-               {k:'soonText',l:'尚未開放的提示文字',h:'「提示尚未開放」時使用；留空顯示「尚未開放，敬請期待」',full:1},
-               {k:'url',l:'連結',t:'link',h:'「開啟連結」時使用；外部網址會開新分頁',full:1},
-               {k:'cardTitle',l:'卡片標題',h:'「彈出卡片」時使用；留空沿用按鈕名稱',full:1},
-               {k:'cardText',l:'卡片內文',t:'area',h:'按 Enter 換行',full:1},
-               {k:'cardImg',l:'卡片圖片',t:'img',h:'選填，顯示在卡片最上方',full:1},
-               {k:'cardBtn',l:'卡片按鈕文字',h:'留空顯示「前往」'},
-               {k:'cardUrl',l:'卡片按鈕連結',t:'link',h:'選填；留空則卡片不顯示按鈕。填 #c2s1/account 會打開「帳戶協助」'}],
   };
   const BLANK = {
-    c2s1nt:{title:'新通知',date:'',end:'',endMark:false,tag:'',subtitle:'',cover:'',md:'',show:true,banner:true},
-    c2s1upx:{label:'新項目',en:'',slug:'',title:'',subtitle:'',video:'',cover:'',md:''},
     quick:{span:'1',wideImg:'',wideMode:'bg',icon:'globe',title:'新入口',short:'',sub:'',url:'',img:'',hot:false},
     tools:{icon:'map',title:'新工具',sub:'',url:'',badge:''},
     posts:{title:'新文章',sub:'',date:'',end:'',endMark:false,ratio:'16:9',img:'',action:'link',cta:'READ',url:'',zoom:''},
@@ -281,9 +241,8 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     hl:{title:'新重點',desc:'',img:''},
     roles:{title:'新職缺',open:true,desc:'',how:'',url:'',btn:''},
     tl:{date:'',label:''},
-    acts:{label:'新按鈕',sub:'',icon:'info',style:'dark',action:'link',url:'',cardTitle:'',cardText:'',cardImg:'',cardBtn:'',cardUrl:'',soonText:''},
   };
-  const TABS = [['hero','主視覺'],['content','內容中心'],['quick','首頁快速入口'],['c2s1main','C2S1 新賽季'],['c2s1','C2S1 體驗服'],['tools','暗區指揮官'],['season','C2S0 新賽季'],['toolspage','工具'],['join','加入我們'],['contact','聯絡我們'],['channels','社群頻道']];
+  const TABS = [['hero','主視覺'],['content','內容中心'],['quick','首頁快速入口'],['c2s1main','C2S1 新賽季'],['tools','暗區指揮官'],['season','C2S0 新賽季'],['toolspage','工具'],['join','加入我們'],['contact','聯絡我們'],['channels','社群頻道']];
   const PREVIEW_KEY='compass-preview', CFG_KEY='compass-admin', TOKEN_KEY='compass-admin-token';
 
   const $ = s=>document.querySelector(s);
@@ -292,8 +251,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   let data = normalize(clone(window.SITE_DATA || {}));
   let sha = null, dirty = false, tab = 'content', catIdx = 0;
   const openSet = new WeakSet();
-  const openSecs = new Set();
-  let c2Sub = 'hero';
   let mSub = 'video';
   let cfg = {owner:'',repo:'',branch:'main',path:'data.js',preview:'',remember:false};
   let token = '';
@@ -307,8 +264,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     d.hero ||= {}; ['image','imageMobile','video'].forEach(k=>d.hero[k] ??= '');
     d.join ||= {}; d.join.intro ??= ''; d.join.roles ||= [];
     d.contact ||= {}; d.contact.formUrl ??= ''; d.contact.entries ||= {}; ['name','mail','type','msg'].forEach(k=>d.contact.entries[k] ??= ''); d.contact.types ||= [];
-    d.c2s1 ||= {}; ['chip','title','intro','tag'].forEach(k=>d.c2s1[k] ??= ''); d.c2s1.timeline ||= []; d.c2s1.posts ||= []; d.c2s1.actions ||= []; d.c2s1.notes ||= {label:'體驗服更新內容',sub:'',icon:'doc',style:'dark',title:'',subtitle:'',md:''};
-    d.c2s1.posts.forEach(p=>{ p.action ||= 'link'; p.cta ??= 'READ'; p.zoom ??= ''; });
     d.c2s1main ||= {}; d.c2s1main.posts ||= []; d.c2s1main.guides ||= [];
     d.c2s1main.posts.forEach(p=>{ p.action ||= 'link'; p.cta ??= 'READ'; p.zoom ??= ''; });
     d.c2s1main.videos ||= [{title:'【聚焦C2S1】新槍械',text:'來看看 C2S1 的新槍：',points:'QJY 通用機槍（常規物資）：射速快、表現穩定，使用 7.62×51mm 彈藥\nLSG-12 霰彈槍（賽季物資）：近距離交戰的新選擇，使用 12×70mm 彈藥',ratio:'9:16',src:'c2s1/assets/focus-weapons.mp4',pic:'c2s1/assets/focus-weapons.jpg'}];
@@ -319,12 +274,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   function listOf(id){
     if(id==='hero') return [data.hero];
     if(id==='roles') return data.join.roles;
-    if(id==='c2s1tl') return data.c2s1.timeline;
-    if(id==='c2s1posts') return data.c2s1.posts;
-    if(id==='c2s1acts') return data.c2s1.actions;
-    if(id==='c2s1notes') return [data.c2s1.notes];
-    if(id==='c2s1feat'){ const c=data.c2s1; if(!Array.isArray(c.features)) c.features=[]; while(c.features.length<3) c.features.push({}); return c.features; }
-    if(id==='c2s1modes'){ const c=data.c2s1; if(!c.modes||typeof c.modes!=='object') c.modes={}; return [c.modes]; }
     if(id==='mvideos') return data.c2s1main.videos;
     if(id==='mposts') return data.c2s1main.posts;
     if(id==='mguides') return data.c2s1main.guides;
@@ -333,16 +282,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     if(id==='tp-guides') return data.toolsPage.guides;
     if(id==='tp-hl') return data.toolsPage.highlights;
     if(id==='tp-tl') return data.toolsPage.timeline;
-    if(id==='c2s1obj') return [data.c2s1];
-    if(id==='c2s1nt'){ const c=data.c2s1, n=c.notice||{}, seen=new Set();
-      if(!Array.isArray(c.notices)) c.notices=n.text?[{title:n.text,date:'',tag:n.tag||'',subtitle:n.subtitle||'',cover:n.cover||'',md:n.md||'',show:true,banner:true}]:[];
-      c.notices.forEach(x=>{ if(!x.id||seen.has(x.id)) x.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6); seen.add(x.id); });
-      return c.notices; }
-    if(id==='c2s1help'){ const c=data.c2s1; if(!Array.isArray(c.help)) c.help=[]; while(c.help.length<3) c.help.push({}); return c.help; }
-    if(id==='c2s1hg'){ const c=data.c2s1; if(!c.helpGuide||typeof c.helpGuide!=='object') c.helpGuide={}; return [c.helpGuide]; }
-    if(id==='c2s1fb'){ const c=data.c2s1; if(!c.feedback||typeof c.feedback!=='object') c.feedback={}; return [c.feedback]; }
-    if(id==='c2s1upx'){ const c=data.c2s1; if(!Array.isArray(c.updExtra)) c.updExtra=[]; return c.updExtra; }
-    if(id==='c2s1notice'){ const c=data.c2s1; if(!c.notice||typeof c.notice!=='object') c.notice={on:true}; return [c.notice]; }
     if(id==='guides') return data.season.guides;
     if(id==='hl') return data.season.highlights;
     if(id==='tl') return data.season.timeline;
@@ -350,7 +289,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     if(id.startsWith('posts:')) return data.categories[+id.slice(6)].posts;
     return data[id];
   }
-  const kindOf = id=> id.startsWith('posts:')||id==='c2s1posts'||id==='mposts' ? 'posts' : id==='c2s1tl'||id==='tp-tl' ? 'tl' : id==='c2s1acts' ? 'acts' : id==='tp-guides' ? 'guides' : id==='tp-hl' ? 'hl' : id;
+  const kindOf = id=> id.startsWith('posts:')||id==='mposts' ? 'posts' : id==='tp-tl' ? 'tl' : id==='tp-guides' ? 'guides' : id==='tp-hl' ? 'hl' : id;
   const schemaOf = id=>SCHEMA[kindOf(id)];
 
   const store = {
@@ -456,10 +395,9 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     if(!sha) return toast('上傳圖片需要先連線到 GitHub','err');
     const {list,i,k} = uploadTarget;
     if(uploadTarget.video) return uploadVideo(file,list,i,k);
-    if(uploadTarget.mdTa) return uploadMdImg(file,uploadTarget.mdTa,uploadTarget.pos);
     toast('圖片上傳中…');
     try{
-      const big = ['guides','hero','hl','seasonobj','c2s1obj','c2s1modes','tpobj','tp-guides','tp-hl','mguides'].includes(list);
+      const big = ['guides','hero','hl','seasonobj','tpobj','tp-guides','tp-hl','mguides'].includes(list);
       const f = await shrink(file, big?2400:1600, big?.92:.85);
       if(f.size>8*1024*1024) throw new Error('圖片太大（超過 8MB）');
       const ext=(f.name.match(/\.\w+$/)||['.jpg'])[0].toLowerCase();
@@ -474,28 +412,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       toast('圖片已上傳，記得按「發佈」讓文章套用','good',5000);
     }catch(err){ toast(err.message,'err',6000); }
   });
-  async function uploadMdImg(file,key,pos){
-    toast('圖片上傳中…');
-    try{
-      const f = await shrink(file, 1600, .86);
-      if(f.size>8*1024*1024) throw new Error('圖片太大（超過 8MB）');
-      const ext=(f.name.match(/\.\w+$/)||['.jpg'])[0].toLowerCase();
-      const base=f.name.replace(/\.\w+$/,'').replace(/[^\w-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'img';
-      const d=new Date(), stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+String(d.getSeconds()).padStart(2,'0');
-      const rel=`images/${stamp}-${base}${ext}`;
-      const dir=cfg.path.includes('/')?cfg.path.slice(0,cfg.path.lastIndexOf('/')+1):'';
-      await gh('PUT', dir+rel, {message:`上傳圖片 ${rel}`, content:toB64(new Uint8Array(await f.arrayBuffer())), branch:cfg.branch});
-      localThumbs.set(rel, URL.createObjectURL(f));
-      const cut=key.lastIndexOf(':'), obj=listOf(key.slice(0,cut))[+key.slice(cut+1)];
-      const v=obj.md||'', at=Math.min(pos??v.length,v.length);
-      const ins=(at&&v[at-1]!=='\n'?'\n\n':'')+`![](${rel})`+'\n\n';
-      obj.md=v.slice(0,at)+ins+v.slice(at);
-      const ta=$(`#panel .md-src[data-prev="${CSS.escape(key)}"]`);
-      if(ta){ ta.value=obj.md; ta.focus(); ta.setSelectionRange(at+ins.length,at+ins.length); mdPreview($(`#panel .md-prev[data-for="${CSS.escape(key)}"]`),obj.md); }
-      setDirty(true);
-      toast('圖片已插入，記得按「發佈」；可在 ![ ] 的括號裡補上圖片說明','good',6000);
-    }catch(err){ toast(err.message,'err',6000); }
-  }
   async function uploadVideo(file,list,i,k){
     if(!/^video\/(mp4|webm)$/.test(file.type)) return toast('影片只接受 MP4 或 WebM','err',6000);
     if(file.size>40*1024*1024) return toast(`影片太大（${(file.size/1048576).toFixed(1)} MB），請壓到 40 MB 以內；建議 10 MB 以內`,'err',8000);
@@ -542,7 +458,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
         <div class="icon-grid">${Object.entries(ICONS).map(([k,n])=>`<button type="button" class="${k===v?'on':''}" data-act="seticon" data-list="${esc(list)}" data-i="${i}" data-k="${f.k}" data-v="${k}" title="${esc(n)}" aria-pressed="${k===v}">${icoSvg(k)}<span>${esc(n)}</span></button>`).join('')}</div>
       </details></div>`;
     if(f.t==='imgs'){
-      if(list!=='c2s1posts'&&list!=='mposts') return '';
+      if(list!=='mposts') return '';
       const o=listOf(list)[i]; let n=2; while(n<8 && o['img'+n]) n++;
       return `<div class="f full" style="border-top:1px dashed var(--line);padding-top:12px"><span style="font-size:13px;color:var(--txt2);font-weight:500">更多圖片 <em>選填；和封面圖同一比例，最多 8 張（含封面），網站上可以左右滑動切換</em></span></div>`
         + Array.from({length:n-1},(_,j)=>field(list,i,{k:'img'+(j+2),l:`第 ${j+2} 張圖片`,t:'img',full:1},o['img'+(j+2)])).join('');
@@ -588,73 +504,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     const dot=fp.querySelector('.fp-dot'); dot.style.left=x+'%'; dot.style.top=y+'%';
     fp.querySelector('.fp-pick').setAttribute('aria-valuetext',`水平 ${x}%、垂直 ${y}%`);
     fp.querySelectorAll('.fp-box img').forEach(im=>im.style.objectPosition=p);
-  }
-  const MDBAR=[['h1','大標題'],['h2','小標題'],['h3','小小標題'],['b','粗體'],['ul','項目符號'],['ol','編號'],['quote','引言'],['link','連結'],['hr','分隔線'],['img','插入圖片']];
-  const C1FEAT=[{label:'新地圖',en:'NEW MAP',icon:'map',slug:'gungnir',to:'/c2s1/#map'},{label:'新模式',en:'NEW MODES',icon:'swords',slug:'newmode',to:'/c2s1/#modes'},{label:'新槍械',en:'NEW WEAPONS',icon:'gun',slug:'newgun',to:'/c2s1/#guns'}];
-  function mdPreview(el,src){ if(!el||!window.MD) return; el.innerHTML=MD.render(src||''); el.querySelectorAll('img').forEach(im=>{ const s=im.getAttribute('src'); if(localThumbs.has(s)) im.src=localThumbs.get(s); }); }
-  function mdEditor(list,i,v,prevLabel='網站上視窗內的樣子'){
-    const key=`${list}:${i}`;
-    return `<div class="f full"><span style="font-size:13px;color:var(--txt2);font-weight:500">內容 <em>使用 Markdown 語法，可用下方按鈕插入；「插入圖片」會上傳圖片並放在游標位置</em></span>
-        <div class="md-bar">${MDBAR.map(([k,l])=>`<button type="button" data-md="${k}">${l}</button>`).join('')}</div>
-        <textarea class="md-src" data-list="${esc(list)}" data-i="${i}" data-k="md" data-prev="${esc(key)}" spellcheck="false" placeholder="# 大標題&#10;## 小標題&#10;- 項目&#10;![圖片說明](images/xxx.webp)">${esc(v)}</textarea>
-        <div class="md-help"><code># 大標題</code> <code>## 小標題</code> <code>### 小小標題</code> <code>**粗體**</code> <code>*斜體*</code> <code>- 項目符號</code>（前面加兩個空白可縮排一層） <code>1. 編號</code> <code>&gt; 引言</code> <code>---</code> 分隔線 <code>[文字](網址)</code> 連結 <code>![說明](圖片網址)</code> 圖片 <code>| 表格 | 欄位 |</code>；空一行代表新段落</div>
-      </div>
-      <div class="f full"><span style="font-size:13px;color:var(--txt2);font-weight:500">預覽 <em>${esc(prevLabel)}</em></span><div class="md md-prev" data-for="${esc(key)}"></div></div>`;
-  }
-  function fillPreviews(){ document.querySelectorAll('#panel .md-src[data-prev]').forEach(ta=>mdPreview($(`#panel .md-prev[data-for="${CSS.escape(ta.dataset.prev)}"]`),ta.value)); }
-  function updItems(){
-    const c=data.c2s1, sq=t=>String(t).replace(/\s+/g,''), hide=String(c.updHide||'').split('\n').map(sq).filter(Boolean);
-    const ids=new Set(), ord=Array.isArray(c.updOrder)?c.updOrder:[], pos=x=>{ const k=ord.indexOf(x.k); return k<0?1e9:k; };
-    const cards=listOf('c2s1upx').map(x=>{
-      if(!x.id||ids.has(x.id)) x.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-      ids.add(x.id);
-      return {k:'x:'+x.id,t:x.label||'（未命名）',card:true,on:!!(x.label&&((x.md||'').trim()||x.cover||x.video))};
-    });
-    const secs=(window.MD?MD.sections(c.notes.md||''):[]).filter(x=>x.title&&x.title!=='全新武器裝備').map(x=>({k:'s:'+x.title,t:x.title,on:!hide.some(k=>sq(x.title).includes(k))}));
-    const all=[...cards,...secs].sort((a,b)=>pos(a)-pos(b));
-    return {on:all.filter(x=>x.on), off:all.filter(x=>!x.on)};
-  }
-  function updPrevHTML(){
-    const {on,off}=updItems();
-    if(!on.length&&!off.length) return '<div class="empty">還沒有項目：在公告裡加上段落標題（## 標題），或新增自訂卡片</div>';
-    const box=x=>x.card?'<i class="upd-tag">自訂卡片</i>':`<label class="check"><input type="checkbox" data-updsec="${esc(x.t)}" ${x.on?'checked':''}> 顯示</label>`;
-    return (on.length?`<ol class="upd-pick">${on.map((x,i)=>`<li draggable="true" data-updi="${i}"><span class="upd-grip" aria-hidden="true">⠿</span><b>${String(i+1).padStart(2,'0')}</b><span class="upd-t">${esc(x.t)}</span>${box(x)}
-        <span class="upd-mv"><button type="button" class="btn icon sm" data-updmv="-1" ${i?'':'disabled'} aria-label="${esc(x.t)} 上移">↑</button><button type="button" class="btn icon sm" data-updmv="1" ${i<on.length-1?'':'disabled'} aria-label="${esc(x.t)} 下移">↓</button></span></li>`).join('')}</ol>`:'')
-      +(off.length?`<p class="desc" style="margin:14px 0 8px">未顯示</p><ul class="upd-pick off">${off.map(x=>`<li><span class="upd-t">${esc(x.t)}${x.card?'（還沒有內容）':''}</span>${box(x)}</li>`).join('')}</ul>`:'');
-  }
-  function updMove(from,to){
-    const {on,off}=updItems(); if(from===to||to<0||to>=on.length||!on[from]) return;
-    on.splice(to,0,on.splice(from,1)[0]);
-    data.c2s1.updOrder=[...on,...off].map(x=>x.k); setDirty(true); $('#updPrev').innerHTML=updPrevHTML();
-  }
-  function notesEditor(){
-    const n=data.c2s1.notes, F=[{k:'label',l:'按鈕名稱'},{k:'sub',l:'按鈕說明',h:'選填，顯示在名稱下方'},{k:'icon',l:'圖示',t:'icon'},
-      {k:'style',l:'按鈕樣式',t:'select',opts:{dark:'深色（預設）',pri:'橘色（醒目）',line:'橘色外框'}},
-      {k:'title',l:'視窗標題',h:'留空沿用按鈕名稱'},{k:'subtitle',l:'視窗副標題',h:'選填，例如 更新日期 2026.12.12'}];
-    const link=new URL('/c2s1/beta/#notes',location.href).href;
-    return `<div class="fields">${F.map(f=>field('c2s1notes',0,f,n[f.k])).join('')}
-      ${mdEditor('c2s1notes',0,n.md)}
-      <label class="f full">專屬連結 <em>在其他地方（快速入口、文章、社群貼文）使用這個連結，會直接打開 C2S1 頁面並顯示這個視窗；站內連結填 #c2s1/notes 即可</em>
-        <span style="display:flex;gap:6px"><input type="text" readonly value="${esc(link)}" spellcheck="false"><button type="button" class="btn sm" data-act="copynotes" data-v="${esc(link)}">複製</button></span></label>
-    </div>`;
-  }
-  {
-    document.addEventListener('click',e=>{
-      const b=e.target.closest('[data-md]'), ta=b&&b.closest('.f')?.querySelector('.md-src'); if(!ta) return;
-      e.preventDefault();
-      if(b.dataset.md==='img'){ uploadTarget={mdTa:ta.dataset.prev,pos:ta.selectionStart}; $('#fileInput').accept='image/png,image/jpeg,image/webp,image/gif'; return $('#fileInput').click(); }
-      let st=ta.selectionStart, en=ta.selectionEnd; const v=ta.value, sel=v.slice(st,en), k=b.dataset.md;
-      const ls=v.lastIndexOf('\n',st-1)+1;
-      let out, a, z;
-      const prefix=(p,num)=>{ const block=v.slice(ls,en)||''; const lines=block.split('\n').map((l,i)=>(num?`${i+1}. `:p)+l.replace(/^(#{1,4}\s|[-*+]\s|\d+[.)]\s|>\s?)/,'')); out=v.slice(0,ls)+lines.join('\n')+v.slice(en); a=z=ls+lines.join('\n').length; };
-      if(k==='h1') prefix('# '); else if(k==='h2') prefix('## '); else if(k==='h3') prefix('### ');
-      else if(k==='ul') prefix('- '); else if(k==='ol') prefix('',1); else if(k==='quote') prefix('> ');
-      else if(k==='b'){ const t=sel||'粗體文字'; out=v.slice(0,st)+`**${t}**`+v.slice(en); a=st+2; z=a+t.length; }
-      else if(k==='link'){ const t=sel||'連結文字'; out=v.slice(0,st)+`[${t}](https://)`+v.slice(en); a=st+t.length+3; z=a+8; }
-      else if(k==='hr'){ const ins=(st&&v[st-1]!=='\n'?'\n':'')+'\n---\n\n'; out=v.slice(0,st)+ins+v.slice(en); a=z=st+ins.length; }
-      ta.value=out; ta.focus(); ta.setSelectionRange(a,z);
-      ta.dispatchEvent(new Event('input',{bubbles:true}));
-    });
   }
   function itemOps(list,i,len){
     return `<span class="ops">
@@ -714,81 +563,6 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
       P.innerHTML = `<h2>C2S1 新賽季</h2><p class="desc">正式服新賽季首頁 /c2s1/ 的內容，分頁順序和網頁由上到下的順序相同。更新重點、新地圖、新模式、新槍械不在後台編輯。</p>
         <div class="cats c2-sub">${SUB.map(([k,n,x])=>`<button type="button" aria-pressed="${k===mSub}" data-msub="${k}">${n}<sup>${x}</sup></button>`).join('')}</div>${VIEW[mSub]()}`;
     }
-    else if(tab==='c2s1'){
-      const c=data.c2s1, nt=listOf('c2s1notice')[0], ntl=listOf('c2s1nt'), noticeOn=nt.on!==false&&ntl.some(x=>x.show!==false&&x.banner!==false&&(x.title||'').trim());
-      const SUB=[['hero','主視覺'],['dl','下載按鈕'],['notice','橫幅通知',noticeOn?'顯示中':'隱藏'],['upd','UPDATE'],['nt','體驗服通知',ntl.length],['mode','模式輪轉'],['fb','意見回饋'],['help','協助'],['tl','時程',c.timeline.length],['brief','情報卡片',c.posts.length]];
-      if(!SUB.some(x=>x[0]===c2Sub)) c2Sub='hero';
-      const head=(t,desc,hash)=>`<h2 style="font-size:19px;margin:0 0 4px">${t}</h2><p class="desc" style="margin:0 0 14px">${desc}${hash?` <button type="button" class="btn sm" data-act="copynotes" data-v="${esc(new URL('/c2s1/beta/#'+hash,location.href).href)}" style="margin-left:4px">複製直達連結</button>`:''}</p>`;
-      const sub=t=>`<h3 class="c2-h">${t}</h3>`;
-      const fold=(key,t,small,body)=>`<details class="item" data-sec="${key}" ${openSecs.has(key)?'open':''}><summary><span class="ttl">${t}<small>${small}</small></span></summary><div class="ibody">${body}</div></details>`;
-      const VIEW={
-        hero:()=>head('主視覺','頁面最上方的全螢幕畫面：標題、背景影片與預告片。')+`<div class="fields" style="margin-bottom:14px">
-          <label class="f">頁面標題<input type="text" data-c2s1="title" value="${esc(c.title)}" placeholder="C2S1 體驗服專區"></label>
-          <label class="f">標題上方小字 <em>有放下方的 logo 圖時改顯示圖片，這行當替代文字；兩個都清空就不顯示</em><input type="text" data-c2s1="chip" value="${esc(c.chip)}" placeholder="C2S1 · 體驗服"></label>
-          <label class="f">橘條右側英文 <em>標題下方橘條右邊的小字，清空就不顯示</em><input type="text" data-c2s1="titleTag" value="${esc(c.titleTag??'TEST SERVER')}" placeholder="TEST SERVER"></label>
-          <label class="f full">頁面簡介<textarea data-c2s1="intro">${esc(c.intro)}</textarea></label>
-          </div><div class="list">${fold('media','背景影片與圖片','標題藝術字、背景影片、預告片',`<div class="fields">
-          ${field('c2s1obj',0,{k:'chipImg',l:'標題上方 logo',t:'img',h:'選填；透明背景的 PNG／WebP，會取代標題上方小字，留空則用文字',full:1},c.chipImg)}
-          ${field('c2s1obj',0,{k:'titleImg',l:'標題主名稱藝術字',t:'img',h:'選填；透明背景的 PNG／WebP，會取代標題裡的主名稱文字（例如「岡格尼爾」），留空則用文字',full:1},c.titleImg)}
-          ${field('c2s1obj',0,{k:'heroVideo',l:'主視覺背景影片',t:'video',h:'選填，靜音循環播放；建議 1920×1080 的 MP4、10 MB 以內。手機會自動裁成直式（依下方背景圖的裁切重點）',full:1},c.heroVideo)}
-          ${field('c2s1obj',0,{k:'heroVideoMobile',l:'手機版背景影片',t:'video',h:'選填；想讓手機播另一支直式影片（例如 1080×1920）時才需要，留空則使用上面的影片',full:1},c.heroVideoMobile)}
-          ${field('c2s1obj',0,{k:'trailerVideo',l:'完整預告片（有聲）',t:'video',h:'選填；頁面左下角「預告片」按鈕播放的影片，留空則播放背景影片（有聲音）',full:1},c.trailerVideo)}
-          ${field('c2s1obj',0,{k:'heroImg',l:'主視覺背景圖',t:'img',h:'沒有影片時顯示這張圖；有影片時當作影片載入前的畫面（建議用影片的第一格）',full:1,pos:{def:'50% 50%',r:[['電腦版',1.9],['手機版（直式）',0.56]]}},c.heroImg)}
-          </div>`)}</div>`,
-        dl:()=>head('下載按鈕','標題下方的按鈕，最多 3 顆。只是要換下載連結的話，直接改試算表就好，不用發佈。')+`<div class="fields" style="margin-bottom:14px">${field('c2s1obj',0,{k:'linkSheet',l:'下載連結試算表（快速換連結）',h:'選填；Google 試算表網址，共用設為「知道連結的任何人都能檢視」。A 欄填按鈕名稱（和下方按鈕名稱相同）、B 欄填 https 連結，網站會改用試算表的連結，改了約 1 分鐘內生效、不用發佈。試算表只能放連結，不要放任何個人資料',full:1},data.c2s1.linkSheet)}</div>${data.c2s1.actions.length>=3?renderList('c2s1acts',{collapsible:true,titleKey:'label',subKey:'sub'}).replace(/<div class="add-row">[\s\S]*?<\/div>$/,''):renderList('c2s1acts',{collapsible:true,addLabel:'新增按鈕',titleKey:'label',subKey:'sub'})}`,
-        notice:()=>head('橫幅通知','UPDATE 上方的通知列，會輪播「體驗服通知」裡勾選的項目。內容在「體驗服通知」分頁編輯。')+`<div class="fields">
-          ${field('c2s1notice',0,{k:'on',l:'顯示橫幅通知',t:'bool',full:1},nt.on!==false)}
-          ${field('c2s1notice',0,{k:'btn',l:'按鈕文字',h:'留空顯示「查看詳情」'},nt.btn)}${field('c2s1notice',0,{k:'sec',l:'每則停留秒數',h:'留空為 6 秒，最短 3 秒'},nt.sec)}</div>`
-          +sub('要輪播的通知')+(ntl.length?`<ul class="upd-pick">${ntl.map((x,j)=>`<li><span class="upd-t">${esc(x.title||'（未命名）')}${x.show===false?'（已隱藏，不會輪播）':''}</span><label class="check"><input type="checkbox" data-list="c2s1nt" data-i="${j}" data-k="banner" ${x.banner!==false?'checked':''}> 放上橫幅</label></li>`).join('')}</ul>`:'<div class="empty">還沒有通知</div>')
-          +`<div class="add-row"><button type="button" class="btn" data-c2sub="nt">前往編輯體驗服通知</button></div>`,
-        nt:()=>head('體驗服通知','UPDATE 和模式輪轉之間的區段，網站依這裡的順序顯示：先列 3 則，其餘按「查看更多」展開。沒有通知時整段隱藏。','notices')
-          +`<div class="add-row" style="margin:0 0 12px"><button class="btn" data-act="add" data-list="c2s1nt" data-top="1">＋ 新增通知</button></div>`
-          +(ntl.length?`<div class="list" data-listbox="c2s1nt">${ntl.map((x,j)=>`<details class="item" data-obj="${j}" ${openSet.has(x)?'open':''}><summary><span class="no">${String(j+1).padStart(2,'0')}</span><span class="ttl">${esc(x.title||'（未命名）')}<small>${[x.date,x.tag].filter(Boolean).map(esc).join(' · ')}${x.show===false?' · 已隱藏':''}</small></span>${itemOps('c2s1nt',j,ntl.length)}</summary><div class="ibody"><div class="fields">
-          ${field('c2s1nt',j,{k:'show',l:'在網站上顯示',t:'bool'},x.show!==false)}${field('c2s1nt',j,{k:'banner',l:'放上橫幅輪播',t:'bool'},x.banner!==false)}
-          ${field('c2s1nt',j,{k:'title',l:'通知標題',h:'一句話，也是橫幅上的文字，例如 12/18 10:00–14:00 體驗服停服維修',full:1},x.title)}
-          ${field('c2s1nt',j,{k:'date',l:'日期',h:'例如 2026.12.18'},x.date)}${field('c2s1nt',j,{k:'tag',l:'標籤',h:'例如 停服維修、版本更新；留空顯示「公告」'},x.tag)}
-          ${field('c2s1nt',j,{k:'end',l:'結束日期',t:'dt',h:'選填，台灣時間；要勾選「到期後標示「已結束」」才會生效'},x.end)}${field('c2s1nt',j,{k:'endMark',l:'到期後標示「已結束」，排到最後並移出橫幅（活動會延續就不要勾）',t:'bool',full:1},x.endMark===true)}
-          ${field('c2s1nt',j,{k:'subtitle',l:'卡片副標題',h:'選填，顯示在日期後面',full:1},x.subtitle)}
-          ${field('c2s1nt',j,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},x.cover)}
-          ${mdEditor('c2s1nt',j,x.md||'','網站上卡片內的樣子；內容和封面圖都沒填時，這一則不能點開')}
-          <div class="f full"><button type="button" class="btn sm" data-act="copynotes" data-v="${esc(new URL('/c2s1/beta/#notice-'+x.id,location.href).href)}" style="justify-self:start">複製這則的直達連結</button></div></div></div></details>`).join('')}</div>`:'<div class="empty">還沒有通知</div>'),
-        upd:()=>head('UPDATE 更新重點','由上到下：三顆大按鈕、更新清單、完整更新公告。每個按鈕點開都是獨立卡片。','update')
-          +sub('1. 三顆大按鈕')+`<div class="list">${C1FEAT.map((d,i)=>{const f=listOf('c2s1feat')[i];return `<details class="item" ${openSet.has(f)?'open':''} data-feat="${i}"><summary><span class="no">${String(i+1).padStart(2,'0')}</span><span class="ttl">${esc(f.label||d.label)}<small>${esc(f.en||d.en)} · ${d.to?'前往 '+d.to:'#c2s1/'+d.slug}</small></span></summary><div class="ibody">${d.to?`<p class="help">這顆按鈕會直接前往正式服頁面 ${d.to}。只有按鈕名稱、英文和圖示會顯示在網站上，下面的卡片內容會保留但不顯示。</p>`:''}<div class="fields">
-          ${field('c2s1feat',i,{k:'label',l:'按鈕名稱',h:'留空用預設：'+d.label},f.label)}${field('c2s1feat',i,{k:'en',l:'按鈕英文',h:'留空用預設：'+d.en},f.en)}
-          ${field('c2s1feat',i,{k:'icon',l:'圖示',t:'icon'},f.icon||d.icon)}
-          ${field('c2s1feat',i,{k:'title',l:'卡片標題',h:'留空沿用按鈕名稱'},f.title)}${field('c2s1feat',i,{k:'subtitle',l:'卡片副標題',h:'選填，例如 活動期間 12/14–12/28'},f.subtitle)}
-          ${field('c2s1feat',i,{k:'end',l:'結束日期',t:'dt',h:'選填，台灣時間；要勾選「到期後標示「已結束」」才會生效'},f.end)}${field('c2s1feat',i,{k:'endMark',l:'到期後標示「已結束」（活動會延續就不要勾）',t:'bool',full:1},f.endMark===true)}
-          ${field('c2s1feat',i,{k:'video',l:'卡片影片',t:'video',h:'選填，顯示在卡片最上方，點了才播放（有影片時封面圖會當作影片預覽畫面）',full:1},f.video)}
-          ${field('c2s1feat',i,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},f.cover)}
-          ${mdEditor('c2s1feat',i,f.md,'網站上卡片內的樣子')}</div></div></details>`;}).join('')}</div>`
-          +sub('2. 更新清單')+`<p class="desc" style="margin:0 0 10px">拖曳或按箭頭調整順序，取消勾選就不顯示。公告段落的文字在下方「完整更新公告」修改。</p><div id="updPrev">${updPrevHTML()}</div>
-          <p class="desc" style="margin:16px 0 10px">自訂卡片的內容（不在公告裡的項目），順序在上面的清單調整：</p>${(()=>{const arr=listOf('c2s1upx');return (arr.length?`<div class="list" data-listbox="c2s1upx">${arr.map((x,j)=>`<details class="item" data-obj="${j}" ${openSet.has(x)?'open':''}><summary><span class="no">${String(j+1).padStart(2,'0')}</span><span class="ttl">${esc(x.label||'（未命名）')}${x.slug?`<small>#c2s1/${esc(x.slug)}</small>`:''}</span>${itemOps('c2s1upx',j,arr.length).replace(/<button[^>]*data-act="(?:up|down)"[\s\S]*?<\/button>/g,'')}</summary><div class="ibody"><div class="fields">
-          ${field('c2s1upx',j,{k:'label',l:'清單上的名稱'},x.label)}${field('c2s1upx',j,{k:'slug',l:'專屬連結代號',h:'選填，英文小寫，例如 supply → #c2s1/supply 直接打開卡片'},x.slug)}
-          ${field('c2s1upx',j,{k:'title',l:'卡片標題',h:'留空沿用清單上的名稱'},x.title)}${field('c2s1upx',j,{k:'subtitle',l:'卡片副標題',h:'選填'},x.subtitle)}
-          ${field('c2s1upx',j,{k:'en',l:'卡片英文小標',h:'選填，例如 SUPPLY'},x.en)}
-          ${field('c2s1upx',j,{k:'video',l:'卡片影片',t:'video',h:'選填，顯示在卡片最上方',full:1},x.video)}
-          ${field('c2s1upx',j,{k:'cover',l:'卡片封面圖',t:'img',h:'選填，顯示在卡片最上方',full:1},x.cover)}
-          ${mdEditor('c2s1upx',j,x.md,'網站上卡片內的樣子')}</div></div></details>`).join('')}</div>`:'<div class="empty">目前沒有項目</div>')+`<div class="add-row"><button class="btn" data-act="add" data-list="c2s1upx">＋ 新增卡片項目</button></div>`;})()}`
-          +sub('3. 完整更新公告')+`<div class="list">${fold('notes','公告內容','清單卡片的文字來源，也是「查看完整更新內容」的視窗',notesEditor())}</div>`,
-        mode:()=>head('模式輪轉','圖片和內容都沒填時，網站上顯示「即將公布」。','mode')+`<div class="fields" style="margin-bottom:8px">
-          ${field('c2s1modes',0,{k:'img',l:'主圖',t:'img',h:'選填；例如模式輪轉表，會完整顯示不裁切',full:1},listOf('c2s1modes')[0].img)}
-          ${field('c2s1modes',0,{k:'img8',l:'UTC+8 版主圖',t:'img',h:'選填；裝置時區為 UTC+8 的使用者預設看到這張，兩張都有時網頁會出現 UTC+0／UTC+8 切換鈕',full:1},listOf('c2s1modes')[0].img8)}
-          ${mdEditor('c2s1modes',0,listOf('c2s1modes')[0].md,'網站上區塊內的樣子')}
-        </div>`,
-        fb:()=>head('意見回饋','一顆大按鈕，點了開新分頁前往回饋區。網址留空時整個區段會隱藏。','feedback')+`${(()=>{const f=listOf('c2s1fb')[0];return `<div class="fields">
-          ${field('c2s1fb',0,{k:'url',l:'回饋區網址',h:'https 開頭，例如 Discord 頻道連結',full:1},f.url)}
-          ${field('c2s1fb',0,{k:'btn',l:'按鈕文字',h:'留空顯示「前往 Discord 回饋區」'},f.btn)}${field('c2s1fb',0,{k:'text',l:'按鈕說明',h:'選填，顯示在按鈕文字下方'},f.text)}</div>`;})()}`,
-        help:()=>head('協助','固定三顆按鈕。連結留空時顯示「即將開放」。','support')+`<div class="list" data-listbox="c2s1help">${[['Bug 回報','BUG REPORT'],['外掛檢舉','CHEAT REPORT'],['帳戶協助','ACCOUNT SUPPORT']].map(([l,en],i)=>{const h=listOf('c2s1help')[i], t=(k,n,hint,ph='')=>`<label class="f">${n}${hint?` <em>${hint}</em>`:''}<input type="text" data-c2s1help="${i}.${k}" value="${esc(h[k]||'')}" placeholder="${ph}" spellcheck="false"></label>`;
-          return `<details class="item" data-obj="${i}" ${openSet.has(h)?'open':''}><summary><span class="no">${String(i+1).padStart(2,'0')}</span><span class="ttl">${esc(h.label||l)}<small>${h.url?(h.guideBtn?'引導卡片：'+esc(h.guideBtn):'直接開啟連結'):'即將開放'}</small></span></summary><div class="ibody"><div class="fields">
-            ${t('label','按鈕名稱','留空用預設',l)}${t('url','連結','網址或 mailto:；留空＝即將開放','https://…')}
-            ${t('guideBtn','截圖上的按鈕名稱','選填，例如 Report Bug；有填時會先跳出引導卡片')}${t('guideBox','框選位置','左,上,寬,高（佔截圖的百分比），例如 5.66,88.9,11.8,11.1')}</div></div></details>`;}).join('')}</div>`
-          +sub('引導卡片（三顆共用）')+`<div class="fields">${field('c2s1hg',0,{k:'img',l:'引導卡片截圖',t:'img',h:'Discord 協助訊息的截圖；換圖後框選位置要跟著調整',full:1},listOf('c2s1hg')[0].img)}${field('c2s1hg',0,{k:'text',l:'引導步驟',t:'area',h:'一行一個步驟；{btn} 會換成各按鈕的「截圖上的按鈕名稱」',full:1},listOf('c2s1hg')[0].text)}</div>`,
-        tl:()=>head('體驗服時程','沒有項目時，整個區段會隱藏。','timeline')+`${renderList('c2s1tl',{addLabel:'新增時程',titleKey:'label',subKey:'date'})}`,
-        brief:()=>head('體驗服情報卡片','欄位與內容中心的文章相同，新卡片會加在最上面。','briefing')+`<div class="fields" style="margin-bottom:14px"><label class="f">卡片左上角標籤<input type="text" data-c2s1="tag" value="${esc(c.tag)}" placeholder="體驗服"></label></div>${renderList('c2s1posts',{collapsible:true,addLabel:'新增卡片',addTop:true,subKey:'date'})}`,
-      };
-      P.innerHTML = `<h2>C2S1 體驗服專區</h2><p class="desc">分頁順序和網頁由上到下的順序相同。</p>
-        <div class="cats c2-sub">${SUB.map(([k,n,x])=>`<button type="button" aria-pressed="${k===c2Sub}" data-c2sub="${k}">${n}${x!==undefined?`<sup>${x}</sup>`:''}</button>`).join('')}</div>${VIEW[c2Sub]()}`;
-    }
     else if(tab==='contact'){
       const c=data.contact, en=c.entries;
       const entry=(k,l)=>`<label class="f">${l}<input type="text" data-contact="entry.${k}" value="${esc(en[k])}" placeholder="entry.123456789" spellcheck="false"></label>`;
@@ -846,16 +620,12 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
         <h2 style="font-size:17px;margin:28px 0 10px">賽季重點</h2>${renderList('hl',{addLabel:'新增重點'})}
         <h2 style="font-size:17px;margin:28px 0 10px">賽季時程</h2>${renderList('tl',{addLabel:'新增時程',titleKey:'label',subKey:'date'})}`;
     }
-    fillPreviews();
   }
 
   $('#tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(b){ tab=b.dataset.tab; render(); } });
   const panel=$('#panel');
   panel.addEventListener('input',e=>{
     const el=e.target;
-    if(el.dataset.c2s1){ data.c2s1[el.dataset.c2s1]=el.value; return setDirty(true); }
-    if(el.dataset.updsec!==undefined){ data.c2s1.updHide=[...panel.querySelectorAll('[data-updsec]')].filter(x=>!x.checked).map(x=>x.dataset.updsec).join('\n'); setDirty(true); $('#updPrev').innerHTML=updPrevHTML(); return; }
-    if(el.dataset.c2s1help){ const [i,k]=el.dataset.c2s1help.split('.'); const h=data.c2s1.help||(data.c2s1.help=[{},{},{}]); while(h.length<3) h.push({}); h[+i][k]=el.value.trim(); return setDirty(true); }
     if(el.dataset.contact){
       const k=el.dataset.contact;
       if(k==='types') data.contact.types=el.value.split('\n').map(x=>x.trim()).filter(Boolean);
@@ -873,19 +643,11 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     const obj=listOf(el.dataset.list)[+el.dataset.i];
     obj[el.dataset.k] = el.type==='checkbox' ? el.checked : el.value;
     setDirty(true);
-    if(el.dataset.prev) mdPreview($(`#panel .md-prev[data-for="${CSS.escape(el.dataset.prev)}"]`),el.value);
-    if((el.dataset.list==='c2s1notes'&&el.dataset.k==='md'||el.dataset.list==='c2s1upx')&&$('#updPrev')) $('#updPrev').innerHTML=updPrevHTML();
-    const item=el.closest('.item'); if(item&&!item.dataset.sec){ const t=item.querySelector('.ttl'); const keys=['c2s1upx','c2s1feat','c2s1acts'].includes(el.dataset.list)?['label']:['title','name','label']; const tk=keys.find(k=>k in obj); if(t && tk){ t.firstChild.textContent = obj[tk]||'（未命名）'; } }
+    const item=el.closest('.item'); if(item){ const t=item.querySelector('.ttl'); const keys=['title','name','label']; const tk=keys.find(k=>k in obj); if(t && tk){ t.firstChild.textContent = obj[tk]||'（未命名）'; } }
     if(el.dataset.list==='cats'){ const b=panel.querySelector(`[data-cat="${el.dataset.i}"]`); if(b) b.firstChild.textContent=el.value||'（未命名）'; }
     if(el.dataset.k==='url'){ el.classList.toggle('bad', !!el.value && !/^(https?:\/\/|#|scroll:|mailto:)/.test(el.value)); }
   });
   panel.addEventListener('change',e=>{ if(e.target.closest('.img-field')) render(); });
-  let updDrag=-1;
-  const updRow=e=>e.target.closest?.('#updPrev [data-updi]');
-  panel.addEventListener('dragstart',e=>{ const r=updRow(e); if(!r) return; updDrag=+r.dataset.updi; e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',''); r.classList.add('drag'); });
-  panel.addEventListener('dragover',e=>{ if(updDrag<0) return; const r=updRow(e); panel.querySelectorAll('.upd-pick .over').forEach(x=>x!==r&&x.classList.remove('over')); if(r){ e.preventDefault(); r.classList.add('over'); } });
-  panel.addEventListener('drop',e=>{ const r=updRow(e); if(updDrag<0||!r) return; e.preventDefault(); updMove(updDrag,+r.dataset.updi); });
-  panel.addEventListener('dragend',()=>{ updDrag=-1; panel.querySelectorAll('.upd-pick .drag,.upd-pick .over').forEach(x=>x.classList.remove('drag','over')); });
   let fpDrag=null;
   const fpAt=(pick,e)=>{ const r=pick.querySelector('img').getBoundingClientRect(); setPos(pick.closest('.fp'),(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100); };
   panel.addEventListener('pointerdown',e=>{ const pick=e.target.closest('.fp-pick'); if(!pick||e.button>0) return; e.preventDefault(); fpDrag=pick; pick.setPointerCapture(e.pointerId); pick.focus(); fpAt(pick,e); });
@@ -900,16 +662,10 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
   });
   panel.addEventListener('toggle',e=>{
     const d=e.target; if(!d.matches?.('details.item')) return;
-    if(d.dataset.sec){ d.open?openSecs.add(d.dataset.sec):openSecs.delete(d.dataset.sec); return; }
-    if(d.dataset.feat){ const obj=listOf('c2s1feat')[+d.dataset.feat]; d.open?openSet.add(obj):openSet.delete(obj); return; }
     const list=d.closest('[data-listbox]').dataset.listbox, obj=listOf(list)[+d.dataset.obj];
     d.open?openSet.add(obj):openSet.delete(obj);
   },true);
   panel.addEventListener('click',e=>{
-    const mv=e.target.closest('[data-updmv]');
-    if(mv){ const i=+mv.closest('[data-updi]').dataset.updi, d=+mv.dataset.updmv; updMove(i,i+d);
-      const row=$(`#updPrev [data-updi="${i+d}"]`); (row?.querySelector(`[data-updmv="${d}"]:not(:disabled)`)||row?.querySelector('[data-updmv]:not(:disabled)'))?.focus(); return; }
-    const sb=e.target.closest('[data-c2sub]'); if(sb){ c2Sub=sb.dataset.c2sub; return render(); }
     const ms=e.target.closest('[data-msub]'); if(ms){ mSub=ms.dataset.msub; return render(); }
     const cb=e.target.closest('[data-cat]'); if(cb){ catIdx=+cb.dataset.cat; return render(); }
     const b=e.target.closest('[data-act]'); if(!b) return;
@@ -918,7 +674,7 @@ textarea.md-src{min-height:380px;font-family:ui-monospace,Menlo,monospace;font-s
     if(act==='addcat'){ data.categories.push({name:'新分類',posts:[]}); catIdx=data.categories.length-1; }
     else if(act==='add'){
       const n=clone(BLANK[kindOf(list)]);
-      if(kindOf(list)==='posts'||list==='c2s1nt'){ const d=new Date(); n.date=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`; }
+      if(kindOf(list)==='posts'){ const d=new Date(); n.date=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`; }
       b.dataset.top ? arr.unshift(n) : arr.push(n); openSet.add(n);
     }
     else if(act==='del'){
