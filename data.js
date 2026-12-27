@@ -195,7 +195,7 @@ window.SITE_DATA = {
           "date": "2026.12.26",
           "end": "",
           "endMark": false,
-          "ratio": "16:9",
+          "ratio": "4:5",
           "img": "images/20261226-183602-tw-2.webp",
           "action": "link",
           "cta": "READ",
