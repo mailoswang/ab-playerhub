@@ -159,7 +159,7 @@ input:not([type=radio]):not([type=checkbox]),select,textarea,.db-search{backgrou
 }
 .q:not(.wide),.tool,.chan{--tk:rgba(200,212,214,.24)}
 
-:where(.btn,.w-go,.v-go,.v-end a,.g-nav a,.c1n-home,a.go,.c1-trailer,.c1n-ext,.menu-btn,#nb,.q,.tool,.chan){
+:where(.btn,.w-go,.v-go,.v-end a,.g-nav a,.c1n-home,a.go,.c1-trailer,.c1n-ext,.menu-btn,#nb,.q,.tool,.chan,.sv-tab button){
   --ticks:linear-gradient(var(--tk),var(--tk)) 0 0/1px 100%,linear-gradient(var(--tk),var(--tk)) 100% 0/1px 100%,linear-gradient(var(--tk),var(--tk)) 0 0/8px 1px,linear-gradient(var(--tk),var(--tk)) 100% 0/8px 1px,linear-gradient(var(--tk),var(--tk)) 0 100%/8px 1px,linear-gradient(var(--tk),var(--tk)) 100% 100%/8px 1px;
   --rk:linear-gradient(90deg,#a44c1c 0 2px,var(--tk) 2px 3px) 0 0/3px 100%,linear-gradient(270deg,#a44c1c 0 2px,var(--tk) 2px 3px) 100% 0/3px 100%,linear-gradient(var(--tk),var(--tk)) 0 0/11px 1px,linear-gradient(var(--tk),var(--tk)) 100% 0/11px 1px,linear-gradient(var(--tk),var(--tk)) 0 100%/11px 1px,linear-gradient(var(--tk),var(--tk)) 100% 100%/11px 1px;
   --pk:linear-gradient(var(--kh),var(--kh)) 0 0/9px 1px,
