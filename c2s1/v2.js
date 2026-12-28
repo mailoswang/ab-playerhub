@@ -1,14 +1,13 @@
 const PAGE=document.documentElement.dataset.part||'', A=n=>`/c2s1/assets/${/\./.test(n)?n:n+'.jpg'}`, ic=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const big=(en,zh,c='dark')=>`<div class="sp-big ${c}"><b>${en}</b><span><em>${zh}</em><small>GUNGNIR · C2S1</small></span></div>`;
-const cgv=c=>`<div class="v-cg ${c}"><img src="${A('pad')}" alt=""><video data-vid src="/images/c2s1-gungnir-map-cg.mp4" muted loop playsinline preload="metadata"></video></div>`;
+const cgv=c=>`<div class="v-cg ${c}"><img src="${A('pad')}" alt=""><video data-vid src="/images/c2s1-gungnir-art.mp4" muted loop playsinline preload="metadata"></video></div>`;
 const bgs=l=>`<div class="v-bg" aria-hidden="true">${l.map((n,i)=>n==='cg'?cgv(i?'':'on'):`<img src="${A(n)}" alt="" class="${i?'':'on'}">`).join('')}</div>`;
 const S=[
   {en:'STAR CITY',t:'岡格尼爾－星城',p:D.map.p,i:'cg'},
   {en:'MAP TOUR',t:'導覽影片',vt:'全新地圖岡格尼爾搶先看',i:'pad',film:'/images/20261217-gungnir-map-preview.mp4',poster:'/c2s1/assets/map-tour.webp'},
-  {en:'MAP LAYOUT',t:'地圖平面圖',i:'pad',plan:1},
+  {en:'MAP LAYOUT',t:'地點與平面圖',i:'pad',spots:1,plan:1},
   {en:'ENTRY',t:'進入條件',i:'corridor',entry:1},
   {en:'ACCESS CARD',t:D.map.k[0][0],p:D.map.k[0][1],i:'control',pic:'access-notice',zoom:1,alt:'遊戲內「岡格尼爾行動說明」：特遣會獲得「黑色行動」平板；擊敗本地守軍並拾取權限卡，以提升權限等級；利用權限功能可以進入頂層LCC區域；更多權限能力透過「黑色行動」平板檢視並使用'},
-  {en:'FIRST RUN',t:D.map.k[1][0],p:D.map.k[1][1],i:'lobby'},
   {en:'BOSS',t:'首領 維克多',p:D.boss.p,i:'redroom',info:[['首領出現地點','星城頂層']],fig:'viktor-cut.webp'}];
 const REWARDS=[
   ['20261215-230543-ZH-TW-01','鐵塔聯合銀行：每週可用 600,000 柯恩幣兌換 180 張裝扮券','鐵塔聯合銀行','全新造型。柯恩幣就能換。'],
@@ -25,9 +24,12 @@ const M=D.modes.map(m=>({medals:m[0]==='排位賽',logo:MODE_LOGO[m[0]],en:m[1],
 const ENTRY=[['行動區',0,150000,0],['封鎖區',50000,0,8000],['強化封鎖區',120000,0,20000],['發射區禁區',400000,0,50000]], ENTRY_MAX=480000;
 const num=n=>n.toLocaleString('en-US');
 const entry=()=>`<div class="v-ent"><div class="eh" aria-hidden="true"><span>帶入裝備價值</span><span>入場消耗</span><small>單位：柯恩幣</small></div><ul>${ENTRY.map(([n,a,b,c])=>`<li><b class="en-n">${n}</b><span class="en-bar${b?' to':''}" aria-hidden="true" style="--a:${(a/ENTRY_MAX*100).toFixed(1)}%;--b:${((b||ENTRY_MAX)/ENTRY_MAX*100).toFixed(1)}%"><i></i></span><span class="en-v"><span class="sr">帶入裝備價值 </span><b>${num(a||b)}</b> ${a?'以上':'以下'}</span><span class="en-c">${c?`<span class="lb">入場消耗 </span><b>${num(c)}</b>`:'<span aria-hidden="true">—</span>'}</span></li>`).join('')}</ul></div>`;
+const SPOTS=[['wire','重要資源點','重要資源點位：任務中心（一級資源區，保險 X5）；鑰匙房：會議室、圓桌會議室、車控室、三軸訓練室'],['hall','正門大廳','正門大廳（紀念長廊）',[3,'正門大廳']],['launch','移動發射台','移動發射台（總裝設施）',[2,'總裝廠房']],['prep','整備區','整備區（訓練中心）',[2,'訓練中心']],['stairs','中轉樓梯','中轉樓梯（中轉塔）',[3,'中轉大廳']],['corridor','過渡走廊','過渡走廊（測試區）',[2,'過渡走廊',695,1060]],['lowbay','低跨區','低跨區（測試區）',[3,'測試區']],['silent','消音室','消音室（測試區）',[3,'消音室']],['waiting','候車廳','候車廳（星城車站）',[4,'候車廳']],['platform','月台','月台（星城車站）',[4,'月台']],['pool','訓練池','訓練池（訓練中心）',[2,'訓練中心']],['gforce','抗負荷室','抗負荷室（訓練中心）',[3,'離心機室']]];
+const spotImg=s=>`<img src="/c2s1/assets/places/${s[0]}.webp" alt="${s[2]}">`;
+const spots=()=>`<div class="spt-w"><button type="button" class="spt-tg">查看物資點位</button><div class="spt" role="group" aria-label="地點介紹"><div class="spt-im" aria-live="polite"></div><div class="spt-ft"><div class="spt-th"></div><div class="nrw-ctl"><button type="button" data-step="-1" aria-label="上一個地點">${ic('arrow')}</button><button type="button" data-step="1" aria-label="下一個地點">${ic('arrow')}</button></div></div><div class="spt-map"></div></div><div class="spt-pl" hidden>${Plan.html()}</div></div>`;
 const filmBox=s=>`<div class="v-plan-img"><video src="${s.film}" poster="${s.poster}" preload="none" playsinline aria-label="${s.vt}"></video><button type="button" aria-label="播放影片：${s.vt}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>`;
 const info=s=>s.info?`<div class="v-cond">${s.info.map(([k,v])=>`<span><i>${k}</i><b>${v}</b></span>`).join('')}</div>`:'';
-const tx=(s,c='')=>s.fig?`<div class="v-tx v-man ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3><p>${s.p}</p>${info(s)}</div>`:s.film?`<div class="v-tx v-plan v-tour ${c}"><span class="en">${s.en}</span><h3>${s.vt}</h3>${filmBox(s)}</div>`:s.entry?`<div class="v-tx v-entry ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${entry()}</div>`:s.plan?`<div class="v-tx v-plan ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${Plan.html()}</div>`:s.pic?`<div class="v-tx v-plan v-boss ${s.zoom?'v-note':''} ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${s.zoom?`<a class="v-plan-img" href="${A(s.pic)}" target="_blank" rel="noopener">`:'<div class="v-plan-img">'}<img src="${A(s.pic)}" alt="${s.alt||s.t}">${s.zoom?'</a>':'</div>'}${s.p?`<p>${s.p}</p>`:''}${info(s)}</div>`:`<div class="v-tx ${c}"><span class="en">${s.en}</span>${s.logo?`<img class="v-logo" src="${s.logo}" alt="">`:''}<h3>${s.t}</h3><p>${s.p}</p>${s.cond?.length?`<span class="v-cond">${s.cond.map(([k,v])=>`<span><i>${k}</i><b>${v}</b></span>`).join('')}</span>`:''}${s.medals?`<span class="v-medals" role="img" aria-label="八枚排位勳章，由低到高">${MEDALS}</span>`:''}${s.doc?`<span class="v-go">查看完整介紹 ${ic('arrow')}</span>`:''}</div>`;
+const tx=(s,c='')=>s.fig?`<div class="v-tx v-man ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3><p>${s.p}</p>${info(s)}</div>`:s.film?`<div class="v-tx v-plan v-tour ${c}"><span class="en">${s.en}</span><h3>${s.vt}</h3>${filmBox(s)}</div>`:s.spots?`<div class="v-tx v-plan ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${spots()}</div>`:s.entry?`<div class="v-tx v-entry ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${entry()}</div>`:s.plan?`<div class="v-tx v-plan ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${Plan.html()}</div>`:s.pic?`<div class="v-tx v-plan v-boss ${s.zoom?'v-note':''} ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${s.zoom?`<a class="v-plan-img" href="${A(s.pic)}" target="_blank" rel="noopener">`:'<div class="v-plan-img">'}<img src="${A(s.pic)}" alt="${s.alt||s.t}">${s.zoom?'</a>':'</div>'}${s.p?`<p>${s.p}</p>`:''}${info(s)}</div>`:`<div class="v-tx ${c}"><span class="en">${s.en}</span>${s.logo?`<img class="v-logo" src="${s.logo}" alt="">`:''}<h3>${s.t}</h3><p>${s.p}</p>${s.cond?.length?`<span class="v-cond">${s.cond.map(([k,v])=>`<span><i>${k}</i><b>${v}</b></span>`).join('')}</span>`:''}${s.medals?`<span class="v-medals" role="img" aria-label="八枚排位勳章，由低到高">${MEDALS}</span>`:''}${s.doc?`<span class="v-go">查看完整介紹 ${ic('arrow')}</span>`:''}</div>`;
 const steps=l=>`<div class="v-steps">${l.map((s,i)=>tx(s,i?'':'on')).join('')}</div>`;
 
 const kv='<div class="sp-media has"><img src="/c2s1/assets/hero.webp" alt="" style="object-position:50% 36%"><video id="kv" src="/images/20261213-gungnir-trailer.mp4" muted loop playsinline preload="auto" style="object-position:50% 36%"></video></div>';
@@ -45,7 +47,7 @@ const mpin=()=>`<div class="v-pin" style="height:${S.length*90+60}vh"><div class
 const tri='<svg class="gi" aria-hidden="true"><use href="#i-side"/></svg>';
 const NOTICE=[['戰術行動中，特遣會獲得<b>「黑色行動」平板</b>',460,382,230],['擊敗本地守軍並<b>拾取權限卡</b>，<i>以提升權限等級</i>',998,210,280],['利用權限功能，可以進入<b>頂層LCC區域</b>',378,736,260],['更多權限能力透過<i>「黑色行動」平板</i>檢視並使用',1007,748,320]];
 const crop=(x,y,w)=>{ const W=1600,H=1143,h=w*6/13; return `background-size:${(W/w*100).toFixed(1)}% auto;background-position:${(x/(W-w)*100).toFixed(2)}% ${(y/(H-h)*100).toFixed(2)}%`; };
-const mbody=s=>s.fig?`<div class="m-fig">${figIn(s,s.t)}</div><div><p>${s.p}</p>${info(s)}</div>`:s.film?`<div class="v-tour on">${filmBox(s)}</div>`:s.entry?entry():s.plan?Plan.html():s.zoom?`<ol class="m-st">${NOTICE.map(([t,...c])=>`<li><a href="${A(s.pic)}" target="_blank" rel="noopener" aria-label="開啟行動須知原圖" style="background-image:url(${A(s.pic)});${crop(...c)}"></a><span>${t}</span></li>`).join('')}</ol>`:s.pic?`<img class="m-pic" src="${A(s.pic)}" alt="${s.t}">${s.p?`<p>${s.p}</p>`:''}${info(s)}`:`<p>${s.p}</p>`;
+const mbody=s=>s.fig?`<div class="m-fig">${figIn(s,s.t)}</div><div><p>${s.p}</p>${info(s)}</div>`:s.film?`<div class="v-tour on">${filmBox(s)}</div>`:s.spots?spots():s.entry?entry():s.plan?Plan.html():s.zoom?`<ol class="m-st">${NOTICE.map(([t,...c])=>`<li><a href="${A(s.pic)}" target="_blank" rel="noopener" aria-label="開啟行動須知原圖" style="background-image:url(${A(s.pic)});${crop(...c)}"></a><span>${t}</span></li>`).join('')}</ol>`:s.pic?`<img class="m-pic" src="${A(s.pic)}" alt="${s.t}">${s.p?`<p>${s.p}</p>`:''}${info(s)}`:`<p>${s.p}</p>`;
 const mmap=()=>`<div class="m-map"><div class="m-stage">${bgs(S.map(s=>s.i))}</div><div class="m-flow"><div class="wrap">${big('NEW MAP','新地圖 岡格尼爾')}</div><div class="wrap m-acc">${S.map((s,i)=>`<section class="${s.fig?'m-man ':''}${i?'':'on'}"><h3><button type="button" aria-expanded="${!i}"><span>${s.t}</span>${tri}</button></h3><div class="bd"><div><div>${mbody(s)}</div></div></div></section>`).join('')}</div></div></div>`;
 const maps=()=>`<div id="map">${mpin()}${mmap()}</div>`;
 
@@ -165,6 +167,19 @@ if(sv){ const B=$('.sv-bg',sv), X=$('.sv-tx',sv), H=$('.sv-th',sv), [pr,ne]=$$('
   let x=0,y=0; const st=$('.sv-in',sv); st.addEventListener('touchstart',e=>{ x=e.touches[0].clientX; y=e.touches[0].clientY; },{passive:true});
   st.addEventListener('touchend',e=>{ if(e.target.closest('.sv-th')) return; const m=e.changedTouches[0].clientX-x; if(Math.abs(m)>44&&Math.abs(m)>1.5*Math.abs(e.changedTouches[0].clientY-y)) at(c+(m<0?1:-1)); });
   new IntersectionObserver((l,o)=>{ if(l.some(e=>e.isIntersecting)){ o.disconnect(); set(k); } },{rootMargin:'100% 0px'}).observe(sv); }
+const plView=(w,v)=>{ const g=$('.spt',w), P=$('[data-plan]',w).plan, on=!$('.spt-pl',w).hidden; if(on===v) return; if(v){ g.hidden=true; $('.spt-pl',w).hidden=false; if(g.map) P.set(g.map.get(),P.get()[1]); } else { $('.spt-pl',w).hidden=true; g.hidden=false; g.map?.floor(P.get()[0]); } $('.spt-tg',w).textContent=v?'返回地點圖片':'查看物資點位'; };
+$$('.spt-w').forEach(w=>$('.spt-tg',w).onclick=()=>plView(w,$('.spt-pl',w).hidden));
+$$('.spt').forEach(g=>{ const B=$('.spt-im',g), H=$('.spt-th',g), [pr,ne]=$$('[data-step]',g), n=SPOTS.length; let c=-1, x=0, y=0, map;
+  const at=i=>{ i=clamp(i,0,n-1); if(i===c) return; c=i; const L=[...H.children], b=L[c]; L.forEach((e,j)=>e.setAttribute('aria-pressed',j===c)); pr.disabled=!c; ne.disabled=c===n-1; map.on(c);
+    H.scrollTo({left:b.offsetLeft-(H.clientWidth-b.offsetWidth)/2,behavior:REDUCED?'instant':'smooth'});
+    B.insertAdjacentHTML('beforeend',spotImg(SPOTS[c])); const im=B.lastElementChild, old=[...B.children].slice(0,-1);
+    im.decode().catch(()=>{}).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{ im.classList.add('on'); setTimeout(()=>old.forEach(e=>e.remove()),600); })));
+    [c-1,c+1].forEach(j=>{ if(SPOTS[j]) new Image().src=`/c2s1/assets/places/${SPOTS[j][0]}.webp`; }); };
+  g.addEventListener('click',e=>{ const b=e.target.closest('.spt-ft button'); if(b) at(b.dataset.step?c+ +b.dataset.step:[...H.children].indexOf(b)); });
+  g.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') at(c+1); if(e.key==='ArrowLeft') at(c-1); });
+  B.addEventListener('touchstart',e=>{ x=e.touches[0].clientX; y=e.touches[0].clientY; },{passive:true});
+  B.addEventListener('touchend',e=>{ const m=e.changedTouches[0].clientX-x; if(Math.abs(m)>44&&Math.abs(m)>1.5*Math.abs(e.changedTouches[0].clientY-y)) at(c+(m<0?1:-1)); });
+  new IntersectionObserver((l,o)=>{ if(l.some(e=>e.isIntersecting)){ o.disconnect(); H.innerHTML=SPOTS.map(s=>`<button type="button" aria-pressed="false"><img src="/c2s1/assets/places/th-${s[0]}.webp" width="240" height="135" alt=""><span>${s[1]}</span></button>`).join(''); map=g.map=Plan.mini($('.spt-map',g),SPOTS,i=>{ at(i); const t=B.getBoundingClientRect().top; if(t<0) scrollBy({top:t-12,behavior:REDUCED?'auto':'smooth'}); }); at(0); } },{rootMargin:'60% 0px'}).observe(g); });
 const io=new IntersectionObserver(l=>l.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('c1in'); io.unobserve(e.target); } }),{threshold:.1}); $$('.c1rv,.sp-big').forEach(e=>io.observe(e));
 $$('[data-vid],#kv').forEach(v=>v.addEventListener('playing',()=>v.classList.add('live')));
 $$('[data-vid]').forEach(v=>{ v.muted=true; if(!REDUCED) new IntersectionObserver(l=>l[0].isIntersecting?v.play().catch(()=>{}):v.pause(),{rootMargin:'100% 0px'}).observe(v); });
@@ -217,7 +232,7 @@ const mm=$('.m-map'); let openSeg=()=>{};
 if(mm){ const acc=$('.m-acc',mm), secs=$$('section',acc), inner=$$('.bd>div>div',acc), last=S.length-1; let mseg=0;
   const flow=$('.m-flow',mm), rowH=k=>$('h3',secs[k]).offsetHeight+(k<last?1:0), rows=k=>secs.slice(k).reduce((n,e,i)=>n+rowH(k+i),0), pb=e=>parseFloat(getComputedStyle(e).paddingBottom), pt=e=>parseFloat(getComputedStyle(e).paddingTop);
   const need=h=>Math.ceil(pt(flow)+$('.sp-big',mm).offsetHeight+pt(acc)+rows(0)+h+pb(flow));
-  const even=()=>{ if(narrow.matches) flow.style.setProperty('--mh',need(Math.max(...inner.filter((e,i)=>!S[i].plan&&!S[i].fig).map(e=>e.offsetHeight)))+'px'); };
+  const even=()=>{ if(narrow.matches) flow.style.setProperty('--mh',need(Math.max(...inner.filter((e,i)=>!S[i].plan&&!S[i].fig&&!S[i].spots).map(e=>e.offsetHeight)))+'px'); };
   even(); addEventListener('resize',even); document.fonts?.ready.then(even);
   const reveal=(k,now)=>{ const tall=Math.max(parseFloat(getComputedStyle(flow).minHeight),need(inner[k].offsetHeight)), end=flow.getBoundingClientRect().top+tall-pb(flow)-rows(k+1), top=end-inner[k].offsetHeight-rowH(k), low=end+(k===last?pb(flow):0);
     const by=top<12?top-12:Math.max(0,Math.min(low-innerHeight,top-12)); if(by) scrollBy({top:by,behavior:REDUCED?'auto':now?'instant':'smooth'}); };
@@ -237,7 +252,7 @@ const planAt=S.findIndex(s=>s.plan);
 if(planAt>=0&&(pin||mm)){ const own=document.documentElement.dataset.seg==='plan', want=()=>own&&!location.hash||location.hash==='#plan';
   const toPlan=()=>{ if(!want()) return;
     if(/\/map\/$/.test(location.pathname)&&PAGE==='map') history.replaceState(null,'','/c2s1/plan/'); let moved=false; ['touchstart','wheel','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>moved=true,{once:true,passive:true}));
-    const jump=()=>{ if(moved) return; if(wide.matches&&pin) toSeg(planAt,true); else openSeg(planAt,true); };
+    const jump=()=>{ if(moved) return; $$('.spt-w').forEach(w=>plView(w,true)); if(wide.matches&&pin) toSeg(planAt,true); else openSeg(planAt,true); };
     jump(); document.fonts?.ready.then(()=>requestAnimationFrame(jump)); if(document.readyState!=='complete') addEventListener('load',()=>setTimeout(jump,60),{once:true}); };
   if(want()) history.scrollRestoration='manual';
   toPlan(); addEventListener('hashchange',toPlan); }

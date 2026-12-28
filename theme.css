@@ -86,7 +86,7 @@ input,select,textarea,.db-search{border-color:var(--line2)}
 .g-ammo tbody tr:hover{background:rgba(229,100,28,.23)}
 .c1n-in{background-color:#181b1d;background-image:linear-gradient(180deg,#1f2426,#15181a)}
 .c1n-list a:hover,.c1n-list a[aria-current=true]{background:var(--sel)}
-.nrw-ctl [data-step]{background:#2c3133}
+
 .v-end{background:#191d1e}
 .sp-upd{background:var(--or);color:#16191b}
 .sp-upd .v-lab,.sp-upd .wrap>:is(p,h3){color:#16191b}
@@ -159,7 +159,7 @@ input:not([type=radio]):not([type=checkbox]),select,textarea,.db-search{backgrou
 }
 .q:not(.wide),.tool,.chan{--tk:rgba(200,212,214,.24)}
 
-:where(.btn,.w-go,.v-go,.v-end a,.g-nav a,.c1n-home,a.go,.c1-trailer,.c1n-ext,.menu-btn,#nb,.q,.tool,.chan,.sv-tab button){
+:where(.btn,.w-go,.v-go,.v-end a,.g-nav a,.c1n-home,a.go,.c1-trailer,.c1n-ext,.menu-btn,#nb,.q,.tool,.chan,.sv-tab button,.spt-tg,.mp-f button,.mp-n button,.pl button,.nrw-ctl [data-step]){
   --ticks:linear-gradient(var(--tk),var(--tk)) 0 0/1px 100%,linear-gradient(var(--tk),var(--tk)) 100% 0/1px 100%,linear-gradient(var(--tk),var(--tk)) 0 0/8px 1px,linear-gradient(var(--tk),var(--tk)) 100% 0/8px 1px,linear-gradient(var(--tk),var(--tk)) 0 100%/8px 1px,linear-gradient(var(--tk),var(--tk)) 100% 100%/8px 1px;
   --rk:linear-gradient(90deg,#a44c1c 0 2px,var(--tk) 2px 3px) 0 0/3px 100%,linear-gradient(270deg,#a44c1c 0 2px,var(--tk) 2px 3px) 100% 0/3px 100%,linear-gradient(var(--tk),var(--tk)) 0 0/11px 1px,linear-gradient(var(--tk),var(--tk)) 100% 0/11px 1px,linear-gradient(var(--tk),var(--tk)) 0 100%/11px 1px,linear-gradient(var(--tk),var(--tk)) 100% 100%/11px 1px;
   --pk:linear-gradient(var(--kh),var(--kh)) 0 0/9px 1px,
@@ -214,7 +214,7 @@ symbol[id^=i-]{stroke-linecap:square;stroke-linejoin:miter}
 [data-page=c2s1] .card .meta i::before{display:none}
 :is(.w-row,.w-pair a):hover .w-img img,.card:hover .thumb img{transform:none}
 .tool:hover .arr,.card:hover .meta i,.sp-upd-list :is(button,a):hover::after,.chan:hover .arr{transform:none!important}
-@media(hover:hover){.nrw-ctl [data-step]:not(:disabled):hover{background:#3a4245;color:#fff}}
+
 .tk-item::after{content:"";width:2px;height:12px;background:rgba(200,210,210,.32)}
 a.go{justify-content:center;gap:14px}
 
@@ -232,3 +232,12 @@ body :is(.n-play,.v-tour) button svg path{display:none}
 [data-go=map]{--m:url(/images/ui/up-map.svg)}
 [data-go=modes]{--m:url(/images/ui/up-modes.svg)}
 [data-go=guns]{--m:url(/images/ui/up-guns.svg)}
+
+:is(.spt .mp-f,.spt .mp-n,.pl .pl-types,.pl .pl-floors,.pl .pl-zoom) button:nth-child(n),.nrw-ctl button[data-step]:nth-child(n){--nf:rgba(16,19,20,.62);border:0;background:var(--nk);background-repeat:no-repeat;box-shadow:none;color:#c8cdce;font-weight:500}
+.pl .pl-types button:nth-child(n){--nh:rgba(214,224,226,.28)}
+.spt .mp-n button:nth-child(n){--nf:#14181a;--nh:rgba(224,232,234,.62);color:#fff;font-weight:700}
+:is(.spt .mp-f,.spt .mp-n,.pl .pl-types,.pl .pl-floors) button[aria-pressed=true]:nth-child(n){background:var(--pk);background-repeat:no-repeat;color:#fff}
+.spt .mp-n button[aria-pressed=true]:nth-child(n){--kf:#a04a1a}
+.pl .pl-types button.none:not([aria-pressed=true]):nth-child(n){color:#7d868d}
+.g-nav a[aria-current]{background:var(--pk);background-repeat:no-repeat;background-origin:border-box;border-color:transparent;color:#fff}
+@media(hover:hover){:is(.spt .mp-f,.spt .mp-n,.pl .pl-types,.pl .pl-floors,.pl .pl-zoom) button:not([aria-pressed=true],:disabled):hover:nth-child(n),.nrw-ctl button[data-step]:not(:disabled):hover:nth-child(n),.spt-tg:hover{--nh:rgba(224,232,234,.68);--nf:rgba(52,60,63,.9);color:#fff}}

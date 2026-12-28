@@ -97,7 +97,23 @@ const Plan=(()=>{
   }
   function init(root=document){
     if(history.state?.plan) history.replaceState(null,'');
-    root.querySelectorAll('[data-plan]').forEach(el=>{ const u=mount(el), o=el.querySelector('[data-open]'); if(o) o.onclick=e=>{ e.stopPropagation(); open(...u.get(),(f,t)=>u.set(f,t)); }; });
+    root.querySelectorAll('[data-plan]').forEach(el=>{ const u=el.plan=mount(el), o=el.querySelector('[data-open]'); if(o) o.onclick=e=>{ e.stopPropagation(); open(...u.get(),(f,t)=>u.set(f,t)); }; });
   }
-  return {html,init};
+  const CAM=icon('M8.5 4h7l1.5 2.5H22V20H2V6.5h5zM12 8.7a4.3 4.3 0 1 0 0 8.6 4.3 4.3 0 0 0 0-8.6zM12 10.7a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6z');
+  function mini(el,list,pick){
+    el.innerHTML=`<div class="mp-f" role="group" aria-label="樓層">${PLAN.f.map((f,i)=>`<button type="button" data-f="${i}" aria-label="${f.n}">${f.n.replace(/^星城/,'')}</button>`).join('')}</div><div class="mp-st"><svg class="pl-map" role="img"></svg><div class="mp-n"></div></div>`;
+    const st=el.querySelector('.mp-st'), svg=st.firstChild, box=st.lastChild; let F=-1, on=-1;
+    const place=()=>{ const w=st.clientWidth,h=st.clientHeight; if(!w||!h||F<0) return; const f=PLAN.f[F], v=fitOf(f,w,h,8); svg.setAttribute('viewBox',`${v.x-w*v.u/2} ${v.y-h*v.u/2} ${w*v.u} ${h*v.u}`);
+      const used=[]; [...box.children].forEach(e=>{ const [a,b]=e.dataset.p.split(',').map(Number), ew=e.offsetWidth/2, eh=e.offsetHeight/2, x=Math.min(w-ew,Math.max(ew,(a-v.x)/v.u+w/2)), y0=Math.min(h-eh,Math.max(eh,(b-v.y)/v.u+h/2)), near=e.tagName==='DIV'&&used.find(q=>Math.abs(q[0]-x)<q[2]+ew+1&&Math.abs(q[1]-y0)<q[3]+eh+2), y=near?near[1]+(y0<near[1]?-1:1)*(near[3]+eh+2):y0, hit=e.tagName==='SPAN'&&used.some(q=>Math.abs(q[0]-x)<q[2]+ew+3&&Math.abs(q[1]-y)<q[3]+eh+1); e.style.transform=`translate(${(x-ew).toFixed(1)}px,${(y-eh).toFixed(1)}px)`; e.style.visibility=hit?'hidden':''; if(!hit) used.push([x,y,ew,eh]); }); };
+    const mark=()=>{ box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===on)); };
+    const floor=i=>{ if(i===F) return; F=i; const f=PLAN.f[i], G=new Map(); svg.innerHTML=ZONE.map(z=>f.z[z]?`<path class="z-${z}" fill-rule="evenodd" d="${f.z[z]}"/>`:'').join('')+`<path class="z-wall" fill-rule="evenodd" d="${f.w}"/><path class="z-line" d="${f.l}"/>`; svg.setAttribute('aria-label',f.n+'平面圖');
+      list.forEach((s,k)=>{ const l=s[3]; if(l?.[0]===i) G.set(l[1],[...(G.get(l[1])||[]),k]); });
+      const pos=n=>{ const t=f.t.find(t=>t[2]===n), l=list[G.get(n)?.[0]]?.[3]; return l?.length>2?[l[2],l[3]]:t; }, btn=(k,n)=>`<button type="button" data-i="${k}" aria-label="看${list[k][1]}的圖片">${CAM}${n}</button>`;
+      box.innerHTML=[...G].map(([n,k])=>{ const [a,b]=pos(n); return `<div data-p="${a},${b}">${k.length>1?`<b>${n}</b>${k.map(j=>btn(j,list[j][1])).join('')}`:btn(k[0],n)}</div>`; }).join('')+f.t.filter(t=>!G.has(t[2])).sort((a,b)=>b[3]-a[3]).map(t=>`<span data-p="${t[0]},${t[1]}">${t[2]}</span>`).join('');
+      el.querySelectorAll('[data-f]').forEach((b,j)=>b.setAttribute('aria-pressed',j===i)); mark(); place(); };
+    el.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.f) floor(+b.dataset.f); else pick(+b.dataset.i); });
+    new ResizeObserver(place).observe(st); document.fonts?.ready.then(place); seen(el); floor(F0);
+    return {floor,get:()=>F,on:i=>{ on=i; const l=list[i][3]; if(l) floor(l[0]); mark(); }};
+  }
+  return {html,init,mini};
 })();
