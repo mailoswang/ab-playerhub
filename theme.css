@@ -236,8 +236,8 @@ body :is(.n-play,.v-tour) button svg path{display:none}
 :is(.spt .mp-f,.spt .mp-n,.pl .pl-types,.pl .pl-floors,.pl .pl-zoom) button:nth-child(n),.nrw-ctl button[data-step]:nth-child(n){--nf:rgba(16,19,20,.62);border:0;background:var(--nk);background-repeat:no-repeat;box-shadow:none;color:#c8cdce;font-weight:500}
 .pl .pl-types button:nth-child(n){--nh:rgba(214,224,226,.28)}
 .spt .mp-n button:nth-child(n){--nf:#14181a;--nh:rgba(224,232,234,.62);color:#fff;font-weight:700}
-:is(.spt .mp-f,.spt .mp-n,.pl .pl-types,.pl .pl-floors) button[aria-pressed=true]:nth-child(n){background:var(--pk);background-repeat:no-repeat;color:#fff}
+:is(.spt .mp-f,.spt .mp-n,.pl .pl-types,.pl .pl-floors) button[aria-pressed=true]:nth-child(n),.spt-bar .spt-tg[aria-pressed=true]{background:var(--pk);background-repeat:no-repeat;color:#fff}
 .spt .mp-n button[aria-pressed=true]:nth-child(n){--kf:#a04a1a}
 .pl .pl-types button.none:not([aria-pressed=true]):nth-child(n){color:#7d868d}
 .g-nav a[aria-current]{background:var(--pk);background-repeat:no-repeat;background-origin:border-box;border-color:transparent;color:#fff}
-@media(hover:hover){:is(.spt .mp-f,.spt .mp-n,.pl .pl-types,.pl .pl-floors,.pl .pl-zoom) button:not([aria-pressed=true],:disabled):hover:nth-child(n),.nrw-ctl button[data-step]:not(:disabled):hover:nth-child(n),.spt-tg:hover{--nh:rgba(224,232,234,.68);--nf:rgba(52,60,63,.9);color:#fff}}
+@media(hover:hover){:is(.spt .mp-f,.spt .mp-n,.pl .pl-types,.pl .pl-floors,.pl .pl-zoom) button:not([aria-pressed=true],:disabled):hover:nth-child(n),.nrw-ctl button[data-step]:not(:disabled):hover:nth-child(n),.spt-tg:not([aria-pressed=true]):hover{--nh:rgba(224,232,234,.68);--nf:rgba(52,60,63,.9);color:#fff}}
