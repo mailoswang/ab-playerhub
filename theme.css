@@ -20,7 +20,7 @@ footer{background:#141718}
 .v-go,.v-end a:not(.back){color:var(--or2)}
 .btn.pri,.c1n-home{--tk:#e5641c;background:var(--ticks),var(--rust);background-repeat:no-repeat;background-origin:border-box;border-color:var(--rb);color:#f3eee9;box-shadow:none}
 @media(hover:hover){
-  .btn:hover,:is(.w-go,.v-go,.v-end a,.g-nav a):hover,.w-pair a:hover .w-go,.w-row:hover .w-go,.v-pan .on:hover .v-go{--tk:#e5641c;background:var(--ticks),var(--rust);background-repeat:no-repeat;background-origin:border-box;border-color:var(--rb);color:#fff}
+  .btn:hover,:is(.w-go,.v-go,.v-end a,.g-nav a):hover{--tk:#e5641c;background:var(--ticks),var(--rust);background-repeat:no-repeat;background-origin:border-box;border-color:var(--rb);color:#fff}
   .btn.pri:hover,.c1n-home:hover{background:var(--ticks),var(--rust2);background-repeat:no-repeat;background-origin:border-box}
 }
 
@@ -100,7 +100,7 @@ a.go{background:var(--rust);color:#f3eee9}a.go:hover{background:var(--rust2)}
 }
 .btn.pri,.c1n-home,.btn.pri:hover,.c1n-home:hover{background:var(--rk),var(--rust);background-repeat:no-repeat;background-origin:border-box;border-color:rgba(229,100,28,.52) transparent}
 @media(hover:hover){
-  .btn:hover,:is(.w-go,.v-go,.v-end a,.g-nav a:not([aria-current])):hover,.w-pair a:hover .w-go,.w-row:hover .w-go,.v-pan .on:hover .v-go{background:var(--rk),var(--rust);background-repeat:no-repeat;background-origin:border-box;border-color:rgba(229,100,28,.52) transparent}
+  .btn:hover,:is(.w-go,.v-go,.v-end a,.g-nav a:not([aria-current])):hover{background:var(--rk),var(--rust);background-repeat:no-repeat;background-origin:border-box;border-color:rgba(229,100,28,.52) transparent}
   .btn.pri:hover,.c1n-home:hover{background:var(--rk),var(--rust2);background-repeat:no-repeat;background-origin:border-box}
 }
 .tabs button[aria-selected=true],.db-tabs a[aria-current]{background:var(--tabk),var(--step);background-repeat:no-repeat;background-origin:border-box;border-color:rgba(229,100,28,.16)}
@@ -154,7 +154,7 @@ input:not([type=radio]):not([type=checkbox]),select,textarea,.db-search{backgrou
 .w-go svg,.v-go svg{display:none}
 .btn.pri::after{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.1) 50%,transparent 65%)}
 @media(hover:hover){
-  .btn:not(.pri):hover,:is(.w-go,.v-go,.v-end a,.g-nav a:not([aria-current])):hover,.w-pair a:hover .w-go,.w-row:hover .w-go,.v-pan .on:hover .v-go{--nh:rgba(224,232,234,.68);--nf:rgba(214,226,228,.07);background:var(--nk);background-repeat:no-repeat;background-origin:border-box;border-color:transparent;color:#fff}
+  .btn:not(.pri):hover,:is(.w-go,.v-go,.v-end a,.g-nav a:not([aria-current])):hover{--nh:rgba(224,232,234,.68);--nf:rgba(214,226,228,.07);background:var(--nk);background-repeat:no-repeat;background-origin:border-box;border-color:transparent;color:#fff}
   .btn.pri:hover,.c1n-home:hover,a.go:hover{--kf:#7f3f1c;--kh:#e5641c;--kv:#e5641c;background:var(--pk);background-repeat:no-repeat;background-origin:border-box;border-color:transparent;color:#fff}
 }
 .q:not(.wide),.tool,.chan{--tk:rgba(200,212,214,.24)}

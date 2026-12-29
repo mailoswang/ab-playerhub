@@ -17,7 +17,7 @@ const REWARDS=[
   ['c2s1-reward-victor','維克多·烏斯季諾夫免費領取：前往「回收商」邁爾斯領取','維克多·烏斯季諾夫','免費領取。前往「回收商」邁爾斯領取。'],
 ];
 const rwImg=f=>`/images/${f}.webp`;
-const MORE=[{0:'Arena Breakout｜求生',go:'survival'},{0:'新賽季福利',go:'rewards'},...[NOTES.move,...NOTES.more].map(m=>[m.t,m.md,m.sub])];
+const MORE=[{0:'Arena Breakout｜求生',go:'survival'},{0:'新賽季福利',go:'rewards'},...[NOTES.move,...NOTES.more].map(m=>[m.t,m.md,m.sub,m.film])];
 const DOC=NOTES.modeDoc;
 const MODE_LOGO={'Arena Breakout｜求生':'/c2s1/assets/mode-survival-logo.webp'};
 const MEDALS=Array.from({length:8},(_,i)=>`<img src="/c2s1/assets/medal-${i+1}.webp" alt="" width="264" height="352" loading="lazy">`).join('');
@@ -79,17 +79,18 @@ const dl=l=>`<dl>${l.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join(
 const arms=()=>`<div class="n-arms">${[['子彈',dl(NOTES.ammo)],['配件',`<ul class="n-two">${NOTES.parts.map(x=>`<li>${x}</li>`).join('')}</ul>`],...(NOTES.rename?[['槍械更名',`<ul class="n-two n-ren">${NOTES.rename.map(([a,b])=>`<li><span>${a}</span>${ic('arrow')}<b>${b}</b></li>`).join('')}</ul>`]]:[]),['註',dl(NOTES.mat)]].map(([t,h])=>`<details class="c1rv"><summary><h3>${t}</h3>${tri}</summary><div class="bd">${h}</div></details>`).join('')}</div>`;
 const GUN_W={'P50A':'78%'};
 const gunImg=n=>GUN_IMG[n]?`<div class="w-img"><img src="${GUN_IMG[n]}" alt="${n}" loading="lazy"></div>`:`<div class="w-img wait">Coming Soon…</div>`;
-const gunTx=g=>`<div class="w-tx"><b>${g[0]}</b><span class="w-tag">${g[1]}</span><p>${g[2]}</p></div>`;
-const gunBg=g=>`<span class="w-bg" aria-hidden="true">${g[0]}</span>`;
-const guns=`<div class="band sp-nt w-band" id="guns"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('NEW WEAPONS','新槍械')}
-  ${D.guns.slice(0,2).map((g,i)=>{ const u=GUN_PAGE[g[0]], t=u?'a':'article'; return `<${t} ${u?`href="${u}"`:''} class="w-row ${i?'flip':''} c1rv">${gunBg(g)}${u?gunTx(g).replace(/<\/div>$/,`<span class="w-go">查看槍枝資料 ${ic('arrow')}</span></div>`):gunTx(g)}${gunImg(g[0])}</${t}>`; }).join('')}
-  <div class="w-pair">${D.guns.slice(2).map((g,i)=>{ const u=GUN_PAGE[g[0]], t=u?'a':'article'; return `<${t} ${u?`href="${u}"`:''} class="c1rv" style="--d:${i};--w:${GUN_W[g[0]]||'100%'}"><div class="w-fig">${gunBg(g)}${gunImg(g[0])}</div>${u?gunTx(g).replace(/<\/div>$/,`<span class="w-go">查看槍枝資料 ${ic('arrow')}</span></div>`):gunTx(g)}</${t}>`; }).join('')}</div>${arms()}</div></div>`;
-
 let SITE=window.SITE_DATA||{};
 if(/[?&]preview\b/.test(location.search)) try{ SITE=JSON.parse(localStorage.getItem('compass-preview'))||SITE; }catch{}
 const MAIN=SITE.c2s1main||{}, esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const url=u=>{ u=String(u??'').trim(); return !u||u==='#'?'':/^(https?:\/\/|mailto:|\/(?!\/))/i.test(u)?u:/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(u)?'':'/'+u; };
 const FILMS=(MAIN.videos||[]).filter(v=>(v.from?Date.now()>=Date.parse(v.from):!v.hide)&&v.title&&url(v.src)).map(v=>({t:esc(v.title),p:esc(v.text),li:String(v.points||'').split('\n').map(x=>x.trim()).filter(Boolean).map(esc),src:url(v.src),pic:url(v.pic),wide:v.ratio==='16:9'}));
+const FILM_KEY={loot:'focus-loot',guns:'focus-weapons'}, filmAt=k=>FILMS.findIndex(f=>f.src.includes(FILM_KEY[k])), filmUrl=k=>'/c2s1/#video-'+k;
+const gunTx=g=>`<div class="w-tx"><b>${g[0]}</b><span class="w-tag">${g[1]}</span><p>${g[2]}</p></div>`;
+const gunBg=g=>`<span class="w-bg" aria-hidden="true">${g[0]}</span>`;
+const guns=`<div class="band sp-nt w-band" id="guns"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('NEW WEAPONS','新槍械')}
+  ${D.guns.slice(0,2).map((g,i)=>{ const u=GUN_PAGE[g[0]], v=PAGE||filmAt('guns')>=0, b=(u?`<a class="w-go" href="${u}" aria-label="查看 ${g[0]} 槍枝資料">查看槍枝資料 ${ic('arrow')}</a>`:'')+(v?`<a class="w-go w-vid" href="${filmUrl('guns')}" data-film="guns" aria-label="查看 ${g[0]} 槍枝影片">查看槍枝影片</a>`:''); return `<article class="w-row ${i?'flip':''} c1rv">${gunBg(g)}${gunTx(g).replace(/<\/div>$/,b?`<div class="w-btns">${b}</div></div>`:'</div>')}${gunImg(g[0])}${u?`<a class="w-hit" href="${u}" tabindex="-1" aria-hidden="true"></a>`:''}</article>`; }).join('')}
+  <div class="w-pair">${D.guns.slice(2).map((g,i)=>{ const u=GUN_PAGE[g[0]], t=u?'a':'article'; return `<${t} ${u?`href="${u}"`:''} class="c1rv" style="--d:${i};--w:${GUN_W[g[0]]||'100%'}"><div class="w-fig">${gunBg(g)}${gunImg(g[0])}</div>${u?gunTx(g).replace(/<\/div>$/,`<span class="w-go">查看槍枝資料 ${ic('arrow')}</span></div>`):gunTx(g)}</${t}>`; }).join('')}</div>${arms()}</div></div>`;
+
 const filmTx=f=>`<h3${f.t[0]==='【'?' class="hang"':''}>${f.t.replace(/([a-z]) (?=\d)/gi,'$1&nbsp;')}</h3>${f.p?f.p.split('\n').filter(x=>x.trim()).map(x=>`<p>${x}</p>`).join(''):''}${f.li?.length?`<ul>${f.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`;
 const film=()=>`<div class="n-film"><div class="n-play c1rv"><video id="fv" preload="none" playsinline></video><button type="button" id="fvb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
   <div class="n-ftx c1rv" style="--d:1"><div id="ftx" aria-live="polite"></div>
@@ -131,7 +132,10 @@ let shown; const left=()=>{ const n=SEASON_START?Math.max(0,Math.ceil((new Date(
 const go=id=>{ history.replaceState(null,'','#'+id); $('#'+id).scrollIntoView({behavior:REDUCED?'auto':'smooth'}); };
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 const pop=$('#pop'), show=m=>{ const doc=m.length>2; $('#popTitle').textContent=m[0]; pop.classList.toggle('doc',doc);
-  $('.pop-in>p',pop).textContent=doc?m[2]:m[1]; $('.pop-in>p',pop).hidden=doc&&!m[2]; $('.pop-in>.md',pop).innerHTML=doc?MD.render(m[1]):''; $('.pop-in>.md',pop).hidden=!doc; $$('.md a:has(img)',pop).forEach(a=>{ a.target='_blank'; a.rel='noopener'; }); if(!pop.open){ history.pushState({pop:1},''); pop.showModal(); } $('.pop-in>.md',pop).scrollTop=0; };
+  $('.pop-in>p',pop).textContent=doc?m[2]:m[1]; $('.pop-in>p',pop).hidden=doc&&!m[2]; $('.pop-in>.md',pop).innerHTML=doc?MD.render(m[1]):''; $('.pop-in>.md',pop).hidden=!doc; $('.pop-film',pop)?.remove(); if(m[3]&&filmAt(m[3][0])>=0) $('.pop-in>.md',pop).insertAdjacentHTML('afterend',`<a class="btn pop-film" href="${filmUrl(m[3][0])}" data-film="${m[3][0]}">${m[3][1]}</a>`); $$('.md a:has(img)',pop).forEach(a=>{ a.target='_blank'; a.rel='noopener'; }); if(!pop.open){ history.pushState({pop:1},''); pop.showModal(); } $('.pop-in>.md',pop).scrollTop=0; };
+const goFilm=(k,now)=>{ const i=filmAt(k); if(!$('#fv')) return; if(i>=0) pickFilm(i); const f=()=>{ history.replaceState(null,'','#video'); $('.n-play').scrollIntoView({block:'center',behavior:now||REDUCED?'instant':'smooth'}); $('#fvb').focus({preventScroll:true}); };
+  if(pop.open){ addEventListener('popstate',()=>setTimeout(f),{once:true}); pop.close(); } else f(); };
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-film]'); if(b&&$('#fv')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){ e.preventDefault(); goFilm(b.dataset.film); } });
 $$('[data-more]').forEach(b=>b.onclick=()=>show(MORE[b.dataset.more]));
 pop.onclick=e=>{ if(e.target===pop||e.target.closest('.pop-x')) pop.close(); };
 if(history.state?.pop) history.replaceState(null,'');
@@ -218,10 +222,10 @@ if(lb){ const body=$('#lbBody'), im=$('#lbImg'), pv=$('#lbPrev'), nx=$('#lbNext'
   const more=$('#morePosts'); if(more) more.onclick=()=>{ const h=$$('.card[hidden]',box); h.slice(0,POST_N).forEach(c=>c.hidden=false); more.parentElement.hidden=h.length<=POST_N; h[0].focus(); }; }
 }
 
-const fv=$('#fv'), fvb=$('#fvb');
+const fv=$('#fv'), fvb=$('#fvb'); let pickFilm=()=>{};
 if(fv){ const fl=$$('.n-flist button'), play=()=>{ fv.controls=true; fvb.hidden=true; fv.play().catch(()=>{}); fv.focus({preventScroll:true}); };
   const pick=i=>{ const f=FILMS[i]; fv.pause(); fv.poster=f.pic; fv.preload=f.pic?'none':'metadata'; fv.src=f.src; fv.setAttribute('aria-label',f.t); fvb.setAttribute('aria-label','播放影片：'+f.t); $('#ftx').innerHTML=filmTx(f); $('.n-film').classList.toggle('wide',!!f.wide); fl.forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-pressed',k===i); }); };
-  fv.onplay=fv.onpause=()=>document.documentElement.classList.toggle('film-on',!fv.paused); fvb.onclick=play; pick(0);
+  fv.onplay=fv.onpause=()=>document.documentElement.classList.toggle('film-on',!fv.paused); fvb.onclick=play; pickFilm=i=>{ pick(i); fv.controls=false; fvb.hidden=false; }; pick(0);
   fl.forEach((b,i)=>b.onclick=()=>{ if(!b.classList.contains('on')) pick(i); play(); const r=fv.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) fv.scrollIntoView({block:'center',behavior:REDUCED?'auto':'smooth'}); });
   new IntersectionObserver(l=>{ if(!l[0].isIntersecting) fv.pause(); }).observe(fv); }
 
@@ -253,6 +257,7 @@ onScroll(()=>{ const vh=innerHeight;
   tourOff();
   if(pin&&wide.matches){ const k=Math.min(S.length-1,Math.floor(prog(pin)*S.length)); if(k!==seg){ seg=k; ['.v-bg>*','.v-tx','.v-list button'].forEach(q=>$$(q,pin).forEach((e,i)=>e.classList.toggle('on',i===k))); } }
 });
+if(!PAGE&&/^#video-/.test(location.hash)){ const k=location.hash.slice(7); let moved=false; ['touchstart','wheel','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>moved=true,{once:true,passive:true})); goFilm(k,1); addEventListener('load',()=>setTimeout(()=>{ if(!moved) goFilm(k,1); },300)); }
 if(sv&&location.hash==='#survival'||!PAGE&&location.hash&&NAV.some(n=>'#'+n[0]===location.hash)) $(location.hash).scrollIntoView({behavior:'instant'});
 const planAt=S.findIndex(s=>s.plan);
 if(planAt>=0&&(pin||mm)){ const own=document.documentElement.dataset.seg==='plan', want=()=>own&&!location.hash||location.hash==='#plan';
