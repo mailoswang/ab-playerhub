@@ -1,7 +1,7 @@
 const PAGE=document.documentElement.dataset.part||'', A=n=>`/c2s1/assets/${/\./.test(n)?n:n+'.jpg'}`, ic=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const big=(en,zh,c='dark')=>`<div class="sp-big ${c}"><b>${en}</b><span><em>${zh}</em><small>GUNGNIR · C2S1</small></span></div>`;
-const cgv=c=>`<div class="v-cg ${c}"><img src="${A('pad')}" alt=""><video data-vid src="/images/c2s1-gungnir-art.mp4" muted loop playsinline preload="metadata"></video></div>`;
-const bgs=l=>`<div class="v-bg" aria-hidden="true">${l.map((n,i)=>n==='cg'?cgv(i?'':'on'):`<img src="${A(n)}" alt="" class="${i?'':'on'}">`).join('')}</div>`;
+const cgv=c=>`<div class="v-cg ${c}"><img src="${A('pad')}" alt="" loading="lazy"><video data-vid src="/images/c2s1-gungnir-art.mp4" muted loop playsinline preload="none"></video></div>`;
+const bgs=l=>`<div class="v-bg" aria-hidden="true">${l.map((n,i)=>n==='cg'?cgv(i?'':'on'):`<img src="${A(n)}" alt="" loading="lazy" class="${i?'':'on'}">`).join('')}</div>`;
 const S=[
   {en:'STAR CITY',t:'岡格尼爾－星城',p:D.map.p,i:'cg'},
   {en:'MAP TOUR',t:'導覽影片',vt:'全新地圖岡格尼爾搶先看',i:'pad',film:'/images/20261217-gungnir-map-preview.mp4',poster:'/c2s1/assets/map-tour.webp'},
@@ -35,10 +35,10 @@ const info=s=>s.info?`<div class="v-cond">${s.info.map(([k,v])=>`<span><i>${k}</
 const tx=(s,c='')=>s.fig?`<div class="v-tx v-man ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3><p>${s.p}</p>${info(s)}</div>`:s.film?`<div class="v-tx v-plan v-tour ${c}"><span class="en">${s.en}</span><h3>${s.vt}</h3>${filmBox(s)}</div>`:s.spots?`<div class="v-tx v-plan ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${spots()}</div>`:s.entry?`<div class="v-tx v-entry ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${entry()}</div>`:s.plan?`<div class="v-tx v-plan ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${Plan.html()}</div>`:s.pic?`<div class="v-tx v-plan v-boss ${s.zoom?'v-note':''} ${c}"><span class="en">${s.en}</span><h3>${s.t}</h3>${s.zoom?`<a class="v-plan-img" href="${A(s.pic)}" target="_blank" rel="noopener">`:'<div class="v-plan-img">'}<img src="${A(s.pic)}" alt="${s.alt||s.t}">${s.zoom?'</a>':'</div>'}${s.p?`<p>${s.p}</p>`:''}${info(s)}</div>`:`<div class="v-tx ${c}"><span class="en">${s.en}</span>${s.logo?`<img class="v-logo" src="${s.logo}" alt="">`:''}<h3>${s.t}</h3><p>${s.p}</p>${s.cond?.length?`<span class="v-cond">${s.cond.map(([k,v])=>`<span><i>${k}</i><b>${v}</b></span>`).join('')}</span>`:''}${s.medals?`<span class="v-medals" role="img" aria-label="八枚排位勳章，由低到高">${MEDALS}</span>`:''}${s.doc?`<span class="v-go">查看完整介紹 ${ic('arrow')}</span>`:''}</div>`;
 const steps=l=>`<div class="v-steps">${l.map((s,i)=>tx(s,i?'':'on')).join('')}</div>`;
 
-const kv='<div class="sp-media has"><img src="/c2s1/assets/hero.webp" alt="" style="object-position:50% 36%"><video id="kv" src="/images/20261213-gungnir-trailer.mp4" muted loop playsinline preload="auto" style="object-position:50% 36%"></video></div>';
+const kv='<div class="sp-media has"><img src="/c2s1/assets/hero.webp" fetchpriority="high" alt="" style="object-position:50% 36%"><video id="kv" src="/images/20261213-gungnir-trailer.mp4" muted loop playsinline preload="none" style="object-position:50% 36%"></video></div>';
 const flip=n=>`<span class="vl-flip" role="img" aria-label="${n}">${[...String(n).padStart(2,'0')].map((x,i)=>`<svg viewBox="0 0 60 92" aria-hidden="true"><mask id="fm${i}"><path fill="#fff" d="M0 0H60V92H0z"/><circle cx="30" cy="7.6" r="3.4"/><path d="M0 45.2H60V46.8H0z"/><circle cx="0" cy="46" r="3"/><circle cx="60" cy="46" r="3"/></mask><g mask="url(#fm${i})"><rect class="c" width="60" height="92" rx="4"/><text class="g" x="30" y="84">${x}</text></g></svg>`).join('')}</span>`;
 const hero=`<div class="page-hero sp v-full">${kv}
-  <div class="wrap"><h1 id="c2s1Title" aria-label="C2S1 岡格尼爾 正式服新賽季"><span class="tl-lock"><span class="tl-main"><img class="tl-img" src="/c2s1/assets/logo.webp" alt=""></span></span></h1><div class="v-left"><span class="vl-l">新賽季還有</span><span class="vl-n" data-left></span><span class="vl-d"><b data-start></b>登場</span></div></div></div>`;
+  <div class="wrap"><h1 id="c2s1Title" aria-label="C2S1 岡格尼爾 正式服新賽季"><span class="tl-lock"><span class="tl-main"><img class="tl-img" fetchpriority="high" src="/c2s1/assets/logo.webp" width="1382" height="527" alt=""></span></span></h1><div class="v-left"><span class="vl-l">新賽季還有</span><span class="vl-n" data-left></span><span class="vl-d"><b data-start></b>登場</span></div></div></div>`;
 
 const feat=(id,en,zh)=>`<li><button type="button" data-go="${id}"><span class="fg" aria-hidden="true"><i class="up-ic"></i></span><span class="fi"><i class="up-ic"></i></span><span class="fe">${en}</span><span class="fl">${zh}</span><span class="fa">${ic('arrow')}</span></button></li>`;
 const upd=`<div class="sp-upd" id="update"><div class="sp-upd-bg" aria-hidden="true" data-drift="-.6">GUNGNIR</div><div class="wrap">${big('UPDATE','新賽季更新重點','')}
@@ -58,7 +58,7 @@ const GUN_IMG={'QJY201':'/c2s1/assets/guns/qjy201.webp','LSG-12':'/c2s1/assets/g
 const GUN_PAGE={'QJY201':'/c2s1/guns/qjy201/','LSG-12':'/c2s1/guns/lsg-12/','AA12':'/c2s1/guns/aa12/','P50A':'/c2s1/guns/p50a/'};
 const MODE_IMG={'發射區禁區':'/c2s1/assets/liftoff.jpg','Arena Breakout｜求生':'/c2s1/assets/mode-survival.webp','暗區：封鎖線':'/c2s1/assets/mode-blockade.webp','灣區：夜幕突擊':'/c2s1/assets/mode-night.webp','電視台：弱光行動':'/c2s1/assets/mode-tv.webp','死鬥：近身戰':'/c2s1/assets/mode-deathmatch.webp','排位賽':'/c2s1/assets/mode-ranked.webp'};
 
-const panels=`<div class="v-pan">${M.map((m,i)=>`<button type="button" class="${i?'':'on'}" aria-expanded="${!i}">${MODE_IMG[m.t]?`<div class="v-bg"><img src="${MODE_IMG[m.t]}" alt=""></div>`:'<div class="v-bg v-ph"><span>Coming Soon…</span></div>'}<span class="nm">${m.t}</span>${tx(m)}</button>`).join('')}</div>`;
+const panels=`<div class="v-pan">${M.map((m,i)=>`<button type="button" class="${i?'':'on'}" aria-expanded="${!i}">${MODE_IMG[m.t]?`<div class="v-bg"><img src="${MODE_IMG[m.t]}" alt="" loading="lazy"></div>`:'<div class="v-bg v-ph"><span>Coming Soon…</span></div>'}<span class="nm">${m.t}</span>${tx(m)}</button>`).join('')}</div>`;
 const drift='<div class="c1-drift" aria-hidden="true"><span data-drift="-1">GUNGNIR PROJECT ／ CHAPTER 2 SEASON 1 ／ GUNGNIR PROJECT ／ CHAPTER 2 SEASON 1 ／</span><span data-drift="1">STAR CITY ／ LAUNCH ZONE ／ STAR CITY ／ LAUNCH ZONE ／ STAR CITY ／</span></div>';
 const modes=`<div class="band sp-mode" id="modes">${drift}<div class="wrap">${big('NEW MODES','新賽季 新模式')}${panels}<div class="n-modes c1rv"><h3>${NOTES.modes.t}</h3><div class="md">${MD.render(NOTES.modes.md)}</div></div></div></div>`;
 
@@ -167,6 +167,7 @@ if(sv){ const B=$('.sv-bg',sv), X=$('.sv-tx',sv), H=$('.sv-th',sv), [pr,ne]=$$('
   const at=i=>{ const n=SV[k].length; i=clamp(i,0,n-1); if(i===c) return; c=i; const L=[...H.children], b=L[c]; L.forEach((e,j)=>e.setAttribute('aria-pressed',j===c));
     H.scrollTo({left:b.offsetLeft-(H.clientWidth-b.offsetWidth)/2,behavior:REDUCED?'instant':'smooth'}); pr.disabled=!c; ne.disabled=c===n-1;
     X.classList.remove('in'); clearTimeout(tm); B.insertAdjacentHTML('beforeend',svBg(k,c)); const im=B.lastElementChild, old=[...B.children].slice(0,-1), kk=k, cc=c;
+    LOAD.wait(B,im.decode());
     im.decode().catch(()=>{}).then(()=>{ if(!im.isConnected) return; next(()=>im.classList.add('on')); setTimeout(()=>old.forEach(e=>e.remove()),900);
       if(kk===k&&cc===c) tm=setTimeout(()=>{ X.innerHTML=svTx(k,c); next(()=>X.classList.add('in')); },old.length&&!REDUCED?260:0); });
     [c-1,c+1].forEach(j=>{ if(SV[k][j]) new Image().src=`${SV_DIR}bg-${k}-${j+1}.webp`; }); };
@@ -182,6 +183,7 @@ $$('.spt').forEach(g=>{ const B=$('.spt-im',g), I=$('.spt-pic',g), hot=$('.spt-h
   const at=i=>{ i=clamp(i,0,n-1); if(i===c) return; c=i; const L=[...H.children], b=L[c]; L.forEach((e,j)=>e.setAttribute('aria-pressed',j===c)); pr.disabled=!c; ne.disabled=c===n-1; map.on(c); hot.hidden=SPOTS[c][0]!=='wire'; rs.setAttribute('aria-pressed',!hot.hidden);
     H.scrollTo({left:b.offsetLeft-(H.clientWidth-b.offsetWidth)/2,behavior:REDUCED?'instant':'smooth'});
     I.insertAdjacentHTML('beforeend',spotImg(SPOTS[c])); const im=I.lastElementChild, old=[...I.children].slice(0,-1);
+    LOAD.wait(B,im.decode());
     im.decode().catch(()=>{}).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{ im.classList.add('on'); setTimeout(()=>old.forEach(e=>e.remove()),600); })));
     [c-1,c+1].forEach(j=>{ if(SPOTS[j]) new Image().src=`/c2s1/assets/places/${SPOTS[j][0]}.webp`; }); };
   g.at=i=>{ if(map) at(i); }; hot.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) g.at(+b.dataset.to); });
@@ -192,13 +194,13 @@ $$('.spt').forEach(g=>{ const B=$('.spt-im',g), I=$('.spt-pic',g), hot=$('.spt-h
   new IntersectionObserver((l,o)=>{ if(l.some(e=>e.isIntersecting)){ o.disconnect(); H.innerHTML=SPOTS.map(s=>`<button type="button" aria-pressed="false"><img src="/c2s1/assets/places/th-${s[0]}.webp" width="240" height="135" alt=""><span>${s[1]}</span></button>`).join(''); map=g.map=Plan.mini($('.spt-map',g),SPOTS,i=>{ at(i); const t=B.getBoundingClientRect().top; if(t<0) scrollBy({top:t-12,behavior:REDUCED?'auto':'smooth'}); }); at(0); } },{rootMargin:'60% 0px'}).observe(g); });
 const io=new IntersectionObserver(l=>l.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('c1in'); io.unobserve(e.target); } }),{threshold:.1}); $$('.c1rv,.sp-big').forEach(e=>io.observe(e));
 $$('[data-vid],#kv').forEach(v=>v.addEventListener('playing',()=>v.classList.add('live')));
-$$('[data-vid]').forEach(v=>{ v.muted=true; if(!REDUCED) new IntersectionObserver(l=>l[0].isIntersecting?v.play().catch(()=>{}):v.pause(),{rootMargin:'100% 0px'}).observe(v); });
+$$('[data-vid]').forEach(v=>{ v.muted=true; if(!REDUCED) LOAD.ready.then(()=>new IntersectionObserver(l=>l[0].isIntersecting?v.play().catch(()=>{}):v.pause(),{rootMargin:'100% 0px'}).observe(v)); });
 if(!PAGE&&!REDUCED){ const kvv=$('#kv'); kvv.muted=true;
-new IntersectionObserver(l=>{ if(l[0].isIntersecting) kvv.play().catch(()=>{}); else kvv.pause(); }).observe(kvv); }
+LOAD.ready.then(()=>new IntersectionObserver(l=>{ if(l[0].isIntersecting) kvv.play().catch(()=>{}); else kvv.pause(); }).observe(kvv)); }
 
 const lb=$('#lb');
 if(lb){ const body=$('#lbBody'), im=$('#lbImg'), pv=$('#lbPrev'), nx=$('#lbNext'); let L=[],n=0;
-  const at=i=>{ if(!L[i]) return; n=i; body.classList.remove('full'); body.scrollTop=0; im.src=L[i].img; im.alt=L[i].alt||L[i].cap||`圖片 ${i+1}`; $('#lbCap').textContent=L[i].cap||''; $('#lbCount').textContent=`${i+1} / ${L.length}`; pv.disabled=!i; nx.disabled=i===L.length-1; pv.hidden=nx.hidden=L.length<2; };
+  const at=i=>{ if(!L[i]) return; n=i; body.classList.remove('full'); body.scrollTop=0; im.src=L[i].img; im.alt=L[i].alt||L[i].cap||`圖片 ${i+1}`; LOAD.wait(body,im.decode()); $('#lbCap').textContent=L[i].cap||''; $('#lbCount').textContent=`${i+1} / ${L.length}`; pv.disabled=!i; nx.disabled=i===L.length-1; pv.hidden=nx.hidden=L.length<2; };
   const open=(l,i)=>{ L=l; at(i); history.pushState({pop:1},''); lb.showModal(); };
   pv.onclick=()=>at(n-1); nx.onclick=()=>at(n+1); $('#lbClose').onclick=()=>lb.close(); im.onclick=()=>body.classList.toggle('full'); body.onclick=e=>{ if(e.target===body) lb.close(); };
   lb.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') at(n-1); if(e.key==='ArrowRight') at(n+1); });
@@ -223,14 +225,14 @@ if(lb){ const body=$('#lbBody'), im=$('#lbImg'), pv=$('#lbPrev'), nx=$('#lbNext'
 }
 
 const fv=$('#fv'), fvb=$('#fvb'); let pickFilm=()=>{};
-if(fv){ const fl=$$('.n-flist button'), play=()=>{ fv.controls=true; fvb.hidden=true; fv.play().catch(()=>{}); fv.focus({preventScroll:true}); };
+if(fv){ const fl=$$('.n-flist button'), play=LOAD.video(fv,fvb);
   const pick=i=>{ const f=FILMS[i]; fv.pause(); fv.poster=f.pic; fv.preload=f.pic?'none':'metadata'; fv.src=f.src; fv.setAttribute('aria-label',f.t); fvb.setAttribute('aria-label','播放影片：'+f.t); $('#ftx').innerHTML=filmTx(f); $('.n-film').classList.toggle('wide',!!f.wide); fl.forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-pressed',k===i); }); };
   fv.onplay=fv.onpause=()=>document.documentElement.classList.toggle('film-on',!fv.paused); fvb.onclick=play; pickFilm=i=>{ pick(i); fv.controls=false; fvb.hidden=false; }; pick(0);
   fl.forEach((b,i)=>b.onclick=()=>{ if(!b.classList.contains('on')) pick(i); play(); const r=fv.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) fv.scrollIntoView({block:'center',behavior:REDUCED?'auto':'smooth'}); });
   new IntersectionObserver(l=>{ if(!l[0].isIntersecting) fv.pause(); }).observe(fv); }
 
 const tvs=$$('.v-tour video'), filmOn=()=>document.documentElement.classList.toggle('film-on',[fv,...tvs].some(v=>v&&!v.paused));
-tvs.forEach(tv=>{ const b=tv.nextElementSibling; b.onclick=()=>{ tv.controls=true; b.hidden=true; tv.play().catch(()=>{}); tv.focus({preventScroll:true}); };
+tvs.forEach(tv=>{ tv.nextElementSibling.onclick=LOAD.video(tv,tv.nextElementSibling);
   tv.onplay=()=>{ if(fv) fv.pause(); filmOn(); }; tv.onpause=filmOn; });
 if(fv&&tvs.length){ fv.onplay=()=>{ tvs.forEach(v=>v.pause()); filmOn(); }; fv.onpause=filmOn; }
 const tourOff=()=>tvs.forEach(tv=>{ if(tv.paused||document.fullscreenElement||tv.webkitDisplayingFullscreen) return; const r=tv.getBoundingClientRect(); if(!tv.closest('.v-tour').classList.contains('on')||r.bottom<=0||r.top>innerHeight) tv.pause(); });
