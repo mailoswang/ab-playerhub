@@ -8,6 +8,7 @@ const S=[
   {en:'MAP LAYOUT',t:'地點與平面圖',i:'pad',spots:1,plan:1},
   {en:'ENTRY',t:'進入條件',i:'corridor',entry:1},
   {en:'ACCESS CARD',t:D.map.k[0][0],p:D.map.k[0][1],i:'control',pic:'access-notice',zoom:1,alt:'遊戲內「岡格尼爾行動說明」：特遣會獲得「黑色行動」平板；擊敗本地守軍並拾取權限卡，以提升權限等級；利用權限功能可以進入頂層LCC區域；更多權限能力透過「黑色行動」平板檢視並使用'},
+  {en:'FIRST RUN',t:D.map.k[1][0],p:D.map.k[1][1],i:'lobby'},
   {en:'BOSS',t:'首領 維克多',p:D.boss.p,i:'redroom',info:[['首領出現地點','星城頂層']],fig:'viktor-cut.webp'}];
 const REWARDS=[
   ['20261215-230543-ZH-TW-01','鐵塔聯合銀行：每週可用 600,000 柯恩幣兌換 180 張裝扮券','鐵塔聯合銀行','全新造型。柯恩幣就能換。'],
