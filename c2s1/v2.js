@@ -84,7 +84,7 @@ if(/[?&]preview\b/.test(location.search)) try{ SITE=JSON.parse(localStorage.getI
 const MAIN=SITE.c2s1main||{}, esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const url=u=>{ u=String(u??'').trim(); return !u||u==='#'?'':/^(https?:\/\/|mailto:|\/(?!\/))/i.test(u)?u:/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(u)?'':'/'+u; };
 const FILMS=(MAIN.videos||[]).filter(v=>(v.from?Date.now()>=Date.parse(v.from):!v.hide)&&v.title&&url(v.src)).map(v=>({t:esc(v.title),p:esc(v.text),li:String(v.points||'').split('\n').map(x=>x.trim()).filter(Boolean).map(esc),src:url(v.src),pic:url(v.pic),wide:v.ratio==='16:9'}));
-const FILM_KEY={loot:'focus-loot',guns:'focus-weapons'}, filmAt=k=>FILMS.findIndex(f=>f.src.includes(FILM_KEY[k])), filmUrl=k=>'/c2s1/#video-'+k;
+const FILM_KEY={loot:'focus-loot',guns:'focus-weapons',vehicles:'focus-vehicles'}, filmAt=k=>FILMS.findIndex(f=>f.src.includes(FILM_KEY[k])), filmUrl=k=>'/c2s1/#video-'+k;
 const gunTx=g=>`<div class="w-tx"><b>${g[0]}</b><span class="w-tag">${g[1]}</span><p>${g[2]}</p></div>`;
 const gunBg=g=>`<span class="w-bg" aria-hidden="true">${g[0]}</span>`;
 const guns=`<div class="band sp-nt w-band" id="guns"><span class="sp-scene" aria-hidden="true"><i></i></span><div class="wrap">${big('NEW WEAPONS','新槍械')}

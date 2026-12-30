@@ -948,6 +948,14 @@ window.SITE_DATA = {
         "pic": "c2s1/assets/gungnir-story.jpg"
       },
       {
+        "title": "【聚焦C2S1】全新載具",
+        "text": "從組隊出擊到快速撤離，每種玩法都有適合的座駕。\n到北山和山谷試駕你的新載具吧。",
+        "points": "「高山之民」裝甲巡邏車：4 個座位，後車廂空間 4×7\n「拉力-190」拉力摩托車：2 個座位，無後車廂空間",
+        "ratio": "9:16",
+        "src": "c2s1/assets/focus-vehicles.mp4",
+        "pic": "c2s1/assets/focus-vehicles.jpg"
+      },
+      {
         "title": "【聚焦C2S1】全新高價值物資",
         "text": "全新戰利品在 #ABC2S1 等著你",
         "points": "文明之聲黃金唱片 - 427k\n岡格尼爾軌道模型 - 459k\n戰痕累累的特維拉胡桃鉗人偶 - 200k",
