@@ -183,7 +183,7 @@
 @media(hover:hover){.v-tour button:hover{background:rgba(7,8,10,0)}}
 @media(max-width:860px){.v-tour button svg{width:64px;height:64px;padding:17px 15px 17px 19px}}
 .v-end{border-top:1px solid var(--line2);background:var(--bg,#07080a)}
-.v-end .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:clamp(24px,3vw,44px);padding-bottom:clamp(24px,3vw,44px)}
+.v-end .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:clamp(24px,3vw,44px);padding-bottom:clamp(88px,8vw,104px)}
 .v-end a{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 24px;border:1px solid var(--or);color:var(--or2);font-weight:700;font-size:18px;transition:background .2s,color .2s}
 .v-end small{font-family:var(--fd);font-weight:600;font-size:15px;letter-spacing:.06em;opacity:.8}
 .v-end svg{width:18px;height:18px}.v-end .back{border-color:var(--line3);color:#fff}.v-end .back svg{transform:scaleX(-1)}
@@ -449,7 +449,7 @@ html .g-stage .w-bg{font-size:calc(clamp(200px,36vw,540px)*.94)}
 @media(min-width:861px){.plan-on:has(.v-plan.on .spt) #c2s1Embers{opacity:0!important}}
 @media(max-width:860px){.spt{display:block}.spt-map{margin:14px var(--gut,16px) 0}.spt .mp-f button{height:44px;font-size:15px}.mp-st{height:min(74vw,460px)}.spt .mp-n button{position:relative;height:28px;font-size:14px}.spt .mp-n button::after{content:"";position:absolute;inset:-7px -4px}.mp-n>div:has(b) button::after{inset:-2px -10px}}
 @media(prefers-reduced-motion:reduce){.spt *{transition:none!important}}
-.v-thx{position:relative;padding:28px 0 calc(100px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.1);background:#0f1214}
-.v-thx .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;color:#aeb6ba;font-size:15px;line-height:1.7}
-.v-thx h2{margin:0;color:#7f888d;font:500 14px/1.7 "Noto Sans TC",sans-serif;letter-spacing:.2em}
-.v-thx ul{margin:0;padding:0;list-style:none}.v-thx b{color:#fff;font-weight:700;white-space:nowrap}
+.ft-t .wrap{display:flex;align-items:baseline;gap:4px 18px;padding:16px 0 15px;border-bottom:1px solid rgba(200,212,214,.14);font-size:14px;line-height:1.6;color:#a7afb0}
+.ft-t h2{flex:none;margin:0;font-size:14px;font-weight:500;letter-spacing:0;color:#d5dada}.ft-t p{margin:0}.ft-t span{display:inline-block}.ft-t b{color:#fff;font-weight:700}
+html.on-c2s1 #posts.sp-brief{padding-bottom:96px}
+@media(max-width:760px){.ft-t .wrap{flex-direction:column;padding:20px 0 18px}}
