@@ -453,3 +453,22 @@ html .g-stage .w-bg{font-size:calc(clamp(200px,36vw,540px)*.94)}
 .ft-t h2{flex:none;margin:0;font-size:14px;font-weight:500;letter-spacing:0;color:#d5dada}.ft-t p{margin:0}.ft-t span{display:inline-block}.ft-t b{color:#fff;font-weight:700}
 html.on-c2s1 #posts.sp-brief{padding-bottom:96px}
 @media(max-width:760px){.ft-t .wrap{flex-direction:column;padding:20px 0 18px}}
+
+html .sp-feat-list button{min-height:clamp(150px,15.5vw,224px);justify-content:flex-end}
+.sp-feat-list .fe{margin-top:auto}
+.sp-feat-list .fg{position:absolute;inset:0;pointer-events:none}
+.sp-feat-list .fg::before{content:"";position:absolute;inset:0;background:var(--p) var(--x) var(--y)/var(--w) auto no-repeat;filter:brightness(var(--b,1));transition:filter .25s}
+.sp-feat-list .fg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#16191b var(--s),rgba(22,25,27,.55) calc(var(--s) + 22%),rgba(22,25,27,0) calc(var(--s) + 46%)),linear-gradient(0deg,rgba(22,25,27,.8),rgba(22,25,27,0) 62%)}
+.sp-feat-list button:hover .fg::before{filter:brightness(calc(var(--b,1)*1.18))}
+.sp-feat-list [data-go=map]{--p:url(/c2s1/assets/up-map.webp);--w:112%;--x:-170%;--y:22%;--s:20%;--b:.92}
+.sp-feat-list [data-go=modes]{--p:url(/c2s1/assets/up-modes.webp);--w:76%;--x:118%;--y:12%;--s:30%}
+.sp-feat-list [data-go=guns]{--p:url(/c2s1/assets/up-guns.webp);--w:82%;--x:130%;--y:max(-10px,-.6vw);--s:24%;--b:1.32}
+.sp-feat-list [data-go=guns] .fg::after{background:linear-gradient(90deg,#16191b var(--s),rgba(22,25,27,.5) calc(var(--s) + 16%),rgba(22,25,27,0) calc(var(--s) + 34%)),linear-gradient(0deg,#16191b 13%,rgba(22,25,27,0) 60%)}
+@media(max-width:900px){.sp-feat-list [data-go=map]{--w:max(112%,320px);--x:-40%}}
+@media(max-width:700px){
+  html .sp-feat-list button{min-height:150px}
+  .sp-feat-list button .fg.fg::after{background:linear-gradient(0deg,#16191b 30%,rgba(22,25,27,0) 72%)}
+  .sp-feat-list [data-go=map]{--w:210%;--x:53%;--y:0}
+  .sp-feat-list [data-go=modes]{--w:150%;--x:50%;--y:0}
+  .sp-feat-list [data-go=guns]{--w:152%;--x:45%;--y:0}
+}

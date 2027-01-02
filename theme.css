@@ -221,12 +221,6 @@ a.go{justify-content:center;gap:14px}
 body :is(.n-play,.v-tour) button svg{width:96px;height:94px;padding:0;background:url(images/ui/play.webp) center/100% 100% no-repeat}
 body :is(.n-play,.v-tour) button svg path{display:none}
 @media(max-width:860px){body :is(.n-play,.v-tour) button svg{width:76px;height:74px}}
-.up-ic{display:block;width:68%;height:68%;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.fg .up-ic{width:100%;height:100%}
-[data-go=map]{--m:url(/images/ui/up-map.svg)}
-[data-go=modes]{--m:url(/images/ui/up-modes.svg)}
-[data-go=guns]{--m:url(/images/ui/up-guns.svg)}
-
 :is(.spt .mp-f,.spt .mp-n,.pl .pl-types,.pl .pl-floors,.pl .pl-zoom) button:nth-child(n),.nrw-ctl button[data-step]:nth-child(n){--nf:rgba(16,19,20,.62);border:0;background:var(--nk);background-repeat:no-repeat;box-shadow:none;color:#c8cdce;font-weight:500}
 .pl .pl-types button:nth-child(n){--nh:rgba(214,224,226,.28)}
 .spt .mp-n button:nth-child(n){--nf:#14181a;--nh:rgba(224,232,234,.62);color:#fff;font-weight:700}

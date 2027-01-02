@@ -42,7 +42,7 @@ const flip=n=>`<span class="vl-flip" role="img" aria-label="${n}">${[...String(n
 const hero=`<div class="page-hero sp v-full">${kv}
   <div class="wrap"><h1 id="c2s1Title" aria-label="C2S1 岡格尼爾 正式服新賽季"><span class="tl-lock"><span class="tl-main"><img class="tl-img" fetchpriority="high" src="/c2s1/assets/logo.webp" width="1382" height="527" alt=""></span></span></h1><div class="v-left"><span class="vl-l">新賽季還有</span><span class="vl-n" data-left></span><span class="vl-d"><b data-start></b>登場</span></div></div></div>`;
 
-const feat=(id,en,zh)=>`<li><button type="button" data-go="${id}"><span class="fg" aria-hidden="true"><i class="up-ic"></i></span><span class="fi"><i class="up-ic"></i></span><span class="fe">${en}</span><span class="fl">${zh}</span><span class="fa">${ic('arrow')}</span></button></li>`;
+const feat=(id,en,zh)=>`<li><button type="button" data-go="${id}"><span class="fg" aria-hidden="true"></span><span class="fe">${en}</span><span class="fl">${zh}</span><span class="fa">${ic('arrow')}</span></button></li>`;
 const upd=`<div class="sp-upd" id="update"><div class="sp-upd-bg" aria-hidden="true" data-drift="-.6">GUNGNIR</div><div class="wrap">${big('UPDATE','新賽季更新重點','')}
   <ul class="sp-feat-list">${feat('map','NEW MAP','新地圖 岡格尼爾')}${feat('modes','NEW MODES','新賽季 新模式')}${feat('guns','NEW WEAPONS','新槍械')}</ul>
   <p class="v-lab">其他更新</p><ol class="sp-upd-list">${MORE.map((m,i)=>`<li class="c1rv" style="--d:${i%3}"><button type="button" ${m.go?`data-go="${m.go}"`:`data-more="${i}" aria-haspopup="dialog"`}><span>${m[0]}</span></button></li>`).join('')}</ol></div></div>`;
