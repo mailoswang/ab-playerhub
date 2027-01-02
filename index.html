@@ -710,7 +710,7 @@ html [data-page=home] .chan b{color:#e1e5e5}
   <div class="bar"><i id="btBar"></i></div>
   <small>CALIBRATING <span id="btPct">000</span>%</small>
 </div></div>
-<script src="load.js?v=3dce7dfd"></script>
+<script src="load.js?v=ff050a73"></script>
 <div id="scanbar" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1370,8 +1370,16 @@ html [data-page=home] .chan b{color:#e1e5e5}
   const hv=$('#heroVid');
   if(HERO.image||HERO.imageMobile||HERO.video) hv.remove();
   else if(!REDUCED && !(navigator.connection||{}).saveData){
-    const start=()=>{ hv.addEventListener('playing',()=>hv.classList.add('on'),{once:true}); hv.src=matchMedia('(max-width:640px)').matches?hv.dataset.srcM:hv.dataset.src; new IntersectionObserver(([e])=>{ e.isIntersecting ? hv.play().catch(()=>{}) : hv.pause(); }).observe(hv); };
-    document.readyState==='complete' ? start() : addEventListener('load',start);
+    const FROM=1.4, show=()=>hv.classList.add('on');
+    const load=()=>{ hv.addEventListener('loadedmetadata',()=>{ hv.currentTime=FROM; },{once:true}); hv.preload='auto'; hv.src=matchMedia('(max-width:640px)').matches?hv.dataset.srcM:hv.dataset.src; };
+    const watch=()=>new IntersectionObserver(([e])=>{ e.isIntersecting ? hv.play().catch(()=>{}) : hv.pause(); }).observe(hv);
+    if(document.documentElement.classList.contains('booting')&&/^#?(home)?$/.test(location.hash)){
+      let opened=false; load();
+      LOAD.hold(new Promise(ok=>{ let n=0; const fin=()=>{ if(n++) return; if(!opened){ hv.pause(); hv.currentTime=FROM; hv.style.transition='none'; show(); } ok(); };
+        hv.addEventListener('canplaythrough',fin,{once:true}); hv.addEventListener('playing',()=>setTimeout(fin,1200),{once:true}); hv.addEventListener('error',ok,{once:true});
+        hv.play().catch(ok); }));
+      LOAD.open.then(()=>{ opened=true; hv.addEventListener('playing',show,{once:true}); watch(); });
+    } else { const start=()=>{ hv.addEventListener('playing',show,{once:true}); load(); watch(); }; document.readyState==='complete' ? start() : addEventListener('load',start); }
   }
 
   const rd=$('#heroRadar'), rx=rd.getContext('2d');

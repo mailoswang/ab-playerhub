@@ -3,8 +3,9 @@ window.LOAD=(()=>{
   const seen=e=>{ const r=e.getBoundingClientRect(); return e.getClientRects().length>0&&r.top<innerHeight&&r.bottom>=0&&r.left<innerWidth&&r.right>=0; };
   const posters=new Map(), poster=u=>{ if(!posters.has(u)){ const i=new Image(); i.src=u; posters.set(u,i); } return posters.get(u); };
   const first=()=>[...[...document.images].filter(i=>(i.currentSrc||i.src)&&seen(i)),...[...document.querySelectorAll('video[poster]')].filter(v=>v.poster&&seen(v)).map(v=>poster(v.poster))];
-  let built=false, done=false, part=0;
-  const ready=new Promise(ok=>{ const look=()=>{ const l=first(), n=l.filter(i=>i.complete).length; part=l.length?n/l.length:1; if(n===l.length){ done=true; ok(); } else setTimeout(look,120); };
+  let built=false, done=false, part=0, held=0, freed=0, lift;
+  const hold=p=>{ held++; const f=()=>{ freed++; }; p.then(f,f); }, open=new Promise(ok=>{ lift=ok; });
+  const ready=new Promise(ok=>{ const look=()=>{ const l=first(), n=l.filter(i=>i.complete).length+freed, all=l.length+held; part=all?n/all:1; if(n===all){ done=true; ok(); } else setTimeout(look,120); };
     const go=()=>{ built=true; look(); }; document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go,{once:true}):go(); });
 
   if(boot&&root.classList.contains('booting')){
@@ -13,8 +14,8 @@ window.LOAD=(()=>{
       v=goal===1&&v>.98?1:Math.max(v,v+(goal-v)*.25);
       bar.style.transform=`scaleX(${v})`; pct.textContent=String(Math.round(v*100)).padStart(3,'0');
       if(v<1&&t<MAX){ if(t>MIN) boot.classList.add('wait'); return requestAnimationFrame(step); }
-      setTimeout(()=>{ boot.classList.add('out'); setTimeout(()=>root.classList.remove('booting'),+boot.dataset.hold||800); setTimeout(()=>{ boot.hidden=true; },800); },150); };
-    requestAnimationFrame(step); }
+      setTimeout(()=>{ lift(); boot.classList.add('out'); setTimeout(()=>root.classList.remove('booting'),+boot.dataset.hold||800); setTimeout(()=>{ boot.hidden=true; },800); },150); };
+    requestAnimationFrame(step); } else lift();
 
   const SKIP='.v-pin .in>.v-bg,.m-stage,.spt-pic,.sv-bg,.hero', big=i=>{ const r=i.getBoundingClientRect(); return r.width>=240&&r.height>=130; };
   const io=new IntersectionObserver(l=>l.forEach(e=>{ const i=e.target; if(i.complete) return io.unobserve(i); if(e.isIntersecting) setTimeout(()=>{ if(!i.complete&&big(i)) i.classList.add('ldg'); },SLOW); }));
@@ -34,5 +35,5 @@ window.LOAD=(()=>{
     ['pause','error','ended'].forEach(n=>v.addEventListener(n,stop)); v.addEventListener('emptied',off);
     v.addEventListener('click',()=>{ if(box.classList.contains('ldw')) stop(); });
     return ()=>{ btn.hidden=true; v.controls=false; on(); v.play().catch(e=>{ if(e.name!=='AbortError') stop(); }); }; };
-  return {ready,wait,video};
+  return {ready,open,hold,wait,video};
 })();
