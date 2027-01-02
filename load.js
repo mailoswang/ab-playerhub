@@ -16,7 +16,7 @@ window.LOAD=(()=>{
       setTimeout(()=>{ boot.classList.add('out'); setTimeout(()=>root.classList.remove('booting'),+boot.dataset.hold||800); setTimeout(()=>{ boot.hidden=true; },800); },150); };
     requestAnimationFrame(step); }
 
-  const SKIP='.v-pin .in>.v-bg,.m-stage,.spt-pic,.sv-bg', big=i=>{ const r=i.getBoundingClientRect(); return r.width>=240&&r.height>=130; };
+  const SKIP='.v-pin .in>.v-bg,.m-stage,.spt-pic,.sv-bg,.hero', big=i=>{ const r=i.getBoundingClientRect(); return r.width>=240&&r.height>=130; };
   const io=new IntersectionObserver(l=>l.forEach(e=>{ const i=e.target; if(i.complete) return io.unobserve(i); if(e.isIntersecting) setTimeout(()=>{ if(!i.complete&&big(i)) i.classList.add('ldg'); },SLOW); }));
   const add=i=>{ if(!i.complete&&!i.closest(SKIP)) io.observe(i); };
   const end=e=>{ const i=e.target; if(i.tagName!=='IMG') return; io.unobserve(i); if(i.classList.contains('ldg')){ i.classList.remove('ldg'); if(e.type==='load') i.classList.add('ldd'); } };

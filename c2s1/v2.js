@@ -124,9 +124,10 @@ const dock=`<div class="c1-prog" aria-hidden="true"><i></i></div><div class="c1-
 <dialog id="pop" aria-labelledby="popTitle"><div class="pop-card"><button type="button" class="pop-x" aria-label="關閉"><svg class="gi" aria-hidden="true"><use href="#i-x"/></svg></button><div class="pop-in"><h3 id="popTitle"></h3><p></p><div class="md" hidden></div></div></div></dialog>`;
 const partEnd=()=>`<nav class="v-end" aria-label="相關頁面"><div class="wrap"><a href="${HOME}" class="back">${ic('arrow')}回新賽季首頁</a>${PARTS.filter(n=>n[0]!==PAGE).map(n=>`<a href="/c2s1/${n[0]}/"${PARTS[PARTS.findIndex(p=>p[0]===PAGE)+1]===n?' class="next"':''}><small>${n[2]}</small>${n[1]}${ic('arrow')}</a>`).join('')}</div></nav>`;
 const THANKS=[['特別感謝導師夥伴','White of Sky','協助校對內容與提供地圖素材']];
-const thanks=`<footer class="v-thx"><div class="wrap"><h2>致謝名單</h2><ul>${THANKS.map(([a,n,b])=>`<li>${a} <b>${n}</b> ${b}</li>`).join('')}</ul></div></footer>`;
+const thanks=`<section class="v-thx"><div class="wrap"><h2>致謝名單</h2><ul>${THANKS.map(([a,n,b])=>`<li>${a} <b>${n}</b> ${b}</li>`).join('')}</ul></div></section>`;
 const body=PAGE?`<h1 class="sr">${{map:'C2S1 新地圖 岡格尼爾－星城',modes:'C2S1 新賽季 新模式',guns:'C2S1 新槍械'}[PAGE]}</h1>${{map:maps,modes:()=>modes+survival,guns:()=>guns}[PAGE]()}${partEnd()}`:hero+upd+maps()+modes+survival+guns+rewards+rest;
-document.body.insertAdjacentHTML('beforeend',`${dock}<main data-page="c2s1" class="on">${body}${thanks}</main>`);
+document.querySelector('body>footer').insertAdjacentHTML('beforebegin',`${dock}<main data-page="c2s1" class="on">${body}${thanks}</main>`);
+{ const f=document.querySelector('body>footer'), d=document.querySelector('.c1-dock'); if(d) new IntersectionObserver(([e])=>{ d.style.translate=e.isIntersecting&&getComputedStyle(d).position==='fixed'?`0 ${-f.offsetHeight}px`:''; },{threshold:.15}).observe(f); }
 
 $$('[data-start]').forEach(e=>e.textContent=START_LABEL);
 let shown; const left=()=>{ const n=SEASON_START?Math.max(0,Math.ceil((new Date(SEASON_START)-Date.now())/864e5)):'00'; if(n===shown) return; shown=n;

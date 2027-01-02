@@ -586,7 +586,7 @@ input.bad{border-color:var(--red)}
       const H=[{k:'image',l:'電腦版背景圖',t:'img',h:'建議 1920×1080 橫圖',full:1,pos:{r:[['電腦版',16/10],['手機版（沒有手機版背景圖時）',9/19.5]]}},
                {k:'imageMobile',l:'手機版背景圖',t:'img',h:'建議 1080×1920 直圖；留空時使用電腦版',full:1,pos:{r:[['手機版',9/19.5]]}},
                {k:'video',l:'背景影片',t:'video',h:'選填。MP4 建議 10 MB 以內；有影片時優先播放，圖片會當作載入前的預覽',full:1}];
-      P.innerHTML = `<h2>主視覺</h2><p class="desc">首頁最上方的背景。都留空時顯示預設的羅盤插畫；設定後，煙霧與進場動畫會疊在圖片上。請只使用你有權使用的素材。</p>
+      P.innerHTML = `<h2>主視覺</h2><p class="desc">首頁最上方的背景。都留空時顯示新賽季大圖；標題圖、倒數和入口按鈕固定疊在上面。請只使用你有權使用的素材。</p>
         <div class="fields">${H.map(f=>field('hero',0,f,data.hero[f.k])).join('')}</div>`;
     }
     else if(tab==='toolspage'){

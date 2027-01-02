@@ -285,7 +285,7 @@ html.on-c2s1 .c1-prog{opacity:1}
 @media(pointer:coarse){.c1-prog{display:none}}
 .c1-dock{position:fixed;left:clamp(14px,2vw,28px);bottom:max(18px,env(safe-area-inset-bottom));z-index:48;display:none;flex-direction:column;align-items:flex-start;gap:10px}
 html.on-c2s1 .c1-dock{display:flex}
-.c1-dock{transition:opacity .2s,transform .2s var(--ease),visibility .2s}.c1-dock.tuck{opacity:0;visibility:hidden;transform:translateY(12px)}
+.c1-dock{transition:opacity .2s,transform .2s var(--ease),translate .25s var(--ease),visibility .2s}.c1-dock.tuck{opacity:0;visibility:hidden;transform:translateY(12px)}
 .c1-trailer{position:relative;display:none;align-items:center;gap:10px;min-height:50px;padding:0 20px 0 16px;background:#121210;border:1px solid var(--or);color:var(--or2);font:inherit;font-weight:700;font-size:16px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
 .c1-trailer>svg{width:16px;height:16px}
 .c1-trailer:hover{background:var(--or);color:#121210}
@@ -516,13 +516,6 @@ label.f{display:grid;gap:6px;font-weight:500;color:var(--txt2);font-size:15px}
 input,select,textarea{font:inherit;font-size:16px;color:var(--txt);background:var(--field);border:1px solid var(--line2);padding:12px 14px;min-height:48px;border-radius:0}
 textarea{min-height:140px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--or2);outline:none}
-
-footer{border-top:1px solid var(--line2);background:#08090a;padding:56px 0 calc(32px + env(safe-area-inset-bottom))}
-
-footer h2{margin:0 0 14px;font-family:var(--fd);font-weight:500;font-size:14px;letter-spacing:.2em;color:var(--txt3)}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-footer ul a{color:var(--txt2);font-size:15px}
-footer ul a:hover{color:var(--or2)}
 
 @keyframes clipIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
